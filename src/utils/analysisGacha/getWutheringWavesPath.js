@@ -135,16 +135,29 @@ function extractGachaUrl(logFilePath) {
 }
 
 /**
- * 云鸣潮自动化抓包
+ * 云鸣潮纯手动抓包函数
+ */
+/**
+ * 云鸣潮手动抓包函数（无边框 + 原生半透明右上角控制区 + 纯提示浮窗）
  */
 function openCloudGachaFallback(resolve, reject) {
     const cloudSession = session.fromPartition('cloud_gacha');
 
     const cloudWin = new BrowserWindow({
-        width: 1220,
-        height: 750,
-        title: '云鸣潮自动获取参数',
+        width: 1150,
+        height: 600,
+        title: '云鸣潮参数获取',
+
+        titleBarStyle: 'hidden',
+        frame: false,
         alwaysOnTop: true,
+
+        titleBarOverlay: {
+            color: '#1e1f24cc',
+            symbolColor: '#ffffff',
+            height: 36
+        },
+
         webPreferences: {
             session: cloudSession,
             nodeIntegration: false,
@@ -155,42 +168,29 @@ function openCloudGachaFallback(resolve, reject) {
     cloudWin.loadURL('https://mc.kurogames.com/cloud/#/');
 
     cloudWin.webContents.on('did-finish-load', () => {
-        const injectNoticeJs = `
-            if (!document.getElementById('neko-capture-toast')) {
-                const style = document.createElement('style');
-                style.innerHTML = \`
-                    .neko-toast {
-                        position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-                        background: rgba(30, 31, 36, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-                        border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px;
-                        color: #ffffff; padding: 14px 24px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4); z-index: 999999;
-                        display: flex; align-items: center; gap: 14px; max-width: 550px; animation: nekoFadeIn 0.3s ease;
-                    }
-                    .neko-toast-icon { font-size: 18px; color: #ff9800; }
-                    .neko-toast-content { flex: 1; line-height: 1.5; font-weight: 500; letter-spacing: 0.3px; }
-                    .neko-toast-close { background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 16px; padding: 0 4px; transition: color 0.2s; }
-                    .neko-toast-close:hover { color: #ffffff; }
-                    @keyframes nekoFadeIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
-                \`;
-                document.head.appendChild(style);
+        const injectNoticeJs =
+            "if (!document.getElementById('neko-capture-toast')) {" +
+                "const style = document.createElement('style');" +
+                "style.innerHTML = '" +
+                    ".neko-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(30, 31, 36, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px; color: #ffffff; padding: 14px 24px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4); z-index: 999998; display: flex; align-items: center; gap: 14px; max-width: 550px; -webkit-app-region: drag; cursor: move; animation: nekoFadeIn 0.3s ease; } " +
+                    ".neko-toast-icon { font-size: 18px; color: #ff9800; -webkit-app-region: no-drag; } " +
+                    ".neko-toast-content { flex: 1; line-height: 1.5; font-weight: 500; letter-spacing: 0.3px; user-select: none; } " +
+                    ".neko-toast-close { background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 16px; padding: 0 4px; -webkit-app-region: no-drag; transition: color 0.2s; } " +
+                    ".neko-toast-close:hover { color: #ffffff; } " +
+                    "@keyframes nekoFadeIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }';" +
+                "document.head.appendChild(style);" +
 
-                const toast = document.createElement('div');
-                toast.id = 'neko-capture-toast';
-                toast.className = 'neko-toast';
-                toast.innerHTML = \`
-                    <span class="neko-toast-icon">💡</span>
-                    <div class="neko-toast-content">
-                        请先登录库洛账号。登陆成功后(无需开始游戏)，依次点击 <b>[工具] ➔ [唤取记录]</b>。进入页面后应用将自动抓取并关闭此窗口。
-                    </div>
-                    <button class="neko-toast-close" onclick="this.parentElement.remove()">✕</button>
-                \`;
-                document.body.appendChild(toast);
-            }
-        `;
-        cloudWin.webContents.executeJavaScript(injectNoticeJs).catch(err => console.error('注入提示失败:', err));
+                "const toast = document.createElement('div');" +
+                "toast.id = 'neko-capture-toast';" +
+                "toast.className = 'neko-toast';" +
+                "toast.innerHTML = '<span class=\"neko-toast-icon\">💡</span><div class=\"neko-toast-content\">请先登录库洛账号。登录成功后(无需开始游戏)，依次点击 <b>[工具] ➔ [唤取记录]</b>。进入页面后应用将自动抓取。</div><button class=\"neko-toast-close\" onclick=\"this.parentElement.remove()\">✕</button>';" +
+                "document.body.appendChild(toast);" +
+            "}";
+
+        cloudWin.webContents.executeJavaScript(injectNoticeJs).catch(err => console.error('注入前端提示失败:', err));
     });
 
+    // 拦截网络请求提取数据（保持不变）
     const filter = { urls: ['https://*/*query*'] };
     cloudSession.webRequest.onBeforeRequest(filter, (details, callback) => {
         if (details.uploadData && details.uploadData.length > 0) {
@@ -198,34 +198,28 @@ function openCloudGachaFallback(resolve, reject) {
                 const buffer = details.uploadData[0].bytes;
                 if (buffer) {
                     const payload = JSON.parse(buffer.toString('utf8'));
-
                     if (payload.playerId && payload.cardPoolId) {
-                        console.log('成功截获云鸣潮核心参数:', payload);
-
                         const urlParams = new URLSearchParams();
                         for (const key in payload) {
                             urlParams.append(key, payload[key]);
                         }
-
                         const reconstructedUrl = `https://aki-gm-resources.aki-game.com/aki/gacha/index.html#/record?${urlParams.toString()}`;
-
                         cloudSession.webRequest.onBeforeRequest(filter, null);
-
                         setTimeout(() => {
                             if (!cloudWin.isDestroyed()) cloudWin.close();
                             resolve(reconstructedUrl);
-                        }, 600);
+                        }, 500);
                     }
                 }
             } catch (e) {
-                console.error('解析云游戏载荷失败:', e);
+                console.error('解析载荷出错:', e);
             }
         }
         callback({ cancel: false });
     });
 
     cloudWin.on('closed', () => {
-        reject('未成功获取到唤取参数（操作被取消或未打开唤取记录页面）。');
+        reject('操作被取消或关闭窗口。');
     });
 }
 

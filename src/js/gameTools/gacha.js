@@ -12,6 +12,13 @@ function isOffBanners(record, commonItems) {
     return isCommonItem(record.name, record.timestamp || record.time, commonItems);
 }
 
+window.electronAPI.on('gacha-records-status', (event, status) => {
+    const statusElement = document.getElementById('status-display');
+    if (statusElement) {
+        statusElement.textContent = status;
+    }
+});
+
 // 按卡池分类记录
 function categorizeRecords(records) {
     const pools = {};

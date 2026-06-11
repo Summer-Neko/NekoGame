@@ -324,13 +324,6 @@ if (typeof charts === "undefined") {
     var charts = {};
 }
 
-window.electronAPI.on('gacha-records-status', (event, status) => {
-    const statusElement = document.getElementById('status-display');
-    if (statusElement) {
-        statusElement.textContent = status;
-    }
-});
-
 
 function initSettingsMenu() {
   const btn = document.getElementById('settings-btn');
