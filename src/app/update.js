@@ -1,6 +1,7 @@
 const path = require('node:path');
+const fs = require('node:fs');
 const { autoUpdater } = require('electron-updater');
-const { ipcMain, BrowserWindow, shell, app, net } = require('electron');
+const { ipcMain, app, net } = require('electron');
 const { renderReleaseNotes } = require('./releaseNotes');
 
 const githubRepo = 'Summer-Neko/NekoGame';
@@ -20,7 +21,6 @@ const previewNotes = [
 ].join('\n');
 
 function initializeUpdater({ getWindow, getTray }) {
-    let guideWindow;
     let store;
     let skippedVersion;
     const preferences = import('electron-store').then(({ default: Store }) => {
@@ -30,14 +30,24 @@ function initializeUpdater({ getWindow, getTray }) {
 
     const version = app.getVersion();
     const simulated = !app.isPackaged;
-    let state = { phase: simulated ? 'development' : 'idle', version, simulated };
+    const previewChannel = !simulated && version === '2.3.19' && process.argv.includes('--test-update-2-3-20');
+    if (previewChannel) {
+        autoUpdater.setFeedURL({ provider: 'generic', url: `https://github.com/${githubRepo}/releases/download/v2.3.20/` });
+    }
+    const notesPath = path.join(__dirname, 'notes', `${version}.md`);
+    const installedRelease = {
+        version,
+        notesHtml: fs.existsSync(notesPath) ? renderReleaseNotes(fs.readFileSync(notesPath, 'utf8')) : '',
+        releaseUrl: `https://github.com/${githubRepo}/releases/tag/v${encodeURIComponent(version)}`
+    };
+    let state = { phase: simulated ? 'development' : 'idle', version, simulated, previewChannel };
     let pending;
     let offered;
 
     function publish(phase, details = {}) {
         const notes = offered && details.target === offered.version
             ? { notesHtml: offered.notesHtml, releaseUrl: offered.releaseUrl } : {};
-        state = { phase, version, simulated, ...notes, ...details };
+        state = { phase, version, simulated, previewChannel, ...notes, ...details };
         const window = getWindow();
         if (window && !window.isDestroyed()) window.webContents.send('app-update-state', state);
         getTray()?.setToolTip(phase === 'downloading' ? `NekoGame · 正在下载 ${state.percent}%` : 'NekoGame');
@@ -69,37 +79,6 @@ function initializeUpdater({ getWindow, getTray }) {
             if (state.phase === 'checking') publish(result ? 'current' : 'error');
             if (manual && state.phase === 'skipped' && offered) publish('available', { target: offered.version });
         });
-    }
-
-    function openGuide() {
-        if (guideWindow && !guideWindow.isDestroyed()) {
-            guideWindow.focus();
-            return;
-        }
-        const parent = getWindow();
-        guideWindow = new BrowserWindow({
-            width: 570,
-            height: 600,
-            resizable: false,
-            modal: Boolean(parent),
-            parent: parent || undefined,
-            backgroundColor: '#1e1e1e',
-            frame: false,
-            webPreferences: { preload: path.join(__dirname, '../appearancePreload.js') }
-        });
-        guideWindow.on('closed', () => { guideWindow = null; });
-        const openExternal = url => {
-            if (/^https?:\/\//i.test(url)) shell.openExternal(url).catch(console.error);
-        };
-        guideWindow.webContents.setWindowOpenHandler(({ url }) => {
-            openExternal(url);
-            return { action: 'deny' };
-        });
-        guideWindow.webContents.on('will-navigate', (event, url) => {
-            event.preventDefault();
-            openExternal(url);
-        });
-        guideWindow.loadFile(path.join(__dirname, '../pages/modalPages/guide.html')).catch(console.error);
     }
 
     autoUpdater.autoDownload = false;
@@ -183,18 +162,21 @@ function initializeUpdater({ getWindow, getTray }) {
         }
         return state;
     });
-    ipcMain.on('open-update-log', openGuide);
+    ipcMain.handle('app-installed-release', async () => {
+        await preferences;
+        return {
+            ...installedRelease,
+            showOnStartup: !simulated && store?.get('seenInstalledReleaseNotesVersion') !== version
+        };
+    });
+    ipcMain.handle('app-installed-release-seen', async event => {
+        if (simulated || event.sender !== getWindow()?.webContents) return;
+        await preferences;
+        store?.set('seenInstalledReleaseNotesVersion', version);
+    });
 
     return async function start() {
         await preferences;
-        if (app.isPackaged && getWindow() && store?.get('appVersion') !== version) {
-            openGuide();
-            try {
-                store?.set('appVersion', version);
-            } catch (error) {
-                console.error('保存应用版本失败:', error.message);
-            }
-        }
         check(false);
     };
 }

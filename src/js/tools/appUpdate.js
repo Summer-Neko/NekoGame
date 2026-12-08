@@ -5,6 +5,38 @@ const AppUpdate = (() => {
     let state;
     let renderedNotes;
     let offeredNotice;
+    let installedRelease;
+    let installedInitialized = false;
+    let installedShown = false;
+
+    function showInstalledRelease() {
+        if (!installedRelease) return;
+        const dialog = byId('installed-release-dialog');
+        if (!dialog.open) dialog.showModal();
+        if (!installedShown) {
+            installedShown = true;
+            api.invoke('app-installed-release-seen').catch(console.error);
+        }
+    }
+
+    function presentAutomaticDialogs() {
+        if (!installedInitialized || document.hidden) return;
+        if (installedRelease?.showOnStartup && !installedShown) {
+            showInstalledRelease();
+            return;
+        }
+        if (state?.phase === 'available' && state.target !== offeredNotice && !byId('installed-release-dialog').open) {
+            offeredNotice = state.target;
+            showDialog();
+        }
+    }
+
+    function openReleaseLink(event) {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        event.preventDefault();
+        if (/^https?:\/\//i.test(link.href)) api.openExternal(link.href);
+    }
 
     function describe({ phase, target, percent, bytesPerSecond }) {
         return {
@@ -41,7 +73,6 @@ const AppUpdate = (() => {
     }
 
     function update(current) {
-        const previous = state;
         state = current;
         const indicator = byId('app-update-indicator');
         indicator.hidden = !['available', 'downloading', 'ready', 'installing', 'error'].includes(current.phase);
@@ -52,7 +83,8 @@ const AppUpdate = (() => {
             progress.value = current.percent || 0;
         }
 
-        byId('update-dialog-version').textContent = (current.simulated ? '开发版模拟 · ' : '') + 'v' + current.version;
+        const channel = current.simulated ? '开发版模拟 · ' : current.previewChannel ? '2.3.20 测试渠道 · ' : '';
+        byId('update-dialog-version').textContent = channel + 'v' + current.version;
         byId('app-update-title').textContent = current.target ? '应用更新 ' + current.target : '应用更新';
         byId('update-dialog-status').textContent = describe(current);
         const notes = byId('update-dialog-notes');
@@ -76,10 +108,7 @@ const AppUpdate = (() => {
         setButtons(current, {
             check: byId('update-dialog-check'), apply: byId('update-dialog-apply'), skip: byId('update-dialog-skip')
         }, true);
-        if (current.phase === 'available' && (current.target !== offeredNotice || previous?.phase === 'checking')) {
-            offeredNotice = current.target;
-            showDialog();
-        }
+        presentAutomaticDialogs();
         subscribers.forEach(listener => listener(current));
     }
 
@@ -97,15 +126,26 @@ const AppUpdate = (() => {
         const status = byId('update-dialog-status');
         byId('app-update-indicator').addEventListener('click', showDialog);
         byId('update-dialog-close').addEventListener('click', () => dialog.close());
-        byId('update-dialog-log').addEventListener('click', () => api.send('open-update-log'));
+        byId('update-dialog-log').addEventListener('click', showInstalledRelease);
         byId('update-dialog-check').addEventListener('click', () => request('check', status));
         byId('update-dialog-apply').addEventListener('click', () => request(state?.phase === 'ready' ? 'install' : 'download', status));
         byId('update-dialog-skip').addEventListener('click', () => request('skip', status));
-        byId('update-dialog-notes').addEventListener('click', event => {
-            const link = event.target.closest('a');
-            if (!link) return;
-            event.preventDefault();
-            if (/^https?:\/\//i.test(link.href)) api.openExternal(link.href);
+        byId('update-dialog-notes').addEventListener('click', openReleaseLink);
+        const installedDialog = byId('installed-release-dialog');
+        installedDialog.addEventListener('click', openReleaseLink);
+        installedDialog.addEventListener('close', presentAutomaticDialogs);
+        byId('installed-release-close').addEventListener('click', () => installedDialog.close());
+        document.addEventListener('visibilitychange', presentAutomaticDialogs);
+        api.invoke('app-installed-release').then(current => {
+            installedRelease = current;
+            byId('installed-release-title').textContent = `NekoGame v${current.version} 更新日志`;
+            const notes = byId('installed-release-notes');
+            if (current.notesHtml) notes.innerHTML = current.notesHtml;
+            else notes.textContent = '暂无本版本的离线更新日志。';
+            byId('installed-release-link').href = current.releaseUrl;
+        }).catch(console.error).finally(() => {
+            installedInitialized = true;
+            presentAutomaticDialogs();
         });
         api.onAppUpdateState(update);
         api.invoke('app-update-state').then(current => {
@@ -135,7 +175,7 @@ const AppUpdate = (() => {
             request(state?.phase === 'ready' ? 'install' : 'download', byId('update-dialog-status'));
         });
         skip.addEventListener('click', () => request('skip', status));
-        log.addEventListener('click', () => api.send('open-update-log'));
+        log.addEventListener('click', showInstalledRelease);
     }
 
     return { start, mount };

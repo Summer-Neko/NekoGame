@@ -48,7 +48,7 @@
         </nav>
         <main id="content" class="content"></main>
     </div>
-    <dialog id="app-update-dialog" aria-labelledby="app-update-title">
+    <dialog class="release-dialog" id="app-update-dialog" aria-labelledby="app-update-title">
         <header class="update-dialog-header">
             <div>
                 <p id="update-dialog-version"></p>
@@ -59,13 +59,25 @@
         <div class="update-dialog-scroll">
             <p id="update-dialog-status" role="status"></p>
             <progress id="update-dialog-progress" max="100" aria-label="更新下载进度" hidden></progress>
-            <div id="update-dialog-notes" hidden></div>
+            <div class="release-notes" id="update-dialog-notes" hidden></div>
         </div>
         <footer class="update-dialog-actions">
             <button type="button" id="update-dialog-log">更新日志</button>
             <button type="button" id="update-dialog-skip" hidden>跳过此版本</button>
             <button type="button" id="update-dialog-check">检查更新</button>
             <button type="button" id="update-dialog-apply" hidden></button>
+        </footer>
+    </dialog>
+    <dialog class="release-dialog" id="installed-release-dialog" aria-labelledby="installed-release-title">
+        <header class="update-dialog-header">
+            <h2 id="installed-release-title">更新日志</h2>
+        </header>
+        <div class="update-dialog-scroll">
+            <div class="release-notes" id="installed-release-notes"></div>
+        </div>
+        <footer class="update-dialog-actions">
+            <a id="installed-release-link">GitHub 发布页</a>
+            <button type="button" id="installed-release-close" autofocus>知道了</button>
         </footer>
     </dialog>
     <script src="js/renderer.js"></script>
