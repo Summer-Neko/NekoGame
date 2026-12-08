@@ -328,16 +328,6 @@ input[type="text"]:focus {
     cursor: pointer;
 }
 .library-activity .refresh-button:hover { border-color: var(--surface-focus); }
-.library-session {
-    display: grid;
-    grid-template-columns: 10ch minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 6px 3px;
-    border-top: 1px solid rgba(255, 255, 255, .09);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-}
-.library-session strong { color: var(--text-primary); }
 #library-sessions-more { margin-top: 8px; }
 
 @container (min-width: 950px) {
@@ -347,4 +337,3 @@ input[type="text"]:focus {
 .library-custom-period:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .5rem; }
 .library-custom-period label { display: flex; align-items: center; gap: .25rem; }
 .library-custom-period input { color-scheme: dark; }
-.library-session-rows { display: grid; gap: .55rem; }

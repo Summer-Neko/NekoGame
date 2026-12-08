@@ -494,47 +494,78 @@ function createGachaAnalysis(root, signal, game) {
             const rank = levels[0][1];
             const known = recordedPity >= 0 && recordedPity < rule.hard;
             const inferred = recordedPity === -1 && rule.once && card.draws.length < rule.hard;
+            const personal = personalTopDropRates(rule, card.draws, card.topRank);
+            const helpId = panel.id + '-odds-help';
             insight.innerHTML = `
                 <div class="pool-odds">
                     <div class="pool-rating">
-                        <span>下一次${rank} · 未来抽数</span>
-                        <strong class="pool-odds-ten"></strong>
-                        <small>未来 10 抽内至少一次</small>
+                        <div class="pool-odds-heading">
+                            <h4>出货概率</h4>
+                            <span class="pool-odds-help">
+                                <button type="button" aria-label="出货算法说明" aria-describedby="${helpId}">?</button>
+                                <span id="${helpId}" role="tooltip"></span>
+                            </span>
+                        </div>
+                        <div class="pool-odds-metrics" aria-live="polite">
+                            <div><span>下一抽${rank}</span><strong class="pool-odds-next"></strong></div>
+                            <div><span>未来 10 抽内</span><strong class="pool-odds-ten"></strong></div>
+                        </div>
                         <div class="pool-odds-progress">
-                            <label>已垫抽数 <input type="number" min="0" max="${rule.hard - 1}" step="1"></label>
+                            <label for="${panel.id}-pity">已垫抽数</label>
+                            <input id="${panel.id}-pity" type="number" min="0" max="${rule.hard - 1}" step="1">
                             <span class="pool-odds-remaining"></span>
                         </div>
                         <small class="pool-odds-context"></small>
+                        <label class="pool-odds-personal" ${personal ? '' : 'hidden'}>
+                            <input type="checkbox" name="personal-odds">
+                            按我的记录微调 · 实验
+                        </label>
+                        <small class="pool-odds-sample" hidden></small>
                     </div>
-                    <div class="pool-ring"><div class="chart-surface chart-surface--rating"></div></div>
+                    <div class="pool-ring pool-odds-ring">
+                        <h4>下一次${rank}落点</h4>
+                        <div class="chart-surface chart-surface--rating"></div>
+                        <div class="pool-odds-ranges"></div>
+                    </div>
                 </div>
-                <div class="pool-odds-ranges"></div>
-                <p class="pool-odds-note"></p>
+                <div class="pool-trend pool-odds-curve">
+                    <h4>未来出货概率曲线</h4>
+                    <div class="chart-surface chart-surface--draws"></div>
+                </div>
             `;
-            const pityInput = insight.querySelector('input');
+            const pityInput = insight.querySelector('input[type="number"]');
+            const togglePersonal = insight.querySelector('input[name="personal-odds"]');
+            const sample = insight.querySelector('.pool-odds-sample');
+            const next = insight.querySelector('.pool-odds-next');
             const forecast = insight.querySelector('.pool-odds-ten');
             const remaining = insight.querySelector('.pool-odds-remaining');
-            const donut = insight.querySelector('.chart-surface');
+            const donut = insight.querySelector('.chart-surface--rating');
+            const chart = insight.querySelector('.chart-surface--draws');
             const segments = insight.querySelector('.pool-odds-ranges');
-            const percent = value => (value * 100).toFixed(1) + '%';
-            const color = NekoCharts.ranks;
-            if (known || inferred) pityInput.value = known ? recordedPity : card.draws.length;
+            const percent = value => value === 1 ? '100%' : value >= .9995 ? '≈100%' : (value * 100).toFixed(1) + '%';
+            const color = [...NekoCharts.ranks, NekoCharts.palette[4]];
+            pityInput.value = card.oddsPity ?? (known ? recordedPity : inferred ? card.draws.length : '');
+            togglePersonal.checked = Boolean(personal && card.personalOdds);
             insight.querySelector('.pool-odds-context').textContent = known
-                ? '从最近一次出货起，按全部已导入记录计数。'
-                : inferred ? '由已导入的新手池记录估算，可按游戏内记录修正。'
-                    : '缺少可靠的垫抽记录，请输入游戏内的抽数。';
-            const curve = rule.soft ? `，第 ${rule.soft} 抽起采用社区软保底估算` : '，中间抽数按基础概率建模';
-            insight.querySelector('.pool-odds-note').textContent =
-                `基础概率 ${percent(rule.base)} · 第 ${rule.hard} 抽硬保底${curve}。历史手气${rating ? '「' + rating + '」' : '评分'}仅供回顾。预估的是稀有度出货，未区分是否为 UP。`;
+                ? '默认按最后一次出货后的已导入记录计数。'
+                : inferred ? '按新手池已导入记录估算，可手动修正。'
+                    : '垫抽记录不完整，请填游戏内抽数。';
+            const soft = rule.soft ? `第 ${rule.soft} 抽起采用社区软保底估算。` : '硬保底前按基础概率估算。';
+            insight.querySelector('[role="tooltip"]').textContent =
+                `基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}单抽曲线假定此前一直未出货，累计曲线表示截至该抽至少出货一次。环图展示首次出货落入各区间的概率。超过 ${personalOddsThreshold} 抽后可用完整历史间隔做实验微调。预估只看稀有度，未区分 UP。`;
 
             function updateOdds() {
-                const result = nextTopDrop(rule, pityInput.valueAsNumber);
+                const personalized = togglePersonal.checked && personal;
+                const result = nextTopDrop(rule, pityInput.valueAsNumber, personalized?.rates);
+                sample.hidden = !personalized;
+                sample.textContent = personalized ? `${personal.cycles} 个完整出货间隔 · 保留游戏硬保底` : '';
                 segments.replaceChildren();
+                next.textContent = result ? percent(result.nextPull) : '—';
                 forecast.textContent = result ? percent(result.nextTen) : '—';
                 remaining.textContent = result ? `距硬保底 ${result.remaining} 抽` : '';
                 NekoCharts.donut(donut, result?.entries || [], {
                     centerText: result ? `${result.median} 抽内` : '',
-                    label: '累计出货达到 50%', format: percent, share: true, colors: color, legendVisible: false
+                    label: '累计达到 50%', format: percent, share: true, colors: color, legendVisible: false
                 });
                 result?.entries.forEach(([name, probability], index) => {
                     const segment = document.createElement('span');
@@ -542,9 +573,21 @@ function createGachaAnalysis(root, signal, game) {
                     segment.textContent = name + ' · ' + percent(probability);
                     segments.append(segment);
                 });
+                const points = result?.curve || [];
+                NekoCharts.line(chart, points.map((_, index) => `+${index + 1} 抽`), [
+                    { name: '当抽出货（此前未出）', values: points.map(point => point.chance * 100), color: color[0] },
+                    { name: '累计至少出货一次', values: points.map(point => point.cumulative * 100), color: color[2] }
+                ], { unit: '%' });
             }
 
-            pityInput.addEventListener('input', updateOdds);
+            pityInput.addEventListener('input', () => {
+                card.oddsPity = pityInput.value;
+                updateOdds();
+            });
+            togglePersonal.addEventListener('change', () => {
+                card.personalOdds = togglePersonal.checked;
+                updateOdds();
+            });
             updateOdds();
         }
 

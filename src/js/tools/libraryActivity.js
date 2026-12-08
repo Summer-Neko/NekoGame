@@ -38,7 +38,7 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
         list.replaceChildren(...rows.slice(0, shown).map(row => {
             const remove = document.createElement('button');
             remove.type = 'button';
-            remove.className = 'refresh-button play-log-delete';
+            remove.className = 'play-log-delete';
             remove.textContent = '删除';
             remove.setAttribute('aria-label', '删除 ' + row.start_time + ' 的游玩记录');
             remove.onclick = async () => {

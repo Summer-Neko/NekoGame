@@ -495,26 +495,36 @@ body {
     [aria-busy="true"]:not([hidden])::after { animation: none; }
 }
 
-.play-log.list-item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: .75rem;
-    margin: 0;
-    padding: .65rem .8rem;
-    background-size: cover;
-    background-position: center;
-    color: #f4eff6;
-    text-align: left;
+.list-item.play-log { cursor: default; }
+.list-item.play-log::before { background: rgba(0, 0, 0, .6); pointer-events: none; }
+.play-log .game-icon { width: 80px; height: 80px; flex-shrink: 0; }
+.play-log .game-info { position: relative; min-width: 0; padding: 0; background: transparent; }
+.play-log .game-info p { margin: 5px 0; color: #e6e2e2; font-size: .9em; }
+.play-log-delete {
+    position: relative;
+    z-index: 2;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    font-size: .8rem;
+    padding: 5px 8px;
+    color: var(--text-primary);
+    background-color: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    cursor: pointer;
+    background-image: linear-gradient(120deg, #a32842, #da5564);
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 200ms ease, border-color 200ms ease, color 200ms ease;
 }
-.play-log .game-icon { width: 36px; height: 36px; margin: 0; object-fit: cover; border-radius: 7px; }
-.play-log-details { min-width: 0; display: grid; gap: .2rem; }
-.play-log-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.play-log-details time { color: #ded6e3; font-size: .78rem; }
-.play-log-duration { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.play-log-delete { font-size: .8rem; }
-@media (max-width: 780px) {
-    .play-log.list-item { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .45rem; }
-    .play-log-duration { grid-column: 2; }
-    .play-log-delete { grid-column: 3; grid-row: 1 / span 2; }
+.play-log-delete:not(:disabled):is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+    border-color: #f1838e;
+    color: #fff;
+}
+@media (max-width: 650px) {
+    .play-log .game-icon { width: 60px; height: 60px; margin-inline-end: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .play-log-delete { transition: none; }
 }

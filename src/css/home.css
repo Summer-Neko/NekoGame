@@ -370,4 +370,3 @@
 #game-list-container .game-info h4 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(.86rem, 1.35vw, 1.14rem); }
 #game-list-container .game-info p { display: flex; justify-content: space-between; gap: .25rem; white-space: nowrap; font-size: clamp(.7rem, .95vw, .85rem); line-height: 1.45; }
 #game-list-container .game-info strong { font-variant-numeric: tabular-nums; font-weight: 600; }
-#log-content { display: grid; gap: .6rem; }

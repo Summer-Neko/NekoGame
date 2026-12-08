@@ -94,7 +94,7 @@ const NekoCharts = (() => {
         const values = datasets[0]?.values.filter(value => value > 0) || [];
         const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
         const showLegend = datasets.length > 1;
-        const format = unit === 'h' ? hours : value => value + ' ' + unit;
+        const format = unit === 'h' ? hours : unit === '%' ? value => value < 100 && value >= 99.95 ? '≈100%' : Number(value).toFixed(1) + '%' : value => value + ' ' + unit;
         const series = datasets.map(({ name, values, color }, index) => {
             const shade = color || palette[index % palette.length];
             return {
@@ -123,7 +123,10 @@ const NekoCharts = (() => {
                 ...axes, type: 'category', data: labels, boundaryGap: false,
                 axisLabel: { ...axes.axisLabel, formatter: value => value.length === 10 ? value.slice(5) : value }
             },
-            yAxis: unit === 'h' ? valueAxis : { ...valueAxis, minInterval: 1, axisLabel: { ...axes.axisLabel, formatter: '{value} ' + unit } },
+            yAxis: unit === 'h' ? valueAxis : {
+                ...valueAxis, minInterval: 1, max: unit === '%' ? 100 : undefined,
+                axisLabel: { ...axes.axisLabel, formatter: unit === '%' ? '{value}%' : '{value} ' + unit }
+            },
             tooltip: {
                 ...tooltip, trigger: 'axis',
                 formatter: points => {
@@ -203,5 +206,5 @@ const NekoCharts = (() => {
         });
     }
 
-    return { line, bars, donut, dates, ranks, disposeWithin };
+    return { line, bars, donut, dates, ranks, palette, disposeWithin };
 })();
