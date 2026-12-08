@@ -1,5 +1,17 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, shell } = require('electron');
 const path = require('path');
+const fs = require('node:fs');
+const devMode = !app.isPackaged && process.env.NEKOGAME_DEV === '1';
+if (devMode) {
+    const profile = process.env.NEKOGAME_DEV_PROFILE || path.join(app.getPath('appData'), 'NekoGame-dev');
+    fs.mkdirSync(profile, { recursive: true });
+    app.setPath('userData', profile);
+}
+const gotTheLock = app.requestSingleInstanceLock();
+if (!gotTheLock) {
+    app.quit();
+    return;
+}
 //在调用database前设置
 require('./app/settings/dataFile');
 require("./app/console");  // 导入日志管理
@@ -8,7 +20,7 @@ require('./utils/syncMessage'); //导入消息通知
 
 const { initializeDatabase, getSetting, setSetting} = require('./app/database');
 const { startGameTracking, sendRunningStatus } = require('./app/gameTracker');
-const gotTheLock = app.requestSingleInstanceLock();
+const { initializeUpdater } = require('./app/update');
 
 
 let tray = null;
@@ -16,16 +28,15 @@ let mainWindow;
 global.mainWindow = mainWindow; // 将 mainWindow 保存在全局对象中
 // let isWindowVisible = true;
 let minimizeToTraySetting = false;
+let quitting = false;
+app.on('before-quit', () => { quitting = true; });
 
 
 function createTray() {
     const iconPath = path.join(__dirname, 'assets', 'icon.ico'); // 使用绝对路径
     tray = new Tray(iconPath);
     const contextMenu = Menu.buildFromTemplate([
-        { label: '退出应用', click: () => {
-            tray.destroy();  // 销毁托盘图标
-            app.exit();      // 退出应用
-        }}
+        { label: '退出应用', click: () => app.quit() }
     ]);
     tray.setToolTip('Neko Game');
     tray.setContextMenu(contextMenu);
@@ -36,11 +47,7 @@ function createTray() {
             sendRunningStatus(); // 立即发送最新的运行状态
         } else {
             if (mainWindow.isVisible()) {
-                // mainWindow.hide();
-                mainWindow.destroy();  // 销毁窗口并释放资源
-                mainWindow = null; // 清除引用
-                global.mainWindow = null;  // 清除全局引用
-                // isWindowVisible = false;
+                mainWindow.hide();
             } else {
                 mainWindow.show();
                 // 每次窗口显示时发送刷新事件
@@ -69,7 +76,7 @@ function createWindow() {
         },
         frame: false
     });
-    mainWindow.loadFile('src/index.html');
+    mainWindow.loadFile(path.join(__dirname, 'index.html'));
     loadBackground(mainWindow);
 
     // 打开开发者工具
@@ -88,19 +95,17 @@ function createWindow() {
     //     isWindowVisible = true;
     // });
     mainWindow.on('close', (event) => {
-        if (minimizeToTraySetting) {
+        if (minimizeToTraySetting && !quitting) {
             event.preventDefault();
-            // 隐藏窗口
-            // mainWindow.hide();
-            mainWindow.destroy();  // 销毁窗口并释放资源
-            mainWindow = null; //清除引用
-            global.mainWindow = null;  // 清除全局引用
-            // isWindowVisible = false;
-        } else {
-            mainWindow = null;  // 清除引用
-            global.mainWindow = null;  // 清除全局引用
-            app.quit();
+            mainWindow.hide();
+        } else if (!quitting) {
+            event.preventDefault();
+            setImmediate(() => app.quit());
         }
+    });
+    mainWindow.on('closed', () => {
+        mainWindow = null;
+        global.mainWindow = null;
     });
 }
 
@@ -168,25 +173,30 @@ async function initializeSettings() {
         createTray();
     }
 }
-if (!gotTheLock) {
-    dialog.showErrorBox('Neko Game 已运行', '应用已在运行，请检查喵。'); // 提示用户已有进程
-    app.exit(); // 使用 app.exit 退出当前实例
-}
 require('./utils/analysisGacha/analysisIpc'); // 引入分析相关的 IPC 逻辑
 // 设置页面
-require('./utils/settings/checkError');
+const { checkSessions } = require('./utils/settings/checkError');
 require('./utils/settings/export/exportExcel');
 const { loadBackground } = require('./utils/settings/background');
 // 页面功能
 require('./app/appIPC');
-app.whenReady().then(() => {
-    initializeDatabase();
-    initializeSettings();
+app.whenReady().then(async () => {
+    await initializeDatabase();
+    await checkSessions(true).catch(error => console.error('自动整理数据失败:', error));
+    require('./app/uploadData/uploadDataIpc');
+    const startUpdater = initializeUpdater({ getWindow: () => mainWindow, getTray: () => tray });
+    await initializeSettings();
     // 启动后台进程检测，每20秒检测一次（由 gameTracker.js 设置间隔）
     startGameTracking();
-    module.exports = { createWindow };
-    require('./app/update'); // 初始化更新
-    require('./app/uploadData/uploadDataIpc');  // 初始化上传代码
+    await startUpdater();
+}).catch(error => console.error('应用启动失败:', error));
+
+app.on('second-instance', () => {
+    if (!app.isReady()) return;
+    if (!mainWindow) createWindow();
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
 });
 
 // 触发运行状态更新通知

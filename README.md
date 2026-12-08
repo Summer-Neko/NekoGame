@@ -28,6 +28,11 @@
 - 也可以从[百度网盘](https://pan.baidu.com/s/13IdCeOVPxHfxVpq2vO_8kw?pwd=4l1a) 下载压缩包解压后安装。
    
 ## 安装步骤（开发者）
+
+- 双击 [start-dev.cmd](start-dev.cmd) 启动开发版。它使用 `%APPDATA%\NekoGame-dev` 保存测试数据，可与已安装版同时运行。
+- 双击 [build-win.cmd](build-win.cmd) 生成 Windows x64 测试安装包。安装包会输出到 `dist/test-build`。
+- 运行 `npm test` 检查绝区零缓存解析。
+
 1. 克隆此仓库：
    ```bash
    https://github.com/Summer-Neko/NekoGame.git

@@ -1,21 +1,11 @@
 const { ipcMain} = require('electron');
-const { getAnalysisData, refreshAnalysisData, generateAnalysisData } = require('../../js/analysis');
-const path = require("path");
-const sqlite3 = require('sqlite3').verbose();
-const { getGameTimeData} = require('../database'); // 确保导入 getGameTimeData
-
-const db = new sqlite3.Database(path.join(process.env.NEKO_GAME_FOLDER_PATH, "neko_game.db"), (err) => {
-    if (err) {
-        console.error("Database connection failed:", err.message);
-    } else {
-        console.log("Connected to the database.");
-    }
-});
+const { getAnalysisData, refreshAnalysisData } = require('./analysisData');
+const { db, getGameTimeData } = require('../database');
 
 // 监听获取分析数据请求
-ipcMain.handle('fetch-analysis-data', async (event, { type, range }) => {
+ipcMain.handle('fetch-analysis-data', async (event, { type }) => {
     return new Promise((resolve, reject) => {
-        getAnalysisData(type, range, (err, data, updatedAt) => {
+        getAnalysisData(type, (err, data, updatedAt) => {
             if (err) {
                 console.error("Error fetching analysis data for", type, ":", err);
                 reject(new Error(`Error fetching analysis data for ${type}: ${err.message || err}`));

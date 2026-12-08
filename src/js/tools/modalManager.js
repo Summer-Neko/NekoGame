@@ -1,13 +1,21 @@
+const closeTimers = new WeakMap();
+
 function openModal(modal) {
-    modal.style.display = 'flex'; // 显示模态窗口
-    modal.classList.add('fade-in');
+    clearTimeout(closeTimers.get(modal));
+    closeTimers.delete(modal);
+    modal.style.display = 'flex';
     modal.classList.remove('fade-out');
+    modal.classList.add('fade-in');
 }
 
 function closeModal(modal) {
+    clearTimeout(closeTimers.get(modal));
     modal.classList.remove('fade-in');
     modal.classList.add('fade-out');
-    setTimeout(() => {
-        modal.style.display = 'none'; // 延迟隐藏，等待动画完成
-    }, 300); // 时间与动画持续时间一致
+    const timeout = setTimeout(() => {
+        modal.style.display = 'none';
+        modal.classList.remove('fade-out');
+        closeTimers.delete(modal);
+    }, 300);
+    closeTimers.set(modal, timeout);
 }

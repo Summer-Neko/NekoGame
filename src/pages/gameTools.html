@@ -1,58 +1,43 @@
 <div id="tool-container">
     <!-- 工具列表 -->
     <div id="tool-list">
-        <div class="tool-card" data-tool="gachaWuwa">
+        <button type="button" class="tool-card" data-tool="gachaWuwa">
             <h3 class="tool-title">鸣潮唤取分析</h3>
             <p class="tool-description">进入获取与查看鸣潮抽卡记录</p>
-        </div>
+        </button>
 
-        <div class="tool-card" data-tool="gachaStarRail">
+        <button type="button" class="tool-card" data-tool="gachaStarRail">
             <h3 class="tool-title">崩铁跃迁分析</h3>
             <p class="tool-description">进入获取与查看崩铁抽卡记录</p>
-        </div>
+        </button>
 
-        <div class="tool-card" data-tool="gachaGenshin">
+        <button type="button" class="tool-card" data-tool="gachaGenshin">
             <h3 class="tool-title">原神祈愿分析</h3>
             <p class="tool-description">进入获取与查看原神抽卡记录</p>
-        </div>
+        </button>
 
-        <div class="tool-card" data-tool="gachaZzz">
+        <button type="button" class="tool-card" data-tool="gachaZzz">
             <h3 class="tool-title">绝区零频段分析</h3>
             <p class="tool-description">进入获取与查看绝区零抽卡记录</p>
-        </div>
+        </button>
 
-        <div class="tool-card" data-tool="gachaMiliastra">
+        <button type="button" class="tool-card" data-tool="gachaMiliastra">
             <h3 class="tool-title">千星奇域颂愿分析</h3>
             <p class="tool-description">进入获取与查看千星奇域抽卡记录</p>
-        </div>
+        </button>
 
-        <div class="tool-card" data-tool="gachaPlanning">
+        <button type="button" class="tool-card" data-tool="gachaPlanning">
             <h3 class="tool-title">抽卡规划</h3>
             <p class="tool-description">在这里查看各游戏各版本可获得抽数</p>
-            <p class="tool-description"></p>
-        </div>
 
-<!--        <div class="tool-card" data-tool="tool2">-->
-<!--            <h3 class="tool-title">工具 1</h3>-->
-<!--            <p class="tool-description">工具 1 test。</p>-->
-<!--            <div class="tool-actions">-->
-<!--                <button id = 'getStarRailRecords' class="action-button">获取崩铁记录</button>-->
-<!--            </div>-->
-<!--        </div>-->
+        </button>
 
-    <!--    <div class="tool-card" data-tool="tool3">-->
-    <!--        <h3 class="tool-title">工具 3</h3>-->
-    <!--        <p class="tool-description">工具 3 的功能描述。</p>-->
-    <!--        <div class="tool-actions">-->
-    <!--            <button class="action-button">开始</button>-->
-    <!--        </div>-->
-    <!--    </div>-->
     </div>
     <!-- 子页面区域 -->
-    <div id="subpage-content" class="hidden"></div>
+    <div id="subpage-content"></div>
 </div>
 <!--返回按钮-->
-<span id="global-back-button" class="global-back-button hidden">↩</span>
+<button type="button" id="global-back-button" aria-label="返回游戏工具" hidden>↩</button>
 <!--UID选择窗口-->
 <div id="uidSelectionModal" class="modal">
     <div class="modal-content-game">

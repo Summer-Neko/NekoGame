@@ -1,23 +1,19 @@
-const Database = require("better-sqlite3");
-const { app } = require("electron");
-const path = require("path");
+const Database = require('better-sqlite3');
+const { app } = require('electron');
+const fs = require('node:fs');
+const path = require('node:path');
 
-function loadHardwareAccelerationSettingSync() {
+const filepath = path.join(process.env.NEKO_GAME_FOLDER_PATH, 'neko_game.db');
+if (fs.existsSync(filepath)) {
+    let db;
     try {
-        const db = new Database(path.join(process.env.NEKO_GAME_FOLDER_PATH, "neko_game.db")); // 替换为实际数据库路径
-        const row = db.prepare("SELECT value FROM settings WHERE key = 'hardwareAcceleration'").get();
-        return row?.value === "false"; // 如果值为 "false"，启用硬件加速
-    } catch (err) {
-        console.error("获取硬件加速配置出现问题:", err);
-        return true; // 默认启用硬件加速
+        db = new Database(filepath, { readonly: true });
+        const hasSettings = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'settings'").get();
+        const setting = hasSettings && db.prepare("SELECT value FROM settings WHERE key = 'hardwareAcceleration'").get();
+        if (setting?.value === 'false') app.disableHardwareAcceleration();
+    } catch (error) {
+        console.error('读取硬件加速设置失败:', error.message);
+    } finally {
+        db?.close();
     }
-}
-
-// 加载配置
-const hardwareAccelerationDisabled = loadHardwareAccelerationSettingSync();
-if (!hardwareAccelerationDisabled) {
-    app.disableHardwareAcceleration();
-    console.log("禁用了硬件加速");
-} else {
-    console.log("启用了硬件加速");
 }

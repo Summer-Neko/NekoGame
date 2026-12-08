@@ -5,20 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neko Game</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dropdowns.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/appearance.css">
     <script src="js/gameTools/gacha.js"></script>
-    <script src="js/gameTools/gachaZzzSpecial.js"></script>
-    <script src="js/gameTools/gachaMiliastraSpecial.js"></script>
     <script src="js/tools/syncNotification.js"></script>
     <script src="js/tools/modalManager.js"></script>
-    <script src="./js/import/chart.js"></script>
     <script src="./js/import/echarts.min.js"></script>
+    <script src="js/tools/charts.js"></script>
+    <script src="js/tools/homeCharts.js"></script>
+    <script src="js/tools/dropdowns.js"></script>
+    <script src="js/gameTools/gachaOdds.js"></script>
+    <script src="js/gameTools/gachaAnalysis.js"></script>
+    <script src="js/tools/attendance.js"></script>
+    <script src="js/tools/playLog.js"></script>
+    <script src="js/tools/libraryActivity.js"></script>
+    <script src="js/tools/routes.js"></script>
+    <script src="js/tools/appUpdate.js"></script>
+    <script src="js/tools/appearance.js"></script>
 </head>
 <body>
     <header class="title-bar">
-        <div id="progress-bar-container" class="progress-bar-container">
-            <div id="progress-bar" class="progress-bar"></div>
-            <span id="download-speed" class="download-speed"></span>
-        </div>
+        <progress id="app-update-progress" aria-label="应用更新下载进度" max="100" value="0" hidden></progress>
+        <button type="button" id="app-update-indicator" aria-label="查看应用更新状态" hidden></button>
         <div class="window-controls">
             <span id="minimize" class="control-button">🗕</span>
             <span id="maximize" class="control-button">🗖</span>
@@ -30,10 +39,10 @@
         <nav class="sidebar">
             <h2>Neko Game</h2>
             <ul>
-                <li id="home-tab" class="tab active" data-page="home">主页</li>
-                <li id="library-tab" class="tab" data-page="library">游戏库</li>
-                <li id="tools-tab" class="tab" data-page="gameTools">游戏工具</li>
-                <li id="settings-tab" class="tab" data-page="settings">设置</li>
+                <li id="home-tab" class="tab active" data-page="home"><button type="button">主页</button></li>
+                <li id="library-tab" class="tab" data-page="library"><button type="button">游戏库</button></li>
+                <li id="tools-tab" class="tab" data-page="gameTools"><button type="button">游戏工具</button></li>
+                <li id="settings-tab" class="tab" data-page="settings"><button type="button">设置</button></li>
             </ul>
         </nav>
         <main id="content" class="content"></main>

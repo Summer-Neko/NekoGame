@@ -224,6 +224,7 @@ function initializeDatabase() {
             }
         });
     });
+    return Promise.all([db, db2].map(connection => new Promise(resolve => connection.wait(resolve))));
 }
 
 
@@ -343,8 +344,9 @@ function endSession(gameId, callback) {
 
 // 查询游戏时长数据
 function getGameTimeData(callback) {
-    const todayStart = dayjs().tz(chinaTimezone).startOf('day').toISOString();
-    const twoWeeksAgo = dayjs().tz(chinaTimezone).subtract(14, 'days').toISOString();
+    const now = dayjs().tz(chinaTimezone);
+    const todayStart = now.startOf('day').format('YYYY-MM-DD HH:mm:ss');
+    const twoWeeksAgo = now.subtract(14, 'days').format('YYYY-MM-DD HH:mm:ss');
 
     db.all(`
         SELECT 

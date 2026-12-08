@@ -1,167 +1,76 @@
-const {ipcMain, shell } = require('electron');
-const {db} = require('../../app/database');
+const { ipcMain, shell } = require('electron');
+const { changeSessions, notifySessionsChanged, updateTotal } = require('../../app/pagesIpc/sessionChanges');
 const dayjs = require('dayjs');
+const { activeSessionIds } = require('../../app/gameTracker');
 
-// 合并一年前的数据
-function optimizeOldSessions() {
-    return new Promise((resolve, reject) => {
-        const oneYearAgo = dayjs().subtract(1, 'year').format('YYYY-MM-DD HH:mm:ss');
-        let mergedCount = 0; // 记录合并的条数
-        let resultMessage = ""; // 用于返回合并操作的结果
+const lastRunKey = 'sessionMaintenanceLastRun';
+let pending;
 
-        db.serialize(() => {
-            // 查找一年前的数据，按游戏和日期分组，合并同一天的多条记录
-            db.all(`
-                SELECT game_id, DATE(start_time) AS session_date,
-                       MIN(start_time) AS first_start_time,
-                       MAX(end_time) AS last_end_time,
-                       SUM(duration) AS total_duration,
-                       COUNT(*) AS record_count
-                FROM game_sessions
-                WHERE start_time < ?
-                GROUP BY game_id, DATE(start_time)
-            `, [oneYearAgo], (err, rows) => {
-                if (err) {
-                    resultMessage = '查询一年前的记录时发生问题: ' + err.message;
-                    reject(resultMessage);
-                    return;
-                }
+function checkSessions(automatic = false) {
+    if (pending) return pending;
+    pending = changeSessions(async ({ run, get }) => {
+        const now = dayjs().tz('Asia/Shanghai');
+        const lastRun = Number((await get('SELECT value FROM settings WHERE key = ?', [lastRunKey]))?.value);
+        if (automatic && lastRun && now.valueOf() < dayjs(lastRun).tz('Asia/Shanghai').add(2, 'month').valueOf()) {
+            return null;
+        }
 
-                rows.forEach(row => {
-                    const { game_id, session_date, first_start_time, last_end_time, total_duration, record_count } = row;
-                    // 如果当天只有一条记录，不进行更新
-                    if (record_count > 1) {
-                        // 更新合并后的记录，合并同一天的记录
-                        db.run(`
-                            UPDATE game_sessions
-                            SET start_time = ?, end_time = ?, duration = ?
-                            WHERE game_id = ? AND DATE(start_time) = ?
-                        `, [first_start_time, last_end_time, total_duration, game_id, session_date], (err) => {
-                            if (err) {
-                                resultMessage = '更新合并后的记录时发生问题: ' + err.message;
-                                reject(resultMessage);
-                                return;
-                            }
-                            console.log(`合并游戏 ${game_id} 在 ${session_date} 的记录`);
-                            mergedCount++;
-                        });
-                    } else {
-                        console.log(`跳过游戏 ${game_id} 在 ${session_date} 的记录，因为只有一条记录`);
-                    }
-                });
+        const stale = now.subtract(1, 'day').format('YYYY-MM-DD HH:mm:ss');
+        const archiveBefore = now.subtract(1, 'year').format('YYYY-MM-DD');
+        const active = activeSessionIds();
+        const excludeActive = active.length ? ' AND id NOT IN (' + active.map(() => '?').join(',') + ')' : '';
+        const invalid = await run(`DELETE FROM game_sessions WHERE start_time < ?
+            AND (end_time IS NULL OR end_time <= start_time OR COALESCE(duration, 0) <= 0)${excludeActive}`, [stale, ...active]);
+        const duplicates = await run(`DELETE FROM game_sessions
+            WHERE start_time < ? AND id NOT IN (
+                SELECT MIN(id) FROM game_sessions GROUP BY game_id, start_time, end_time, duration
+            )${excludeActive}`, [stale, ...active]);
 
-                // 删除合并前的重复记录，只保留每个游戏的第一条记录
-                db.run(`
-                    DELETE FROM game_sessions
-                    WHERE id NOT IN (
-                        SELECT MIN(id)
-                        FROM game_sessions
-                        WHERE start_time < ? AND start_time IS NOT NULL
-                        GROUP BY game_id, DATE(start_time)
-                    )
-                    AND start_time < ?  -- 确保只删除一年前的记录
-                `, [oneYearAgo, oneYearAgo], (err) => {
-                    if (err) {
-                        resultMessage = '删除重复记录时发生问题: ' + err.message;
-                        reject(resultMessage);
-                        return;
-                    }
-                    console.log('删除了合并前的重复记录');
-                    resultMessage = mergedCount > 0 ? `整理了 ${mergedCount} 条旧数据\n` : "";
-                    resolve(resultMessage); // 返回合并操作的结果
-                });
-            });
-        });
-    });
+        // Keep one row per archived day and keep its logged duration, including gaps.
+        await run(`CREATE TEMP TABLE archive_days AS
+            SELECT MIN(id) AS keep_id, game_id, DATE(start_time) AS day,
+                   MIN(start_time) AS first_start, MAX(end_time) AS last_end, SUM(duration) AS seconds
+            FROM game_sessions WHERE start_time < ? AND duration > 0 AND end_time > start_time
+            ${excludeActive} GROUP BY game_id, DATE(start_time) HAVING COUNT(*) > 1`, [archiveBefore, ...active]);
+        const removed = await run(`DELETE FROM game_sessions
+            WHERE start_time < ? AND duration > 0 AND end_time > start_time
+              AND EXISTS (SELECT 1 FROM archive_days AS a
+                WHERE a.game_id = game_sessions.game_id AND a.day = DATE(game_sessions.start_time)
+                  AND a.keep_id <> game_sessions.id)${excludeActive}`, [archiveBefore, ...active]);
+        await run(`UPDATE game_sessions AS s SET (start_time, end_time, duration) = (
+            SELECT first_start, last_end, seconds FROM archive_days WHERE keep_id = s.id
+        ) WHERE id IN (SELECT keep_id FROM archive_days)`);
+
+        const changedTotals = await run(updateTotal + ` WHERE total_time IS NOT COALESCE((
+            SELECT SUM(duration) FROM game_sessions WHERE game_id = games.id AND duration > 0 AND end_time >= start_time
+        ), 0)`);
+
+        const cached = await run(invalid || duplicates || removed || changedTotals
+            ? 'DELETE FROM analysis_cache'
+            : "DELETE FROM analysis_cache WHERE updated_at < datetime('now', '-1 month')");
+        await run(`INSERT INTO settings (key, value) VALUES (?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value`, [lastRunKey, String(now.valueOf())]);
+        return [
+            invalid && `清理了 ${invalid} 条异常记录`,
+            duplicates && `清理了 ${duplicates} 条重复记录`,
+            removed && `合并了一年前的游玩记录，减少 ${removed} 条`,
+            changedTotals && `重算了 ${changedTotals} 个游戏的总时长`,
+            cached && `更新了 ${cached} 条统计缓存`
+        ].filter(Boolean).join('\n') || '没有需要整理的数据';
+    }).then(result => {
+        if (result !== null) notifySessionsChanged();
+        return result;
+    }).finally(() => { pending = undefined; });
+    return pending;
 }
 
-ipcMain.handle("check-errors", async () => {
-    return new Promise((resolve, reject) => {
-        let resultMessage = "";  // 用于记录最终的清理信息
-        let cacheChanges = 0;    // 记录缓存清理的条数
+ipcMain.handle('check-errors', () => checkSessions());
 
-        db.serialize(() => {
-            // 清理 end_time 为 NULL 或 end_time 小于 start_time 的数据
-            db.run(`DELETE FROM game_sessions WHERE end_time IS NULL OR end_time < start_time`, [], function (err) {
-                if (err) {
-                    reject("检查错误时发生问题：" + err.message);
-                    return;
-                }
-                const changes1 = this.changes;
-                if (changes1 > 0) {
-                    resultMessage += `已整理 ${changes1} 条异常时间记录。\n`;
-                }
-                // 清理 start_time 等于 end_time 的数据
-                db.run(`DELETE FROM game_sessions WHERE start_time = end_time`, [], function (err) {
-                    if (err) {
-                        reject("检查开始时间等于结束时间的记录时发生问题：" + err.message);
-                        return;
-                    }
-                    const changes2 = this.changes;
-                    if (changes2 > 0) {
-                        resultMessage += `已整理 ${changes2} 条开始时间等于结束时间的记录。\n`;
-                    }
-
-                    // 清理重复会话记录
-                    db.run(`DELETE FROM game_sessions WHERE rowid NOT IN (
-                        SELECT MIN(rowid)
-                        FROM game_sessions
-                        GROUP BY game_id, start_time
-                    )`, [], function (err) {
-                        if (err) {
-                            reject("检查重复数据时发生问题：" + err.message);
-                            return;
-                        }
-                        const changes3 = this.changes;
-                        if (changes3 > 0) {
-                            resultMessage += `已清理 ${changes3} 条重复记录。\n`;
-                        }
-
-                        // 清理 analysis_cache 表中过期数据
-                        db.run(
-                            `DELETE FROM analysis_cache 
-                             WHERE updated_at < datetime('now', '-1 month')`,
-                            [],
-                            function (err) {
-                                if (err) {
-                                    reject("清理过期缓存记录时发生问题：" + err.message);
-                                    return;
-                                }
-                                cacheChanges = this.changes; // 保存缓存清理的条数
-                                if (cacheChanges > 0) {
-                                    resultMessage += `已清理 ${cacheChanges} 条过期缓存数据。\n`;
-                                }
-
-                                // 执行 optimizeOldSessions() 合并旧数据
-                                optimizeOldSessions()
-                                    .then(optimizationMessage => {
-                                        resultMessage += optimizationMessage;
-                                        resolve(resultMessage || "没有需要整理的数据"); // 返回最终的清理信息
-                                    })
-                                    .catch(error => {
-                                        reject("优化旧数据时发生问题：" + error);
-                                    });
-                            }
-                        );
-                    });
-                });
-            });
-        });
+ipcMain.on('open-data-path', () => {
+    const dataPath = process.env.NEKO_GAME_FOLDER_PATH;
+    if (dataPath) shell.openPath(dataPath).then(error => {
+        if (error) console.error('Failed to open data path:', error);
     });
 });
 
-
-//打开数据文件夹逻辑
-ipcMain.on('open-data-path', () => {
-    const dataPath = process.env.NEKO_GAME_FOLDER_PATH;
-    if (dataPath) {
-        shell.openPath(dataPath).then(response => {
-            if (response) {
-                console.error("Failed to open data path:", response);
-            }
-        });
-    } else {
-        console.error("Data path not defined");
-    }
-});
-
+module.exports = { checkSessions };

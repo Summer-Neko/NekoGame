@@ -6,7 +6,6 @@ html, body {
 
 
 body {
-    margin: 0;
     font-family: Arial, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #e0e0e0;
 }
@@ -57,39 +56,9 @@ body {
     backdrop-filter: blur(3px);
 }
 
-#global-back-button {
-    font-size: 18px;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    margin-left: 5px;
-    border-radius: 3px;
-    -webkit-app-region: no-drag;
-    transition: background 0.3s ease;
-}
-#global-back-button.hidden {
-    opacity: 0;
-    transform: translateX(-50px); /* 初始偏移 */
-    pointer-events: none; /* 不可点击 */
-}
-#global-back-button.visible {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: auto;
-}
-#global-back-button:hover {
-    background-color: rgb(255, 255, 255, 0.3);
-    backdrop-filter: blur(3px);
-}
-
 /* 左侧导航栏 */
 .sidebar {
-    width: 200px;
-    min-width: 200px;
-    max-width: 200px;
+    flex: 0 0 200px;
     background-color: rgb(44, 44, 44, 0);
     backdrop-filter: blur(4px);
     padding: 20px;
@@ -109,7 +78,6 @@ body {
 }
 
 .sidebar ul li {
-    padding: 15px;
     margin-bottom: 10px;
     cursor: pointer;
     border-radius: 5px;
@@ -121,13 +89,27 @@ body {
     background-color: rgba(117, 117, 117, 0.4);
 }
 
-.sidebar ul li.active {
-    font-weight: bold;
+.sidebar .tab button {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
 }
+
+.sidebar .tab.active button { font-weight: 600; }
+[hidden] { display: none !important; }
+.page-view, .tool-view { height: 100%; min-width: 0; }
+
 
 /* 右侧内容区域 */
 .content {
     flex: 1;
+    min-width: 0;
     padding: 20px;
     box-sizing: border-box;
     margin-top: 40px;
@@ -233,41 +215,27 @@ body {
     background-color: transparent;
 }
 
-/* 顶部进度条容器样式 */
-#progress-bar-container {
-    pointer-events: none;
-    display: none; /* 初始隐藏 */
-    width: 100%; /* 占满标题栏宽度 */
-    height: 5px;
-    background-color: #f3f3f3;
+#app-update-indicator {
+    background: #243348;
+    border: 1px solid #435873;
+    color: #e5eefb;
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 4px 9px;
+    margin-right: 8px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+}
+
+#app-update-progress {
     position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 15; /* 确保高于其他标题栏元素 */
+    inset: 0 0 auto;
+    height: 3px;
+    width: 100%;
+    appearance: none;
 }
-
-/* 进度条样式 */
-#progress-bar {
-    width: 0%; /* 初始宽度为0 */
-    height: 100%;
-    background-color: #76c7c0; /* 自定义进度条颜色 */
-    transition: width 0.3s ease;
-}
-
-/* 悬停时的效果 */
-.progress-bar-container:hover .progress-bar {
-    background-color: #5adbd0; /* 鼠标悬停时稍微变亮 */
-}
-
-/* 下载速度文本 */
-.download-speed {
-    font-size: 10px;
-    color: #ddd;
-    margin-right: 10px; /* 与右边缘保持一些距离 */
-    opacity: 0.8;
-}
-
-
+#app-update-progress::-webkit-progress-bar { background: #26384b; }
+#app-update-progress::-webkit-progress-value { background: #64ddce; }
 
 /* 模态窗口样式 */
 .modal {
@@ -325,38 +293,16 @@ body {
 }
 
 /* 图片预览框调整 */
-.image-preview-square {
+.image-preview-square, .image-preview-vertical, .image-preview-horizontal {
     width: 100%;
-    padding-top: 100%; /* 保持正方形比例 */
-    background-color: rgba(68,68,68,0.7);
+    background: rgba(68, 68, 68, .7) center / cover;
     border-radius: 5px;
     cursor: pointer;
-    background-size: cover;
-    background-position: center;
     margin-bottom: 15px;
 }
-
-.image-preview-vertical {
-    width: 100%;
-    padding-top: 175%;
-    background-color: rgba(68,68,68,0.7);
-    border-radius: 5px;
-    cursor: pointer;
-    background-size: cover;
-    background-position: center;
-    margin-bottom: 15px;
-}
-
-.image-preview-horizontal {
-    width: 100%;
-    padding-top: 43.75%; /* 16:7 横版比例 */
-    background-color: rgba(68,68,68,0.7);
-    border-radius: 5px;
-    cursor: pointer;
-    background-size: cover;
-    background-position: center;
-    margin-bottom: 15px;
-}
+.image-preview-square { aspect-ratio: 1; }
+.image-preview-vertical { aspect-ratio: 4 / 7; }
+.image-preview-horizontal { aspect-ratio: 16 / 7; }
 
 /* 按钮样式 */
 .submit-btn, .close-btn, #browse-path, #edit-browse-path {
@@ -375,10 +321,7 @@ body {
 
 /* 防止文本框选 */
 * {
-    -webkit-user-select: none; /* Chrome/Safari */
-    -moz-user-select: none;    /* Firefox */
-    -ms-user-select: none;     /* IE10+ */
-    user-select: none;         /* Standard */
+    user-select: none;
 }
 
 @keyframes slideIn {
@@ -409,26 +352,6 @@ body {
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
-}
-
-/* 点击效果 */
-.clicked-effect {
-    animation: clickEffect 0.2s ease;
-}
-
-@keyframes clickEffect {
-    0% { transform: scale(1); }
-    50% { transform: scale(0.95); }
-    100% { transform: scale(1); }
-}
-
-
-
-/* 趋势图 */
-#trend-chart {
-    width: 100%;
-    height: 200px;
-    margin-top: 10px;
 }
 
 /* 省略号菜单 */
@@ -550,3 +473,48 @@ body {
 }
 
 
+
+/* Page content and action buttons use the same lightweight loading indicator. */
+[aria-busy="true"]:not([hidden])::after {
+    content: '';
+    display: inline-block;
+    box-sizing: border-box;
+    width: .9rem;
+    height: .9rem;
+    margin: .45rem;
+    vertical-align: middle;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: loading-spin .7s linear infinite;
+}
+.page-view [aria-busy="true"]:not(button) { position: relative; min-height: 2rem; }
+.page-view [aria-busy="true"]:not(button)::after { position: absolute; top: .25rem; right: .3rem; z-index: 2; }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    [aria-busy="true"]:not([hidden])::after { animation: none; }
+}
+
+.play-log.list-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .75rem;
+    margin: 0;
+    padding: .65rem .8rem;
+    background-size: cover;
+    background-position: center;
+    color: #f4eff6;
+    text-align: left;
+}
+.play-log .game-icon { width: 36px; height: 36px; margin: 0; object-fit: cover; border-radius: 7px; }
+.play-log-details { min-width: 0; display: grid; gap: .2rem; }
+.play-log-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.play-log-details time { color: #ded6e3; font-size: .78rem; }
+.play-log-duration { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.play-log-delete { font-size: .8rem; }
+@media (max-width: 780px) {
+    .play-log.list-item { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .45rem; }
+    .play-log-duration { grid-column: 2; }
+    .play-log-delete { grid-column: 3; grid-row: 1 / span 2; }
+}

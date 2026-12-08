@@ -1,12 +1,16 @@
-const { ipcMain, clipboard } = require('electron');
+const { ipcMain } = require('electron');
 const {fetchZzzGachaData} = require("./gachaAnalysisZzz");
 const {db2} = require("../../../app/database");
+const { zzzChannelName } = require('./zzzPools');
 const db = db2;
-require('./getZZZUrl');
 
-ipcMain.handle('fetchZzzGachaData', async (event) => {
-    event.sender.send('gacha-records-status', '正在获取抽卡记录...');
-    return await fetchZzzGachaData(event);
+let activeRefresh;
+ipcMain.handle('fetchZzzGachaData', (event) => {
+    if (!activeRefresh) {
+        event.sender.send('gacha-records-status', '正在读取调频缓存…', 'gachaZzz');
+        activeRefresh = fetchZzzGachaData(event).finally(() => { activeRefresh = null; });
+    }
+    return activeRefresh;
 });
 
 ipcMain.handle('get-last-zzz-uid', async () => {
@@ -22,7 +26,7 @@ ipcMain.handle('get-last-zzz-uid', async () => {
         });
         return row ? row.uid : null;
     } catch (err) {
-        console.error('数据库中无原神抽卡记录:', err);
+        console.error('读取绝区零最近导入的 UID 失败:', err);
         return null;
     }
 });
@@ -58,21 +62,11 @@ ipcMain.handle('get-zzz-gacha-records', async () => {
                 }
             );
         });
-        // 定义gacha_type对应的中文映射
-        const gachaTypeMap = {
-            "2": "独家频段",
-            "3": "音擎频段",
-            "102": "独家重映",
-            "103": "音擎回响",
-            "1": "常驻频段",
-            "5": "邦布频段",
-        };
-        // 替换字段
         return rows.map(record => ({
             id: record.id,
             uid: record.uid,
             gacha_id: record.gacha_id,
-            card_pool_type: gachaTypeMap[record.gacha_type] || record.gacha_type,  // 替换gacha_type为card_pool_type
+            card_pool_type: zzzChannelName(record.gacha_type),
             item_id: record.item_id,
             count: record.count,
             timestamp: record.time,  // 替换time为timestamp

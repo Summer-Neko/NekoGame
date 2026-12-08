@@ -167,15 +167,6 @@
     justify-content: space-between;
     align-items: center;
 }
-.content {
-    flex: 1;
-    padding: 20px;
-    box-sizing: border-box;
-    margin-top: 40px;
-    max-width: calc(100vw - 200px);  /* 限制最大高度为视口高度 */
-}
-
-
 .tab-content {
     padding: 10px;
     background-color:rgba(44, 44, 44, 0.4);
@@ -183,25 +174,9 @@
     min-height: 100%;
 }
 
-/* 趋势图部分 */
-.game-trend {
-    background-color: #333;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    background-color: rgba(51, 51, 51, 0.4);
-    transition: transform 0.3s, backdrop-filter 0.3s ease ;
-}
-
-.game-trend:hover, .contribution-chart-container:hover {
-    backdrop-filter: blur(5px);
-    transform: translateY(-3px);
-}
-
-.game-trend h3 {
-    font-size: 1.2em;
-    color: #ffffff;
-    margin-bottom: 8px;
+.game-details .game-trend, .game-details .chart-container {
+    padding: 14px;
+    margin-bottom: 14px;
 }
 
 /* 省略号菜单样式 */
@@ -219,36 +194,9 @@
     cursor: pointer;
 }
 
-.menu-dropdown {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background-color: rgba(85, 85, 85, 0.5);
-    backdrop-filter: blur(2px);
-    border-radius: 4px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-    z-index: 10;
-}
 
-.menu-button:hover + .menu-dropdown,
-.menu-dropdown:hover {
-    display: block;
-}
 
-.menu-dropdown a {
-    display: block;
-    padding: 8px 16px;
-    color: #e0e0e0;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-}
 
-.menu-dropdown a:hover {
-    background-color: rgba(119, 119, 119, 0.3);
-    backdrop-filter: blur(1px);
-}
 
 input[type="text"],
 input[type="range"] {
@@ -269,91 +217,134 @@ input[type="text"]:focus {
     background-color: rgba(85,85,85,0.5);
 }
 
-
-.contribution-chart-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.game-details .attendance-card {
     padding: 20px;
+    border: 0;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    background-color: rgba(51, 51, 51, 0.4);
     margin-bottom: 20px;
-    transition: transform 0.3s, backdrop-filter 0.3s ease;
+    background: rgba(51, 51, 51, .4);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
 }
 
-.chart-title {
-    font-size: 18px;
-    color: #ffffff;
-    margin-bottom: 10px;
-}
+.attendance-card .chart-header { justify-content: center; }
+.attendance-card .chart-header h3 { font-size: 18px; font-weight: 400; margin-bottom: 10px; }
+.attendance { position: relative; }
 
-.month-cell {
-    text-align: center;
-    flex-grow: 1;
-}
-.month-row {
+.attendance-months {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
-    color: #e0e0e0;
     margin-bottom: 5px;
-    width: 100%;
+    color: #e0e0e0;
+    font-size: 12px;
 }
+.attendance-months span { flex: 1; text-align: center; }
 
-.contribution-chart {
+.attendance-grid {
     display: grid;
-    grid-template-rows: repeat(7, 1fr); /* 每列显示7天 */
+    grid-template-columns: repeat(var(--attendance-weeks), minmax(0, 1fr));
+    grid-template-rows: repeat(7, 1fr);
     grid-auto-flow: column;
-    gap: 0.3vw;
-    width: 100%; /* 自适应宽度 */
-    height: auto;
+    gap: .3vw;
+    width: 100%;
+    outline-offset: 4px;
 }
 
-.contribution-cell {
+.attendance-cell {
     position: relative;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
     border-radius: 2px;
-    background-color: #e0e0e0;
     cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
+    transition: transform .18s ease;
 }
-.contribution-cell:hover {
-    transform: scale(1.2);
-    background-color: #555;
-}
+.attendance-cell.is-active { transform: scale(1.2); z-index: 1; }
+.attendance [data-level="0"] { background: rgba(224, 224, 224, .5); }
+.attendance [data-level="1"] { background: rgba(198, 228, 139, .5); }
+.attendance [data-level="2"] { background: rgba(123, 201, 111, .5); }
+.attendance [data-level="3"] { background: rgba(35, 154, 59, .5); }
+.attendance [data-level="4"] { background: rgba(25, 97, 39, .5); }
 
-.tooltip {
+.attendance-tooltip {
     position: absolute;
-    background-color: rgba(51, 51, 51, 0.5);
-    color: #fff;
+    z-index: 3;
     padding: 5px 8px;
     border-radius: 5px;
+    white-space: nowrap;
+    background: rgba(51, 51, 51, .94);
+    box-shadow: 0 3px 10px #17171755;
+    color: #fff;
     pointer-events: none;
-    opacity: 0;
     font-size: 12px;
-    transition: opacity 0.2s ease-in-out;
-    animation: fadeIn 0.2s forwards;
 }
 
-.tooltip.fade-out {
-    animation: fadeOut 0.2s forwards;
+@media (prefers-reduced-motion: reduce) {
+    .attendance-cell { transition: none; }
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+.game-details { min-width: 0; }
+.game-details .tab-content { box-sizing: border-box; container-type: inline-size; }
+
+.library-activity { display: grid; gap: 12px; }
+.library-overview, .library-sessions { padding: 11px 12px; min-width: 0; }
+.library-section-header {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+.library-section-header h3 { margin: 0 auto 0 0; color: var(--text-primary); font-size: 15px; }
+.library-activity-status, .library-session-status { min-height: 1.2em; margin: 5px 0 7px; color: var(--text-secondary); font-size: 11px; }
+.library-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); gap: 7px; }
+.library-stat { min-width: 0; padding: 7px; border: 1px solid; display: grid; align-content: start; gap: 4px; }
+.library-stat :is(span,small) { color: var(--text-secondary); font-size: 11px; }
+.library-stat strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.library-visuals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.game-details .library-visuals :is(.attendance-card, .game-trend) { margin: 0; min-width: 0; }
+.game-details .library-visuals .attendance-card { align-content: center; }
+.library-visuals .chart-surface { height: 220px; }
+
+.attendance { width: min(100%, calc(var(--attendance-weeks, 26) * 24px)); margin-inline: auto; }
+.attendance-grid { gap: clamp(2px, .24vw, 4px); }
+.attendance-months span { min-width: 0; }
+
+.library-section-header input[type="date"] {
+    box-sizing: border-box;
+    padding: 5px 7px;
+    color: var(--text-primary);
+    color-scheme: dark;
+    border-radius: 7px;
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    font: inherit;
+}
+.library-activity .refresh-button {
+    padding: 5px 8px;
+    color: var(--text-primary);
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.library-activity .refresh-button:hover { border-color: var(--surface-focus); }
+.library-session {
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 6px 3px;
+    border-top: 1px solid rgba(255, 255, 255, .09);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.library-session strong { color: var(--text-primary); }
+#library-sessions-more { margin-top: 8px; }
+
+@container (min-width: 950px) {
+    .library-visuals { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 }
 
-@keyframes fadeOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
-}
+.library-custom-period:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .5rem; }
+.library-custom-period label { display: flex; align-items: center; gap: .25rem; }
+.library-custom-period input { color-scheme: dark; }
+.library-session-rows { display: grid; gap: .55rem; }

@@ -7,3 +7,5 @@ require('./pagesIpc/launchGame');
 
 require('./settings/openCommonItems');
 require('./gameTools/getPlanningData');
+
+require('./settings/appearance');

@@ -40,6 +40,27 @@
             </div>
         </div>
     </div>
+    <section class="setting-card">
+        <div class="card-header"><h3>外观</h3></div>
+        <div class="card-body appearance-options">
+            <div id="appearance-color-label">主题色</div>
+            <div class="appearance-colors" role="group" aria-labelledby="appearance-color-label">
+                <button type="button" data-appearance-color="#d5bee7" style="--swatch:#d5bee7">丹霞紫</button>
+                <button type="button" data-appearance-color="#b8d2e5" style="--swatch:#b8d2e5">雾岚蓝</button>
+                <button type="button" data-appearance-color="#bcd7c4" style="--swatch:#bcd7c4">青瓷绿</button>
+                <button type="button" data-appearance-color="#ead4a8" style="--swatch:#ead4a8">月桂金</button>
+                <button type="button" data-appearance-color="#e4bbc9" style="--swatch:#e4bbc9">桃汐粉</button>
+                <button type="button" data-appearance-color="#d6d9e1" style="--swatch:#d6d9e1">霜银白</button>
+            </div>
+            <label class="appearance-custom" for="appearance-color">自定义边框色 <input type="color" id="appearance-color" value="#d5bee7"></label>
+            <div class="appearance-slider">
+                <label for="appearance-opacity">卡片与弹窗不透明度</label>
+                <input type="range" id="appearance-opacity" min="40" max="100" value="72">
+                <output id="appearance-opacity-value" for="appearance-opacity">72%</output>
+            </div>
+            <button type="button" id="appearance-reset">恢复默认外观</button>
+        </div>
+    </section>
     <!-- 背景设置卡片 -->
     <div class="setting-card">
         <div class="card-header">
@@ -117,11 +138,12 @@
             <h3>更新</h3>
         </div>
         <div class="card-body">
-            <div class="settings-option">
+            <p id="update-status" role="status">正在读取版本信息…</p>
+            <div class="settings-option update-actions">
+                <button id="checkUpdate" disabled>检查更新</button>
+                <button id="apply-update" hidden></button>
+                <button id="skip-update" hidden>跳过此版本</button>
                 <button id="openUpdateLog">更新日志</button>
-            </div>
-            <div class="settings-option">
-                <button id="checkUpdate">检查更新</button>
             </div>
             <div class="settings-option">
                 <a href="https://pan.baidu.com/s/13IdCeOVPxHfxVpq2vO_8kw?pwd=4l1a" target="_blank">或者前往网盘查看是否有更新</a>

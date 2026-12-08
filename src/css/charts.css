@@ -1,0 +1,23 @@
+.chart-surface {
+    width: 100%;
+    height: 236px;
+    min-width: 0;
+}
+
+.chart-surface--planning { height: 202px; }
+
+.chart-container, .game-trend {
+    background: var(--surface-chart);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+}
+
+.chart-header h3, .chart-container > h3 {
+    font-size: 15px;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-container, .game-trend { transition: none; }
+}

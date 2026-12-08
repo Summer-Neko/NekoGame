@@ -1,6 +1,5 @@
 .content{
     overflow: auto;
-    /*box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);*/
 }
 
 h2 {
@@ -209,3 +208,6 @@ a[target="_blank"]:hover {
   color: #0056b3;
   text-decoration: underline;
 }
+
+.update-actions { justify-content: flex-start; gap: 8px; }
+#update-status { color: #d4e1f4; }

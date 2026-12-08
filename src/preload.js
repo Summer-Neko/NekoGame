@@ -31,8 +31,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
     maximizeWindow: () => ipcRenderer.send('window-maximize'),
     closeWindow: () => ipcRenderer.send('window-close'),
     getGameTimeData: () => ipcRenderer.invoke('get-game-time-data'),
-    onRunningStatusUpdated: (callback) => {ipcRenderer.on('running-status-updated', (event, data) => callback(data));},
-    onGameDataUpdated: (callback) => {ipcRenderer.on('game-data-updated', callback);},
+    onRunningStatusUpdated: callback => {
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on('running-status-updated', listener);
+        return () => ipcRenderer.removeListener('running-status-updated', listener);
+    },
+    onGameDataUpdated: callback => {
+        const listener = () => callback();
+        ipcRenderer.on('game-data-updated', listener);
+        return () => ipcRenderer.removeListener('game-data-updated', listener);
+    },
     getAnalysisData: (type, range) => ipcRenderer.invoke('fetch-analysis-data', { type, range }),
     refreshAnalysisData: (type) => ipcRenderer.invoke('refresh-analysis-data', type),
     getLeaderboardData: () => ipcRenderer.invoke('getLeaderboardData'),
@@ -45,7 +53,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     checkErrors: () => ipcRenderer.invoke("check-errors"),
     on: (channel, listener) => {ipcRenderer.on(channel, listener);},
     send: (channel, data) => {ipcRenderer.send(channel, data);},
-    onDownloadProgress: (callback) => ipcRenderer.on('download-progress', callback),
+    onAppearanceUpdated: callback => { ipcRenderer.on('appearance-updated', (_event, appearance) => callback(appearance)); },
+    onAppNotification: callback => ipcRenderer.on('app-notification', (_event, data) => callback(data)),
+    onAppUpdateState: callback => ipcRenderer.on('app-update-state', (_event, state) => callback(state)),
     getGameDailyTimeData: (gameId) => ipcRenderer.invoke('get-game-daily-time-data', gameId),
     openDataPath: (path) => ipcRenderer.send('open-data-path', path),
     openExternal: (url) => ipcRenderer.send('open-external', url),

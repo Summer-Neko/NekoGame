@@ -1,7 +1,3 @@
-body {
-    overflow: hidden;
-}
-
 /* 主容器样式 */
 #tool-container {
     position: relative;
@@ -24,6 +20,9 @@ body {
 
 
 .tool-card {
+    color: inherit;
+    font: inherit;
+    text-align: left;
     background: rgba(78, 78, 78, 0.35);
     border: 1px solid rgba(78, 78, 78, 0.25);
     border-radius: 15px;
@@ -151,18 +150,6 @@ body {
     pointer-events: auto;
 }
 
-.fade-out {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.fade-in {
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity 0.3s ease-in-out;
-}
-
 #global-back-button {
     position: absolute;
     top: 20px;
@@ -193,21 +180,6 @@ body {
     background: rgba(255, 255, 255, 0.2);
     transform: scale(1.1);
 }
-
-.hidden {
-    opacity: 0;
-    pointer-events: none;
-    display: none;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.visible {
-    opacity: 1;
-    pointer-events: auto;
-    display: block;
-    transition: opacity 0.3s ease-in-out;
-}
-
 
 .modal-game {
     display: none;
@@ -398,34 +370,10 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin-left: 10px;
 }
 
-.settings-button{
-    padding: 5px 15px;
-    font-size: 14px;
-    color: #fff;
-    background: rgba(61,61,61,0.5);
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    min-width: 86px;
-    transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.settings-button:hover{
-    background: rgba(85,85,85,0.5);
-    transform: translateY(-2px);
-}
-
-.settings-button:active {
-    background: #666;
-    transform: scale(0.98);
-}
-
-.settings-icon{
-  font-size: 1.1rem;
-}
+.settings-button { gap: 6px; }
+.settings-icon { font-size: 14px; }
 
 .settings-hint{
   font-size: 10px;
@@ -435,38 +383,8 @@ body {
 }
 
 
-.settings-menu{
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  width: 260px;
-  z-index: 999;
-
-  background: rgba(18, 18, 18, 0.28);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-
-  padding: 10px;
-  transform-origin: top right;
-
-  /* 默认隐藏动画状态 */
-  opacity: 0;
-  transform: translateY(-8px) scale(0.98);
-  pointer-events: none;
-  transition: opacity .18s ease, transform .18s ease;
-}
-
-.settings-menu.show{
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.settings-menu.hidden{
-  display: none;
-}
+.settings-menu.dropdown-panel[popover] { width: 245px; padding: 8px; }
+.settings-menu .settings-item:focus-visible { outline: 2px solid var(--accent-muted); outline-offset: -2px; }
 
 .settings-section-title{
   font-size: .85rem;
@@ -478,28 +396,6 @@ body {
   height: 1px;
   background: rgba(255,255,255,0.08);
   margin: 8px 6px;
-}
-
-.settings-item{
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  padding: 10px 10px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-
-  background: transparent;
-  color: rgba(255,255,255,0.9);
-  transition: background .18s ease, transform .18s ease;
-  text-align: left;
-}
-
-.settings-item:hover{
-  background: rgba(255,255,255,0.08);
-  transform: translateY(-1px);
 }
 
 .form-row{
@@ -534,3 +430,28 @@ body {
   font-size: 12px;
   opacity: .75;
 }
+
+.tool-order-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.tool-card[draggable] { position: relative; }
+.tool-card[draggable]::after {
+    content: "⠿";
+    position: absolute;
+    right: 13px;
+    top: 12px;
+    color: var(--accent-muted);
+    opacity: .58;
+    cursor: grab;
+}
+.tool-card.tool-dragging { opacity: .48; }
+.tool-card:is(.tool-drop-before, .tool-drop-after) {
+    outline: 2px solid var(--surface-focus);
+    outline-offset: 2px;
+}
+.tool-card.tool-drop-before { box-shadow: inset 3px 0 var(--surface-accent); }
+.tool-card.tool-drop-after { box-shadow: inset -3px 0 var(--surface-accent); }

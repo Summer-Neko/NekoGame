@@ -27,6 +27,11 @@
 - **From Baidu Cloud**: Download the archive from [Baidu Cloud](https://pan.baidu.com/s/13IdCeOVPxHfxVpq2vO_8kw?pwd=4l1a), extract it, and install.
 
 ## Developer Installation
+
+- Run [start-dev.cmd](start-dev.cmd) to launch the development build. It uses `%APPDATA%\NekoGame-dev` for test data and can run alongside the installed app.
+- Run [build-win.cmd](build-win.cmd) to create a Windows x64 test installer in `dist/test-build`.
+- Run `npm test` to check Zenless Zone Zero cache parsing.
+
 1. Clone this repository:
    ```bash
    git clone https://github.com/Summer-Neko/NekoGame.git

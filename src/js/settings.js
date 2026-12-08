@@ -1,42 +1,44 @@
-(() => {
+window.settingsInit = function (root, signal) {
+    const byId = id => root.querySelector("#" + id);
+    AppUpdate.mount(root, signal);
+    AppAppearance.mount(root, signal);
     // 确保在绑定事件之前检查元素是否存在
-    const minimizeToTray = document.getElementById("minimizeToTray");
-    const silentMode = document.getElementById("silentMode");
-    const autoLaunch = document.getElementById("autoLaunch");
-    const checkErrorsButton = document.getElementById("checkErrors");
-    const openDataPathButton = document.getElementById("openDataPath");
+    const minimizeToTray = byId("minimizeToTray");
+    const silentMode = byId("silentMode");
+    const autoLaunch = byId("autoLaunch");
+    const checkErrorsButton = byId("checkErrors");
+    const openDataPathButton = byId("openDataPath");
     //硬件加速
-    const hardwareAcceleration = document.getElementById("hardwareAcceleration");
+    const hardwareAcceleration = byId("hardwareAcceleration");
 
-    const getStarRailUrlButton = document.getElementById("getStarRailUrl");
-    const getGenshinWishLinkButton = document.getElementById('getGenshinWishLink');
+    const getStarRailUrlButton = byId("getStarRailUrl");
+    const getGenshinWishLinkButton = byId('getGenshinWishLink');
 
-    const checkUpdateButton = document.getElementById("checkUpdate");
-    const openUpdateLogButton = document.getElementById("openUpdateLog");
 
      // 处理背景图片选择
-    const backgroundImageInput = document.getElementById("background-path");
-    const backgroundOpacityInput = document.getElementById("backgroundOpacityInput");
+    const backgroundImageInput = byId("background-path");
+    const backgroundOpacityInput = byId("backgroundOpacityInput");
 
     // 数据路径设置
-    const dataFilePathInput = document.getElementById('dataFile-path');
-    const browseButton = document.getElementById('browse-dataFile');
-    const resetButton = document.getElementById('reset-dataFile');
+    const dataFilePathInput = byId('dataFile-path');
+    const browseButton = byId('browse-dataFile');
+    const resetButton = byId('reset-dataFile');
 
     // 加载背景信息
     function loadBackgroundSettings() {
         window.electronAPI.invoke('loadBackgroundSettings').then(settings => {
+            if (signal.aborted) return;
             // 检查背景图片路径是否存在
             if (settings.backgroundImage === null) {
-                document.getElementById('background-path').value = '没有设置背景图片';
+                byId('background-path').value = '没有设置背景图片';
             }else{
                 // 如果有背景图片
-                document.getElementById('background-path').value = settings.backgroundImage || '';
+                byId('background-path').value = settings.backgroundImage || '';
             }
             // 检查透明度设置是否存在
             if (settings.backgroundOpacity) {
                 // 默认透明度值为0.5
-                document.getElementById('backgroundOpacityInput').value = settings.backgroundOpacity || '0.5';
+                byId('backgroundOpacityInput').value = settings.backgroundOpacity || '0.5';
             }
             document.body.style.background = `linear-gradient(rgba(33, 33, 33, ${backgroundOpacityInput.value}), rgba(33, 33, 33, ${backgroundOpacityInput.value})), url('${window.electronAPI.filePathToURL(backgroundImageInput.value)}')`;
             document.body.style.backgroundSize = "cover";
@@ -51,12 +53,12 @@
 
     // 监听背景图片选择
     if (backgroundImageInput) {
-        document.getElementById('browse-background').addEventListener('click', async () => {
+        byId('browse-background').addEventListener('click', async () => {
             // 通过IPC发送选择文件夹的请求
             const result = await window.electronAPI.selectBackgroundFile();
             if (result.canceled === false && result.filePaths.length > 0) {
                 const filePath = result.filePaths[0];
-                document.getElementById('background-path').value = filePath;
+                byId('background-path').value = filePath;
                 // 可选择保存路径到数据库或直接应用
                 await window.electronAPI.saveBackgroundSettings("backgroundImage", filePath);
                 document.body.style.background = `linear-gradient(rgba(33, 33, 33, ${backgroundOpacityInput.value}), rgba(33, 33, 33, ${backgroundOpacityInput.value})), url('${window.electronAPI.filePathToURL(backgroundImageInput.value)}')`;
@@ -92,22 +94,13 @@
         });
     }
 
-    // 检查更新按钮
-    if (checkUpdateButton) {
-        checkUpdateButton.addEventListener("click", () => {
-            animationMessage(true, "正在检查更新")
-            // 发送检查更新事件到主进程
-            window.electronAPI.send('check-for-updates');
-        });
-    }
-
     // 创建数据同步设置窗口
-    document.getElementById('openDataSyncWindow').addEventListener('click', () => {
+    byId('openDataSyncWindow').addEventListener('click', () => {
         window.electronAPI.send('openDataSyncWindow');
     });
 
     // 监听恢复默认配置按钮的点击事件
-    document.getElementById('restore-defaults').addEventListener('click', () => {
+    byId('restore-defaults').addEventListener('click', () => {
         window.electronAPI.invoke('restoreDefaultBackgroundSettings')
             .then(() => {
                 animationMessage(true, '背景设置已恢复为默认配置');
@@ -119,12 +112,12 @@
                 animationMessage(false, '恢复默认设置失败');
             });
     });
-    document.getElementById('exportWuWa').addEventListener('click', async () => {
+    byId('exportWuWa').addEventListener('click', async () => {
         const result = await window.electronAPI.invoke('exportGachaData');
         animationMessage(result.success, result.message);
     });
 
-    document.getElementById('openCommonItems').addEventListener('click', async () => {
+    byId('openCommonItems').addEventListener('click', async () => {
         try {
             await window.electronAPI.invoke('open-common-items');
         } catch (error) {
@@ -132,14 +125,6 @@
         }
     });
 
-
-    // 更新日志按钮
-    if (openUpdateLogButton) {
-        openUpdateLogButton.addEventListener("click", () => {
-            // 发送更新日志事件到主进程
-            window.electronAPI.send('open-update-log');
-        });
-    }
 
     if (getGenshinWishLinkButton) {
         getGenshinWishLinkButton.addEventListener('click', async () => {
@@ -185,7 +170,8 @@
     // 检查错误数据并显示反馈
     if (checkErrorsButton) {
         checkErrorsButton.addEventListener("click", () => {
-            console.log("检查错误数据");
+            checkErrorsButton.disabled = true;
+            checkErrorsButton.setAttribute('aria-busy', 'true');
             window.electronAPI.checkErrors().then(result => {
                 if (result) {
                     animationMessage(true, `${result}`);
@@ -195,6 +181,9 @@
 
             }).catch(err => {
                 animationMessage(false,`检查错误时发生问题${err}`);
+            }).finally(() => {
+                checkErrorsButton.disabled = false;
+                checkErrorsButton.removeAttribute('aria-busy');
             });
         });
     }
@@ -206,7 +195,7 @@
         });
     }
     // 检查外部链接
-    document.querySelectorAll('a[target="_blank"]').forEach(link => {
+    root.querySelectorAll('a[target="_blank"]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const url = e.currentTarget.href;
@@ -225,6 +214,7 @@
     // 选择自定义数据路径
     browseButton.addEventListener('click', async () => {
         browseButton.disabled = true;
+        browseButton.setAttribute('aria-busy', 'true');
         browseButton.innerText = '请等待...';
         try {
             const result = await window.electronAPI.invoke('browse-dataFile');
@@ -239,6 +229,7 @@
             animationMessage(false, `路径更新失败\n${error}`);
         }finally {
             browseButton.disabled = false;
+            browseButton.removeAttribute('aria-busy');
             browseButton.innerText = '更新数据路径';
         }
     });
@@ -246,6 +237,7 @@
     // 恢复默认数据路径
     resetButton.addEventListener('click', async () => {
         resetButton.disabled = true;
+        resetButton.setAttribute('aria-busy', 'true');
         resetButton.innerText = '请等待...';
         try {
             const result = await window.electronAPI.invoke('reset-dataFile');
@@ -260,13 +252,14 @@
             animationMessage(false, `重置路径失败\n${error}`);
         }finally {
             resetButton.disabled = false;
+            resetButton.removeAttribute('aria-busy');
             resetButton.innerText = '恢复默认路径';
         }
     });
 
-    const customPathInput = document.getElementById("custom-path");
-    const savePathButton = document.getElementById("save-path");
-    const resetPathButton = document.getElementById("reset-path");
+    const customPathInput = byId("custom-path");
+    const savePathButton = byId("save-path");
+    const resetPathButton = byId("reset-path");
 
     // 初始化加载自定义路径
     const loadCustomPath = async () => {
@@ -299,4 +292,4 @@
     // 初始化加载路径
     loadDataPath();
 
-})();
+};

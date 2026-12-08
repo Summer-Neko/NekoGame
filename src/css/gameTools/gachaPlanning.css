@@ -7,7 +7,7 @@
   overflow-y: auto;
   scroll-behavior: smooth;
 }
-p {
+#game-card-container p {
     margin: 5px;
 }
 
@@ -66,36 +66,19 @@ p {
   gap: 10px;
 }
 
-label {
+#game-card-container label {
     font-size: 16px;
     color: #aaa;
     margin: 5px;
 }
 
-.custom-select {
-  padding: 6px;
-  border-radius: 5px;
-  background-color: #2c2c2c;
-  color: #fff;
-  border: 1px solid #444;
-}
-
-.custom-select:focus {
-  border-color: #66afe9;
-  outline: none;
-}
-
 /* 图表区域样式 */
 .details-chart {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-}
-
-canvas {
-  max-width: 100%;
-  max-height: 160px;
 }
 
 .game-avg-character-up,

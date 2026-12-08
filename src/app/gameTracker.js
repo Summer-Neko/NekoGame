@@ -1,5 +1,6 @@
 const { exec,spawn } = require('child_process');
 const { startSession, endSession, db } = require('./database');
+const { updateTotal } = require('./pagesIpc/sessionChanges');
 const { ipcMain } = require('electron');
 const dayjs = require('dayjs');
 const timezone = require('dayjs/plugin/timezone');
@@ -13,7 +14,7 @@ const chinaTimezone = 'Asia/Shanghai';
 
 // 初始化游戏列表，将游戏进程名添加到 `trackedGames` 对象中
 function initializeTrackedGames() {
-    db.all("SELECT id, name, path, total_time FROM games", (err, rows) => {
+    db.all("SELECT id, name, path FROM games", (err, rows) => {
         if (err) {
             console.error("Error fetching games from database:", err);
             return;
@@ -29,16 +30,12 @@ function initializeTrackedGames() {
             if (trackedGames[processName]) {
                 trackedGames[processName].id = row.id;
 
-                if (!trackedGames[processName].isRunning) {
-                    trackedGames[processName].totalTime = row.total_time;
-                }
             } else {
 
                 trackedGames[processName] = {
                     id: row.id,
                     isRunning: false,
-                    sessionId: null,
-                    totalTime: row.total_time
+                    sessionId: null
                 };
             }
         });
@@ -87,7 +84,6 @@ function detectRunningGames() {
                         });
                     } else if (isRunning && game.isRunning && game.sessionId) {
                         const endTime = dayjs().tz(chinaTimezone).format('YYYY-MM-DD HH:mm:ss');
-                        const increment = 15;
 
                         db.run(`
                             UPDATE game_sessions 
@@ -97,8 +93,7 @@ function detectRunningGames() {
                             if (err) console.error("Error updating session duration:", err);
                         });
 
-                        game.totalTime += increment;
-                        db.run(`UPDATE games SET total_time = ? WHERE id = ?`, [game.totalTime, game.id], (err) => {
+                        db.run(updateTotal + ' WHERE id = ?', [game.id], (err) => {
                             if (err) console.error("Error updating total time:", err);
                         });
                         sendRunningStatus();
@@ -164,5 +159,7 @@ function startGameTracking() {
 module.exports = {
     startGameTracking,
     initializeTrackedGames,
-    sendRunningStatus
+    sendRunningStatus,
+    activeSessionIds: () => Object.values(trackedGames).filter(game => game.isRunning && game.sessionId).map(game => game.sessionId),
+    isActiveSession: id => Object.values(trackedGames).some(game => game.isRunning && game.sessionId === id)
 };

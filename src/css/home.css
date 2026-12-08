@@ -30,26 +30,32 @@
 }
 
 .content-display {
-    padding-left: 20px;
-    flex: 2;
-    overflow: auto;
-}
-
-.tabs {
+    min-width: 0;
+    padding-left: clamp(12px, 1.4vw, 24px);
+    flex: 1;
     display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-    animation: slideIn 0.3s ease;
+    flex-direction: column;
+    gap: 8px;
 }
 
+.home-container > .game-list {
+    flex: 0 0 clamp(222px, 23%, 310px);
+    margin-bottom: 0;
+}
+
+.home-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
 
 .tab-content {
     display: none;
     padding: 10px;
     background-color:rgba(44, 44, 44, 0.4); /* 暗色半透明背景 */
     border-radius: 5px;
-    min-height: 100%;
-    animation: slideIn 0.3s ease;
+    box-sizing: border-box;
 }
 
 .tab-content.active {
@@ -65,17 +71,9 @@
     background: rgba(50, 50, 50, 0.5);
     backdrop-filter: blur(5px);
     border-radius: 5px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    flex: none;
 }
 /* 标签样式 */
-.tabs {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-}
-
 .tab-button {
     color: #ddd;
     background: none;
@@ -95,19 +93,14 @@
     color: #fff;
 }
 
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-}
-
 .analysis-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
 }
 
 .refresh-button {
@@ -124,58 +117,61 @@
     background-color: rgba(255,255,255,0.6);
 }
 
-.chart-container {
-    background-color: rgba(51,51,51,0.4);
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s, backdrop-filter 0.3s ease;
+#overview.active {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
 }
 
-.chart-container:hover {
-    backdrop-filter: blur(5px);
-    transform: translateY(-3px);
+#today-summary {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
 }
+#today-summary p {
+    margin: 0;
+    color: var(--text-primary);
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+#overview-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    grid-auto-rows: minmax(228px, 1fr);
+    gap: 12px;
+}
+
+#overview-content .chart-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    min-width: 0;
+    min-height: 0;
+}
+
+#overview-content .chart-surface { flex: 1; height: auto; min-height: 182px; }
 
 .chart-header {
     display: flex;
+    min-height: 32px;
+    gap: 7px;
     justify-content: space-between;
     align-items: center;
 }
 
-select {
-    padding: 5px;
-    background-color: rgba(68,68,68,0.3);
-    color: #eee;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+@media (max-width: 1110px) {
+    #overview-content { grid-template-columns: 1fr 1fr; }
+    #overview-content .chart-header { flex-wrap: wrap; }
 }
-select:hover {
-    background-color: rgba(85,85,85,0.3);
+@media (max-width: 930px) {
+    #overview-content { grid-template-columns: 1fr; }
 }
-
-/* 设置聚焦时的样式 */
-select:focus {
-    background-color: rgba(85,85,85,0.5);
-    color: #fff;
-    outline: none;
-}
-
-/* 设置选择项点击时的样式 */
-select:active {
-    background-color: rgba(102,102,102,0.6);
-    color: #fff;
-}
-
-
-canvas {
-    max-width: 100%;
-    max-height: 400px;
-}
-
 
 /* 排行榜内容样式 */
 #leaderboard-content {
@@ -362,3 +358,16 @@ canvas {
         opacity: 1;
     }
 }
+
+#game-list-container .game-item {
+    display: grid;
+    grid-template-columns: clamp(42px, 29%, 100px) minmax(0, 1fr);
+    gap: clamp(.35rem, .7vw, .8rem);
+    align-items: center;
+}
+#game-list-container .game-poster { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; margin: 0; }
+#game-list-container .game-info { min-width: 0; margin: 0; }
+#game-list-container .game-info h4 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(.86rem, 1.35vw, 1.14rem); }
+#game-list-container .game-info p { display: flex; justify-content: space-between; gap: .25rem; white-space: nowrap; font-size: clamp(.7rem, .95vw, .85rem); line-height: 1.45; }
+#game-list-container .game-info strong { font-variant-numeric: tabular-nums; font-weight: 600; }
+#log-content { display: grid; gap: .6rem; }

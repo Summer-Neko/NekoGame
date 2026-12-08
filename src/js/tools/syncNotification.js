@@ -86,10 +86,4 @@ function showCopyTooltip(event, copyMessage) {
 }
 
 
-const socket = new WebSocket('ws://localhost:22334');  // 连接到 WebSocket 服务器
-
-// 监听服务器发送的消息
-socket.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-    animationMessage(data.success, data.message);
-};
+window.electronAPI.onAppNotification(({ success, message }) => animationMessage(success, message));

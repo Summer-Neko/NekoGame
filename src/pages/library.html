@@ -3,9 +3,9 @@
         <div class="game-list-header">
             <span id="game-count">0 个游戏</span>
             <div class="menu">
-                <button class="menu-button">⋮</button>
-                <div class="menu-dropdown" id="dropdown-menu">
-                    <a href="#" id="add-game">录入游戏</a>
+                <button type="button" class="menu-button dropdown-trigger" aria-label="游戏库操作" aria-haspopup="menu">⋮</button>
+                <div class="library-menu" id="dropdown-menu" role="menu" aria-label="游戏库操作">
+                    <button type="button" id="add-game" class="dropdown-choice" role="menuitem">录入游戏</button>
                 </div>
             </div>
         </div>
@@ -14,36 +14,8 @@
         </ul>
     </div>
 
-    <div class="game-details">
-        <!-- 游戏详情区域 -->
-        <div class="tab-content">
-            <p id="total-time"></p>
-            <p id="last-played"></p>
-            <p id="rank"></p>
-            <div class="ellipsis-menu">
-                <button class="menu-button">⋮</button>
-                <div class="menu-dropdown">
-                    <a href="#" id="edit-game">编辑游戏</a>
-                    <a href="#" id="delete-game">删除游戏</a>
-                </div>
-            </div>
-            <div class="game-details">
-                <div class="chart-container">
-                    <h3>游戏数据喵</h3>
-                    <div id="daily-time-chart"></div>
-                </div>
-                <div class="chart-container">
-                    <h3>时长趋势喵</h3>
-                    <canvas id="trend-chart"></canvas>
-                </div>
-            </div>
-            <div class="game-achievements">
-            </div>
-        </div>
-    </div>
-
+    <div class="game-details"></div>
 </div>
-
 
 <div id="add-game-modal" class="modal">
     <div class="modal-content">
