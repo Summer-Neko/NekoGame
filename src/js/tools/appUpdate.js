@@ -9,10 +9,23 @@ const AppUpdate = (() => {
     let installedInitialized = false;
     let installedShown = false;
 
+    function selectReleaseTab(tab) {
+        for (const button of byId('installed-release-dialog').querySelectorAll('[role="tab"]')) {
+            const selected = button === tab;
+            button.setAttribute('aria-selected', String(selected));
+            button.tabIndex = selected ? 0 : -1;
+            byId(button.getAttribute('aria-controls')).hidden = !selected;
+        }
+        byId('installed-release-scroll').scrollTop = 0;
+    }
+
     function showInstalledRelease() {
         if (!installedRelease) return;
         const dialog = byId('installed-release-dialog');
-        if (!dialog.open) dialog.showModal();
+        if (!dialog.open) {
+            selectReleaseTab(byId('installed-release-current-tab'));
+            dialog.showModal();
+        }
         if (!installedShown) {
             installedShown = true;
             api.invoke('app-installed-release-seen').catch(console.error);
@@ -134,6 +147,18 @@ const AppUpdate = (() => {
         const installedDialog = byId('installed-release-dialog');
         installedDialog.addEventListener('click', openReleaseLink);
         installedDialog.addEventListener('close', presentAutomaticDialogs);
+        const releaseTabs = [...installedDialog.querySelectorAll('[role="tab"]')];
+        for (const tab of releaseTabs) {
+            tab.addEventListener('click', () => selectReleaseTab(tab));
+            tab.addEventListener('keydown', event => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                event.preventDefault();
+                const target = event.key === 'Home' ? releaseTabs[0] : event.key === 'End' ? releaseTabs.at(-1)
+                    : releaseTabs[(releaseTabs.indexOf(tab) + 1) % releaseTabs.length];
+                selectReleaseTab(target);
+                target.focus();
+            });
+        }
         byId('installed-release-close').addEventListener('click', () => installedDialog.close());
         document.addEventListener('visibilitychange', presentAutomaticDialogs);
         api.invoke('app-installed-release').then(current => {
@@ -142,7 +167,7 @@ const AppUpdate = (() => {
             const notes = byId('installed-release-notes');
             if (current.notesHtml) notes.innerHTML = current.notesHtml;
             else notes.textContent = '暂无本版本的离线更新日志。';
-            byId('installed-release-link').href = current.releaseUrl;
+            byId('installed-release-history').innerHTML = current.historyHtml;
         }).catch(console.error).finally(() => {
             installedInitialized = true;
             presentAutomaticDialogs();

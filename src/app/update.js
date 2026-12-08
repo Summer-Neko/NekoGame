@@ -2,7 +2,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { autoUpdater } = require('electron-updater');
 const { ipcMain, app, net } = require('electron');
-const { renderReleaseNotes } = require('./releaseNotes');
+const { renderReleaseNotes, renderReleaseChanges } = require('./releaseNotes');
 
 const githubRepo = 'Summer-Neko/NekoGame';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -34,11 +34,19 @@ function initializeUpdater({ getWindow, getTray }) {
     if (previewChannel) {
         autoUpdater.setFeedURL({ provider: 'generic', url: `https://github.com/${githubRepo}/releases/download/v2.3.20/` });
     }
-    const notesPath = path.join(__dirname, 'notes', `${version}.md`);
+    const notesDirectory = path.join(__dirname, 'notes');
+    const readNotes = name => fs.readFileSync(path.join(notesDirectory, name), 'utf8');
+    const releasedNotes = fs.readdirSync(notesDirectory)
+        .filter(file => /^\d+\.\d+\.\d+\.md$/.test(file))
+        .map(file => file.slice(0, -3))
+        .sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
     const installedRelease = {
         version,
-        notesHtml: fs.existsSync(notesPath) ? renderReleaseNotes(fs.readFileSync(notesPath, 'utf8')) : '',
-        releaseUrl: `https://github.com/${githubRepo}/releases/tag/v${encodeURIComponent(version)}`
+        notesHtml: releasedNotes.includes(version) ? renderReleaseChanges(readNotes(version + '.md')) : '',
+        historyHtml: releasedNotes
+            .filter(older => older.localeCompare(version, 'en', { numeric: true }) < 0)
+            .map(older => `<h3>${older}</h3>` + renderReleaseChanges(readNotes(older + '.md')))
+            .join('') + renderReleaseNotes(readNotes('history.md'))
     };
     let state = { phase: simulated ? 'development' : 'idle', version, simulated, previewChannel };
     let pending;
@@ -93,7 +101,7 @@ function initializeUpdater({ getWindow, getTray }) {
             ? info.releaseNotes : '';
         const offer = {
             version: info.version,
-            notesHtml: renderReleaseNotes(raw),
+            notesHtml: renderReleaseChanges(raw),
             releaseUrl: `https://github.com/${githubRepo}/releases/tag/${tag}`
         };
         offered = offer;
@@ -106,7 +114,7 @@ function initializeUpdater({ getWindow, getTray }) {
                 if (!response.ok) return;
                 const release = await response.json();
                 if (offered !== offer || state.target !== offer.version) return;
-                offer.notesHtml = renderReleaseNotes(release.body);
+                offer.notesHtml = renderReleaseChanges(release.body);
                 const { phase, target, percent, bytesPerSecond } = state;
                 publish(phase, { target, percent, bytesPerSecond });
             }).catch(() => {});

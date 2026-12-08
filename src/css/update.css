@@ -51,4 +51,12 @@
     .release-dialog[open] { animation: none; }
 }
 
-#installed-release-link { color: var(--text-secondary); margin-right: auto; }
+#installed-release-dialog[open] { min-height: min(355px, calc(100vh - 58px)); }
+.release-log-tabs { display: flex; gap: 8px; padding: 12px 18px 0; }
+.release-log-tabs button[aria-selected="true"], .release-log-tabs button[aria-selected="true"]:hover {
+    color: var(--highlight-ink);
+    background: var(--highlight-fill);
+}
+.release-history h3:not(:first-child) { border-top: 1px solid var(--surface-border); padding-top: 12px; }
+.release-history h3 + p { color: var(--text-secondary); font-size: 12px; margin-block: 4px; }
+.release-history ul { margin-top: 5px; }
