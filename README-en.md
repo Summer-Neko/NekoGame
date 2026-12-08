@@ -8,7 +8,7 @@
 
 > **Recommended Reading**: Spend 5 minutes reading this document to quickly get started with Neko Game.
 
-<img width="974" alt="preview" src="https://github.com/user-attachments/assets/02593354-a4c5-4a41-89fe-e0f51591fc13">
+![Neko Game home dashboard in the default theme, without a wallpaper](docs/screenshots/01-home-default.webp)
 
 ## Features
 - **Game Tracking**: Automatically tracks and records game playtime with detailed statistics.
@@ -59,10 +59,20 @@
 - **Time Tracking**: Games in the library will automatically track usage time without manual intervention.
 
 ## Project Screenshots
-![image](https://github.com/user-attachments/assets/f6dc59a2-a53b-48a4-8c42-cf5c92ca65f2)
-![image](https://github.com/user-attachments/assets/8377ee8d-a7e2-4afa-b2ca-d4672d4d268e)
-![image](https://github.com/user-attachments/assets/b38468b8-1dee-44ea-8948-8fb78e989989)
-![image](https://github.com/user-attachments/assets/19805a17-c749-4c96-973c-49cd2c185a33)
+
+The screenshots use demo data.
+
+### Game Library
+
+![The game library, activity calendar, and play history with a custom wallpaper](docs/screenshots/02-library.webp)
+
+### Gacha Analysis
+
+![Gacha ratings, rarity distribution, and wish history with a custom wallpaper](docs/screenshots/03-gacha-analysis.webp)
+
+### Pull Forecast
+
+![Featured-drop forecast and probability curves with a custom wallpaper](docs/screenshots/04-gacha-forecast.webp)
 
 ## Troubleshooting & Roadmap
 ### Common Issues

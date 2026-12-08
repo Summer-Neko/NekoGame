@@ -8,7 +8,7 @@
 
 > **推荐阅读**：建议先浏览本文（预计用时：5分钟），帮助您快速了解并开始使用 Neko Game。
 
-<img width="974" alt="preview" src="https://github.com/user-attachments/assets/a19f8966-1dc5-45f3-9fae-34699019d4f2">
+![Neko Game 首页 · 无背景默认风格](docs/screenshots/01-home-default.webp)
 
 ## 功能特点
 - **游戏记录**：自动跟踪并记录游戏时长，提供详细的统计数据。
@@ -59,11 +59,20 @@
 - **时间记录**:已录入的游戏会自动开始统计使用时间，无需额外操作。
 
 ## 项目部分图片展示
-![image](https://github.com/user-attachments/assets/f6dc59a2-a53b-48a4-8c42-cf5c92ca65f2)
-![image](https://github.com/user-attachments/assets/8377ee8d-a7e2-4afa-b2ca-d4672d4d268e)
-![image](https://github.com/user-attachments/assets/b38468b8-1dee-44ea-8948-8fb78e989989)
-![image](https://github.com/user-attachments/assets/19805a17-c749-4c96-973c-49cd2c185a33)
-![image](https://github.com/user-attachments/assets/829e9dcf-0890-41f4-83d1-859564fb3c8d)
+
+截图使用演示数据。
+
+### 游戏库
+
+![自定义背景下的游戏库、出勤表与游玩记录](docs/screenshots/02-library.webp)
+
+### 抽卡分析
+
+![自定义背景下的手气评分、稀有度分布和抽卡记录](docs/screenshots/03-gacha-analysis.webp)
+
+### 出货预估
+
+![自定义背景下的 UP 出货预估与概率曲线](docs/screenshots/04-gacha-forecast.webp)
 
 ## 故障排除&更新方向
 ### 常见问题
