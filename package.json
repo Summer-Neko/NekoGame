@@ -1,6 +1,6 @@
 {
   "name": "nekogame",
-  "version": "2.3.18",
+  "version": "2.3.19",
   "main": "src/main.js",
   "description": "summerneko",
   "author": "",
@@ -9,7 +9,8 @@
     "start": "electron .",
     "build": "electron-builder --win nsis --publish never -c.directories.output=dist/test-build -c.win.signAndEditExecutable=false",
     "postinstall": "electron-builder install-app-deps",
-    "test": "node --test"
+    "test": "node --test",
+    "build:release": "electron-builder --win nsis --publish never -c.directories.output=dist/release"
   },
   "keywords": [],
   "devDependencies": {
@@ -54,7 +55,8 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
     },
     "publish": [
       {
