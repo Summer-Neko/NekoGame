@@ -4,7 +4,7 @@ window.gameToolsInit = function (root, signal) {
     const back = root.querySelector('#global-back-button');
     const tools = createRouteOutlet(subpage, 'gameTools/', signal);
     let navigation = 0;
-    mountToolOrder(toolList);
+    mountToolOrder(toolList, signal);
 
     function showList(show) {
         toolList.hidden = !show;
@@ -99,7 +99,7 @@ window.gameToolsInit = function (root, signal) {
     };
 };
 
-function mountToolOrder(list) {
+function mountToolOrder(list, signal) {
     const key = 'game-tools-order';
     const cards = [...list.querySelectorAll('[data-tool]')];
     const byName = new Map(cards.map(card => [card.dataset.tool, card]));
@@ -135,6 +135,7 @@ function mountToolOrder(list) {
     let gesture;
     let marker;
     let suppressClick = false;
+    let floating;
 
     function mark(target, after) {
         marker?.classList.remove('tool-drop-before', 'tool-drop-after');
@@ -176,11 +177,23 @@ function mountToolOrder(list) {
         }
         if (!gesture.sorting) {
             if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < 7) return;
+            const rect = gesture.card.getBoundingClientRect();
             gesture.sorting = true;
+            gesture.grabX = gesture.x - rect.left;
+            gesture.grabY = gesture.y - rect.top;
+            floating?.remove();
+            floating = gesture.card.cloneNode(true);
+            floating.classList.add('tool-drag-preview');
+            floating.setAttribute('aria-hidden', 'true');
+            floating.inert = true;
+            floating.style.width = rect.width + 'px';
+            floating.style.height = rect.height + 'px';
+            document.body.append(floating);
             list.setPointerCapture(event.pointerId);
             list.classList.add('tool-sorting');
             gesture.card.classList.add('tool-dragging');
         }
+        floating.style.transform = `translate3d(${event.clientX - gesture.grabX}px,${event.clientY - gesture.grabY}px,0)`;
         const target = dropTarget(event.clientX, event.clientY);
         mark(target?.card, target?.after);
     });
@@ -194,9 +207,21 @@ function mountToolOrder(list) {
             gesture.card.classList.remove('tool-dragging');
             list.classList.remove('tool-sorting');
             mark(null);
+            const preview = floating;
+            const rect = gesture.card.getBoundingClientRect();
+            if (commit && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                preview.animate([
+                    { transform: preview.style.transform, opacity: 1 },
+                    { transform: `translate3d(${rect.left}px,${rect.top}px,0)`, opacity: 0 }
+                ], { duration: 140, easing: 'ease-out', fill: 'forwards' }).finished
+                    .then(() => preview.remove(), () => preview.remove());
+            } else {
+                preview.remove();
+            }
         }
         gesture = null;
     }
+    signal.addEventListener('abort', () => floating?.remove(), { once: true });
     list.addEventListener('pointerup', event => finish(event, true));
     list.addEventListener('pointercancel', event => finish(event, false));
     list.addEventListener('lostpointercapture', event => finish(event, false));

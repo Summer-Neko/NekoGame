@@ -522,6 +522,7 @@ function createGachaAnalysis(root, signal, game) {
                         <div class="pool-odds-metrics" aria-live="polite">
                             <div><span class="pool-odds-next-label"></span><strong class="pool-odds-next"></strong></div>
                             <div><span>未来 10 抽内</span><strong class="pool-odds-ten"></strong></div>
+                            <div><span class="pool-odds-expected-label"></span><strong class="pool-odds-expected"></strong></div>
                         </div>
                         <div class="pool-odds-progress">
                             <label for="${panel.id}-pity">已垫抽数</label>
@@ -535,7 +536,7 @@ function createGachaAnalysis(root, signal, game) {
                     <div class="pool-ring pool-odds-ring">
                         <h4 class="pool-odds-ring-title"></h4>
                         <div class="chart-surface chart-surface--rating"></div>
-                        <div class="pool-odds-ranges"></div>
+                        <div class="pool-odds-ranges" aria-label="未来抽数区间"></div>
                     </div>
                 </div>
                 <div class="pool-trend pool-odds-curve">
@@ -549,6 +550,8 @@ function createGachaAnalysis(root, signal, game) {
             const sample = insight.querySelector('.pool-odds-sample');
             const next = insight.querySelector('.pool-odds-next');
             const forecast = insight.querySelector('.pool-odds-ten');
+            const expected = insight.querySelector('.pool-odds-expected');
+            const expectedLabel = insight.querySelector('.pool-odds-expected-label');
             const remaining = insight.querySelector('.pool-odds-remaining');
             const donut = insight.querySelector('.chart-surface--rating');
             const chart = insight.querySelector('.chart-surface--draws');
@@ -575,12 +578,14 @@ function createGachaAnalysis(root, signal, game) {
                     ? `本次${rank}命中 UP 概率 ${percent(featuredChance)}。${guaranteed ? '按最近一次歪卡计入大保底。' : featured.note || ''}${!guaranteed && !featured.unknown && featuredChance < 1 && lastRarity?.isStandard === undefined ? '缺少可判定的上一条记录，按未触发大保底估算。' : ''}`
                     : '';
                 insight.querySelector('[role="tooltip"]').textContent =
-                    `${source}基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}${upNote}单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。超过 ${personalOddsThreshold} 抽后可按历史间隔微调；虚线为原模型。`;
+                    `${source}基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}${upNote}单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。圆环中心显示累计达到 50% 的抽数；期望是按首次出货分布计算的平均抽数。超过 ${personalOddsThreshold} 抽后可按历史间隔微调；虚线为原模型。`;
                 sample.hidden = !personalized;
                 sample.textContent = personalized ? `${personal.cycles} 个完整出货间隔 · 保留游戏硬保底` : '';
                 segments.replaceChildren();
                 next.textContent = result ? percent(result.nextPull) : '—';
                 forecast.textContent = result ? percent(result.nextTen) : '—';
+                expectedLabel.textContent = label + '期望';
+                expected.textContent = result ? result.expected.toFixed(1) + ' 抽' : '—';
                 remaining.textContent = result
                     ? (useFeatured ? `最迟 ${result.remaining} 抽出 UP` : `距硬保底 ${result.remaining} 抽`) : '';
                 NekoCharts.donut(donut, result?.entries || [], {
@@ -590,13 +595,14 @@ function createGachaAnalysis(root, signal, game) {
                 result?.entries.forEach(([name, probability], index) => {
                     const segment = document.createElement('span');
                     segment.style.setProperty('--odds-color', color[index]);
-                    segment.textContent = name + ' · ' + percent(probability);
+                    segment.title = name + ' · ' + percent(probability);
+                    segment.textContent = name.replace(' 抽', '') + ' · ' + percent(probability);
                     segments.append(segment);
                 });
                 const points = result?.curve || [];
                 const series = [
                     { name: '当抽出货', values: points.map(point => point.chance * 100), color: color[0] },
-                    { name: '累计出货', values: points.map(point => point.cumulative * 100), color: color[2] }
+                    { name: '累计至少一个 ' + label, values: points.map(point => point.cumulative * 100), color: color[2] }
                 ];
                 if (personalized && result) {
                     const base = nextTopDrop(rule, pity, undefined, featuredChance).curve;

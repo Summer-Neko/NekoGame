@@ -144,6 +144,7 @@ function nextTopDrop(rule, pity, personalRates, featuredChance = 1) {
     return {
         entries, remaining: horizon, curve,
         median: curve.findIndex(point => point.cumulative >= .5) + 1,
+        expected: curve.reduce((sum, point, index) => sum + (index + 1) * point.firstDrop, 0),
         nextPull: curve[0].chance,
         nextTen: curve[Math.min(10, horizon) - 1].cumulative
     };

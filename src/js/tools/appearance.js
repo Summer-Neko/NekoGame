@@ -5,9 +5,23 @@ const AppAppearance = (() => {
     let revision = 0;
     let saving = 0;
 
+    function contrastInk(channels) {
+        const linear = channels.map(channel => {
+            const value = channel / 255;
+            return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+        });
+        const luminance = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+        return luminance >= Math.sqrt(1.05 * .05) - .05 ? '#000' : '#fff';
+    }
+
     function apply(value) {
         const style = document.documentElement.style;
+        const accent = value.color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+        const fill = accent.map((channel, i) => Math.round(.72 * channel + .28 * [48, 43, 54][i]));
         style.setProperty('--surface-accent', value.color);
+        style.setProperty('--highlight-fill', `rgb(${fill.join(' ')})`);
+        style.setProperty('--highlight-ink', contrastInk(fill));
+        style.setProperty('--accent-ink', contrastInk(accent));
         style.setProperty('--surface-opacity', value.opacity / 100);
     }
 

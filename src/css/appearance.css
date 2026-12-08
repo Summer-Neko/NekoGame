@@ -1,5 +1,10 @@
 :root {
     --surface-accent: #d5bee7;
+    --highlight-fill: #a794b5;
+    --highlight-ink: #000;
+    --accent-ink: #000;
+    --highlight-hover: color-mix(in srgb, var(--surface-accent) 19%, #342f38);
+    --highlight-outline: color-mix(in srgb, var(--surface-accent) 75%, #aaa0b1);
     --surface-opacity: .88;
     --surface-border: color-mix(in srgb, var(--surface-accent) 27%, transparent);
     --surface-focus: color-mix(in srgb, var(--surface-accent) 66%, transparent);
@@ -125,8 +130,13 @@
     transition: transform 180ms ease;
 }
 .switch-container > input:checked + .switch-label { background-color: var(--surface-accent); }
-.switch-container > input:checked + .switch-label .switch-button { transform: translateX(20px); background: #27232b; }
-.switch-container > input:focus-visible + .switch-label { outline: 2px solid var(--surface-accent); outline-offset: 3px; }
+.switch-container > input:checked + .switch-label .switch-button { transform: translateX(20px); background: var(--accent-ink); }
+.switch-container > input:focus-visible + .switch-label { outline: 2px solid var(--highlight-outline); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
     .switch-label, .switch-button { transition: none; }
+}
+
+:is(.sidebar .tab button, .tab-button, .pool-analysis-tabs button, .pool-history-tabs button, .tool-card):focus-visible {
+    outline: 2px solid var(--highlight-outline);
+    outline-offset: 2px;
 }

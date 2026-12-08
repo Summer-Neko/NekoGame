@@ -204,9 +204,13 @@
     cursor: pointer;
 }
 .pool-analysis-tabs button[aria-pressed="true"], .pool-history-tabs button[aria-pressed="true"] {
-    color: #fff0cc;
-    background: rgba(112, 83, 126, .48);
-    border-color: rgba(229, 207, 241, .19);
+    color: var(--highlight-ink);
+    background: var(--highlight-fill);
+    border-color: var(--highlight-outline);
+}
+
+.pool-analysis-tabs button[aria-pressed="false"]:hover, .pool-history-tabs button[aria-pressed="false"]:hover {
+    background: var(--highlight-hover);
 }
 
 .pool-insight:has(> .pool-ring) {
@@ -270,7 +274,7 @@
     list-style: none;
 }
 .pool-history-row > summary::-webkit-details-marker { display: none; }
-.pool-history-row > summary:hover, .pool-history-row[open] > summary { background: #fff2; }
+.pool-history-row > summary:hover, .pool-history-row[open] > summary { background: var(--highlight-hover); }
 .pool-history-name { color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pool-history-result { display: inline-flex; align-items: center; gap: 6px; }
 .pool-off-banner { color: #ffd4d4; background: #a0444d; font-weight: 700; border-radius: 4px; padding: 2px 5px; }
@@ -351,10 +355,20 @@
 }
 .pool-odds-switch { font-size: .8rem; }
 .pool-odds-switch label { cursor: pointer; }
-.pool-odds-ring { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: 9px; }
+.pool-odds-ring { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: 9px; }
 .pool-odds-ring .chart-surface--rating { height: clamp(145px, 18vh, 190px); }
-.pool-odds-ranges { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .65rem; font-size: .75rem; }
+.pool-odds-ranges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem .35rem;
+    font-size: clamp(9px, 4.9cqw, 11px);
+    font-variant-numeric: tabular-nums;
+}
 .pool-odds-ranges span { white-space: nowrap; }
+@container (min-width: 340px) {
+    .pool-odds-ranges { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pool-odds-metrics .pool-odds-expected { font-size: clamp(1rem, 1.5vw, 1.35rem); }
 .pool-odds-ranges span::before { content: ''; display: inline-block; width: .62em; height: .62em; margin-right: .3em; border-radius: 50%; background: var(--odds-color); }
 .pool-odds-curve { margin: 9px 0 0; }
 .pool-odds-curve .chart-surface--draws { height: clamp(184px, 25vh, 235px); }

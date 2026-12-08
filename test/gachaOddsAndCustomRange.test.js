@@ -16,6 +16,7 @@ test('pity forecasts are conditional on existing pulls and exhaust the hard guar
     assert.equal(guarantee.nextTen, 1);
     assert.equal(guarantee.nextPull, 1);
     assert.equal(guarantee.median, 1);
+    assert.equal(guarantee.expected, 1);
     assert.equal(nextTopDrop(rule, 90), null);
 });
 
@@ -66,6 +67,8 @@ test('featured forecast accounts for losing once and starting a new guaranteed c
     assert.equal(forecast.remaining, 3);
     assert.deepEqual(forecast.curve.map(point => point.firstDrop), [.5, .05, .45]);
     assert.equal(forecast.curve.at(-1).cumulative, 1);
+    assert.equal(forecast.median, 1);
+    assert.ok(Math.abs(forecast.expected - 1.95) < 1e-12);
     assert.equal(nextTopDrop(rule, 1, undefined, 1).nextPull, 1);
     const event = nextTopDrop(gachaPityRules.genshin['角色活动祈愿'], 70, undefined, .55);
     assert.equal(event.entries[0][0], '1–5 抽');

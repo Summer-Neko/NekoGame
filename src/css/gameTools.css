@@ -448,7 +448,7 @@
     opacity: .58;
     cursor: grab;
 }
-.tool-card.tool-dragging { opacity: .48; }
+.tool-card.tool-dragging { opacity: .32; }
 .tool-card:is(.tool-drop-before, .tool-drop-after) {
     outline: 2px solid var(--surface-focus);
     outline-offset: 2px;
@@ -457,3 +457,16 @@
 .tool-card.tool-drop-after { box-shadow: inset -3px 0 var(--surface-accent); }
 
 .tool-sorting .tool-card { transform: none; transition: none; cursor: grabbing; }
+
+:root body .tool-card.tool-drag-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1500;
+    box-sizing: border-box;
+    border-color: var(--surface-focus);
+    box-shadow: 0 14px 30px #0008;
+    pointer-events: none;
+    transition: none;
+    will-change: transform;
+}

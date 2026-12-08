@@ -84,13 +84,11 @@
     transition: background 0.3s;
 }
 
-.tab-button:hover {
-   background-color: rgba(102,102,102,0.4);
-}
+.tab-button:not(.active):hover { background-color: var(--highlight-hover); }
 
 .tab-button.active {
-    background-color: rgba(85,85,85,0.4);
-    color: #fff;
+    background-color: var(--highlight-fill);
+    color: var(--highlight-ink);
 }
 
 .analysis-header {

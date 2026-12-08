@@ -84,10 +84,8 @@ body {
     transition: background 0.3s ease;
 }
 
-.sidebar ul li.active,
-.sidebar ul li:hover {
-    background-color: rgba(117, 117, 117, 0.4);
-}
+.sidebar ul li:not(.active):hover { background-color: var(--highlight-hover); }
+.sidebar ul li.active { background-color: var(--highlight-fill); color: var(--highlight-ink); }
 
 .sidebar .tab button {
     display: block;
@@ -174,7 +172,7 @@ body {
 
 /* 选中效果 */
 .game-item.selected {
-    background-color: rgba(85, 85, 85, 0.4);
+    background-color: var(--highlight-hover);
     backdrop-filter: blur(3px);
 }
 
