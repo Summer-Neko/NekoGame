@@ -58,3 +58,16 @@ test('experimental rates require more than 600 records, shrink toward the refere
     const ratesWithInvalidGuarantee = { ...personal.rates, [rule.hard]: .5 };
     assert.equal(nextTopDrop(rule, 89, ratesWithInvalidGuarantee).nextPull, 1);
 });
+
+test('featured forecast accounts for losing once and starting a new guaranteed cycle', () => {
+    const rule = { base: .1, hard: 2 };
+    const forecast = nextTopDrop(rule, 1, undefined, .5);
+    assert.ok(Math.abs(forecast.nextPull - .5) < 1e-12);
+    assert.equal(forecast.remaining, 3);
+    assert.deepEqual(forecast.curve.map(point => point.firstDrop), [.5, .05, .45]);
+    assert.equal(forecast.curve.at(-1).cumulative, 1);
+    assert.equal(nextTopDrop(rule, 1, undefined, 1).nextPull, 1);
+    const event = nextTopDrop(gachaPityRules.genshin['角色活动祈愿'], 70, undefined, .55);
+    assert.equal(event.entries[0][0], '1–5 抽');
+    assert.ok(Math.abs(event.entries.reduce((sum, [, probability]) => sum + probability, 0) - 1) < 1e-12);
+});

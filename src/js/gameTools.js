@@ -132,58 +132,83 @@ function mountToolOrder(list) {
         }
     }
 
-    let dragged;
+    let gesture;
     let marker;
-    let insertAfter = false;
-    function clearMarker() {
+    let suppressClick = false;
+
+    function mark(target, after) {
         marker?.classList.remove('tool-drop-before', 'tool-drop-after');
-        marker = null;
+        marker = target;
+        marker?.classList.add(after ? 'tool-drop-after' : 'tool-drop-before');
     }
 
-    cards.forEach(card => {
-        card.draggable = true;
-        card.setAttribute('aria-description', '可拖动排序，或按 Alt 加方向键调整顺序');
-    });
+    function dropTarget(x, y) {
+        const bounds = list.getBoundingClientRect();
+        if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) return null;
+        let best = null;
+        let nearest = Infinity;
+        for (const card of list.children) {
+            const rect = card.getBoundingClientRect();
+            const dx = Math.max(rect.left - x, x - rect.right, 0);
+            const dy = Math.max(rect.top - y, y - rect.bottom, 0);
+            const distance = dx ** 2 + dy ** 2;
+            if (distance < nearest) {
+                best = card;
+                nearest = distance;
+            }
+        }
+        if (!best || best === gesture.card) return null;
+        return { card: best, after: Boolean(gesture.card.compareDocumentPosition(best) & Node.DOCUMENT_POSITION_FOLLOWING) };
+    }
 
-    list.addEventListener('dragstart', event => {
-        dragged = event.target.closest('[data-tool]');
-        if (!dragged) return;
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData('text/plain', dragged.dataset.tool);
-        dragged.classList.add('tool-dragging');
+    cards.forEach(card => card.setAttribute('aria-description', '可拖动排序，或按 Alt 加方向键调整顺序'));
+    list.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        suppressClick = false;
+        const card = event.target.closest('[data-tool]');
+        if (card) gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, card, sorting: false };
     });
-    list.addEventListener('dragover', event => {
-        if (!dragged) return;
-        const target = event.target.closest('[data-tool]');
-        if (!target || target === dragged) {
-            clearMarker();
+    list.addEventListener('pointermove', event => {
+        if (gesture?.id !== event.pointerId) return;
+        if (event.buttons === 0) {
+            finish(event, false);
             return;
         }
-        event.preventDefault();
-        event.dataTransfer.dropEffect = 'move';
-        const box = target.getBoundingClientRect();
-        const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
-        const after = columns > 1 ? event.clientX >= box.left + box.width / 2 : event.clientY >= box.top + box.height / 2;
-        if (marker === target && insertAfter === after) return;
-        clearMarker();
-        marker = target;
-        insertAfter = after;
-        marker.classList.add(after ? 'tool-drop-after' : 'tool-drop-before');
+        if (!gesture.sorting) {
+            if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < 7) return;
+            gesture.sorting = true;
+            list.setPointerCapture(event.pointerId);
+            list.classList.add('tool-sorting');
+            gesture.card.classList.add('tool-dragging');
+        }
+        const target = dropTarget(event.clientX, event.clientY);
+        mark(target?.card, target?.after);
     });
-    list.addEventListener('dragleave', event => {
-        if (!list.contains(event.relatedTarget)) clearMarker();
+
+    function finish(event, commit) {
+        if (gesture?.id !== event.pointerId) return;
+        if (gesture.sorting) {
+            const target = commit && dropTarget(event.clientX, event.clientY);
+            if (target) reorder(gesture.card, target.card, target.after);
+            suppressClick = true;
+            gesture.card.classList.remove('tool-dragging');
+            list.classList.remove('tool-sorting');
+            mark(null);
+        }
+        gesture = null;
+    }
+    list.addEventListener('pointerup', event => finish(event, true));
+    list.addEventListener('pointercancel', event => finish(event, false));
+    list.addEventListener('lostpointercapture', event => finish(event, false));
+    list.addEventListener('pointerleave', () => {
+        if (!gesture?.sorting) gesture = null;
     });
-    list.addEventListener('drop', event => {
-        if (!dragged || !marker) return;
-        event.preventDefault();
-        reorder(dragged, marker, insertAfter);
-        clearMarker();
-    });
-    list.addEventListener('dragend', () => {
-        dragged?.classList.remove('tool-dragging');
-        dragged = null;
-        clearMarker();
-    });
+    list.addEventListener('click', event => {
+        if (suppressClick && event.detail) {
+            event.stopImmediatePropagation();
+            suppressClick = false;
+        }
+    }, true);
     list.addEventListener('keydown', event => {
         const card = event.target.closest('[data-tool]');
         if (!card || !event.altKey || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;

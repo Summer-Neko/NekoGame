@@ -18,7 +18,7 @@ const gachaPityRules = (() => {
         },
         wuWa: {
             '角色活动唤取': wuWa, '武器活动唤取': wuWa, '角色联动唤取': wuWa, '武器联动唤取': wuWa,
-            '角色常驻唤取': wuWa, '武器常驻唤取': wuWa,
+            '角色常驻唤取': wuWa, '武器常驻唤取': wuWa, '角色新旅唤取': wuWa, '武器新旅唤取': wuWa,
             '新手唤取': { base: .008, hard: 50, once: true },
             '新手自选唤取': { ...wuWa, once: true }, '感恩定向唤取': { ...wuWa, once: true }
         },
@@ -29,6 +29,28 @@ const gachaPityRules = (() => {
         miliastra: { '常驻颂愿': ode, '活动颂愿': ode }
     };
 })();
+
+const gachaFeaturedRules = {
+    genshin: {
+        '角色活动祈愿': { chance: .55, note: '未触发大保底时按含捕获明光的综合概率估算。' },
+        '武器活动祈愿': { chance: .75, note: '任一当期 UP 武器，未计入神铸定轨。' },
+        '集录祈愿': { chance: .5, unknown: true, note: '按当期定轨命定值为零估算，抽歪后下次五星必中。' }
+    },
+    starRail: {
+        '角色活动跃迁': { chance: .5 }, '角色联动跃迁': { chance: .5 },
+        '光锥活动跃迁': { chance: .75 }, '光锥联动跃迁': { chance: .75 }
+    },
+    wuWa: {
+        '角色活动唤取': { chance: .5 }, '角色联动唤取': { chance: .5 }, '角色新旅唤取': { chance: .5, once: true },
+        '武器活动唤取': { chance: 1 }, '武器联动唤取': { chance: 1 }, '武器新旅唤取': { chance: 1, once: true }
+    },
+    zzz: {
+        '独家频段': { chance: .5 }, '音擎频段': { chance: .75 }, '邦布频段': { chance: 1 },
+        '独家重映': { chance: .5, unknown: true, note: '按常规保底估算，未计入当期首次 S 级福利保底。' },
+        '音擎回响': { chance: .75, unknown: true, note: '按常规保底估算，未计入当期首次 S 级福利保底。' }
+    },
+    miliastra: { '活动颂愿': { chance: 1 } }
+};
 
 const personalOddsThreshold = 600;
 const softPityCeiling = .99;
@@ -71,19 +93,47 @@ function nextDropRate(rule, pull) {
     return Math.min(softPityCeiling, rule.base + increase);
 }
 
-function nextTopDrop(rule, pity, personalRates) {
+function nextTopDrop(rule, pity, personalRates, featuredChance = 1) {
     if (!Number.isInteger(pity) || pity < 0 || pity >= rule.hard) return null;
     const remaining = rule.hard - pity;
-    let survival = 1;
-    const curve = Array.from({ length: remaining }, (_, index) => {
-        const pull = pity + index + 1;
-        const chance = pull === rule.hard ? 1 : personalRates?.[pull] ?? nextDropRate(rule, pull);
-        const firstDrop = survival * chance;
-        survival *= 1 - chance;
-        return { chance, firstDrop, cumulative: 1 - survival };
-    });
-    const maxima = [10, 30, 50, 70].filter(limit => limit < remaining);
-    maxima.push(remaining);
+    function rarityDrops(pity) {
+        let survival = 1;
+        return Array.from({ length: rule.hard - pity }, (_, index) => {
+            const pull = pity + index + 1;
+            const chance = pull === rule.hard ? 1 : personalRates?.[pull] ?? nextDropRate(rule, pull);
+            const firstDrop = survival * chance;
+            survival *= 1 - chance;
+            return { chance, firstDrop, cumulative: 1 - survival };
+        });
+    }
+
+    let curve = rarityDrops(pity);
+    if (featuredChance < 1) {
+        // A loss resets rarity pity; the next top-rarity drop is guaranteed featured.
+        const guaranteed = rarityDrops(0);
+        const distribution = Array(remaining + rule.hard).fill(0);
+        curve.forEach((point, index) => {
+            distribution[index] += point.firstDrop * featuredChance;
+            guaranteed.forEach((second, secondIndex) => {
+                distribution[index + secondIndex + 1] += point.firstDrop * (1 - featuredChance) * second.firstDrop;
+            });
+        });
+        // Sum from the tail so small remaining probabilities do not vanish through subtraction.
+        let tail = 0;
+        curve = distribution.map(() => null);
+        for (let index = distribution.length - 1; index >= 0; index--) {
+            const firstDrop = distribution[index];
+            const cumulative = tail ? Math.min(1 - Number.EPSILON, Math.max(0, 1 - tail)) : 1;
+            tail += firstDrop;
+            curve[index] = { chance: tail ? firstDrop / tail : 0, firstDrop, cumulative };
+        }
+    }
+
+    const horizon = curve.length;
+    const cutoffs = remaining <= 30 ? [5, 10, remaining, remaining + 20, remaining + 50]
+        : [10, 30, 50, 70, rule.hard, rule.hard + 40];
+    const maxima = [...new Set(cutoffs.filter(limit => limit > 0 && limit < horizon))].sort((a, b) => a - b);
+    maxima.push(horizon);
     let previous = 0;
     const entries = maxima.map(limit => {
         const label = previous + 1 === limit ? `第 ${limit} 抽` : `${previous + 1}–${limit} 抽`;
@@ -92,11 +142,11 @@ function nextTopDrop(rule, pity, personalRates) {
         return [label, probability];
     });
     return {
-        entries, remaining, curve,
+        entries, remaining: horizon, curve,
         median: curve.findIndex(point => point.cumulative >= .5) + 1,
         nextPull: curve[0].chance,
-        nextTen: curve[Math.min(10, remaining) - 1].cumulative
+        nextTen: curve[Math.min(10, horizon) - 1].cumulative
     };
 }
 
-if (typeof module !== 'undefined') module.exports = { nextTopDrop, personalTopDropRates, gachaPityRules };
+if (typeof module !== 'undefined') module.exports = { nextTopDrop, personalTopDropRates, gachaPityRules, gachaFeaturedRules };

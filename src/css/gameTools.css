@@ -438,8 +438,8 @@
     overflow: hidden;
     clip-path: inset(50%);
 }
-.tool-card[draggable] { position: relative; }
-.tool-card[draggable]::after {
+.tool-card[data-tool] { position: relative; user-select: none; }
+.tool-card[data-tool]::after {
     content: "⠿";
     position: absolute;
     right: 13px;
@@ -455,3 +455,5 @@
 }
 .tool-card.tool-drop-before { box-shadow: inset 3px 0 var(--surface-accent); }
 .tool-card.tool-drop-after { box-shadow: inset -3px 0 var(--surface-accent); }
+
+.tool-sorting .tool-card { transform: none; transition: none; cursor: grabbing; }

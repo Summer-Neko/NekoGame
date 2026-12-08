@@ -349,8 +349,8 @@
     border-radius: 5px;
     font: inherit;
 }
-.pool-odds-personal:not([hidden]) { display: flex; align-items: center; gap: .3rem; font-size: .8rem; }
-.pool-odds-personal input { accent-color: var(--accent-muted); }
+.pool-odds-switch { font-size: .8rem; }
+.pool-odds-switch label { cursor: pointer; }
 .pool-odds-ring { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; padding: 9px; }
 .pool-odds-ring .chart-surface--rating { height: clamp(145px, 18vh, 190px); }
 .pool-odds-ranges { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .65rem; font-size: .75rem; }

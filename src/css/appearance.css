@@ -1,6 +1,6 @@
 :root {
     --surface-accent: #d5bee7;
-    --surface-opacity: .72;
+    --surface-opacity: .88;
     --surface-border: color-mix(in srgb, var(--surface-accent) 27%, transparent);
     --surface-focus: color-mix(in srgb, var(--surface-accent) 66%, transparent);
     --accent-muted: var(--surface-accent);
@@ -94,3 +94,39 @@
     border-color: var(--surface-focus);
 }
 .appearance-options #appearance-reset { width: auto; }
+
+
+.switch-container:not([hidden]) { position: relative; display: flex; align-items: center; gap: 7px; }
+.switch-container > input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+}
+.switch-label {
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    flex: 0 0 40px;
+    position: relative;
+    border-radius: 12px;
+    background-color: rgb(230 224 234 / .28);
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+.switch-button {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    inset: 2px auto auto 2px;
+    border-radius: 50%;
+    background: #faf7fc;
+    transition: transform 180ms ease;
+}
+.switch-container > input:checked + .switch-label { background-color: var(--surface-accent); }
+.switch-container > input:checked + .switch-label .switch-button { transform: translateX(20px); background: #27232b; }
+.switch-container > input:focus-visible + .switch-label { outline: 2px solid var(--surface-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    .switch-label, .switch-button { transition: none; }
+}

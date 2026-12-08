@@ -1,5 +1,5 @@
 const AppAppearance = (() => {
-    const defaults = { color: '#d5bee7', opacity: 72 };
+    const defaults = { color: '#d5bee7', opacity: 88 };
     let state = defaults;
     let pending = Promise.resolve();
     let revision = 0;

@@ -16,7 +16,7 @@ function readGachaDay(record) {
     return String(record.timestamp || record.time || '').match(/^\d{4}-\d{2}-\d{2}/)?.[0];
 }
 
-function preparePoolDraws(records, topRank, classify) {
+function preparePoolDraws(records, topRank, classify, randomFeatured = true) {
     const ordered = [...records].sort((a, b) => String(b.timestamp || b.time || '').localeCompare(String(a.timestamp || a.time || '')));
     const olderByRank = new Map();
     let previousFeatured = null;
@@ -29,7 +29,7 @@ function preparePoolDraws(records, topRank, classify) {
         draw.interval = previous ? previous.index - i : null;
         if (draw.rank === topRank) {
             draw.isStandard = classify?.(draw.record);
-            draw.isChance = previous?.isStandard === false && typeof draw.isStandard === 'boolean';
+            draw.isChance = randomFeatured && previous?.isStandard === false && typeof draw.isStandard === 'boolean';
             if (draw.isStandard === false) {
                 draw.featuredInterval = previousFeatured ? previousFeatured.index - i : null;
                 previousFeatured = draw;
@@ -290,12 +290,11 @@ function createGachaAnalysis(root, signal, game) {
     function createCard(name, records, commonItems, index) {
         const levels = poolRankLevels(game, name);
         const topRank = levels[0][0];
-        const classified = commonItems.length && (
-            /^(角色活动|光锥活动|武器活动|角色联动|光锥联动)跃迁$/.test(name)
-            || /^(角色活动|武器活动)祈愿$/.test(name) || name === "角色活动唤取"
-            || /^(独家频段|音擎频段|独家重映|音擎回响)$/.test(name)
-        );
-        const draws = preparePoolDraws(records, topRank, classified ? record => isCommonItem(record.name, record.timestamp || record.time, commonItems) : null);
+        const featured = gachaFeaturedRules[game]?.[name];
+        const classify = featured?.chance === 1 ? () => false
+            : featured && name !== '集录祈愿' && commonItems.length
+                ? record => isCommonItem(record.name, record.timestamp || record.time, commonItems) : null;
+        const draws = preparePoolDraws(records, topRank, classify, featured?.chance !== 1);
         const element = document.createElement('article');
         element.className = 'card-pool analysis-pool';
         const panelId = game + '-pool-' + index;
@@ -318,7 +317,7 @@ function createGachaAnalysis(root, signal, game) {
         `;
         element.querySelector('.card-title').textContent = name;
         const button = element.querySelector('.pool-open');
-        const card = { name, element, button, levels, topRank, draws, classified, panel: element.querySelector('.pool-expansion'), mode: 'top', insight: 'score' };
+        const card = { name, element, button, levels, topRank, draws, featured, panel: element.querySelector('.pool-expansion'), mode: 'top', insight: 'score' };
         element.addEventListener('click', event => {
             if (event.target.closest('.pool-open') || !event.target.closest('button, .pool-expansion, a, input, select')) toggle(card);
         });
@@ -335,6 +334,10 @@ function createGachaAnalysis(root, signal, game) {
             const index = draws.findIndex(draw => draw.rank === rank);
             return index >= 0 ? '距上次' + label + ' ' + index + ' 抽' : label + '尚未出现';
         });
+        if (card.featured) {
+            const index = draws.findIndex(draw => draw.rank === card.topRank && draw.isStandard === false);
+            waits.unshift(index >= 0 ? `距上次 UP ${index} 抽` : '距上次 UP —');
+        }
         element.querySelector('.pool-progress-text').textContent = waits.join(' · ');
     }
 
@@ -382,7 +385,7 @@ function createGachaAnalysis(root, signal, game) {
 
     function renderExpanded(card) {
         const { panel, filtered, levels, stats } = card;
-        const rating = getPoolRating(stats, game);
+        const rating = getPoolRating(card.featured?.chance === 1 ? { ...stats, averageFeatured: null } : stats, game);
         NekoCharts.disposeWithin(panel);
         panel.innerHTML = `
             <section class="pool-analytics" aria-label="卡池分析">
@@ -482,16 +485,26 @@ function createGachaAnalysis(root, signal, game) {
 
         function renderOdds() {
             const rule = gachaPityRules[game]?.[card.name];
+            const featured = card.featured;
             const recordedPity = card.draws.findIndex(draw => draw.rank === card.topRank);
-            if (!rule || (rule.once && recordedPity >= 0)) {
+            const featuredCompleted = featured?.once && card.draws.some(draw => draw.rank === card.topRank && draw.isStandard === false);
+            if (!rule || (rule.once && recordedPity >= 0) || featuredCompleted) {
                 insight.innerHTML = '<div class="pool-streaks pool-odds-notice"></div>';
                 insight.firstElementChild.textContent = rule
-                    ? '这张卡池的首个保底已达成，后续不再使用这套保底规则。'
+                    ? (featuredCompleted ? '这张卡池在取得 UP 后已结束。' : '这张卡池的首个保底已达成，后续不再使用这套保底规则。')
                     : '暂未确认这个卡池适用的保底规则。';
                 return;
             }
 
             const rank = levels[0][1];
+            const lastRarity = card.draws[recordedPity];
+            const guaranteed = Boolean(featured && !featured.unknown && lastRarity?.isStandard === true);
+            const switchRow = (name, label, visible) => `
+                <div class="switch-container pool-odds-switch" ${visible ? '' : 'hidden'}>
+                    <input id="${panel.id}-${name}" type="checkbox" role="switch" name="${name}" aria-label="${label}">
+                    <label for="${panel.id}-${name}" class="switch-label"><span class="switch-button"></span></label>
+                    <label for="${panel.id}-${name}">${label}</label>
+                </div>`;
             const known = recordedPity >= 0 && recordedPity < rule.hard;
             const inferred = recordedPity === -1 && rule.once && card.draws.length < rule.hard;
             const personal = personalTopDropRates(rule, card.draws, card.topRank);
@@ -507,7 +520,7 @@ function createGachaAnalysis(root, signal, game) {
                             </span>
                         </div>
                         <div class="pool-odds-metrics" aria-live="polite">
-                            <div><span>下一抽${rank}</span><strong class="pool-odds-next"></strong></div>
+                            <div><span class="pool-odds-next-label"></span><strong class="pool-odds-next"></strong></div>
                             <div><span>未来 10 抽内</span><strong class="pool-odds-ten"></strong></div>
                         </div>
                         <div class="pool-odds-progress">
@@ -515,15 +528,12 @@ function createGachaAnalysis(root, signal, game) {
                             <input id="${panel.id}-pity" type="number" min="0" max="${rule.hard - 1}" step="1">
                             <span class="pool-odds-remaining"></span>
                         </div>
-                        <small class="pool-odds-context"></small>
-                        <label class="pool-odds-personal" ${personal ? '' : 'hidden'}>
-                            <input type="checkbox" name="personal-odds">
-                            按我的记录微调 · 实验
-                        </label>
+                        ${switchRow('featured-odds', '预估 UP 出货', featured)}
+                        ${switchRow('personal-odds', '按我的记录微调', personal)}
                         <small class="pool-odds-sample" hidden></small>
                     </div>
                     <div class="pool-ring pool-odds-ring">
-                        <h4>下一次${rank}落点</h4>
+                        <h4 class="pool-odds-ring-title"></h4>
                         <div class="chart-surface chart-surface--rating"></div>
                         <div class="pool-odds-ranges"></div>
                     </div>
@@ -534,6 +544,7 @@ function createGachaAnalysis(root, signal, game) {
                 </div>
             `;
             const pityInput = insight.querySelector('input[type="number"]');
+            const toggleFeatured = insight.querySelector('input[name="featured-odds"]');
             const togglePersonal = insight.querySelector('input[name="personal-odds"]');
             const sample = insight.querySelector('.pool-odds-sample');
             const next = insight.querySelector('.pool-odds-next');
@@ -543,26 +554,35 @@ function createGachaAnalysis(root, signal, game) {
             const chart = insight.querySelector('.chart-surface--draws');
             const segments = insight.querySelector('.pool-odds-ranges');
             const percent = value => value === 1 ? '100%' : value >= .9995 ? '≈100%' : (value * 100).toFixed(1) + '%';
-            const color = [...NekoCharts.ranks, NekoCharts.palette[4]];
+            const color = [...NekoCharts.ranks, ...NekoCharts.palette.slice(4)];
             pityInput.value = card.oddsPity ?? (known ? recordedPity : inferred ? card.draws.length : '');
             togglePersonal.checked = Boolean(personal && card.personalOdds);
-            insight.querySelector('.pool-odds-context').textContent = known
-                ? '默认按最后一次出货后的已导入记录计数。'
-                : inferred ? '按新手池已导入记录估算，可手动修正。'
-                    : '垫抽记录不完整，请填游戏内抽数。';
+            toggleFeatured.checked = Boolean(featured && card.featuredOdds !== false);
+            const source = known ? '默认按最后一次出货后的已导入记录计数。'
+                : inferred ? '按新手池已导入记录估算，可手动修正。' : '垫抽记录不完整，请填游戏内抽数。';
             const soft = rule.soft ? `第 ${rule.soft} 抽起采用社区软保底估算。` : '硬保底前按基础概率估算。';
-            insight.querySelector('[role="tooltip"]').textContent =
-                `基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}单抽曲线假定此前一直未出货，累计曲线表示截至该抽至少出货一次。环图展示首次出货落入各区间的概率。超过 ${personalOddsThreshold} 抽后可用完整历史间隔做实验微调。预估只看稀有度，未区分 UP。`;
 
             function updateOdds() {
+                const useFeatured = toggleFeatured.checked && featured;
                 const personalized = togglePersonal.checked && personal;
-                const result = nextTopDrop(rule, pityInput.valueAsNumber, personalized?.rates);
+                const featuredChance = useFeatured ? (guaranteed ? 1 : featured.chance) : 1;
+                const pity = pityInput.valueAsNumber;
+                const result = nextTopDrop(rule, pity, personalized?.rates, featuredChance);
+                const label = useFeatured ? 'UP' : rank;
+                insight.querySelector('.pool-odds-next-label').textContent = '下一抽 ' + label;
+                insight.querySelector('.pool-odds-ring-title').textContent = '下一次 ' + label + ' 落点';
+                const upNote = useFeatured
+                    ? `本次${rank}命中 UP 概率 ${percent(featuredChance)}。${guaranteed ? '按最近一次歪卡计入大保底。' : featured.note || ''}${!guaranteed && !featured.unknown && featuredChance < 1 && lastRarity?.isStandard === undefined ? '缺少可判定的上一条记录，按未触发大保底估算。' : ''}`
+                    : '';
+                insight.querySelector('[role="tooltip"]').textContent =
+                    `${source}基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}${upNote}单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。超过 ${personalOddsThreshold} 抽后可按历史间隔微调；虚线为原模型。`;
                 sample.hidden = !personalized;
                 sample.textContent = personalized ? `${personal.cycles} 个完整出货间隔 · 保留游戏硬保底` : '';
                 segments.replaceChildren();
                 next.textContent = result ? percent(result.nextPull) : '—';
                 forecast.textContent = result ? percent(result.nextTen) : '—';
-                remaining.textContent = result ? `距硬保底 ${result.remaining} 抽` : '';
+                remaining.textContent = result
+                    ? (useFeatured ? `最迟 ${result.remaining} 抽出 UP` : `距硬保底 ${result.remaining} 抽`) : '';
                 NekoCharts.donut(donut, result?.entries || [], {
                     centerText: result ? `${result.median} 抽内` : '',
                     label: '累计达到 50%', format: percent, share: true, colors: color, legendVisible: false
@@ -574,14 +594,26 @@ function createGachaAnalysis(root, signal, game) {
                     segments.append(segment);
                 });
                 const points = result?.curve || [];
-                NekoCharts.line(chart, points.map((_, index) => `+${index + 1} 抽`), [
-                    { name: '当抽出货（此前未出）', values: points.map(point => point.chance * 100), color: color[0] },
-                    { name: '累计至少出货一次', values: points.map(point => point.cumulative * 100), color: color[2] }
-                ], { unit: '%' });
+                const series = [
+                    { name: '当抽出货', values: points.map(point => point.chance * 100), color: color[0] },
+                    { name: '累计出货', values: points.map(point => point.cumulative * 100), color: color[2] }
+                ];
+                if (personalized && result) {
+                    const base = nextTopDrop(rule, pity, undefined, featuredChance).curve;
+                    series.push(
+                        { name: '原模型 · 当抽', values: base.map(point => point.chance * 100), color: color[0], dashed: true },
+                        { name: '原模型 · 累计', values: base.map(point => point.cumulative * 100), color: color[2], dashed: true }
+                    );
+                }
+                NekoCharts.line(chart, points.map((_, index) => `+${index + 1} 抽`), series, { unit: '%' });
             }
 
             pityInput.addEventListener('input', () => {
                 card.oddsPity = pityInput.value;
+                updateOdds();
+            });
+            toggleFeatured.addEventListener('change', () => {
+                card.featuredOdds = toggleFeatured.checked;
                 updateOdds();
             });
             togglePersonal.addEventListener('change', () => {

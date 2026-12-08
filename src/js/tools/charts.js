@@ -95,13 +95,13 @@ const NekoCharts = (() => {
         const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
         const showLegend = datasets.length > 1;
         const format = unit === 'h' ? hours : unit === '%' ? value => value < 100 && value >= 99.95 ? '≈100%' : Number(value).toFixed(1) + '%' : value => value + ' ' + unit;
-        const series = datasets.map(({ name, values, color }, index) => {
+        const series = datasets.map(({ name, values, color, dashed }, index) => {
             const shade = color || palette[index % palette.length];
             return {
                 name, type: 'line', data: values, showSymbol: labels.length < 10, symbolSize: 5,
                 smooth: .3, smoothMonotone: 'x', emphasis: { scale: false },
                 animationDurationUpdate: 0,
-                itemStyle: { color: shade }, lineStyle: { width: 2.5 },
+                itemStyle: { color: shade }, lineStyle: { width: dashed ? 1.5 : 2.5, type: dashed ? 'dashed' : 'solid' },
                 endLabel: { show: false },
                 areaStyle: showLegend ? undefined : {
                     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [

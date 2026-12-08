@@ -6,7 +6,7 @@ const key = 'appearance';
 function normalizeAppearance(value) {
     const color = typeof value?.color === 'string' && /^#[0-9a-f]{6}$/i.test(value.color) ? value.color.toLowerCase() : '#d5bee7';
     const parsed = Number(value?.opacity);
-    const opacity = Number.isFinite(parsed) && parsed >= 40 && parsed <= 100 ? Math.round(parsed) : 72;
+    const opacity = Number.isFinite(parsed) && parsed >= 40 && parsed <= 100 ? Math.round(parsed) : 88;
     return { color, opacity };
 }
 

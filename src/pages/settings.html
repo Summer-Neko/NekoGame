@@ -10,7 +10,7 @@
                 <span>最小化到托盘</span>
                 <p>点击×最小化到托盘</p>
                 <div class="switch-container">
-                    <input type="checkbox" id="minimizeToTray" />
+                    <input type="checkbox" role="switch" aria-label="最小化到托盘" id="minimizeToTray" />
                     <label for="minimizeToTray" class="switch-label"><span class="switch-button"></span></label>
                 </div>
             </div>
@@ -18,7 +18,7 @@
                 <span>静默运行</span>
                 <p>下次启动时不显示窗口</p>
                 <div class="switch-container">
-                    <input type="checkbox" id="silentMode" />
+                    <input type="checkbox" role="switch" aria-label="静默运行" id="silentMode" />
                     <label for="silentMode" class="switch-label"><span class="switch-button"></span></label>
                 </div>
             </div>
@@ -26,7 +26,7 @@
                 <span>开机自启动</span>
                 <p>建议这三个选项都打开</p>
                 <div class="switch-container">
-                    <input type="checkbox" id="autoLaunch" />
+                    <input type="checkbox" role="switch" aria-label="开机自启动" id="autoLaunch" />
                     <label for="autoLaunch" class="switch-label"><span class="switch-button"></span></label>
                 </div>
             </div>
@@ -34,7 +34,7 @@
                 <span>禁用硬件加速</span>
                 <p>需要重启应用生效，如果出现渲染问题可以禁用硬件加速</p>
                 <div class="switch-container">
-                    <input type="checkbox" id="hardwareAcceleration" />
+                    <input type="checkbox" role="switch" aria-label="禁用硬件加速" id="hardwareAcceleration" />
                     <label for="hardwareAcceleration" class="switch-label"><span class="switch-button"></span></label>
                 </div>
             </div>
@@ -55,8 +55,8 @@
             <label class="appearance-custom" for="appearance-color">自定义边框色 <input type="color" id="appearance-color" value="#d5bee7"></label>
             <div class="appearance-slider">
                 <label for="appearance-opacity">卡片与弹窗不透明度</label>
-                <input type="range" id="appearance-opacity" min="40" max="100" value="72">
-                <output id="appearance-opacity-value" for="appearance-opacity">72%</output>
+                <input type="range" id="appearance-opacity" min="40" max="100" value="88">
+                <output id="appearance-opacity-value" for="appearance-opacity">88%</output>
             </div>
             <button type="button" id="appearance-reset">恢复默认外观</button>
         </div>

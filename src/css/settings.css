@@ -32,19 +32,6 @@ p {
 }
 
 
-input[type="checkbox"] {
-    display: none;
-}
-
-
-input[type="checkbox"]:checked + .switch-label {
-    background-color: rgba(76, 175, 80,0.6);
-}
-
-input[type="checkbox"]:checked + .switch-label .switch-button {
-    left: 22px;
-}
-
 a[target="_blank"] {
     color: #007bff;
     text-decoration: none;
@@ -128,36 +115,6 @@ input[type="text"]:focus {
 .card-body input:hover {
   background-color: rgba(63, 81, 181, 0.7);
   transform: scale(1.05);
-}
-
-/* 开关按钮 */
-.switch-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-
-.switch-label {
-  display: inline-block;
-  width: 40px;
-  height: 20px;
-  background-color: rgba(204, 204, 204, 0.6);
-  border-radius: 10px;
-  position: relative;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.switch-label .switch-button {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.7);
-  transition: left 0.3s;
 }
 
 /* 背景透明度输入框 */
