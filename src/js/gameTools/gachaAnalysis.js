@@ -585,7 +585,7 @@ function createGachaAnalysis(root, signal, game) {
                 next.textContent = result ? percent(result.nextPull) : '—';
                 forecast.textContent = result ? percent(result.nextTen) : '—';
                 expectedLabel.textContent = label + '期望';
-                expected.textContent = result ? result.expected.toFixed(1) + ' 抽' : '—';
+                expected.textContent = result ? `还需 ${result.expected.toFixed(1)} 抽` : '—';
                 remaining.textContent = result
                     ? (useFeatured ? `最迟 ${result.remaining} 抽出 UP` : `距硬保底 ${result.remaining} 抽`) : '';
                 NekoCharts.donut(donut, result?.entries || [], {

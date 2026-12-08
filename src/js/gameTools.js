@@ -10,7 +10,7 @@ window.gameToolsInit = function (root, signal) {
         toolList.hidden = !show;
         subpage.classList.toggle('visible', !show);
         back.classList.toggle('visible', !show);
-        back.hidden = show;
+        back.inert = show;
     }
 
     toolList.addEventListener('click', async event => {
@@ -120,9 +120,11 @@ function mountToolOrder(list, signal) {
         console.error('读取工具排序失败:', error);
     }
 
-    function reorder(card, target, after) {
-        if (after) target.after(card);
-        else target.before(card);
+    function swapCards(card, target) {
+        const slot = document.createComment('');
+        card.replaceWith(slot);
+        target.replaceWith(card);
+        slot.replaceWith(target);
         const order = [...list.querySelectorAll('[data-tool]')];
         try {
             localStorage.setItem(key, JSON.stringify(order.map(item => item.dataset.tool)));
@@ -137,10 +139,11 @@ function mountToolOrder(list, signal) {
     let suppressClick = false;
     let floating;
 
-    function mark(target, after) {
-        marker?.classList.remove('tool-drop-before', 'tool-drop-after');
+    function mark(target) {
+        if (marker === target) return;
+        marker?.classList.remove('tool-swap-target');
         marker = target;
-        marker?.classList.add(after ? 'tool-drop-after' : 'tool-drop-before');
+        marker?.classList.add('tool-swap-target');
     }
 
     function dropTarget(x, y) {
@@ -158,8 +161,7 @@ function mountToolOrder(list, signal) {
                 nearest = distance;
             }
         }
-        if (!best || best === gesture.card) return null;
-        return { card: best, after: Boolean(gesture.card.compareDocumentPosition(best) & Node.DOCUMENT_POSITION_FOLLOWING) };
+        return best === gesture.card ? null : best;
     }
 
     cards.forEach(card => card.setAttribute('aria-description', '可拖动排序，或按 Alt 加方向键调整顺序'));
@@ -195,14 +197,14 @@ function mountToolOrder(list, signal) {
         }
         floating.style.transform = `translate3d(${event.clientX - gesture.grabX}px,${event.clientY - gesture.grabY}px,0)`;
         const target = dropTarget(event.clientX, event.clientY);
-        mark(target?.card, target?.after);
+        mark(target);
     });
 
     function finish(event, commit) {
         if (gesture?.id !== event.pointerId) return;
         if (gesture.sorting) {
             const target = commit && dropTarget(event.clientX, event.clientY);
-            if (target) reorder(gesture.card, target.card, target.after);
+            if (target) swapCards(gesture.card, target);
             suppressClick = true;
             gesture.card.classList.remove('tool-dragging');
             list.classList.remove('tool-sorting');
@@ -241,7 +243,7 @@ function mountToolOrder(list, signal) {
         const after = ['ArrowDown', 'ArrowRight'].includes(event.key);
         const target = after ? card.nextElementSibling : card.previousElementSibling;
         if (!target?.matches('[data-tool]')) return;
-        reorder(card, target, after);
+        swapCards(card, target);
         card.focus();
     });
 }

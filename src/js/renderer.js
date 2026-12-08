@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     tabs.forEach(tab => {
         tab.addEventListener('click', () => openPage(tab.dataset.page));
     });
-    document.getElementById('app-update-indicator').addEventListener('click', () => openPage('settings'));
     AppUpdate.start();
     openPage('home');
 });

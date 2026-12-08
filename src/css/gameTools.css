@@ -151,34 +151,39 @@
 }
 
 #global-back-button {
-    position: absolute;
-    top: 20px;
+    position: fixed;
+    top: calc(var(--title-bar-height) + 4px);
     left: 20px;
-    z-index: 10;
+    z-index: 11;
+    -webkit-app-region: no-drag;
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
     border: none;
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    font-size: 26px;
-    transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+    font-size: 20px;
     opacity: 0;
+    visibility: hidden;
+    transform: translateX(-12px) scale(.94);
     pointer-events: none;
+    transition: transform 180ms ease, background-color 160ms ease, opacity 150ms ease, visibility 180ms;
 }
 
 #global-back-button.visible {
     opacity: 1;
+    visibility: visible;
+    transform: none;
     pointer-events: auto;
 }
 
-#global-back-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: scale(1.1);
+#global-back-button.visible:hover { background: var(--highlight-hover); transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+    #global-back-button { transition: none; }
 }
 
 .modal-game {
@@ -449,12 +454,11 @@
     cursor: grab;
 }
 .tool-card.tool-dragging { opacity: .32; }
-.tool-card:is(.tool-drop-before, .tool-drop-after) {
-    outline: 2px solid var(--surface-focus);
+.tool-card.tool-swap-target {
+    outline: 2px solid var(--highlight-outline);
     outline-offset: 2px;
+    background-color: var(--highlight-hover);
 }
-.tool-card.tool-drop-before { box-shadow: inset 3px 0 var(--surface-accent); }
-.tool-card.tool-drop-after { box-shadow: inset -3px 0 var(--surface-accent); }
 
 .tool-sorting .tool-card { transform: none; transition: none; cursor: grabbing; }
 

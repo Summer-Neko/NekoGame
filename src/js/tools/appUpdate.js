@@ -1,13 +1,15 @@
 const AppUpdate = (() => {
     const api = window.electronAPI;
-    let state;
     const subscribers = new Set();
+    const byId = id => document.getElementById(id);
+    let state;
+    let renderedNotes;
+    let offeredNotice;
 
-    function describe(current) {
-        const { phase, target, percent, bytesPerSecond } = current;
+    function describe({ phase, target, percent, bytesPerSecond }) {
         return {
             idle: '可以检查应用更新',
-            development: '开发模式 · 应用更新已停用',
+            development: '可在开发版模拟更新流程',
             checking: '正在检查更新…',
             current: '已是最新版本',
             available: `发现新版本 ${target}`,
@@ -15,26 +17,96 @@ const AppUpdate = (() => {
             downloading: `正在下载 ${percent}%${bytesPerSecond ? ` · ${(bytesPerSecond / 1048576).toFixed(1)} MB/s` : ''}`,
             ready: `版本 ${target} 已下载，可重启安装`,
             installing: '正在启动安装程序…',
+            'simulated-installed': '模拟安装完成，应用可以继续使用',
             error: '更新失败，请检查网络后重试'
         }[phase];
     }
 
-    function render(current) {
-        const indicator = document.getElementById('app-update-indicator');
-        indicator.hidden = !['available', 'downloading', 'ready', 'installing', 'error'].includes(current.phase);
-        indicator.textContent = describe(current);
-        const progress = document.getElementById('app-update-progress');
-        progress.hidden = current.phase !== 'downloading';
-        progress.value = current.percent || 0;
+    function showDialog() {
+        const dialog = byId('app-update-dialog');
+        if (!dialog.open) dialog.showModal();
+    }
+
+    function setButtons(current, { check, apply, skip }, dialog = false) {
+        const { phase, simulated } = current;
+        const busy = ['checking', 'downloading', 'installing'].includes(phase);
+        if (busy) check.setAttribute('aria-busy', 'true');
+        else check.removeAttribute('aria-busy');
+        check.disabled = busy || phase === 'ready';
+        check.hidden = dialog && ['available', 'downloading', 'ready', 'installing'].includes(phase);
+        check.textContent = simulated ? '模拟检查更新' : '检查更新';
+        apply.hidden = !['available', 'ready'].includes(phase);
+        apply.textContent = phase === 'ready' ? '重启并安装' : '下载更新';
+        skip.hidden = phase !== 'available';
     }
 
     function update(current) {
+        const previous = state;
         state = current;
-        render(current);
+        const indicator = byId('app-update-indicator');
+        indicator.hidden = !['available', 'downloading', 'ready', 'installing', 'error'].includes(current.phase);
+        indicator.textContent = describe(current);
+        for (const id of ['app-update-progress', 'update-dialog-progress']) {
+            const progress = byId(id);
+            progress.hidden = current.phase !== 'downloading';
+            progress.value = current.percent || 0;
+        }
+
+        byId('update-dialog-version').textContent = (current.simulated ? '开发版模拟 · ' : '') + 'v' + current.version;
+        byId('app-update-title').textContent = current.target ? '应用更新 ' + current.target : '应用更新';
+        byId('update-dialog-status').textContent = describe(current);
+        const notes = byId('update-dialog-notes');
+        const notesKey = JSON.stringify([current.target, current.notesHtml, current.releaseUrl]);
+        if (notesKey !== renderedNotes) {
+            renderedNotes = notesKey;
+            notes.hidden = !current.target;
+            if (current.notesHtml) {
+                notes.innerHTML = current.notesHtml;
+            } else {
+                notes.textContent = '暂无可显示的更新公告。';
+                if (current.releaseUrl) {
+                    const link = document.createElement('a');
+                    link.href = current.releaseUrl;
+                    link.textContent = '查看 GitHub 发布说明';
+                    notes.append(' ', link);
+                }
+            }
+            notes.closest('.update-dialog-scroll').scrollTop = 0;
+        }
+        setButtons(current, {
+            check: byId('update-dialog-check'), apply: byId('update-dialog-apply'), skip: byId('update-dialog-skip')
+        }, true);
+        if (current.phase === 'available' && (current.target !== offeredNotice || previous?.phase === 'checking')) {
+            offeredNotice = current.target;
+            showDialog();
+        }
         subscribers.forEach(listener => listener(current));
     }
 
+    async function request(action, status) {
+        try {
+            await api.invoke('app-update-action', action);
+        } catch (error) {
+            console.error(error);
+            status.textContent = '无法执行更新操作，请重试。';
+        }
+    }
+
     function start() {
+        const dialog = byId('app-update-dialog');
+        const status = byId('update-dialog-status');
+        byId('app-update-indicator').addEventListener('click', showDialog);
+        byId('update-dialog-close').addEventListener('click', () => dialog.close());
+        byId('update-dialog-log').addEventListener('click', () => api.send('open-update-log'));
+        byId('update-dialog-check').addEventListener('click', () => request('check', status));
+        byId('update-dialog-apply').addEventListener('click', () => request(state?.phase === 'ready' ? 'install' : 'download', status));
+        byId('update-dialog-skip').addEventListener('click', () => request('skip', status));
+        byId('update-dialog-notes').addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link) return;
+            event.preventDefault();
+            if (/^https?:\/\//i.test(link.href)) api.openExternal(link.href);
+        });
         api.onAppUpdateState(update);
         api.invoke('app-update-state').then(current => {
             if (!state) update(current);
@@ -44,33 +116,25 @@ const AppUpdate = (() => {
     function mount(root, signal) {
         const status = root.querySelector('#update-status');
         const check = root.querySelector('#checkUpdate');
-        const action = root.querySelector('#apply-update');
+        const apply = root.querySelector('#apply-update');
         const skip = root.querySelector('#skip-update');
         const log = root.querySelector('#openUpdateLog');
         function display(current) {
-            const { phase, version } = current;
-            status.textContent = `v${version} · ${describe(current)}`;
-            if (['checking', 'downloading', 'installing'].includes(phase)) check.setAttribute('aria-busy', 'true');
-            else check.removeAttribute('aria-busy');
-            check.disabled = ['development', 'checking', 'downloading', 'ready', 'installing'].includes(phase);
-            action.hidden = !['available', 'ready'].includes(phase);
-            action.textContent = phase === 'ready' ? '重启并安装' : '下载更新';
-            skip.hidden = phase !== 'available';
-        }
-        async function request(actionName) {
-            try {
-                await api.invoke('app-update-action', actionName);
-            } catch (error) {
-                console.error(error);
-                if (!signal.aborted) status.textContent = '无法执行更新操作，请重试。';
-            }
+            status.textContent = `v${current.version} · ${describe(current)}`;
+            setButtons(current, { check, apply, skip });
         }
         subscribers.add(display);
         signal.addEventListener('abort', () => subscribers.delete(display), { once: true });
         if (state) display(state);
-        check.addEventListener('click', () => request('check'));
-        action.addEventListener('click', () => request(state?.phase === 'ready' ? 'install' : 'download'));
-        skip.addEventListener('click', () => request('skip'));
+        check.addEventListener('click', () => {
+            showDialog();
+            request('check', byId('update-dialog-status'));
+        });
+        apply.addEventListener('click', () => {
+            showDialog();
+            request(state?.phase === 'ready' ? 'install' : 'download', byId('update-dialog-status'));
+        });
+        skip.addEventListener('click', () => request('skip', status));
         log.addEventListener('click', () => api.send('open-update-log'));
     }
 

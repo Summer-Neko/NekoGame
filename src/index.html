@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/dropdowns.css">
     <link rel="stylesheet" href="css/charts.css">
     <link rel="stylesheet" href="css/appearance.css">
+    <link rel="stylesheet" href="css/update.css">
     <script src="js/gameTools/gacha.js"></script>
     <script src="js/tools/syncNotification.js"></script>
     <script src="js/tools/modalManager.js"></script>
@@ -47,6 +48,26 @@
         </nav>
         <main id="content" class="content"></main>
     </div>
+    <dialog id="app-update-dialog" aria-labelledby="app-update-title">
+        <header class="update-dialog-header">
+            <div>
+                <p id="update-dialog-version"></p>
+                <h2 id="app-update-title">应用更新</h2>
+            </div>
+            <button type="button" id="update-dialog-close" aria-label="关闭更新弹窗" autofocus>×</button>
+        </header>
+        <div class="update-dialog-scroll">
+            <p id="update-dialog-status" role="status"></p>
+            <progress id="update-dialog-progress" max="100" aria-label="更新下载进度" hidden></progress>
+            <div id="update-dialog-notes" hidden></div>
+        </div>
+        <footer class="update-dialog-actions">
+            <button type="button" id="update-dialog-log">更新日志</button>
+            <button type="button" id="update-dialog-skip" hidden>跳过此版本</button>
+            <button type="button" id="update-dialog-check">检查更新</button>
+            <button type="button" id="update-dialog-apply" hidden></button>
+        </footer>
+    </dialog>
     <script src="js/renderer.js"></script>
 </body>
 </html>
