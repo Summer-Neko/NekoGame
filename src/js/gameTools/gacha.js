@@ -7,6 +7,55 @@ window.electronAPI.on('gacha-records-status', (_event, status, source) => {
     }
 });
 
+function mountGachaRefresh(root, signal, channel, reloadRecords) {
+    const button = root.querySelector('#refresh-data');
+    const idleText = button.textContent;
+
+    function setBusy(busy, label) {
+        button.disabled = busy;
+        button.textContent = busy ? label : idleText;
+        if (busy) button.setAttribute('aria-busy', 'true');
+        else button.removeAttribute('aria-busy');
+    }
+
+    async function readRecords(result) {
+        try {
+            await reloadRecords(result);
+            return true;
+        } catch (error) {
+            console.error('读取本地抽卡记录失败:', error);
+            if (!signal.aborted) animationMessage(false, '读取本地抽卡记录失败，请稍后刷新重试。');
+            return false;
+        }
+    }
+
+    async function update(startRefresh) {
+        setBusy(true, startRefresh ? '正在刷新…' : '读取记录中…');
+        const loadedRecords = startRefresh ? undefined : readRecords();
+        try {
+            let result;
+            try {
+                result = startRefresh
+                    ? await window.electronAPI.invoke(channel)
+                    : await window.electronAPI.invoke('wait-for-gacha-refresh', channel);
+            } catch (error) {
+                console.error('获取抽卡记录失败:', error);
+                if (!signal.aborted) animationMessage(false, '获取抽卡记录失败，请重试。');
+            }
+            await loadedRecords;
+            if (signal.aborted || (result?.success && !await readRecords(result))) return;
+            if (!signal.aborted && result?.message) animationMessage(result.success, result.message);
+        } finally {
+            if (!signal.aborted) setBusy(false);
+        }
+    }
+
+    button.addEventListener('click', () => {
+        if (!button.disabled) return update(true);
+    }, { signal });
+    void update(false);
+}
+
 // 按卡池分类记录
 function categorizeRecords(records) {
     const pools = {};

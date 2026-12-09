@@ -40,7 +40,7 @@ async function insertGachaLogs(logs) {
 }
 
 
-async function fetchStarRailGachaData(event) {
+async function fetchStarRailGachaData(report) {
     // 获取抽卡记录链接
     const result = getStarRailLink();
     if (!result.success) {
@@ -54,14 +54,14 @@ async function fetchStarRailGachaData(event) {
     // 获取祈愿日志数据
     try {
         const allRecords = { '1': [], '2': [], '11': [], '12': [], '21': [], '22': [] };
-        let totalFetched = await fetchGachaRecords(allRecords,GACHA_TYPE_MAP,gachaUrl,event);
+        let totalFetched = await fetchGachaRecords(allRecords,GACHA_TYPE_MAP,gachaUrl, report);
         // 插入查询到的所有数据
         const totalInserted = await insertGachaLogs(allRecords['1'].concat(allRecords['2'], allRecords['11'], allRecords['12'], allRecords['21'], allRecords['22']));
-        event.sender.send('gacha-records-status', `查询到的抽卡记录: ${totalFetched} 条,成功插入: ${totalInserted} 条`);
+        report(`查询到的抽卡记录: ${totalFetched} 条,成功插入: ${totalInserted} 条`);
         return { success: true, message: `查询到的抽卡记录: ${totalFetched} 条\n成功插入: ${totalInserted} 条`};
     } catch (error) {
         console.error('获取抽卡数据时出错:', error);
-        event.sender.send('gacha-records-status', `获取抽卡数据时出错:${error}`);
+        report(`获取抽卡数据时出错:${error}`);
         return { success: false, message: `获取抽卡数据时出错\n${error}`};
     }
 }

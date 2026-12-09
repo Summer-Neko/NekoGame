@@ -1,4 +1,5 @@
 const { ipcMain, clipboard } = require('electron');
+const { registerGachaRefresh } = require('./gachaRefreshIpc');
 const { db2 } = require('../../app/database'); // 引入数据库实例
 const { parseGachaUrl, fetchAllGachaLogs } = require('./gachaUtils'); // 工具方法
 const { getGamePath, extractGachaUrl } = require("./getWutheringWavesPath"); // 获取游戏路径和祈愿链接
@@ -82,22 +83,21 @@ ipcMain.handle('get-gacha-records', async () => {
 /**
  * 刷新祈愿记录
  */
-ipcMain.handle('refresh-gacha-records', async (event) => {
+registerGachaRefresh('refresh-gacha-records', 'gachaWuwa', async report => {
     try {
-        event.sender.send('gacha-records-status', '正在获取抽卡记录...');
+        report('正在获取抽卡记录...');
 
         const gamePath = await getGamePath();
         const gachaUrl = await extractGachaUrl(gamePath);
 
         if (!gachaUrl) throw new Error('未找到祈愿链接');
-        console.log("抽卡链接为：", gachaUrl);
         clipboard.writeText(gachaUrl);
-        event.sender.send('gacha-records-status', '获取到抽卡链接，已复制到剪贴板');
+        report('获取到抽卡链接，已复制到剪贴板');
 
         const params = parseGachaUrl(gachaUrl);
-        const { totalRecords, newRecords } = await fetchAllGachaLogs(params, event);
+        const { totalRecords, newRecords } = await fetchAllGachaLogs(params, report);
 
-        event.sender.send('gacha-records-status', `本次共查询到 ${totalRecords} 条记录，新增 ${newRecords} 条记录。抽卡链接已复制到剪贴板`);
+        report(`本次共查询到 ${totalRecords} 条记录，新增 ${newRecords} 条记录。抽卡链接已复制到剪贴板`);
         if (totalRecords === 0){
             global.Notify(false, `链接可能已经过期，请尝试重新打开抽卡界面`);
             return { success: false, totalRecords, newRecords };
@@ -107,7 +107,7 @@ ipcMain.handle('refresh-gacha-records', async (event) => {
     } catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : String(err);
         console.error("获取记录失败:", errorMessage);
-        event.sender.send('gacha-records-status', `获取记录失败: ${errorMessage}`);
+        report(`获取记录失败: ${errorMessage}`);
         global.Notify(false, errorMessage);
         return { success: false, error: errorMessage };
     }

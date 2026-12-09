@@ -1,13 +1,14 @@
 const { ipcMain, clipboard } = require('electron');
+const { registerGachaRefresh } = require('../gachaRefreshIpc');
 const {fetchStarRailGachaData} = require("./gachaAnalysisStarRail");
 require("./getStarRailUrl");
 const {db2} = require("../../../app/database");
 const db = db2;
 
 
-ipcMain.handle('fetchStarRailGachaData', async (event) => {
-    event.sender.send('gacha-records-status', '正在获取抽卡记录...');
-    return await fetchStarRailGachaData(event);
+registerGachaRefresh('fetchStarRailGachaData', 'gachaStarRail', report => {
+    report('正在获取抽卡记录...');
+    return fetchStarRailGachaData(report);
 });
 
 ipcMain.handle('get-last-starRail-uid', async () => {

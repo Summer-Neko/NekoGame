@@ -33,39 +33,15 @@ window.gachaGenshinInit = function (root, signal) {
         }
     }
 
-    async function gachaGenshinInit() {
-        const lastUid = await window.electronAPI.invoke('get-last-genshin-uid');
-        const selected = await loadPlayerUIDs(lastUid);
-        await loadGachaRecords(selected);
-        if (signal.aborted) return;
+    function gachaGenshinInit() {
         initSettingsMenu();
-        byId('refresh-data').addEventListener('click', async () => {
-            const refreshButton = byId('refresh-data');
-            refreshButton.disabled = true;
-            refreshButton.setAttribute('aria-busy', 'true');
-            refreshButton.innerText = '请等待...';
-            try {
-                // 禁用按钮，防止重复点击
-                const result = await window.electronAPI.invoke('fetchGenshinGachaData');
-                animationMessage(result.success, result.message);
-                if (result.success) {
-                    const lastUid = await window.electronAPI.invoke('get-last-genshin-uid');
-                    await loadPlayerUIDs(lastUid); // 更新下拉列表，把新 UID 加进去并选中
-                    await loadGachaRecords(lastUid); // 真正加载这个新 UID 的数据
-
-                }
-            }catch (error) {
-                console.error('发生错误:', error); // 捕获并输出异常
-            } finally {
-                refreshButton.innerText = '刷新数据';
-                refreshButton.disabled = false;
-                refreshButton.removeAttribute('aria-busy');
-            }
+        mountGachaRefresh(root, signal, 'fetchGenshinGachaData', async () => {
+            const preferredUid = await window.electronAPI.invoke('get-last-genshin-uid');
+            if (signal.aborted) return;
+            const selected = await loadPlayerUIDs(preferredUid);
+            if (!signal.aborted) await loadGachaRecords(selected);
         });
     }
-
-
-
 
     function initSettingsMenu() {
       const btn = byId('settings-btn');

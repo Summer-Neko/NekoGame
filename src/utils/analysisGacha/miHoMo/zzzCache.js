@@ -54,6 +54,42 @@ function extractGachaUrls(data) {
     return urls;
 }
 
+function extractPlayerLogGachaUrl(log) {
+    let latest;
+    for (const [, value] of log.matchAll(/\bweb:\s*\d+\s+url:\s*(https:\/\/[^\s"'<>]+)/g)) {
+        try {
+            const page = new URL(value);
+            const params = page.searchParams;
+            const biz = params.get('game_biz');
+            const pageHosts = biz === 'nap_cn' ? ['webstatic.mihoyo.com']
+                : biz === 'nap_global' ? ['webstatic.hoyoverse.com', 'act.hoyolab.com'] : [];
+            if (!pageHosts.includes(page.host) || page.username || page.password
+                || page.pathname !== '/nap/event/e20230424gacha-v3/index.html'
+                || params.get('auth_appid') !== 'webview_gacha' || !params.get('authkey')) continue;
+            latest = new URL('https://' + API_HOSTS[biz][0] + API_PATH + 'V3' + page.search);
+        } catch {
+            // Ignore incomplete lines in the game log.
+        }
+    }
+    return latest;
+}
+
+async function readPlayerLogGachaUrl(localLow) {
+    const file = path.join(localLow, 'miHoYo', '绝区零', 'Player.log');
+    let handle;
+    try {
+        handle = await fs.open(file);
+        const { size } = await handle.stat();
+        const buffer = Buffer.alloc(Math.min(size, 1024 * 1024));
+        const { bytesRead } = await handle.read(buffer, 0, buffer.length, size - buffer.length);
+        return extractPlayerLogGachaUrl(buffer.toString('utf8', 0, bytesRead));
+    } catch (error) {
+        if (!['ENOENT', 'EACCES', 'EPERM', 'EBUSY'].includes(error.code)) throw error;
+    } finally {
+        await handle?.close();
+    }
+}
+
 async function findCacheDirectory(gameDirectory) {
     const root = path.join(gameDirectory, DATA_DIR, 'webCaches');
     const entries = await fs.readdir(root, { withFileTypes: true }).catch(error => {
@@ -99,4 +135,5 @@ async function findGachaUrl(directory) {
     return (await findGachaUrls(directory))[0];
 }
 
-module.exports = { findGameDirectory, findCacheDirectory, findGachaUrl, findGachaUrls, extractGachaUrls };
+module.exports = { findGameDirectory, findCacheDirectory, findGachaUrl, findGachaUrls, extractGachaUrls,
+    extractPlayerLogGachaUrl, readPlayerLogGachaUrl };

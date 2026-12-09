@@ -2,8 +2,10 @@ const { ipcMain, clipboard, shell } = require('electron');
 const os = require('node:os');
 const path = require('node:path');
 const { db } = require('../../../app/database');
-const { getZzzPoolRequests } = require('./zzzPools');
-const { findGameDirectory, findCacheDirectory, findGachaUrls } = require('./zzzCache');
+const { selectZzzRequest } = require('./zzzRequests');
+const { findGameDirectory, findCacheDirectory, findGachaUrls, readPlayerLogGachaUrl } = require('./zzzCache');
+
+const localLow = path.join(os.homedir(), 'AppData', 'LocalLow');
 
 async function getCacheDirectory() {
     const registeredPaths = await new Promise((resolve, reject) => {
@@ -12,14 +14,19 @@ async function getCacheDirectory() {
             else resolve(rows.map(row => row.path));
         });
     });
-    const gameDirectory = await findGameDirectory(registeredPaths, path.join(os.homedir(), 'AppData', 'LocalLow'));
+    const gameDirectory = await findGameDirectory(registeredPaths, localLow);
     return findCacheDirectory(gameDirectory);
 }
 
 async function getZZZUrl() {
     try {
-        const urls = await findGachaUrls(await getCacheDirectory());
-        return { success: true, url: urls[0].href, pools: getZzzPoolRequests(urls[0], urls) };
+        const [log, cache] = await Promise.allSettled([
+            readPlayerLogGachaUrl(localLow),
+            getCacheDirectory().then(findGachaUrls)
+        ]);
+        if (!log.value && cache.status === 'rejected') throw cache.reason;
+        const result = await selectZzzRequest(log.value, cache.value || []);
+        return { success: true, ...result };
     } catch (error) {
         return { success: false, message: error.message };
     }

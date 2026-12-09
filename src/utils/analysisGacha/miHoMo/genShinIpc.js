@@ -1,12 +1,13 @@
 const { ipcMain, clipboard } = require('electron');
+const { registerGachaRefresh } = require('../gachaRefreshIpc');
 const {fetchGenshinGachaData} = require("./gachaAnalysisGenshin");
 require("./getGenshinUrl");
 const {db2} = require("../../../app/database");
 const db = db2;
 
-ipcMain.handle('fetchGenshinGachaData', async (event) => {
-    event.sender.send('gacha-records-status', '正在获取抽卡记录...');
-    return await fetchGenshinGachaData(event);
+registerGachaRefresh('fetchGenshinGachaData', 'gachaGenshin', report => {
+    report('正在获取抽卡记录...');
+    return fetchGenshinGachaData(report);
 });
 
 ipcMain.handle('get-last-genshin-uid', async () => {

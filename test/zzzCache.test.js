@@ -3,9 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const fsSync = require('node:fs');
+const vm = require('node:vm');
 const {
-    extractGachaUrls, findGameDirectory, findCacheDirectory, findGachaUrl
+    extractGachaUrls, findGameDirectory, findCacheDirectory, findGachaUrl, extractPlayerLogGachaUrl
 } = require('../src/utils/analysisGacha/miHoMo/zzzCache');
+const { selectZzzRequest } = require('../src/utils/analysisGacha/miHoMo/zzzRequests');
 
 const v3 = 'https://public-operation-common.mihoyo.com/common/gacha_record/api/getGachaLogV3'
     + '?game_biz=nap_cn&authkey=sample%2Btoken%3D&auth_appid=webview_gacha&timestamp=200&gacha_type=2001';
@@ -54,4 +57,77 @@ test('provides a readable error when the active cache has no gacha link', async 
     t.after(() => fs.rm(temp, { recursive: true, force: true }));
     await fs.writeFile(path.join(temp, 'data_2'), 'no matching request');
     await assert.rejects(findGachaUrl(temp), /没有调频记录链接/);
+});
+
+test('prefers the last game log link even when a stale cache link has the same timestamp', async () => {
+    const page = 'https://webstatic.mihoyo.com/nap/event/e20230424gacha-v3/index.html'
+        + new URL(v3.replace('sample%2Btoken%3D', 'fresh%2Btoken%3D')).search;
+    const logUrl = extractPlayerLogGachaUrl([
+        'web: 2 url: ' + page.replace('fresh%2Btoken%3D', 'earlier'),
+        'web: 2 url: ' + page + '#/info,',
+        'web: 2 url: ' + page.replace('webstatic.mihoyo.com', 'example.test')
+    ].join('\n'));
+    const selected = await selectZzzRequest(logUrl, [new URL(v3)], async url => {
+        assert.equal(url.searchParams.get('authkey'), 'fresh+token=');
+        assert.equal(url.searchParams.get('end_id'), '0');
+        assert.equal(url.searchParams.get('size'), '5');
+        return { list: [] };
+    });
+    assert.deepEqual(selected.firstPage, { list: [] });
+});
+
+test('serializes ZZZ requests, honors Retry-After and slows down when throttled', async () => {
+    let now = 0;
+    const starts = [];
+    const destinations = [];
+    const module = { exports: {} };
+    const source = fsSync.readFileSync(path.join(__dirname, '../src/utils/analysisGacha/miHoMo/zzzRequests.js'), 'utf8');
+    const dependencies = {
+        'axios': { get: async href => {
+            starts.push(now);
+            destinations.push(href);
+            now += 100;
+            if (starts.length === 1) {
+                throw Object.assign(new Error('too many requests'), {
+                    response: { status: 429, headers: { 'retry-after': '3' } }
+                });
+            }
+            if (starts.length === 2) return { data: { retcode: -110 } };
+            return { data: { retcode: 0, data: { list: [] } } };
+        } },
+        'node:perf_hooks': { performance: { now: () => now } },
+        'node:timers/promises': { setTimeout: async ms => { now += ms; } },
+        './zzzPools': {}
+    };
+    vm.runInNewContext(source, { module, require: name => dependencies[name] });
+    const { requestPage } = module.exports;
+    const first = new URL(v3);
+    const second = new URL(v3 + '&page=2');
+    await Promise.all([requestPage(first), requestPage(second)]);
+    assert.deepEqual(starts, [0, 3100, 7200, 8200]);
+    assert.deepEqual(destinations, [first.href, first.href, first.href, second.href]);
+});
+
+test('retries a distinct credential after expiry but stops on a network error', async () => {
+    const expired = Object.assign(new Error('expired'), { code: 'ZZZ_LINK_EXPIRED' });
+    const old = new URL(v3);
+    const duplicate = new URL(v3 + '&page=3');
+    const fresh = new URL(v3.replace('sample%2Btoken%3D', 'fresh'));
+    const attempts = [];
+    const candidates = [old, duplicate, fresh];
+    const selected = await selectZzzRequest(undefined, candidates, async url => {
+        attempts.push(url.searchParams.get('authkey'));
+        if (url.searchParams.get('authkey') !== 'fresh') throw expired;
+        return { list: [] };
+    });
+    assert.deepEqual(attempts, ['sample+token=', 'fresh']);
+    assert.equal(selected.url, fresh.href);
+
+    const network = new Error('network down');
+    let calls = 0;
+    await assert.rejects(selectZzzRequest(undefined, candidates, async () => {
+        calls++;
+        throw network;
+    }), network);
+    assert.equal(calls, 1);
 });

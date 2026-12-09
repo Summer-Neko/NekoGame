@@ -33,41 +33,16 @@ window.gachaZzzInit = function (root, signal) {
         }
     }
 
-    async function gachaZzzInit() {
-        const lastUid = await window.electronAPI.invoke('get-last-zzz-uid');
-        const selected = await loadPlayerUIDs(lastUid);
-        await loadGachaRecords(selected);
-        if (signal.aborted) return;
+    function gachaZzzInit() {
         initSettingsMenu();
-        byId('refresh-data').addEventListener('click', async () => {
-            const refreshButton = byId('refresh-data');
-            refreshButton.disabled = true;
-            refreshButton.setAttribute('aria-busy', 'true');
-            refreshButton.innerText = '请等待...';
-            try {
-                // 禁用按钮，防止重复点击
-                const result = await window.electronAPI.invoke('fetchZzzGachaData');
-                if (signal.aborted) return;
-                animationMessage(result.success, result.message);
-                if (result.success) {
-                    const lastUid = await window.electronAPI.invoke('get-last-zzz-uid');
-                    await loadPlayerUIDs(lastUid);
-                    await loadGachaRecords(lastUid);
-
-                }
-            }catch (error) {
-                if (!signal.aborted) animationMessage(false, '刷新调频记录失败，请重试。');
-                console.error('刷新调频记录失败:', error);
-            } finally {
-                refreshButton.innerText = '刷新数据';
-                refreshButton.disabled = false;
-                refreshButton.removeAttribute('aria-busy');
-            }
+        mountGachaRefresh(root, signal, 'fetchZzzGachaData', async (result) => {
+            const preferredUid = result?.uid || (result && root.querySelector('.selected-display').dataset.value)
+                || await window.electronAPI.invoke('get-last-zzz-uid');
+            if (signal.aborted) return;
+            const selected = await loadPlayerUIDs(preferredUid);
+            if (!signal.aborted) await loadGachaRecords(selected);
         });
     }
-
-
-
 
     function initSettingsMenu() {
       const btn = byId('settings-btn');

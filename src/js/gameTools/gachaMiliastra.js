@@ -28,39 +28,15 @@ window.gachaMiliastraInit = function (root, signal) {
         }
     }
 
-    async function gachaMiliastraInit() {
-        const lastUid = await window.electronAPI.invoke('get-last-miliastra-uid');
-        const selected = await loadPlayerUIDs(lastUid);
-        await loadGachaRecords(selected);
-        if (signal.aborted) return;
+    function gachaMiliastraInit() {
         initSettingsMenu();
-        byId('refresh-data').addEventListener('click', async () => {
-            const refreshButton = byId('refresh-data');
-            refreshButton.disabled = true;
-            refreshButton.setAttribute('aria-busy', 'true');
-            refreshButton.innerText = '请等待...';
-            try {
-                // 禁用按钮，防止重复点击
-                const result = await window.electronAPI.invoke('fetchMiliastraGachaData');
-                animationMessage(result.success, result.message);
-                if (result.success) {
-                    const lastUid = await window.electronAPI.invoke('get-last-miliastra-uid');
-                    await loadPlayerUIDs(lastUid);
-                    await loadGachaRecords(lastUid);
-
-                }
-            }catch (error) {
-                console.error('发生错误:', error); // 捕获并输出异常
-            } finally {
-                refreshButton.innerText = '刷新数据';
-                refreshButton.disabled = false;
-                refreshButton.removeAttribute('aria-busy');
-            }
+        mountGachaRefresh(root, signal, 'fetchMiliastraGachaData', async () => {
+            const preferredUid = await window.electronAPI.invoke('get-last-miliastra-uid');
+            if (signal.aborted) return;
+            const selected = await loadPlayerUIDs(preferredUid);
+            if (!signal.aborted) await loadGachaRecords(selected);
         });
     }
-
-
-
 
     function initSettingsMenu() {
       const btn = byId('settings-btn');

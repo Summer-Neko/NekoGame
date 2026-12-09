@@ -33,39 +33,15 @@ window.gachaStarRailInit = function (root, signal) {
         }
     }
 
-    async function gachaStarRailInit() {
-        const lastUid = await window.electronAPI.invoke('get-last-starRail-uid');
-        const selected = await loadPlayerUIDs(lastUid);
-        await loadGachaRecords(selected);
-        if (signal.aborted) return;
+    function gachaStarRailInit() {
         initSettingsMenu();
-        byId('refresh-data').addEventListener('click', async () => {
-            const refreshButton = byId('refresh-data');
-            refreshButton.disabled = true;
-            refreshButton.setAttribute('aria-busy', 'true');
-            refreshButton.innerText = '请等待...';
-            try {
-                // 禁用按钮，防止重复点击
-                const result = await window.electronAPI.invoke('fetchStarRailGachaData');
-                animationMessage(result.success, result.message);
-                if (result.success) {
-                    const lastUid = await window.electronAPI.invoke('get-last-starRail-uid');
-                    await loadPlayerUIDs(lastUid);
-                    await loadGachaRecords(lastUid);
-
-                }
-            }catch (error) {
-                console.error('发生错误:', error); // 捕获并输出异常
-            } finally {
-                refreshButton.innerText = '刷新数据';
-                refreshButton.disabled = false;
-                refreshButton.removeAttribute('aria-busy');
-            }
+        mountGachaRefresh(root, signal, 'fetchStarRailGachaData', async () => {
+            const preferredUid = await window.electronAPI.invoke('get-last-starRail-uid');
+            if (signal.aborted) return;
+            const selected = await loadPlayerUIDs(preferredUid);
+            if (!signal.aborted) await loadGachaRecords(selected);
         });
     }
-
-
-
 
     function initSettingsMenu() {
       const btn = byId('settings-btn');

@@ -1,12 +1,13 @@
 const { ipcMain, clipboard } = require('electron');
+const { registerGachaRefresh } = require('../gachaRefreshIpc');
 const {fetchMiliastraGachaData} = require("./gachaAnalysisMiliastra");
 require("./getGenshinUrl");
 const {db2} = require("../../../app/database");
 const db = db2;
 
-ipcMain.handle('fetchMiliastraGachaData', async (event) => {
-    event.sender.send('gacha-records-status', '正在获取抽卡记录...');
-    return await fetchMiliastraGachaData(event);
+registerGachaRefresh('fetchMiliastraGachaData', 'gachaMiliastra', report => {
+    report('正在获取抽卡记录...');
+    return fetchMiliastraGachaData(report);
 });
 
 ipcMain.handle('get-last-miliastra-uid', async () => {

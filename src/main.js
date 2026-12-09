@@ -1,6 +1,11 @@
 const { app, BrowserWindow, Tray, Menu, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('node:fs');
+for (const stream of [process.stdout, process.stderr]) {
+    stream.on('error', error => {
+        if (error.code !== 'EPIPE') throw error;
+    });
+}
 const devMode = !app.isPackaged && process.env.NEKOGAME_DEV === '1';
 if (devMode) {
     const profile = process.env.NEKOGAME_DEV_PROFILE || path.join(app.getPath('appData'), 'NekoGame-dev');

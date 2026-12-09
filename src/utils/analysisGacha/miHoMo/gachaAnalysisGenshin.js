@@ -44,7 +44,7 @@ async function insertGachaLogs(logs) {
     return insertedCount;
 }
 
-async function fetchGenshinGachaData(event) {
+async function fetchGenshinGachaData(report) {
     // 获取抽卡记录链接
     const result = await getGenshinWishUrl();
     if (!result.success) {
@@ -58,14 +58,14 @@ async function fetchGenshinGachaData(event) {
     // 获取祈愿日志数据
     try {
         const allRecords = { '100': [], '200': [], '301': [], '302': [], '400': [], '500': [] };
-        let totalFetched = await fetchGachaRecords(allRecords,GACHA_TYPE_MAP,gachaUrl,event);
+        let totalFetched = await fetchGachaRecords(allRecords,GACHA_TYPE_MAP,gachaUrl, report);
         // 插入查询到的所有数据
         const totalInserted = await insertGachaLogs(allRecords['100'].concat(allRecords['200'], allRecords['301'], allRecords['302'], allRecords["400"], allRecords["500"]));
-        event.sender.send('gacha-records-status', `查询到的抽卡记录: ${totalFetched} 条,成功插入: ${totalInserted} 条`);
+        report(`查询到的抽卡记录: ${totalFetched} 条,成功插入: ${totalInserted} 条`);
         return { success: true, message: `查询到的抽卡记录: ${totalFetched} 条\n成功插入: ${totalInserted} 条`};
     } catch (error) {
         console.error('获取抽卡数据时出错:', error);
-        event.sender.send('gacha-records-status', `获取抽卡数据时出错:${error}`);
+        report(`获取抽卡数据时出错:${error}`);
         return { success: false, message: `获取抽卡数据时出错\n${error}`};
     }
 }

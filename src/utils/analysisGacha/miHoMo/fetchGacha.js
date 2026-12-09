@@ -1,7 +1,7 @@
 const { URL, URLSearchParams } = require('url');
 const { get } = require('axios');
 
-async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, event) {
+async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, report) {
 
     const size = 20;
     let totalFetched = 0;
@@ -12,6 +12,7 @@ async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, event) {
         let page = 1;
         let endId = '0';
         let retries = 0;
+        const cursors = new Set([endId]);
 
         while (retries < 3) {
             try {
@@ -29,11 +30,11 @@ async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, event) {
 
                 const urlWithParams = `${parsedUrl.origin}${endpointPath}?${queryParams.toString()}`;
 
-                const response = await get(urlWithParams);
+                const response = await get(urlWithParams, { timeout: 10000 });
                 const data = response.data;
 
                 console.log(`获取 ${gachaName} 第 ${page} 页数据...`);
-                event.sender.send('gacha-records-status', `获取 ${gachaName} 第 ${page} 页数据...`);
+                report(`获取 ${gachaName} 第 ${page} 页数据...`);
 
                 // 1. 处理接口报错
                 if (data.retcode !== 0) {
@@ -52,11 +53,17 @@ async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, event) {
 
                 // 3. 正常拼接数据
                 const fetchedRecords = data.data.list;
+                const nextId = fetchedRecords.at(-1).id;
+                if (!nextId || cursors.has(String(nextId))) {
+                    report(`${gachaName} 的分页游标无效，已停止读取此卡池。`);
+                    break;
+                }
+                cursors.add(String(nextId));
                 allRecords[gachaType] = allRecords[gachaType].concat(fetchedRecords);
                 totalFetched += fetchedRecords.length;
 
                 // 更新 end_id，供下一页查询使用
-                endId = fetchedRecords[fetchedRecords.length - 1].id;
+                endId = nextId;
 
                 // 重置重试次数
                 retries = 0;

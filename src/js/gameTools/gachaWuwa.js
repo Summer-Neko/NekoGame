@@ -33,40 +33,16 @@ window.gachaWuwaInit = function (root, signal) {
         }
     }
 
-    async function gachaWuwaInit() {
-        const lastUid = await window.electronAPI.invoke('get-last-query-uid');
-        const selected = await loadPlayerUIDs(lastUid);
-        await loadGachaRecords(selected);
-        if (signal.aborted) return;
+    function gachaWuwaInit() {
         initSettingsMenu();
-        byId('refresh-data').addEventListener('click', async () => {
-            const refreshButton = byId('refresh-data');
-            // 禁用按钮，防止重复点击
-            refreshButton.disabled = true;
-            refreshButton.setAttribute('aria-busy', 'true');
-            refreshButton.innerText = '请等待...';
-            try {
-                const result = await window.electronAPI.refreshGachaRecords();
-                if (result.success) {
-                    const current = root.querySelector('.selected-display').dataset.value;
-                    const latest = await window.electronAPI.invoke('get-last-query-uid');
-                    await loadGachaRecords(await loadPlayerUIDs(current || latest));
-
-                } else {
-                    console.error(result.error);
-                }
-            } catch (error) {
-                console.error('发生错误:', error);
-            } finally {
-                // 无论请求是否成功，启用按钮
-                refreshButton.disabled = false;
-                refreshButton.removeAttribute('aria-busy');
-                refreshButton.innerText = '刷新数据';
-            }
+        mountGachaRefresh(root, signal, 'refresh-gacha-records', async (result) => {
+            const preferredUid = (result && root.querySelector('.selected-display').dataset.value)
+                || await window.electronAPI.invoke('get-last-query-uid');
+            if (signal.aborted) return;
+            const selected = await loadPlayerUIDs(preferredUid);
+            if (!signal.aborted) await loadGachaRecords(selected);
         });
     }
-
-
 
     function initSettingsMenu() {
       const btn = byId('settings-btn');

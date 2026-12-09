@@ -2,15 +2,12 @@ const { ipcMain } = require('electron');
 const {fetchZzzGachaData} = require("./gachaAnalysisZzz");
 const {db2} = require("../../../app/database");
 const { zzzChannelName } = require('./zzzPools');
+const { registerGachaRefresh } = require('../gachaRefreshIpc');
 const db = db2;
 
-let activeRefresh;
-ipcMain.handle('fetchZzzGachaData', (event) => {
-    if (!activeRefresh) {
-        event.sender.send('gacha-records-status', '正在读取调频缓存…', 'gachaZzz');
-        activeRefresh = fetchZzzGachaData(event).finally(() => { activeRefresh = null; });
-    }
-    return activeRefresh;
+registerGachaRefresh('fetchZzzGachaData', 'gachaZzz', report => {
+    report('正在读取调频缓存…');
+    return fetchZzzGachaData(report);
 });
 
 ipcMain.handle('get-last-zzz-uid', async () => {
@@ -46,7 +43,7 @@ ipcMain.handle('get-zzz-player-uids', async () => {
         return rows.map(row => row.uid);
     } catch (err) {
         console.error('未能从数据库获取用户UID:', err);
-        return [];
+        throw err;
     }
 });
 
@@ -77,6 +74,6 @@ ipcMain.handle('get-zzz-gacha-records', async () => {
         }));
     } catch (err) {
         console.error('从数据库获取绝区零抽卡记录失败:', err);
-        return [];
+        throw err;
     }
 });
