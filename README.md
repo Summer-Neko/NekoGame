@@ -104,6 +104,6 @@
 
 ## 资产使用说明
 - 本页展示的背景插画以及项目的图标均来自网络，感谢这些画师的付出。如果你是作者或者你认为我不该使用哪些插画或者愿意提供画师信息，请联系我。
-- 抽卡分析使用的角色、武器（音擎 / 光锥 / 动机）索引、图像及取景配置来自我们独立维护的 [NekoGame-Art](https://github.com/Summer-Neko/NekoGame-Art) 仓库，完整来源与归属以该仓库的说明为准。
+- 抽卡分析使用的角色、武器（音擎 / 光锥 / 动机）索引、图像及取景配置来自独立维护的 [NekoGame-Art](https://github.com/Summer-Neko/NekoGame-Art) 仓库，完整来源与归属以该仓库的说明为准。
 - 应用会根据需要主动下载 NekoGame-Art 的索引与离线资源包；部分图片会直接从公开社区图源获取。进行抽卡分析、版本配置检查与程序更新时，也可能按需访问公开数据源（如 Nanoka、StarRailRes、Encore、SilverPalaceWiki 等社区图源，以及本仓库 Releases、Summer-Neko/utils 的版本配置）。这些请求仅用于素材缓存、配置读取和程序更新，不包含玩家抽卡记录。
 - 本应用调用了[UIGFapi](https://uigf.org/zh/api.html)来实现`item_id`与`name`的互相转换
