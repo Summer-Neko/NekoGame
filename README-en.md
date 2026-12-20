@@ -8,11 +8,13 @@
 
 > **Recommended Reading**: Spend 5 minutes reading this document to quickly get started with Neko Game.
 
-![Neko Game home dashboard in the default theme, without a wallpaper](docs/screenshots/01-home-default.webp)
+![Neko Game home overview: playtime trends and game distribution](docs/screenshots/01-overview.png)
 
 ## Features
 - **Game Tracking**: Automatically tracks and records game playtime with detailed statistics.
 - **Gacha Analysis**: One-click analysis for gacha data from Wuthering Waves, Honkai Star Rail, Genshin Impact, and Zenless Zone Zero. Links are automatically copied.
+- **Wish History & Sharing**: Character / weapon artwork and avatars, luck ratings, pull forecasts, and wish trends; records can be grouped by month and exported as history share images.
+- **Artwork Resources**: Download character and weapon / Light Cone / W-Engine / Motive offline asset packs per game, with incremental updates and local caching.
 - **Silver Palace Revelation Records**: Syncs official records from the local CN PC client session and analyzes 5-star / 4-star counts, average pulls per 5-star, limited UP share, pity progress, and Reactor Crystal equivalents. Imports SilverPalaceGachaStats backups and exports UIGF v4-shaped JSON (under a `silverpalace` section; UIGF has not yet assigned an official game code).
 - **Gacha Data Import/Export**: Supports UIGF 4.0 export/import for Genshin, Honkai Star Rail, and Zenless Zone Zero. Wuthering Waves data can be exported to Excel.
 - **Game Library Management**: Easily add, edit, and delete games from your library for tracking.
@@ -32,7 +34,7 @@
 
 - Run [start-dev.cmd](start-dev.cmd) to launch the development build and choose a mode: `1` keeps test data in `%APPDATA%\NekoGame-dev` across restarts; `2` uses a separate `%APPDATA%\NekoGame-dev-fresh` profile that is cleared every time you launch it. You can also run `start-dev.cmd test` or `start-dev.cmd fresh` directly. The development build can run alongside the installed app.
 - Run [build-win.cmd](build-win.cmd) to create a Windows x64 test installer in `dist/test-build`.
-- Run `npm test` to check Zenless Zone Zero cache parsing.
+- Run `npm test` to run the project tests.
 
 1. Clone this repository:
    ```bash
@@ -66,15 +68,19 @@ The screenshots use demo data.
 
 ### Game Library
 
-![The game library, activity calendar, and play history with a custom wallpaper](docs/screenshots/02-library.webp)
+![Game library: playtime statistics, activity calendar, and playtime trends](docs/screenshots/05-library.png)
+
+### Silver Palace Revelation Analysis
+
+![Silver Palace revelation analysis: multi-month records, luck ratings, and limited UP share](docs/screenshots/02-silver-palace.png)
 
 ### Gacha Analysis
 
-![Gacha ratings, rarity distribution, and wish history with a custom wallpaper](docs/screenshots/03-gacha-analysis.webp)
+![Genshin Impact gacha analysis: ratings, rarity distribution, and multi-month records](docs/screenshots/03-gacha-analysis.png)
 
 ### Pull Forecast
 
-![Featured-drop forecast and probability curves with a custom wallpaper](docs/screenshots/04-gacha-forecast.webp)
+![Genshin Impact pull forecast: next 5-star chance and future UP probability curve](docs/screenshots/04-gacha-forecast.png)
 
 ## Troubleshooting & Roadmap
 ### Common Issues
@@ -88,7 +94,7 @@ The screenshots use demo data.
 
 ### Known Limitations
 - Playtime tracking in complex environments may require further optimization.
-- Gacha analysis and import/export are only tested for the Chinese servers; international servers are not yet supported.
+- Gacha analysis and import/export are mainly tested on the Chinese servers; international server support varies by game.
 - Handling of very old playtime data (e.g., from 10 years ago) needs improvement.
 - Current analytics display only up to six months of playtime data (older data is not deleted but not actively displayed).
 
@@ -100,4 +106,6 @@ The screenshots use demo data.
 ## Asset Usage Instructions
 
 - The background illustrations and project icons displayed on this page are sourced from the internet. I sincerely thank the artists for their contributions. If you are the author or believe that certain illustrations should not be used, or if you are willing to provide artist information, please contact me.
+- The character and weapon (W-Engine / Light Cone / Motive) indexes, images, and framing configurations used by gacha analysis come from our separately maintained [NekoGame-Art](https://github.com/Summer-Neko/NekoGame-Art) repository. See that repository for the full sources and attribution.
+- The app downloads indexes and offline art packs from NekoGame-Art when needed, and some artwork may be fetched directly from public community sources. Gacha analysis, version checks, and application updates may also request public sources on demand (including community artwork sources such as Nanoka, StarRailRes, Encore, and SilverPalaceWiki, as well as this repository's Releases and the Summer-Neko/utils version configuration). Downloads are used only for asset caching, configuration, and application updates, and do not contain player gacha records.
 - This application utilizes the [UIGF API](https://uigf.org/en/api.html) for mutual conversion between `item_id` and `name`.

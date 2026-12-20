@@ -8,11 +8,13 @@
 
 > **推荐阅读**：建议先浏览本文（预计用时：5分钟），帮助您快速了解并开始使用 Neko Game。
 
-![Neko Game 首页 · 无背景默认风格](docs/screenshots/01-home-default.webp)
+![Neko Game 主页概览：游戏时长趋势与分布](docs/screenshots/01-overview.png)
 
 ## 功能特点
 - **游戏记录**：自动跟踪并记录游戏时长，提供详细的统计数据。
 - **抽卡分析**：支持一键鸣潮崩铁原神绝区零抽卡分析。所有的链接均会自动复制
+- **抽卡记录与分享**：支持角色 / 武器立绘与头像、手气评分、出货预估、抽卡趋势；抽卡记录可按月份分组查看，并支持生成历史记录分享图。
+- **美术资源**：支持按游戏下载角色、武器 / 光锥 / 音擎 / 动机等离线素材包，增量更新并保存在本地。
 - **白银之城破幕分析**：从国服 PC 客户端本地登录态同步官方破幕记录，统计五星 / 四星数量、平均五星、限时 UP 占比、保底进度与折算反应釜晶体；支持导入 SilverPalaceGachaStats 备份，并导出 UIGF v4 结构的 JSON（使用 `silverpalace` 段，UIGF 暂未定义该游戏代号）
 - **抽卡数据导入导出**: 支持原神崩铁绝区零`UIGF4.0`导出与`UIGF3.0`，`SRGF1.0`导入。支持鸣潮Excel导出
 - **抽卡规划**: 轻松查看各个游戏每个版本的可获得抽数，规划您的抽卡计划！[如果您想自定义配置该功能数据源，请前往此处查阅指南](https://gitee.com/sunmmerneko/utils/blob/master/info/gacheInfo.md)
@@ -21,7 +23,7 @@
 - **数据分析**：通过趋势图与丰富的数据分析展示，让您深入了解您的游戏习惯。
 - **无感使用**：可应用最小化至系统托盘，并支持后台运行与开机自启动。
 - **数据存储**：可以选择本地安全地存储游戏数据。也可以选择进行配置自动上传数据。[配置指南](https://gitee.com/sunmmerneko/utils/blob/master/info/infoTips.md)
-- **自动同步数据**: 支持多端同步数据，只要配置了Github，Gitee就可以自动多端同步你在云端的数据。（手机需要现在对应的手机版本，可在度盘下载）
+- **自动同步数据**: 支持多端同步数据，只要配置了Github，Gitee就可以自动多端同步你在云端的数据。（手机端需要使用对应的手机版本，可在度盘下载）
 - **高性能，低占用**：低功耗，高性能。无需担心会影响您的日常使用。
 - **及时获取最新版本**：支持自动更新，在新版本发布时您将会收到通知
 
@@ -33,7 +35,7 @@
 
 - 双击 [start-dev.cmd](start-dev.cmd) 启动开发版并选择启动方式：`1` 使用 `%APPDATA%\NekoGame-dev` 保存测试数据，重启后仍然保留；`2` 使用独立的 `%APPDATA%\NekoGame-dev-fresh`，每次启动都会清空并重新开始。也可以运行 `start-dev.cmd test` 或 `start-dev.cmd fresh` 直接选择。开发版可与已安装版同时运行。
 - 双击 [build-win.cmd](build-win.cmd) 生成 Windows x64 测试安装包。安装包会输出到 `dist/test-build`。
-- 运行 `npm test` 检查绝区零缓存解析。
+- 运行 `npm test` 运行项目测试。
 
 1. 克隆此仓库：
    ```bash
@@ -66,15 +68,19 @@
 
 ### 游戏库
 
-![自定义背景下的游戏库、出勤表与游玩记录](docs/screenshots/02-library.webp)
+![游戏库：游玩统计、出勤表与游玩趋势](docs/screenshots/05-library.png)
+
+### 白银之城破幕分析
+
+![白银之城破幕分析：多个月份的抽卡记录、手气评分与 UP 占比](docs/screenshots/02-silver-palace.png)
 
 ### 抽卡分析
 
-![自定义背景下的手气评分、稀有度分布和抽卡记录](docs/screenshots/03-gacha-analysis.webp)
+![原神抽卡分析：手气评分、稀有度分布和多个月份的记录](docs/screenshots/03-gacha-analysis.png)
 
 ### 出货预估
 
-![自定义背景下的 UP 出货预估与概率曲线](docs/screenshots/04-gacha-forecast.webp)
+![原神出货预估：下一金概率与未来 UP 概率曲线](docs/screenshots/04-gacha-forecast.png)
 
 ## 故障排除&更新方向
 ### 常见问题
@@ -87,7 +93,7 @@
 - **原神与绝区零祈愿链接获取慢**：这是因为原神和绝区零日志文件夹每个版本都会换一个，为了避免频繁更新，我将版本配置放到了[GitHub](https://github.com/Summer-Neko/utils/blob/main/GetUrl/version-Genshin.json)上，所以可能存在这样的问题。
 ### 已知限制
 - 游戏时长在复杂环境时可能需要进一步优化。
-- 目前抽卡分析与导入导出均只测试了国服。国际服暂时没有适配计划
+- 目前抽卡分析与导入导出主要按国服环境测试，国际服支持情况因游戏而异。
 - 久远游戏时长数据的处理逻辑有待优化。（指10年前的数据）
 - 目前分析展示的游戏时长数据只处理近半年。（不过以往数据不会主动删除）
 
@@ -98,4 +104,6 @@
 
 ## 资产使用说明
 - 本页展示的背景插画以及项目的图标均来自网络，感谢这些画师的付出。如果你是作者或者你认为我不该使用哪些插画或者愿意提供画师信息，请联系我。
+- 抽卡分析使用的角色、武器（音擎 / 光锥 / 动机）索引、图像及取景配置来自我们独立维护的 [NekoGame-Art](https://github.com/Summer-Neko/NekoGame-Art) 仓库，完整来源与归属以该仓库的说明为准。
+- 应用会根据需要主动下载 NekoGame-Art 的索引与离线资源包；部分图片会直接从公开社区图源获取。进行抽卡分析、版本配置检查与程序更新时，也可能按需访问公开数据源（如 Nanoka、StarRailRes、Encore、SilverPalaceWiki 等社区图源，以及本仓库 Releases、Summer-Neko/utils 的版本配置）。这些请求仅用于素材缓存、配置读取和程序更新，不包含玩家抽卡记录。
 - 本应用调用了[UIGFapi](https://uigf.org/zh/api.html)来实现`item_id`与`name`的互相转换
