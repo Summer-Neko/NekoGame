@@ -134,9 +134,12 @@ function createArtCache(directory, request = download, now = Date.now) {
         if (!id) return null;
         const data = indices.get(game);
         if (kind !== 'banner') return localImage(game, id, kind, data.portraits?.[id]);
-        if (game === 'starRail' && id.startsWith('w_')) {
+        const weaponArt = id.startsWith('w_') && (game === 'starRail' || game === 'silver');
+        if (weaponArt) {
             const url = await localImage(game, id, 'portrait');
-            if (url) return {url, focus: framing(game, data.focus?.[id] || [50, 31, 300])};
+            const key = game === 'silver' ? 'p_' + id : id;
+            const defaults = game === 'silver' ? [50, 50, 170] : [50, 31, 300];
+            if (url) return {url, focus: framing(game, indices.get(game).focus?.[key] || defaults)};
         }
         if (!id.startsWith('w_') && !id.startsWith('b_')) {
             const url = await localImage(game, id, 'portrait', data.portraits?.[id]);
@@ -144,7 +147,7 @@ function createArtCache(directory, request = download, now = Date.now) {
             if (url) return { url, focus: framing(game, data.focus?.[key], true) };
         }
         const url = await localImage(game, id, 'avatar');
-        if (id.startsWith('w_')) return url && { url, focus: framing(game, data.focus?.[id] || [50, 50, 170]) };
+        if (id.startsWith('w_')) return url && { url, fallback: weaponArt, focus: framing(game, data.focus?.[id] || [50, 50, 170]) };
         if (id.startsWith('b_')) return url && {url, focus:[50,50,170]};
         const fallback = game === 'genshin' || game === 'wuWa';
         return url && { url, fallback: true, focus: fallback ? [50, 42, 156] : framing(game, data.focus?.[id]) };

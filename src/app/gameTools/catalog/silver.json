@@ -785,505 +785,860 @@
     "p_1001": [
       52,
       21,
-      900
+      860
     ],
     "p_1002": [
       49,
       19,
-      900
+      820
     ],
     "p_1003": [
       50,
       17,
-      900
+      730
     ],
     "p_1004": [
-      54,
+      52,
       21,
-      900
+      785
     ],
     "p_1005": [
       51,
       25,
-      900
+      710
     ],
     "p_1006": [
       53,
       16,
-      900
+      770
     ],
     "p_1007": [
       53,
       16,
-      900
+      750
     ],
     "p_1008": [
       52,
       22,
-      900
+      840
     ],
     "p_1009": [
       56,
       36,
-      900
+      710
     ],
     "p_1010": [
       52,
-      14,
-      720
+      19,
+      600
     ],
     "p_1011": [
       38,
-      22,
-      900
+      23,
+      755
     ],
     "p_1013": [
       52,
-      24,
-      900
+      23,
+      815
     ],
     "p_1014": [
       50,
       21,
-      900
+      700
     ],
     "p_1016": [
-      51,
+      53,
       25,
-      900
+      710
     ],
     "p_1501": [
-      54,
+      52,
       20,
-      900
+      835
     ],
     "p_1502": [
       52,
       24,
-      900
+      800
     ],
     "p_1503": [
       53,
-      18,
-      900
+      17,
+      790
     ],
     "p_1504": [
       52,
       21,
-      900
+      790
     ],
     "p_1505": [
       48,
       30,
-      900
+      760
     ],
     "p_1507": [
       53,
-      16,
-      900
+      18,
+      770
     ],
     "p_1509": [
       50,
-      23,
-      900
+      22,
+      860
+    ],
+    "w_12055002": [
+      50,
+      54,
+      170
+    ],
+    "p_w_12051001": [
+      47,
+      46,
+      146
     ]
   },
   "pack": {
-    "tag": "art-2026.12.19",
-    "bytes": 1675928,
-    "sha256": "302c3a282b79ae49126e24b08f9ca49a63c8cb5a366eb9fb3364637b79af06ca",
+    "tag": "art-2026.12.20.4.1",
+    "bytes": 17481598,
+    "sha256": "8ae410dc5c103a8a47671424991f36168f7921b42ff8de71eb116fbb170683ff",
     "entries": {
       "silver-1001-avatar.webp": [
         23222,
         "023373e6af4a010e42ef5852b171f10c50e87b41d0e400a5a661bc3358e7a0f8"
       ],
+      "silver-1001-portrait-v3.webp": [
+        77162,
+        "dec266ed3ec47f012ffe696a33c5ef981e13eecb33e65fb12bd029fa31b55071"
+      ],
       "silver-1002-avatar.webp": [
         17742,
         "05946202b088884cb9c77d4a9806bc5d47e7d3865e9ccaeb903ebed8f3dc8147"
+      ],
+      "silver-1002-portrait-v3.webp": [
+        62034,
+        "48dbaec696020a40c8f5f4aa95bb7ea671ad7afa4f0441d037ea2b0cba1a61d4"
       ],
       "silver-1003-avatar.webp": [
         21446,
         "36efdc252062ebf77d0ea3e1ba6e50d3051398a11e2b8fdb084380d802875329"
       ],
+      "silver-1003-portrait-v3.webp": [
+        59728,
+        "5325429c21edac0e61b7a7a8d8e9c96277cdc0e86bdb63f82afc46aedbe37f21"
+      ],
       "silver-1004-avatar.webp": [
         21584,
         "21650fd8a239d25dc7504001918a41380324adde0e6b4497e19613425caa23d1"
+      ],
+      "silver-1004-portrait-v3.webp": [
+        89744,
+        "66e19927ef096cb20afbd400e3172530912cb1fa93d7627faccae5e10c23cdd3"
       ],
       "silver-1005-avatar.webp": [
         21936,
         "55533dffc218c9d1cbd59df0d2f5b6395fa0ed80590bb70c32ae9bb48771d657"
       ],
+      "silver-1005-portrait-v3.webp": [
+        51950,
+        "638bf7fba251133d3dbad7ac1e22c659f048ec39f913f6dfcae4151a1b07ab63"
+      ],
       "silver-1006-avatar.webp": [
         18124,
         "6eca49b53bd99f8de437cbdd802abc23f103e4f29548697c9aaeceec782bea29"
+      ],
+      "silver-1006-portrait-v3.webp": [
+        48648,
+        "80bf211dd3b968070eac1579ec408bf1efab8819b5996493fa6e28bd854d01e2"
       ],
       "silver-1007-avatar.webp": [
         24634,
         "3dc43283b092da15c0bfd6c67dd3fb592548921379f34cd7a377c9fe93d7cbcb"
       ],
+      "silver-1007-portrait-v3.webp": [
+        62008,
+        "6c5db382d2d43a398970c7cedca4a89d4a816ef4f1cc68d3e239a1b796dea814"
+      ],
       "silver-1008-avatar.webp": [
         17418,
         "44e63d27ed17b970796861d53a6948a4fff60f078e9f4ef476d54d16c7380177"
+      ],
+      "silver-1008-portrait-v3.webp": [
+        47170,
+        "081c5349e89d47778ca4ef5ee8d49dab69ff619f359f06aae2e2d736f45e20ea"
       ],
       "silver-1009-avatar.webp": [
         26008,
         "66906c06f210a1b626391bbdc98d302aa67cf62e8829ed1fbf759428a4472a64"
       ],
+      "silver-1009-portrait-v3.webp": [
+        65486,
+        "9eb27f01bd7a94dff9367391da4389744e3074c27342860a100f76a81080adb7"
+      ],
       "silver-1010-avatar.webp": [
         19064,
         "72dfe641ef8d1843166482df1c5ce7e58b1abfdabea3f9c44545a54e5e3a25c1"
+      ],
+      "silver-1010-portrait-v3.webp": [
+        87506,
+        "141efad2b525a24210418531b8d692bb53a92a8181159b45a70c18121eeb747c"
       ],
       "silver-1011-avatar.webp": [
         15990,
         "08743bdc0026b63adeb894c8692d55d91099a33179583bdf7c900dbad0e12e09"
       ],
+      "silver-1011-portrait-v3.webp": [
+        64108,
+        "c8b0c8388f6cc3facb3d3c4fe85ed1513b63bb0de00314f90427bdd9fd63e609"
+      ],
       "silver-1013-avatar.webp": [
         17852,
         "a7d1fa90db966419e67497356838b9a05bb3014f08f86843166f61f1373edea8"
+      ],
+      "silver-1013-portrait-v3.webp": [
+        81178,
+        "392bffc0aad7300eae9e6028eaf4401492f3ff7cb789319c43e9645bbfc79a5e"
       ],
       "silver-1014-avatar.webp": [
         23214,
         "039447b3062d414202898712f49a0cb15aa3074aa9e2e9677de2cdd1c446de35"
       ],
+      "silver-1014-portrait-v3.webp": [
+        88036,
+        "6c5acc77baa41acc1070266efeb7bdd1ee699163aed9470c2e30a3bbd542f4b0"
+      ],
       "silver-1016-avatar.webp": [
         17800,
         "86ac1c8044a8f6cb94ece888c7b743cff3e14316052e81dc77977afc823f7c1e"
+      ],
+      "silver-1016-portrait-v3.webp": [
+        85208,
+        "d4aeddac355dafd63648b3481e6917901babc756c885ba2c413f09f46df762e2"
       ],
       "silver-1501-avatar.webp": [
         22772,
         "021380b056caa8f251d514c8d2d91dd65948153a7835fb396479eecfc3845c89"
       ],
+      "silver-1501-portrait-v3.webp": [
+        145104,
+        "39e40e307f4aad2b4f97184f8d3974aad4a1ac5623b30e944bbca776e3c55ec0"
+      ],
       "silver-1502-avatar.webp": [
         23302,
         "c10966e033d99c1f713fea92c1c6c610d1c773eb8f247bcbc4d8c1ecea170b4c"
+      ],
+      "silver-1502-portrait-v3.webp": [
+        92146,
+        "07bd4c60190b33ac21d398d332842bcfeada4a0e25a7380efdde5f7a6a0157cb"
       ],
       "silver-1503-avatar.webp": [
         18364,
         "c1a90bb49284ac594b426b63b553db6cc369721f6431d188407421613991248a"
       ],
+      "silver-1503-portrait-v3.webp": [
+        45944,
+        "f25e3cd7b4b0fe2755d28a51a33484db426af179e4fff13f95440668b1d92712"
+      ],
       "silver-1504-avatar.webp": [
         22062,
         "fb8257ab57eb392550de625cb486457043630da14c2f377ae9895065441a6ec1"
+      ],
+      "silver-1504-portrait-v3.webp": [
+        65592,
+        "4fd1cc00010befc5a233a90c0ce2cc41d2f34195a13eb82d2c3f3e1d4ae39c55"
       ],
       "silver-1505-avatar.webp": [
         21630,
         "d077c4a3ee3def275874eecb78408716f39d3d5729ea7a506980865bed6bcc52"
       ],
+      "silver-1505-portrait-v3.webp": [
+        75982,
+        "38ffab2baf8d484d3b8366a46c274ca9adb6b63e5d73f07ef3aa33011cff8e5a"
+      ],
       "silver-1507-avatar.webp": [
         19330,
         "9d239250fa3eb110068dd390b1e80f4243e6a115e4c174e1e6617615e78561a9"
+      ],
+      "silver-1507-portrait-v3.webp": [
+        164684,
+        "5803f5fda540ab876e03a2f4ccc02ed517decaab831e8e07bf46fcb4781ebc7a"
       ],
       "silver-1509-avatar.webp": [
         16510,
         "6192fa090ad0c2690bfbec7502f918608c6f200ec3a965aef01096c0e8bbbdb1"
       ],
+      "silver-1509-portrait-v3.webp": [
+        58130,
+        "c5123e68c089c799c7e620af2a0df8f7b2d439695933b235a57f96ee9d23730d"
+      ],
       "silver-w_12031001-avatar.webp": [
         20552,
         "968b7ec4de4beca5ff82a78421255bba49b80ba30eefe85bbe7dfd20f40a511f"
+      ],
+      "silver-w_12031001-portrait-v3.webp": [
+        174898,
+        "16c66de50de9b8c2e6f47d707a7b24d46250c99b14a4bee3792418d1f15d149f"
       ],
       "silver-w_12031002-avatar.webp": [
         17274,
         "5eb964d283027bace0450e1b925279a9643267d2a0ccfd02bacc4e37928aadbc"
       ],
+      "silver-w_12031002-portrait-v3.webp": [
+        176932,
+        "a5c03a88c7badae5955645627ec387c7ad5d92c15cc852e15edecccb116c4aac"
+      ],
       "silver-w_12031003-avatar.webp": [
         18178,
         "f47fd9ffc43a678e7e2bb8ffd5fc7f28f5b58420d04fa71fb994327133ab5489"
+      ],
+      "silver-w_12031003-portrait-v3.webp": [
+        195540,
+        "c39b8b85d2f449277ae2c6953992cc6b98c9a217488d5ad09a27971d2537b18e"
       ],
       "silver-w_12032001-avatar.webp": [
         18198,
         "5483c853926390c7c40de67bc3a5585d00d2ea4fabcd34466f4a30d34cb68697"
       ],
+      "silver-w_12032001-portrait-v3.webp": [
+        186038,
+        "56c2e92cc20d26810de213d100a1641510f65aad2a1db77562b55de26c27f530"
+      ],
       "silver-w_12032002-avatar.webp": [
         18144,
         "17354e35fbe4814f12c986f8d1e4619f979354ca1da97ff8fecc4773fe5beb3f"
+      ],
+      "silver-w_12032002-portrait-v3.webp": [
+        200446,
+        "52568cafdd8813a800c82de7eed52fcaf7e82033da2478fa332b988838f07bbf"
       ],
       "silver-w_12032003-avatar.webp": [
         19014,
         "df46902747cc9adb6a40e07319639e6a1e4e652fa54050b678e4121c07b1ffd1"
       ],
+      "silver-w_12032003-portrait-v3.webp": [
+        180708,
+        "ae7b553eeea477cf33c465af01df78dd7e6acf93e8aa38f1951836e39f241538"
+      ],
       "silver-w_12033001-avatar.webp": [
         15152,
         "0f6cd40611209f881666cc9df5fb1d2c77800f2beb4100e80a8b71558ec1850f"
+      ],
+      "silver-w_12033001-portrait-v3.webp": [
+        189022,
+        "5cb0ef1947c0a6e7ea8c9e17e42663d08d401297194a95bb7c040e30a22cf61f"
       ],
       "silver-w_12033002-avatar.webp": [
         19666,
         "253ba831919f4d26b3f6be75dd0ce918fd7609abffad9274788b7ee4b3218e9d"
       ],
+      "silver-w_12033002-portrait-v3.webp": [
+        178356,
+        "fd9e716c0cc3508b9e90cb1d000e1bcaef1d688ed1db5bccaef04cab9617e55d"
+      ],
       "silver-w_12033003-avatar.webp": [
         20586,
         "f85907548f2fdb725bbf35cafcc6059359a3197d9539b5fd1a72d54c2285ed0b"
+      ],
+      "silver-w_12033003-portrait-v3.webp": [
+        203150,
+        "ad77867fc9a9c3ad8a0d83434d08089ce1e017168bcf183fca758f171e596ac0"
       ],
       "silver-w_12034001-avatar.webp": [
         16258,
         "2379e7c1071eada9751954a19b250409c8948c7d5c6018aa6584e4497f92d558"
       ],
+      "silver-w_12034001-portrait-v3.webp": [
+        177258,
+        "a09e8cbb5cba4dab5be2a0e7225bfde4d41329802222d5e68bc3f19bcee42d78"
+      ],
       "silver-w_12034002-avatar.webp": [
         16098,
         "e70257dccfd936148aba75e4ca3c6a1cdf9c4fdfc5bd6d14a9fef30ae6f2ce36"
+      ],
+      "silver-w_12034002-portrait-v3.webp": [
+        215282,
+        "7d2ac3956ddf6d77ac076ae573eb51fb900633ebe4ab346a23f05c61c6082d56"
       ],
       "silver-w_12034003-avatar.webp": [
         17892,
         "f6677064f19f31e2eed108e03700a675e8a9ae44fb014bd0767dc6706394be0c"
       ],
+      "silver-w_12034003-portrait-v3.webp": [
+        168564,
+        "c089cbf0e80512600933b809bd28682638d608751d91d02b3fd90f76a3a63321"
+      ],
       "silver-w_12035001-avatar.webp": [
         17140,
         "daa1f5ebf7b3cb2b527830e551a35c742a44872ed5bd64385d309da5c8d288f6"
+      ],
+      "silver-w_12035001-portrait-v3.webp": [
+        184034,
+        "0a0ce1a99751237ba33b60aa985ae0244bc95d64b5d6e85d9ec2852044667bd0"
       ],
       "silver-w_12035002-avatar.webp": [
         18882,
         "7478b9f8261ace8d1c82c33e4a346d8c64cb85d5d5ea6bf78ea9a02f37a1b8d5"
       ],
+      "silver-w_12035002-portrait-v3.webp": [
+        207752,
+        "fae2abf4e0df71c3ad0f2f281ebb6f7d0682e1129fef62dc23a3a485192eb94c"
+      ],
       "silver-w_12035003-avatar.webp": [
         20654,
         "7e04595da91a2623c34093f6b94efb26c9446102e635979dc2b3d9f2aef9a695"
+      ],
+      "silver-w_12035003-portrait-v3.webp": [
+        203782,
+        "4b4645ab6a6791c6dab63d14365ea7e19fd6efc18f671368acc48be94f8fe1df"
       ],
       "silver-w_12036001-avatar.webp": [
         18646,
         "7edccb28792c121d6bceaf17fa17aeec2ae7eec5c93dae9099acdac5fd175ae3"
       ],
+      "silver-w_12036001-portrait-v3.webp": [
+        177744,
+        "a81fab78f534508a1cec3248af06a662f4922419af4792443729791ab3013aec"
+      ],
       "silver-w_12036002-avatar.webp": [
         21450,
         "9fe1a3d6d26c38623fc6768955409cafefa8feb8856b323907f58839e26e92c8"
+      ],
+      "silver-w_12036002-portrait-v3.webp": [
+        167318,
+        "7a8d25dcfe17e29bedf72c7e472192828e2c8f6d4b5f204b2153d5670b92bc96"
       ],
       "silver-w_12036003-avatar.webp": [
         21066,
         "bf2967c2b1138fe024d5f28ec2c3ae6d6ab9f816845ff3ef5883600eb97b2e83"
       ],
+      "silver-w_12036003-portrait-v3.webp": [
+        204878,
+        "7dfa7f2660713a6be41df2ebe523c28f075aa14b602fb4e21e6813cd4802d821"
+      ],
       "silver-w_12041001-avatar.webp": [
         16036,
         "b914b36575693f9007c1e72aef5939483bbf28a6c8230bae7d22d3cc32c3d12c"
+      ],
+      "silver-w_12041001-portrait-v3.webp": [
+        146414,
+        "fbf8ee39acb04ec6d6503b6caa5204e3903266fe86687ec51f2388a9b07bb15e"
       ],
       "silver-w_12041003-avatar.webp": [
         18074,
         "b999c24dc5ff56e401ff4433f3835c5b79be929163b9f3cad446de4215ec1e12"
       ],
+      "silver-w_12041003-portrait-v3.webp": [
+        172268,
+        "ae248193965de9199dfe62c5f6b49dc901bf9beb41ccf8d7fc1f117d699836b7"
+      ],
       "silver-w_12041005-avatar.webp": [
         17868,
         "04e8b1de2e46a7056ef4552e72424a860f9220a851082b087c4e4c0befe55339"
+      ],
+      "silver-w_12041005-portrait-v3.webp": [
+        204750,
+        "d18ba9e99e33c1cfdff90500ceccfdba6a0dc898f2edaeeca89afd485e7e5d7a"
       ],
       "silver-w_12041008-avatar.webp": [
         13638,
         "83846fe44eaa4fcce177477c13c435088c8c7239bf33ec230d4e804aa0ef7a6d"
       ],
+      "silver-w_12041008-portrait-v3.webp": [
+        138370,
+        "80afc7851cc345d300b0c10b4b8ab07cd63ed58a50230a47cf3049fea4e2695e"
+      ],
       "silver-w_12041009-avatar.webp": [
         15928,
         "88f89b0ab83cb627adf00e282d675ae657bcaed1f1c55611b4596946bb941ce1"
+      ],
+      "silver-w_12041009-portrait-v3.webp": [
+        190338,
+        "16b740e0ad8e7c460458a85b490fddc19a0fd03e9c88915aee5d3535a1cf7265"
       ],
       "silver-w_12041010-avatar.webp": [
         15916,
         "c5fc555865e9e41a101ce1817ce258154556fedd1025a560eb7027ca5e156cb7"
       ],
+      "silver-w_12041010-portrait-v3.webp": [
+        155462,
+        "27a337501e970a8c47d74199d1509d600518af87d1921a0e70ef52fc43a750bb"
+      ],
       "silver-w_12042001-avatar.webp": [
         16346,
         "4be415d3c02cd2811c1969ec4d3c50c45aefb083df1394edd4f8e04f17c8af9e"
+      ],
+      "silver-w_12042001-portrait-v3.webp": [
+        197816,
+        "5e21d9e957471339da4c3c0789886d8a176a045ea6db95925f233e76e8de2fed"
       ],
       "silver-w_12042002-avatar.webp": [
         16642,
         "66e5db2994c0a93592e0d79759dbe212eb013903739117100c9308d373921487"
       ],
+      "silver-w_12042002-portrait-v3.webp": [
+        154802,
+        "8ee5b88ea58f5e6219819a414c3e06245e4c6e1a4f248094b5956dcd76ec2749"
+      ],
       "silver-w_12042003-avatar.webp": [
         14310,
         "cd66dfff87db5615f5796429169a26ba5a0d9d3098c83dd1e7a9a670d411f488"
+      ],
+      "silver-w_12042003-portrait-v3.webp": [
+        122304,
+        "a969b292cb88cdd9503c7c6fb368b4b4f96713b857977a9a31a6fe696a8ee74a"
       ],
       "silver-w_12042004-avatar.webp": [
         23830,
         "a252db33f702950efe9b55dd44bb8c0401df8a64b0dfac9525eb710cd6947c8f"
       ],
+      "silver-w_12042004-portrait-v3.webp": [
+        282286,
+        "40b6e75e4d85dc8516103c335851f59f13d6666d75ce58b4e7cb94794538785e"
+      ],
       "silver-w_12042005-avatar.webp": [
         14646,
         "7e2542d869e420912fc7beaa0b7eb62dd6e96a68bf5802cf7e2a5d8520ac040d"
+      ],
+      "silver-w_12042005-portrait-v3.webp": [
+        196668,
+        "acfb6d95a3f0bf86aff4ea7915bb2b0be0254db6b66b14e2ed35b55a11da0e95"
       ],
       "silver-w_12042006-avatar.webp": [
         18744,
         "a6f8e73d224f3faa2d60d25dc21c3b34c20dce4b97144620021f4b8afd0b9c43"
       ],
+      "silver-w_12042006-portrait-v3.webp": [
+        245786,
+        "3092062690e59762a917e8056f130ec5b925dbeda1d8c2a8c289922b6476ec7c"
+      ],
       "silver-w_12042008-avatar.webp": [
         19102,
         "78bc0a3b84b90e5bae53531d573d385b837b14d048a8538f53ade88e7ec4e4ce"
+      ],
+      "silver-w_12042008-portrait-v3.webp": [
+        230424,
+        "ff370a80f795b7d7ff3d12e24fa51c90ce309402fd7d64c5cb6f0298a61c85bb"
       ],
       "silver-w_12042009-avatar.webp": [
         16716,
         "81de653cececd4a5331db527d3c6a58a990250f6f3558510213c3834a2a5d62e"
       ],
+      "silver-w_12042009-portrait-v3.webp": [
+        140940,
+        "9a66719e83c09cbc303399bbdeaf375986776155a4858ebc2b51ef11532d2688"
+      ],
       "silver-w_12043001-avatar.webp": [
         16740,
         "e52aaf6cbd794190f4df768d1df059ceffde9ff08ff08fe065bb369498aaf4cd"
+      ],
+      "silver-w_12043001-portrait-v3.webp": [
+        146930,
+        "48ad32815ca590eaf47f9d0420d9bb7c0505b233c6881f60d88f38aaa41327df"
       ],
       "silver-w_12043002-avatar.webp": [
         17202,
         "182f16f61a86042025ac03d00e9a9a357ef19cc4c532570d826a130a9f27e21f"
       ],
+      "silver-w_12043002-portrait-v3.webp": [
+        166418,
+        "d1046386d88abc6309de50d262ae4b3aee9b021ea1b2b5beb7182345592afbf0"
+      ],
       "silver-w_12043003-avatar.webp": [
         13984,
         "57c4e4fced9722317d71b908b293c617eedbd442392af8f1701de0697052db9d"
+      ],
+      "silver-w_12043003-portrait-v3.webp": [
+        160918,
+        "11052d066422cd1e577b54f56c785834cd0bbf19e389d7b572e0277a3f2065a7"
       ],
       "silver-w_12043004-avatar.webp": [
         15648,
         "b01845280a2377f9e2000cd7ac30b7a2ea2b3566e2f4b2b4c38876363ef11b6b"
       ],
+      "silver-w_12043004-portrait-v3.webp": [
+        205730,
+        "037a5e0d591e81ffa28de41ea286858df1c2cdc9f62311c8bacac0915b6d041d"
+      ],
       "silver-w_12043005-avatar.webp": [
         19080,
         "9b8bbdb5c9b46af0ab47574dbcdff3738036c8785d4bd6cbcf71a91f1ee1b62b"
+      ],
+      "silver-w_12043005-portrait-v3.webp": [
+        185752,
+        "d9eed27b1ee8e9c1507cff89ca441d555fe8877e2bc2895ce106dfa32df490f0"
       ],
       "silver-w_12043006-avatar.webp": [
         18612,
         "7e4846042b971079c678f8cb0e3c582bceb1f72af7938f904e43f884f14d7813"
       ],
+      "silver-w_12043006-portrait-v3.webp": [
+        185988,
+        "3e4b966f136bb1bb9ee5b3a50fe768cb1d33bb2bcefc80ce7f638e3cf6c308e9"
+      ],
       "silver-w_12043007-avatar.webp": [
         16940,
         "095c888b248575d73ae417d236e0fce094e67f5c4194152bf490678d1f21e369"
+      ],
+      "silver-w_12043007-portrait-v3.webp": [
+        194950,
+        "1aecd34f43914d1d8c1d59aedc99baf56f5aaa644d0f2f7d766b31b9fff1c089"
       ],
       "silver-w_12044001-avatar.webp": [
         19484,
         "471522978624c4848fb2a871a783baf75959533b9fc5681099279865e5381df0"
       ],
+      "silver-w_12044001-portrait-v3.webp": [
+        179774,
+        "f6871dc11927a12e6faf146fd10a57dbaff61df94dce806fd15909f760fa2c4e"
+      ],
       "silver-w_12044002-avatar.webp": [
         18066,
         "80065afe1f0ad0de4c4423b043be812e3f89581dd40e6deee4f74b1f38d9ed4a"
+      ],
+      "silver-w_12044002-portrait-v3.webp": [
+        167798,
+        "d63640bedcd33144775f505edb5db821dca4466a7cb43e3337a24d95894428aa"
       ],
       "silver-w_12044003-avatar.webp": [
         13840,
         "0f2f05ab78e3996be156fe9a02a7f0c3dd0530de06819c1a8e91e108c367a87f"
       ],
+      "silver-w_12044003-portrait-v3.webp": [
+        151956,
+        "a0a8e2d050bf616b54a6c333b0f31fdd5658fc89e94d0219b671fd12d036dacd"
+      ],
       "silver-w_12044005-avatar.webp": [
         15382,
         "be5f126220dff8b9cf2165456646c2ea9b4cd9168d2cd1311770ae9769adf3b1"
+      ],
+      "silver-w_12044005-portrait-v3.webp": [
+        202720,
+        "963e221b2650f4bb8ff7c87c02dcbde107bf21014fff34613c7f0bb52abde113"
       ],
       "silver-w_12044006-avatar.webp": [
         15792,
         "c98fbcc5fbc208df92b1f8c8d7d0d972c8972eaa693268c7f967a356f11f7498"
       ],
+      "silver-w_12044006-portrait-v3.webp": [
+        152624,
+        "e9ca2bcce6a238d8ca653711e3626dd4d98c4376fe39fd1025a75a0be8697ae6"
+      ],
       "silver-w_12044008-avatar.webp": [
         23348,
         "f1aa2547300910b6178a539f711df7bead7210e8b95ce7c648c8a2781bd62d7e"
+      ],
+      "silver-w_12044008-portrait-v3.webp": [
+        262552,
+        "e6a9d7a750fddb357b53ef61e5f9ca504b6326270fe057526fd3c4b5d828db83"
       ],
       "silver-w_12045001-avatar.webp": [
         14260,
         "22bfce4a3ecccf0aebdef7a68dfa2f59f58831a259b068e334576b25192c482d"
       ],
+      "silver-w_12045001-portrait-v3.webp": [
+        144130,
+        "b28083969dd4250bfb8fd1c80a5ada59fd92cb9881523a76e4b564bca1dbd2fc"
+      ],
       "silver-w_12045002-avatar.webp": [
         17556,
         "71a787962dcd387509d6cdfa1b8b5136b331e14a0a03d63bfd06e12b5dcd4df5"
+      ],
+      "silver-w_12045002-portrait-v3.webp": [
+        175286,
+        "373090d7bbcdc100d5b99b5955f532dffc1fb2bc93fda1762fe1ae37365c4f23"
       ],
       "silver-w_12045003-avatar.webp": [
         16266,
         "f083c24e3bc7705847a9701599cceb9a8a5bbe166e29682d11fcc894f2d6637f"
       ],
+      "silver-w_12045003-portrait-v3.webp": [
+        141602,
+        "dc98cdf26e5420e193fe0b53f0d2bc112234b2a265e1b5e437d0d734f2e8c2bc"
+      ],
       "silver-w_12045004-avatar.webp": [
         13276,
         "8d3a559f1e8a73b7d54ff26dcdb7b81e1504fdd4ee7d9daccb57b070afe60f69"
+      ],
+      "silver-w_12045004-portrait-v3.webp": [
+        168948,
+        "982c8dae46d33995d64e532537148f933aa955617dce222fef53b345f9f4fc96"
       ],
       "silver-w_12045005-avatar.webp": [
         14974,
         "811d42ae613bed626485303f5b9f42234b36940060aa1c7e7f8f73fbebebd2e0"
       ],
+      "silver-w_12045005-portrait-v3.webp": [
+        134426,
+        "b3e0fc9bc66a9516520e456abc1cebacd16e2e582d59b2c3a52713332cc54c85"
+      ],
       "silver-w_12045007-avatar.webp": [
         16528,
         "76e155bcb4224377b2df39d69c863b24a7f388f4f72eda97297d886cb5ed8ad7"
+      ],
+      "silver-w_12045007-portrait-v3.webp": [
+        269844,
+        "df6a39b72bf26fe52b9a499a478ed43b5be1790583a06f3a7d3d8ad014a94016"
       ],
       "silver-w_12046001-avatar.webp": [
         15814,
         "c5ef6d047666645da0b7cacf81e27a8ff5daf4a7e63a83d8f6acfbc0fbb97167"
       ],
+      "silver-w_12046001-portrait-v3.webp": [
+        172696,
+        "45d765ed5bf3601ee6aba08274869a91d74734931d4b72b53842dde4ed9f6c92"
+      ],
       "silver-w_12046002-avatar.webp": [
         15910,
         "2e3fd4f7b9bcc5357647e31427db968ebd3af7c0e01532070fc52c16afa5fab8"
+      ],
+      "silver-w_12046002-portrait-v3.webp": [
+        245746,
+        "cd54b061b09d65eef0530892d9ef7d7b5c9415e92d0f958573c141097c1ea094"
       ],
       "silver-w_12046003-avatar.webp": [
         18486,
         "7f04fcde14686756797a8dafa05f61749fc09944aef49203805a65fa0f7a884e"
       ],
+      "silver-w_12046003-portrait-v3.webp": [
+        196892,
+        "2d34ec9cc9c777e512704c2ed2e3c2b5079017dc20ac1188c69d53ab731012ab"
+      ],
       "silver-w_12046004-avatar.webp": [
         17974,
         "922e41592f75b5b5185b76bcce554f48ee9d3a38d03eee5bd8ab871efab67a96"
+      ],
+      "silver-w_12046004-portrait-v3.webp": [
+        218236,
+        "0bf9d39d65aa89c1a2dfc37ac66bb514b9b227feb70e118ccb40f3817f411184"
       ],
       "silver-w_12046005-avatar.webp": [
         15580,
         "3b47c5987069243124ea4298514d3c07fe9ddee5dc1d00fc327296889ddd969a"
       ],
+      "silver-w_12046005-portrait-v3.webp": [
+        183672,
+        "b10867cf8a7882941170530e9ce4c9c01863dc95e5454a6d2c1f4f471b382407"
+      ],
       "silver-w_12046008-avatar.webp": [
         22232,
         "4c5c82accec29e0f2145cda59a91af4a472ac0b425f24815f075beb3f8a7a170"
+      ],
+      "silver-w_12046008-portrait-v3.webp": [
+        309782,
+        "17628a80ce27e504872a41ab51836f35aac31ebe10c1a5716b1c95c7f2887288"
       ],
       "silver-w_12051001-avatar.webp": [
         19998,
         "979a1839f4820c266c4ad2043f8820de5799f036aba0a2a0085674f92934a1a1"
       ],
+      "silver-w_12051001-portrait-v3.webp": [
+        307984,
+        "cb6506bbf51b2ce10b8d47b1431e0b22a9a1c2e163f10d07f1c081b0ab4d842f"
+      ],
       "silver-w_12051002-avatar.webp": [
         12854,
         "89e2dc9b9913c9a5cb9e20630f1ec38c4752f137d2cb643fa6bb41fbc7b93331"
+      ],
+      "silver-w_12051002-portrait-v3.webp": [
+        140174,
+        "380f2819416731518e19fe8f955190d3c13b7f8475847678a88b83abb1ea9063"
       ],
       "silver-w_12051003-avatar.webp": [
         17022,
         "4639ec46b9bd1c276a7990c9d12c858ec53d136d7729761325b74752ef0f06c7"
       ],
+      "silver-w_12051003-portrait-v3.webp": [
+        365074,
+        "1f99ff259f558de2c57e8705767aebd747ed8617bd100bccd6e5a3417ec9efb0"
+      ],
       "silver-w_12052001-avatar.webp": [
         16396,
         "31facff5958f0a73747b5b2386a92f07529025c4def41aeaf8962818a550ec2d"
+      ],
+      "silver-w_12052001-portrait-v3.webp": [
+        207494,
+        "af98719eb0de606a602aa6941c4afd34b44ef3b2e38d179347c08751f176a60a"
       ],
       "silver-w_12052002-avatar.webp": [
         14022,
         "de6e78d59be0de680fe2900bcfc2e9a74c737c989e602d9ab67f15cce25dd697"
       ],
+      "silver-w_12052002-portrait-v3.webp": [
+        215230,
+        "f7f436fa0ed166b25fb25d735b011c0736e262c751f75d9d9d411fdda64ead5e"
+      ],
       "silver-w_12053001-avatar.webp": [
         18802,
         "2f2637bfd7c4fdba1a2dc7c59e270266a3069577c5cd0d8d1aac2e1ec2bf6aef"
+      ],
+      "silver-w_12053001-portrait-v3.webp": [
+        265680,
+        "d0d5554fdd3ef191fb86c3899735e9c2a2eebe9314d8eb03181b17d02bbb7c39"
       ],
       "silver-w_12053002-avatar.webp": [
         13606,
         "318a5e41f8931c7e8fb58f5d84278a25f3715b9de94225dc0a99645d3abb053a"
       ],
+      "silver-w_12053002-portrait-v3.webp": [
+        168384,
+        "9fe39233d34857b8d734f74d66444ced8205258c8ad5632ef8cb5a655c0fccd2"
+      ],
       "silver-w_12053003-avatar.webp": [
         16152,
         "b6ba73de6482179519a800d8ad97393537c12cc1ceab674e0e72bd9e0166729f"
+      ],
+      "silver-w_12053003-portrait-v3.webp": [
+        218066,
+        "1724eef31baa1a104e996e26d149c8b732709a505727171b27f5aa37a6f9fb5b"
       ],
       "silver-w_12054001-avatar.webp": [
         18416,
         "bdf689c244f61e13923b314400de01ef3e37cefd3d621c537be59e18d8376f5b"
       ],
+      "silver-w_12054001-portrait-v3.webp": [
+        275486,
+        "f8a963cf457875f0f49848d8e6a3bbfc77039218c316105da39ca2a1a0e4aa60"
+      ],
       "silver-w_12055001-avatar.webp": [
         17808,
         "ad567df47f7f5e389424be9bd35c6ec203c17c6171a795fdd63a117730eb50d1"
+      ],
+      "silver-w_12055001-portrait-v3.webp": [
+        228888,
+        "dae208db18b8b360f1519ea465dcce22e4e42022435c947928ddc1466e54af83"
       ],
       "silver-w_12055002-avatar.webp": [
         18642,
         "0b488b88948563036daa9c460a489cc4cbb6888d1dd580c98d490518a2e875f0"
       ],
+      "silver-w_12055002-portrait-v3.webp": [
+        272686,
+        "83f0797ec239a71b68d53bb34e99200f5a304404f20d545effe44be737819998"
+      ],
       "silver-w_12055003-avatar.webp": [
         22150,
         "8cbb7c66eb7cfba0c1202cab7a9ecd438c8181589f4f40661d3b359d3822721b"
+      ],
+      "silver-w_12055003-portrait-v3.webp": [
+        322710,
+        "1e192a7d34db3271004cc90986d06962c2ff65ad648b092c06b166b1d4d99a98"
       ],
       "silver-w_12056001-avatar.webp": [
         13826,
         "1ad409de285616586f83de3f24ee7df7c9fbe6fe11c23f51e84bc510afb5d563"
       ],
+      "silver-w_12056001-portrait-v3.webp": [
+        142410,
+        "196bbe0d1da3b5a5265ee540bf0fdda3864f307dfdcd0dd3705dae6b29626144"
+      ],
       "silver-w_12056002-avatar.webp": [
         18512,
         "5b32c09defc70256242fa85126d9acd2505c0899966ebd28dc334fa0bbcb576d"
+      ],
+      "silver-w_12056002-portrait-v3.webp": [
+        349160,
+        "abfc4bd3063fd7c5b0d44b132d19b14b9dd51305c06b81e8b3db0c363fafbd57"
       ]
     }
-  },
-  "directSizes": {
-    "silver-1004-portrait-v3.webp": 89744,
-    "silver-1016-portrait-v3.webp": 85208,
-    "silver-1007-portrait-v3.webp": 62008,
-    "silver-1501-portrait-v3.webp": 145104,
-    "silver-1008-portrait-v3.webp": 47170,
-    "silver-1009-portrait-v3.webp": 65486,
-    "silver-1006-portrait-v3.webp": 48648,
-    "silver-1011-portrait-v3.webp": 64108,
-    "silver-1505-portrait-v3.webp": 75982,
-    "silver-1504-portrait-v3.webp": 65592,
-    "silver-1003-portrait-v3.webp": 59728,
-    "silver-1014-portrait-v3.webp": 88036,
-    "silver-1502-portrait-v3.webp": 92146,
-    "silver-1507-portrait-v3.webp": 164684,
-    "silver-1005-portrait-v3.webp": 51950,
-    "silver-1002-portrait-v3.webp": 62034,
-    "silver-1013-portrait-v3.webp": 81178,
-    "silver-1001-portrait-v3.webp": 77162,
-    "silver-1503-portrait-v3.webp": 45944,
-    "silver-1010-portrait-v3.webp": 87506,
-    "silver-1509-portrait-v3.webp": 58130
   }
 }

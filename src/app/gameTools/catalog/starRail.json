@@ -1504,8 +1504,8 @@
     ],
     "p_1004": [
       49,
-      29,
-      320
+      30,
+      295
     ],
     "p_1005": [
       64,
@@ -1515,7 +1515,7 @@
     "p_1006": [
       55,
       32,
-      320
+      275
     ],
     "p_1008": [
       53,
@@ -1555,7 +1555,7 @@
     "p_1103": [
       51,
       26,
-      320
+      310
     ],
     "p_1104": [
       52,
@@ -1564,8 +1564,8 @@
     ],
     "p_1105": [
       51,
-      26,
-      320
+      27,
+      285
     ],
     "p_1106": [
       46,
@@ -1579,7 +1579,7 @@
     ],
     "p_1108": [
       52,
-      26,
+      30,
       320
     ],
     "p_1109": [
@@ -1589,13 +1589,13 @@
     ],
     "p_1110": [
       54,
-      28,
-      320
+      29,
+      300
     ],
     "p_1111": [
       46,
-      27,
-      320
+      29,
+      295
     ],
     "p_1112": [
       46,
@@ -1609,13 +1609,13 @@
     ],
     "p_1202": [
       54,
-      29,
-      320
+      31,
+      300
     ],
     "p_1203": [
       46,
-      30,
-      320
+      31,
+      305
     ],
     "p_1204": [
       51,
@@ -1624,18 +1624,18 @@
     ],
     "p_1205": [
       52,
-      25,
-      320
+      29,
+      285
     ],
     "p_1206": [
       52,
-      29,
-      320
+      31,
+      300
     ],
     "p_1207": [
       46,
       30,
-      320
+      305
     ],
     "p_1208": [
       50,
@@ -1645,7 +1645,7 @@
     "p_1209": [
       48,
       27,
-      320
+      290
     ],
     "p_1210": [
       45,
@@ -1670,7 +1670,7 @@
     "p_1214": [
       48,
       26,
-      320
+      305
     ],
     "p_1215": [
       49,
@@ -1700,22 +1700,22 @@
     "p_1222": [
       48,
       27,
-      320
+      300
     ],
     "p_1223": [
       48,
-      27,
-      320
+      28,
+      290
     ],
     "p_1224": [
       46,
-      32,
-      320
+      33,
+      310
     ],
     "p_1225": [
       49,
-      29,
-      320
+      30,
+      280
     ],
     "p_1301": [
       46,
@@ -1724,8 +1724,8 @@
     ],
     "p_1302": [
       49,
-      29,
-      320
+      31,
+      290
     ],
     "p_1303": [
       49,
@@ -1734,8 +1734,8 @@
     ],
     "p_1304": [
       47,
-      30,
-      320
+      31,
+      310
     ],
     "p_1305": [
       50,
@@ -1765,7 +1765,7 @@
     "p_1310": [
       50,
       32,
-      320
+      305
     ],
     "p_1312": [
       48,
@@ -1774,8 +1774,8 @@
     ],
     "p_1313": [
       46,
-      29,
-      320
+      30,
+      305
     ],
     "p_1314": [
       49,
@@ -1810,7 +1810,7 @@
     "p_1403": [
       46,
       32,
-      320
+      300
     ],
     "p_1404": [
       55,
@@ -1819,17 +1819,17 @@
     ],
     "p_1405": [
       46,
-      33,
+      28,
       320
     ],
     "p_1406": [
       46,
-      37,
+      33,
       320
     ],
     "p_1407": [
       52,
-      35,
+      34,
       320
     ],
     "p_1408": [
@@ -1865,7 +1865,7 @@
     "p_1415": [
       49,
       33,
-      320
+      305
     ],
     "p_1501": [
       52,
@@ -1894,8 +1894,8 @@
     ],
     "p_1506": [
       53,
-      36,
-      320
+      35,
+      310
     ],
     "p_1507": [
       48,
@@ -1919,8 +1919,8 @@
     ],
     "p_1511": [
       45,
-      33,
-      320
+      32,
+      305
     ],
     "p_1512": [
       48,
@@ -1929,366 +1929,1313 @@
     ],
     "p_1513": [
       46,
+      31,
+      305
+    ],
+    "w_21006": [
+      50,
+      25,
+      300
+    ],
+    "w_20024": [
+      50,
+      20,
+      300
+    ],
+    "w_20023": [
+      50,
+      45,
+      300
+    ],
+    "w_21024": [
+      50,
+      20,
+      300
+    ],
+    "w_23020": [
+      50,
+      34,
+      300
+    ],
+    "w_23014": [
+      50,
+      20,
+      300
+    ],
+    "w_21014": [
+      50,
+      21,
+      300
+    ],
+    "w_23003": [
+      50,
+      39,
+      300
+    ],
+    "w_23054": [
+      50,
+      38,
+      300
+    ],
+    "w_23060": [
+      50,
+      28,
+      295
+    ],
+    "w_23009": [
+      54,
+      17,
+      300
+    ],
+    "w_21021": [
+      50,
+      31,
+      270
+    ],
+    "w_21017": [
+      50,
+      23,
+      300
+    ],
+    "w_23016": [
+      50,
+      18,
+      300
+    ],
+    "w_21046": [
+      50,
+      24,
+      300
+    ],
+    "w_21066": [
+      50,
+      28,
+      300
+    ],
+    "w_22006": [
+      50,
+      48,
+      300
+    ],
+    "w_23010": [
+      54,
+      26,
+      300
+    ],
+    "w_21064": [
+      50,
+      41,
+      300
+    ],
+    "w_21054": [
+      50,
+      28,
+      300
+    ],
+    "w_23008": [
+      47,
+      24,
+      300
+    ],
+    "w_21025": [
+      46,
+      17,
+      300
+    ],
+    "w_23047": [
+      50,
+      24,
+      300
+    ],
+    "w_21041": [
+      50,
+      21,
+      300
+    ],
+    "w_21035": [
+      50,
+      48,
+      300
+    ],
+    "w_21047": [
+      50,
+      23,
+      300
+    ],
+    "w_22001": [
+      50,
+      38,
+      300
+    ],
+    "w_21029": [
+      47,
+      22,
+      275
+    ],
+    "w_20003": [
+      50,
+      38,
+      300
+    ],
+    "w_21057": [
+      50,
+      19,
+      300
+    ],
+    "w_23053": [
+      50,
+      35,
+      285
+    ],
+    "w_23057": [
+      50,
+      31,
+      290
+    ],
+    "w_24006": [
+      50,
+      63,
+      300
+    ],
+    "w_23043": [
+      50,
+      62,
+      295
+    ],
+    "w_23034": [
+      50,
       29,
-      320
+      285
+    ],
+    "w_21004": [
+      50,
+      45,
+      300
+    ],
+    "w_21065": [
+      50,
+      44,
+      280
+    ],
+    "w_21034": [
+      50,
+      34,
+      275
+    ],
+    "w_23048": [
+      50,
+      32,
+      280
+    ],
+    "w_23017": [
+      50,
+      31,
+      285
+    ],
+    "w_23019": [
+      50,
+      43,
+      285
+    ],
+    "w_21015": [
+      50,
+      17,
+      300
+    ],
+    "w_21009": [
+      50,
+      23,
+      290
+    ],
+    "w_23044": [
+      50,
+      33,
+      280
+    ],
+    "w_21043": [
+      50,
+      40,
+      285
+    ],
+    "w_21008": [
+      50,
+      25,
+      300
+    ],
+    "w_21032": [
+      50,
+      39,
+      270
+    ],
+    "w_21010": [
+      50,
+      24,
+      300
+    ],
+    "w_23030": [
+      50,
+      30,
+      345
+    ],
+    "w_23045": [
+      50,
+      29,
+      285
+    ],
+    "w_21036": [
+      50,
+      31,
+      280
+    ],
+    "w_21048": [
+      50,
+      37,
+      285
+    ],
+    "w_23025": [
+      50,
+      23,
+      285
+    ],
+    "w_21012": [
+      50,
+      21,
+      285
+    ],
+    "w_21042": [
+      50,
+      33,
+      290
+    ],
+    "w_23023": [
+      50,
+      22,
+      285
+    ],
+    "w_23029": [
+      50,
+      21,
+      290
+    ],
+    "w_23063": [
+      50,
+      26,
+      290
+    ],
+    "w_21028": [
+      50,
+      35,
+      280
+    ],
+    "w_23028": [
+      50,
+      21,
+      300
+    ],
+    "w_23018": [
+      50,
+      26,
+      290
+    ],
+    "w_23040": [
+      50,
+      31,
+      290
+    ],
+    "w_23033": [
+      50,
+      24,
+      290
+    ],
+    "w_22003": [
+      50,
+      25,
+      275
+    ],
+    "w_23038": [
+      50,
+      33,
+      285
+    ],
+    "w_23012": [
+      50,
+      50,
+      280
+    ],
+    "w_23041": [
+      50,
+      30,
+      290
+    ],
+    "w_21050": [
+      50,
+      46,
+      300
+    ],
+    "w_23013": [
+      50,
+      28,
+      300
+    ],
+    "w_23027": [
+      50,
+      22,
+      300
+    ],
+    "w_20010": [
+      50,
+      45,
+      300
+    ],
+    "w_20022": [
+      50,
+      41,
+      300
+    ],
+    "w_23062": [
+      46,
+      67,
+      285
+    ],
+    "w_23011": [
+      50,
+      29,
+      290
+    ],
+    "w_21051": [
+      50,
+      29,
+      275
+    ],
+    "w_21020": [
+      50,
+      34,
+      280
+    ],
+    "w_20002": [
+      50,
+      38,
+      300
+    ],
+    "w_21007": [
+      50,
+      37,
+      285
+    ],
+    "w_21001": [
+      50,
+      46,
+      285
+    ],
+    "w_21026": [
+      50,
+      23,
+      275
+    ],
+    "w_23032": [
+      50,
+      26,
+      300
+    ],
+    "w_22002": [
+      50,
+      25,
+      300
+    ],
+    "w_22007": [
+      50,
+      51,
+      300
+    ],
+    "w_23031": [
+      50,
+      21,
+      300
+    ],
+    "w_21023": [
+      50,
+      39,
+      275
+    ],
+    "w_21044": [
+      50,
+      20,
+      300
+    ],
+    "w_21033": [
+      50,
+      21,
+      275
+    ],
+    "w_23002": [
+      50,
+      21,
+      295
+    ],
+    "w_21018": [
+      50,
+      37,
+      275
+    ],
+    "w_23050": [
+      50,
+      27,
+      300
+    ],
+    "w_23055": [
+      50,
+      20,
+      300
+    ],
+    "w_23064": [
+      50,
+      25,
+      300
+    ],
+    "w_23037": [
+      50,
+      27,
+      300
+    ],
+    "w_22008": [
+      50,
+      35,
+      280
+    ],
+    "w_21045": [
+      50,
+      23,
+      300
+    ],
+    "w_23058": [
+      50,
+      41,
+      300
+    ],
+    "w_22000": [
+      50,
+      44,
+      275
+    ],
+    "w_24001": [
+      50,
+      60,
+      300
+    ],
+    "w_23061": [
+      50,
+      29,
+      300
+    ],
+    "w_23024": [
+      50,
+      78,
+      300
+    ],
+    "w_23039": [
+      50,
+      24,
+      300
+    ],
+    "w_21022": [
+      50,
+      48,
+      285
+    ],
+    "w_21005": [
+      50,
+      40,
+      285
+    ],
+    "w_23056": [
+      50,
+      43,
+      280
+    ],
+    "w_21000": [
+      50,
+      23,
+      300
+    ],
+    "w_21058": [
+      48,
+      27,
+      285
+    ],
+    "w_23004": [
+      50,
+      19,
+      300
+    ],
+    "w_21060": [
+      50,
+      32,
+      280
+    ],
+    "w_21040": [
+      50,
+      29,
+      270
+    ],
+    "w_23000": [
+      50,
+      20,
+      325
+    ],
+    "w_22005": [
+      50,
+      31,
+      280
+    ],
+    "w_20004": [
+      50,
+      31,
+      280
+    ],
+    "w_23021": [
+      50,
+      24,
+      280
+    ],
+    "w_21062": [
+      50,
+      27,
+      285
+    ],
+    "w_21002": [
+      50,
+      21,
+      285
+    ],
+    "w_21011": [
+      50,
+      18,
+      300
+    ],
+    "w_22004": [
+      50,
+      31,
+      280
+    ],
+    "w_21016": [
+      50,
+      26,
+      280
+    ],
+    "w_23007": [
+      50,
+      35,
+      280
     ]
   },
   "pack": {
-    "tag": "art-2026.12.19",
-    "bytes": 15806833,
-    "sha256": "6f401dfd0f6bae5aef9f0b4e97372d09b9446ed2a80cb147449e884a9fbf260e",
+    "tag": "art-2026.12.20.4.1",
+    "bytes": 40652887,
+    "sha256": "88075b72ed9683569d030b735b745303504f97722730c1c4a250c0dba0a29e0f",
     "entries": {
       "starRail-1002-avatar.png": [
         100506,
         "2b9c29ae4f2d40fb913bd5bfdcfcf5576fbdc0bd69707e2dac56850198e2b30f"
       ],
+      "starRail-1002-portrait-v3.png": [
+        247264,
+        "0573960bfc7a3b879100539c46ea2964af8f06017f8da866a5e421da026809ee"
+      ],
       "starRail-1003-avatar.png": [
         131024,
         "0a58db801a8007564e7dcfc6e8050629312ff1ea3ba5d6e86c1435317305ebc6"
+      ],
+      "starRail-1003-portrait-v3.png": [
+        319179,
+        "5fe1d9163833b02761b51843edca9f322c63ea0369aec5b78073103124643f74"
       ],
       "starRail-1004-avatar.png": [
         103284,
         "5beb7903954753d00cc2fdf5ad548d27313110e0e824403442d4548ba96de3c0"
       ],
+      "starRail-1004-portrait-v3.png": [
+        238934,
+        "f190942d3f870ebaed94f7917bf644519e2b3de88cd084bfbc9f6f68b5b4dec2"
+      ],
       "starRail-1005-avatar.png": [
         87654,
         "da2892dfd0d2205a4ca387a396922aec25295df10d96c49abfd321db3338523b"
+      ],
+      "starRail-1005-portrait-v3.png": [
+        231152,
+        "b450cf6973f1f410f7fb94ab7da87d14f7bdb306baad5308309ced5185d015ff"
       ],
       "starRail-1006-avatar.png": [
         147546,
         "a00cb22ba50b9622bb373f3e6933a31f240e999a2e8ea33f0af25748d7887e7f"
       ],
+      "starRail-1006-portrait-v3.png": [
+        279631,
+        "0dc0cff975b3c60f9280007635bab0d375489029a3f4cb3ecfce4457c973a517"
+      ],
       "starRail-1008-avatar.png": [
         97627,
         "9dcc984178dcce738a7852d49a4b59ebee9c96217f5c47330117be6a5c5a137a"
+      ],
+      "starRail-1008-portrait-v3.png": [
+        214298,
+        "b4d711ef463f83d25f8d00743bcea44fdea14250d4b85f094bffc2905c57661b"
       ],
       "starRail-1009-avatar.png": [
         94237,
         "6e335150bffe9c2b135589d19b18deed031676c9e7caf7347603a1e1cc8ae9d4"
       ],
+      "starRail-1009-portrait-v3.png": [
+        207970,
+        "1e09985f7e20feff1b85250590b85aced7da81a79cb3c2f451634a7177b69bf2"
+      ],
       "starRail-1013-avatar.png": [
         132142,
         "63e9a63abe8038ea5aea13dd6d971bfed93a8238e1f70122c3440a2d3d4f8d63"
+      ],
+      "starRail-1013-portrait-v3.png": [
+        299241,
+        "0550e71890bb31119659b203741966aab1cf4e698c1aea02b5a560734ccb064e"
       ],
       "starRail-1014-avatar.png": [
         106091,
         "188ff6bc5f66f35f0b3944ff0b5959d8333fedc1c784e03006417d360f74a323"
       ],
+      "starRail-1014-portrait-v3.png": [
+        263187,
+        "b57d2c763b0e08b6b50105d0be866c4ef1bba529dee3dce35fb5584116c5d8d2"
+      ],
       "starRail-1015-avatar.png": [
         96338,
         "e4c8d948cbad11b2ce03500be2d323c17be37bcabf0eb04ce87a213a68803928"
+      ],
+      "starRail-1015-portrait-v3.png": [
+        221738,
+        "f04b713bd60297dbbb3400921b987c5664c8b3aeeefc084e87f898dab30a0202"
       ],
       "starRail-1101-avatar.png": [
         133189,
         "1fd43f2a32d3981e0baddd673f0e9159ba50a576073d3846e1dc5267df3c9d8c"
       ],
+      "starRail-1101-portrait-v3.png": [
+        318372,
+        "f74d24ec85b6ed438159558335f005be4169f444f69ad788aaecbe9aa248ca3d"
+      ],
       "starRail-1102-avatar.png": [
         112062,
         "347a0f0a3728fb087d491f39134ec1d1e88907601c9c54ede70fcaa10c09bf2f"
+      ],
+      "starRail-1102-portrait-v3.png": [
+        222151,
+        "f3a80d3ecba1b10025c1e5d79ffac8ccc3d2f15450412f21689195fa25099912"
       ],
       "starRail-1103-avatar.png": [
         124519,
         "6f017df1175d565c94ff8970df68c36e1367fb80aa332a5b33ffbcc742d7bdf7"
       ],
+      "starRail-1103-portrait-v3.png": [
+        254205,
+        "5852ab5eb7774ef36ac016b3c47429bccfbb9fed009413a3c77ba026a0004690"
+      ],
       "starRail-1104-avatar.png": [
         120757,
         "10dcc5d3c32ea2c988c97708dcea5fe240dfc810b786f3dc3c28f08b2ca02c12"
+      ],
+      "starRail-1104-portrait-v3.png": [
+        276666,
+        "e2eefe5b01a2ca33b56e56741efcebdf436007d54ba6c5f0bcd8bde188790c43"
       ],
       "starRail-1105-avatar.png": [
         108017,
         "f706fcd61c92923c10eb6e29904c70f19aade62f13acfe1cad9c44c828c0affc"
       ],
+      "starRail-1105-portrait-v3.png": [
+        221504,
+        "581598dae3c187dee5888d65554ed424f65eb891c5c4f33215de3622e895c47f"
+      ],
       "starRail-1106-avatar.png": [
         150465,
         "266a0457c5ab91fa81cca82d02df22d491daa910bfbaa6c8f638b296b3b23d3f"
+      ],
+      "starRail-1106-portrait-v3.png": [
+        293382,
+        "9d6de8392d3b8f404793fdfcc34d08ee5d6aaa5a8236df6b2fe455822f33348b"
       ],
       "starRail-1107-avatar.png": [
         119744,
         "4d767ee4115f12e36cc63b32484d38ebc105dc648a43a129f6e0443f88bb1b4b"
       ],
+      "starRail-1107-portrait-v3.png": [
+        268345,
+        "b9e87ed50b9d7ef898e534c134e6db333b465dfde27819c8a80237635b4d4ba5"
+      ],
       "starRail-1108-avatar.png": [
         123250,
         "79fd1d86376ef71b3cca7f19e500e4c304949dd5961a15c33e4c71630b1ecd79"
+      ],
+      "starRail-1108-portrait-v3.png": [
+        289538,
+        "8787ef20a5aa9af978ec9f7b0ba06f2b3a091d2cd785c39728d41dec8f43425d"
       ],
       "starRail-1109-avatar.png": [
         134726,
         "92e6b298834626dfb813a0e2cb0b6cb4b62637d61d888df81848e2dfdd07ded8"
       ],
+      "starRail-1109-portrait-v3.png": [
+        287287,
+        "52d00e4a4f29cc9c31225e246ee3cb10b2bf8f741705206da838dc642da76058"
+      ],
       "starRail-1110-avatar.png": [
         110804,
         "21bbe4ad18ac0612439f0332beb726fb05af34348a427448a86463072cc58103"
+      ],
+      "starRail-1110-portrait-v3.png": [
+        257046,
+        "cf82fbdeda6d42b47b99e8fef85e3af160c4f8f98af779a83d8eb9416d576959"
       ],
       "starRail-1111-avatar.png": [
         117191,
         "1d049a6f6a83e34f54af5231a3c7813cfab7bb67f1cd5c22560fb9c2b210b106"
       ],
+      "starRail-1111-portrait-v3.png": [
+        279693,
+        "671c5e93c8dc2575c1be786ab04ec41d883d5928ce20dd1c5f5d5cfe8102b775"
+      ],
       "starRail-1112-avatar.png": [
         121226,
         "2b27256cb354269ca05d11c3bf21ec7a47e47a63733404f6245b809c235011af"
+      ],
+      "starRail-1112-portrait-v3.png": [
+        276006,
+        "f17fd4664175cb5e9871fab0222d4d587e43213610fbf5b4e105f869aa9f0608"
       ],
       "starRail-1201-avatar.png": [
         118338,
         "a6870b3df826b13927f657ae67e4bb1c5a5a500bd98ebfcdffa6a214039941ba"
       ],
+      "starRail-1201-portrait-v3.png": [
+        262369,
+        "6caf9429514012d7d1b283d964d5ca5f29a8d574c90149db5fba17552fd24d6d"
+      ],
       "starRail-1202-avatar.png": [
         137533,
         "2be42f614fe9a6256f011dd1f67e394a623d2c835db55f17441a8ca374d56c25"
+      ],
+      "starRail-1202-portrait-v3.png": [
+        323718,
+        "d11aecc0f82ed002e7e35a97efc90b01ba83909fceb0cb963cf942aa9b973e2c"
       ],
       "starRail-1203-avatar.png": [
         124361,
         "2c4b2449325813611c920952cbb77c3f370312012a2f1da31125fa7d1c640cf6"
       ],
+      "starRail-1203-portrait-v3.png": [
+        284214,
+        "2f7a938797eca40554fa7380dd2372195cd89285bc83c62532ccf867799a37a8"
+      ],
       "starRail-1204-avatar.png": [
         157048,
         "09dbf666316836ab2882649b3d3b9c7ea6e22951663fd914c62458295e17d55c"
+      ],
+      "starRail-1204-portrait-v3.png": [
+        366926,
+        "69fb05b6f53607ecc5670e216e84be04fc58f3567f7ee3a67648b50fda36ddab"
       ],
       "starRail-1205-avatar.png": [
         97733,
         "6a00d53ce03b406f31f543e78f3be21bdae481732fecb4079913b35cd6b0ff36"
       ],
+      "starRail-1205-portrait-v3.png": [
+        236272,
+        "468e271c2dd3b404ee1d3cf6f6150a6b747299ad4db2d1859a7ee1942cf7a115"
+      ],
       "starRail-1206-avatar.png": [
         123910,
         "547bf82459b20e3769f7ac7fa22dc735882a9a888b033f7e16f5fc7fe470eb32"
+      ],
+      "starRail-1206-portrait-v3.png": [
+        290530,
+        "301742cb51f30349f3c28182dfcfce675ef9abfce2d0d17033c0b2001c418096"
       ],
       "starRail-1207-avatar.png": [
         120285,
         "5148fc55df2c6bbe9b8c48fde4788ab8129abff968e8c5be368cbc6d412cd609"
       ],
+      "starRail-1207-portrait-v3.png": [
+        276728,
+        "ad0633e6998a19325e8c69b452f90f247be2f12beff1d87b60d8dbddf29badfe"
+      ],
       "starRail-1208-avatar.png": [
         129515,
         "f390518210ecaaa920407a38fcb8b1348a1a39db3d0ee17a5e2e21468c708cfb"
+      ],
+      "starRail-1208-portrait-v3.png": [
+        297569,
+        "8db21b74e3f2c9e5cd804a349cb4cc514d1ee34cd30b9ec8d1e1e2baba752e7f"
       ],
       "starRail-1209-avatar.png": [
         114612,
         "ed10ad1daa386af4a2270f80ee03d630f20eac662a1b7232d1026419443fdada"
       ],
+      "starRail-1209-portrait-v3.png": [
+        267322,
+        "7a1971d4f5ba6ddda27c33c2c52c56b970dfedd0af55d0dd05029eba77e85bc2"
+      ],
       "starRail-1210-avatar.png": [
         120314,
         "bb084fb892eaf6315a86cab047a6cf725d01de7be03b61ba5a9e4314be401b98"
+      ],
+      "starRail-1210-portrait-v3.png": [
+        264586,
+        "2d8b220ba1c8f3fd3c05e3447cda707caa3a67618291c736ed09198df5cce408"
       ],
       "starRail-1211-avatar.png": [
         136824,
         "0a6efdadf05fb4e68c2063e9144558df5d99b82d198783631fb8fbdbd8016149"
       ],
+      "starRail-1211-portrait-v3.png": [
+        232211,
+        "e0392913fb5fed3419d652770743c4cbdb1e3107c1cbe2af8c0cbe05f8e3a70a"
+      ],
       "starRail-1212-avatar.png": [
         117004,
         "99dff580fde1717ff171e7f9270c94e892aac1cb91db6f5d294ced3c9b801cdf"
+      ],
+      "starRail-1212-portrait-v3.png": [
+        278425,
+        "9d538ec60eafb7d186b21fb108c04b92f63673497bb6fdaea4fc2dacc63473df"
       ],
       "starRail-1213-avatar.png": [
         90856,
         "8dc7e1b75e990423f49d656831df65bfeae6fa106b0aee4cd415765c7ff5ca88"
       ],
+      "starRail-1213-portrait-v3.png": [
+        228505,
+        "c61db23fe1516b93a660c85c2dc56ee3e86cab641a44bddb9925a715684d7e5a"
+      ],
       "starRail-1214-avatar.png": [
         105278,
         "50de3a10fc395a323136bf9e365945fdf9641613a92c2dd94e0eb8e3ae6d5bef"
+      ],
+      "starRail-1214-portrait-v3.png": [
+        244774,
+        "63021414dca8a9294b240f0155f05d973e64f84a607c6cfbba8e311b33673730"
       ],
       "starRail-1215-avatar.png": [
         100381,
         "d63858e269d2e56d81a076c7e5a1e0cd40f2ad5b8f70ff2427f0a643f986abc0"
       ],
+      "starRail-1215-portrait-v3.png": [
+        253746,
+        "3669596d2751bf9b14845abe799cadd3c5db480611a821b2902d51c296911e17"
+      ],
       "starRail-1217-avatar.png": [
         122540,
         "2bb4125af84ccee41a69890755b22ae03b622a72c3d8dbb6b6762d3c58143be5"
+      ],
+      "starRail-1217-portrait-v3.png": [
+        267662,
+        "ca87aaace71c49aa49d0ae9a1543926f14a3d9763d179d7ca54fb6548e809e00"
       ],
       "starRail-1218-avatar.png": [
         113644,
         "f47b7d7044f5b3a9d6c95da1eac3e16dcba3c618f0f70e082ead1638332bd68a"
       ],
+      "starRail-1218-portrait-v3.png": [
+        283783,
+        "559b7f86b495138ddb191993702e260f3e92818883eb50fc4d1c980f04b847a6"
+      ],
       "starRail-1220-avatar.png": [
         151828,
         "91383785ccdeee744602a5b21b9c90e4897cf0a2ec3a8b0d2530efa9994b50ca"
+      ],
+      "starRail-1220-portrait-v3.png": [
+        389243,
+        "e2da4159ab399f51b24c3e2a549d3dd045b16dc1448142699b3ea212b5b72efb"
       ],
       "starRail-1221-avatar.png": [
         126645,
         "ca9f827b3d77a7fd8fc640adc982885d1705bd527ace4d3ab2e9a60c403fabfa"
       ],
+      "starRail-1221-portrait-v3.png": [
+        314734,
+        "aecace5b6aade0beeb3c8ccab2a112e7b58d502b7cf7e020b743062b1b40e014"
+      ],
       "starRail-1222-avatar.png": [
         97635,
         "67d4222e73eb2e2fbb78d728970dcade6694384e7ff1f39f4bd8dc6db8dbb7ec"
+      ],
+      "starRail-1222-portrait-v3.png": [
+        250217,
+        "03fc89794eabf284c09b693099875b890b7d736d2cffe4add74b4cafca2b4ce9"
       ],
       "starRail-1223-avatar.png": [
         116810,
         "70dd1709c2ba25dd01e54ea7dc03c4a2af4cc870b6567a1abb614de7a0d31f91"
       ],
+      "starRail-1223-portrait-v3.png": [
+        318846,
+        "160b60786932fe2e689e2ad067e1f65fa56a06eb0be62872e93e51bf1c98598f"
+      ],
       "starRail-1224-avatar.png": [
         122936,
         "dc6475d6036ffe439e9a8a97fe0d7cb51c6fbcf02951da93d3f3afe96506d0b7"
+      ],
+      "starRail-1224-portrait-v3.png": [
+        221174,
+        "14accf27af736212e43d75f93b1fb0a4b7ccb31f1555b8efec3b34bfe243687f"
       ],
       "starRail-1225-avatar.png": [
         131430,
         "b0107f3307a080ba34cdcd2dbde796c96130727f4ff85d0d48fb40b88d44c4fa"
       ],
+      "starRail-1225-portrait-v3.png": [
+        345610,
+        "f51ef0a4a4f6227b998cb6ef7e0895fa903ecad7c0082fc2cc9a40dc1726cd54"
+      ],
       "starRail-1301-avatar.png": [
         112963,
         "f9d7ef5d2952704385111efd171cf5a0352472dc4a516b73609f8388cc9765fc"
+      ],
+      "starRail-1301-portrait-v3.png": [
+        268120,
+        "77f2a9afcdada915448ad42df53b0cf47846bd6684cad6f9aaed31350130edff"
       ],
       "starRail-1302-avatar.png": [
         118061,
         "752354bb1f34342f3e4106a99afd846fb3f316d428103882445bc81bfcc22df0"
       ],
+      "starRail-1302-portrait-v3.png": [
+        282345,
+        "0597b544a9fac33f9cb91efe91517288912787294c9ed4017bee96d45cdefa34"
+      ],
       "starRail-1303-avatar.png": [
         108509,
         "c2ed2fe4ceab81082dd4d5cca29159a67960a072ada70c0d4e1cc6c8c82cbfb8"
+      ],
+      "starRail-1303-portrait-v3.png": [
+        246814,
+        "7b971785e784b16cf224cd91ad11d47853578130bc5e0b07e9afada8ab7ceb3c"
       ],
       "starRail-1304-avatar.png": [
         116421,
         "59d52e4c1be6fb2c4d1b7203853230fd639eefe941d85bafe9b920459a2b60d3"
       ],
+      "starRail-1304-portrait-v3.png": [
+        292973,
+        "e72a8625c0365b4e66be84feb0173746c0d48b7e0bb1e4429ddd293e16b89830"
+      ],
       "starRail-1305-avatar.png": [
         101943,
         "3da1246c8949167b45e18da9ec3e8717e28e2a22691095fd717f427e8b8e2db2"
+      ],
+      "starRail-1305-portrait-v3.png": [
+        238701,
+        "d612452fa566b4c83bbe738f4f0b02cbb1f20af3cd34dcdb3e874ef916587c79"
       ],
       "starRail-1306-avatar.png": [
         129217,
         "29e2988371159f74ec03b96d65437052311e051657ecfe3e13e93cfdc0efb73c"
       ],
+      "starRail-1306-portrait-v3.png": [
+        294450,
+        "6ba22967094104aab9e2c2ad004c4a456b2ed5d757344a88edfe1e872917e16b"
+      ],
       "starRail-1307-avatar.png": [
         129252,
         "32fad3566920428c34629e1c42895b22ca5b8b07f8bc1bc1b9e5f4022aa73fc0"
+      ],
+      "starRail-1307-portrait-v3.png": [
+        317194,
+        "3cc1550dee2f93246edf1225e48fc43bf80dd7532dcea6e434eb50e7e485b2b5"
       ],
       "starRail-1308-avatar.png": [
         139152,
         "a64da6fbc603b05d317a0d8f67e3f586836eede326b89b8351bdb28e6d904488"
       ],
+      "starRail-1308-portrait-v3.png": [
+        357264,
+        "0f9ea28aafcefabba674233bdac961f6bd5806ab07e509dc64e8c99780a44e86"
+      ],
       "starRail-1309-avatar.png": [
         122736,
         "47c44fc7b4349cf6d34aafd49554e5e4994719007a8046dbad2072150944a3bc"
+      ],
+      "starRail-1309-portrait-v3.png": [
+        303325,
+        "0a4f893f6e7bdb5065acfe8a5a258c1b2f2df98541c93f4751105bf927c4fe93"
       ],
       "starRail-1310-avatar.png": [
         151090,
         "749d1e028e02a18e9ba933a61c080992badb7bf251c0b8c9571542f30699103f"
       ],
+      "starRail-1310-portrait-v3.png": [
+        359280,
+        "b15170f49eae28f93f415dbb8d96caae9b2b208a600a9708ca4c827bc8def8f8"
+      ],
       "starRail-1312-avatar.png": [
         106603,
         "1050f0311c16439d43953fa8794bbd9232c78e5b2584cb8b24d51bd775f0b17b"
+      ],
+      "starRail-1312-portrait-v3.png": [
+        208511,
+        "e3c77861ba4d02afd4faa35fa2746ec268c5758cd888cbedc4fd2cfb7ad5b1a6"
       ],
       "starRail-1313-avatar.png": [
         140748,
         "b1acea79f6359372105c4b34991bb370010422d3e862d197cad7be2c3d4e7839"
       ],
+      "starRail-1313-portrait-v3.png": [
+        333368,
+        "eeea662d8733c094491298a7db36d3f8f3938fac8bad8f93dc8406e0b9138f9b"
+      ],
       "starRail-1314-avatar.png": [
         140023,
         "eac30eb32477cb3e36580b8d03d28d24b83266cb836a8d296c000d42efc9dea0"
+      ],
+      "starRail-1314-portrait-v3.png": [
+        320801,
+        "9a278c22ca05d966681bd4634ed5760b2c915f90a6e56c13ac44d43e16150e78"
       ],
       "starRail-1315-avatar.png": [
         123865,
         "5b96d285167e3565a4b4e8f4fb8c3fb1885594e0f250660ce358e37c31873e1b"
       ],
+      "starRail-1315-portrait-v3.png": [
+        326682,
+        "212cea9b70ecbc9028a801c0e2a014cd47ec6983f17417fa7572e0112bebb628"
+      ],
       "starRail-1317-avatar.png": [
         127213,
         "b44537107435b2dd3ed6d519ba53d024612a2592efc80070c05961e0606b1172"
+      ],
+      "starRail-1317-portrait-v3.png": [
+        259009,
+        "9fc2e1f6e938c64c66a722623092656117afc128900b60ff99d682e6ccdbcd03"
       ],
       "starRail-1321-avatar.png": [
         119539,
         "789d987fdb0093d57eb9735bd9b0b73e9b455f344ebeccc16484b079b75d3b5f"
       ],
+      "starRail-1321-portrait-v3.png": [
+        286967,
+        "190556bb3a585830d239c1fe88a506760fb3edcd6bb2694ecbae6b3567224bd5"
+      ],
       "starRail-1401-avatar.png": [
         122316,
         "b67f09e9cb7d04488234a91105d904b9275577bd4dccb3fa0e127bb8daed11d2"
+      ],
+      "starRail-1401-portrait-v3.png": [
+        301120,
+        "d58081f2d99676a5aed637ef0f90b9869711e626ef52651c68ee574aab65c714"
       ],
       "starRail-1402-avatar.png": [
         116183,
         "bb6d4342b1885db7a9e7835380437154b76b967d6d441e121f98b96ae2bed6fe"
       ],
+      "starRail-1402-portrait-v3.png": [
+        272748,
+        "c63da906bde7da92cd9ab6b3f94c5db3e482d0e520610cecb03716ca43caa325"
+      ],
       "starRail-1403-avatar.png": [
         126126,
         "2e72967359a16278c1796deaf475c534774b7c981ef00b8616bcba51d38aa765"
+      ],
+      "starRail-1403-portrait-v3.png": [
+        263958,
+        "95ec7ce6c9b14708f9446a7bdfe4cc5aa1fd2b78f5c290baede32e30fdb5f63d"
       ],
       "starRail-1404-avatar.png": [
         114323,
         "b2640bdf6298ec514bd88b7846cb4e0dd780d8d4fdfacf8f95e13d87e14eefc7"
       ],
+      "starRail-1404-portrait-v3.png": [
+        278002,
+        "ea9fd532990c7428913f6460323694827da2b3daa9501aa414f3f22af5af09ea"
+      ],
       "starRail-1405-avatar.png": [
         121316,
         "34973e3f3104596c74bb10c120622ef1d576b789ae5008f648309f429bf44bce"
+      ],
+      "starRail-1405-portrait-v3.png": [
+        299754,
+        "b275c93ac77f17de041850d8c047f98adf54aa99e7175d7e185f9bafcbf3c4a9"
       ],
       "starRail-1406-avatar.png": [
         135880,
         "6cddcd54ca3b0ba4dc978be4e88e4cbee0aaf16a33dedb24c1fe673c34889851"
       ],
+      "starRail-1406-portrait-v3.png": [
+        255998,
+        "87335b9f5452483faa6da11874f6cc7f998546e9550f45ba5ceb3212b9167909"
+      ],
       "starRail-1407-avatar.png": [
         96294,
         "6a42f6eec6a07392f3fcb0bee38cefd2bd471065898328c34f786f9d4d60af24"
+      ],
+      "starRail-1407-portrait-v3.png": [
+        254871,
+        "a8591025b6b1012d421167b3dc69fd40e7eb6e02975d8a08328f848d61c313eb"
       ],
       "starRail-1408-avatar.png": [
         100096,
         "0e56f92560199051a37c9dfd0fd1f57e66a57a7889a1ae425841859f198164b9"
       ],
+      "starRail-1408-portrait-v3.png": [
+        305653,
+        "6cc74d822ef46838cf14463cb767a34ee655ea59f63c0ce282862ad6f4f0fa84"
+      ],
       "starRail-1409-avatar.png": [
         133674,
         "e2395ed107f16d4de2c59910bdf6559160e35e21bd7edf9d21f6723795556f97"
+      ],
+      "starRail-1409-portrait-v3.png": [
+        306858,
+        "51e62091f0ff02ba8460a650a7dc6a6eec5d6dc56e5c4d4f0048c43fa769e8ce"
       ],
       "starRail-1410-avatar.png": [
         109647,
         "0a2600452832d3db7c1f0dae87d3f9855dd847265b3d5b9316f82b801688e332"
       ],
+      "starRail-1410-portrait-v3.png": [
+        257598,
+        "6fd655cacee5caa33c5d5a788633e03cff7d0b6b69aa66db2f1eef8c1ec0aa12"
+      ],
       "starRail-1412-avatar.png": [
         115209,
         "d8863fa3a4c183bb9b8e91324fac61517d83d8327155f78b8f98800202333122"
+      ],
+      "starRail-1412-portrait-v3.png": [
+        298313,
+        "60e2acdc13402290f31a62a55a5ebe49d02808178f3f7c1f4c2fd7ac189a5d4a"
       ],
       "starRail-1413-avatar.png": [
         105365,
         "3b09276114d7875450d2c53664b67fecc830527d2a4ae7c8da5b82e6c96bb499"
       ],
+      "starRail-1413-portrait-v3.png": [
+        235532,
+        "9ba8b74533ec6102d7475fa387b0dda0a3a389568a761a6ec3a3bd9a8075b71d"
+      ],
       "starRail-1414-avatar.png": [
         90642,
         "a8b5f0a69285519d114d36e1b776a9733ca697498123a837f3d12b9172e8be65"
+      ],
+      "starRail-1414-portrait-v3.png": [
+        240992,
+        "085f3dd3c40976db3471cb715bd39c38596d769af3f2ec8aeb4414e0c0a85034"
       ],
       "starRail-1415-avatar.png": [
         146720,
         "fba494c245a639001a8c7cb82e1a641509b4227a2c13b7fef8e6c088ff35ab99"
       ],
+      "starRail-1415-portrait-v3.png": [
+        388117,
+        "9f64375c39d6bf75b96087e6b4c90cecd3005cfd163ec44430e4821653db9992"
+      ],
       "starRail-1501-avatar.png": [
         108742,
         "2d9cf3cb1b8b394247e5a5e1a614c3a2fba24418c10f088e77f7217bede336e6"
+      ],
+      "starRail-1501-portrait-v3.png": [
+        265906,
+        "6205ae44065b229ab76f368677f39ca9e5a3ed17c90c880d661c6662609fbbeb"
       ],
       "starRail-1502-avatar.png": [
         122664,
         "4839a12c55e156d62a93b5ccc16f0a6b9eea86b89866270bf9bebfa8806c57ef"
       ],
+      "starRail-1502-portrait-v3.png": [
+        285011,
+        "a159d6edcba187c6105ad966f0fdf7a7478c8630ca1d807be80c75de66ea71ea"
+      ],
       "starRail-1503-avatar.png": [
         133340,
         "0540e782c4dec8f7c94bd4c3dc32e6a031f755670497f2b6cae4e20504dbd5c2"
+      ],
+      "starRail-1503-portrait-v3.png": [
+        331746,
+        "192911d3fd7fae7622754aee4b04811506a6365ddadd5d8dc413f6e93ab1c92f"
       ],
       "starRail-1504-avatar.png": [
         112955,
         "b3fa454d1e1348c7c108d866ba4e6745c7361a2d24f49030fc35015a069f2f54"
       ],
+      "starRail-1504-portrait-v3.png": [
+        284843,
+        "62190503af65c106db52215d4f966c78459ced50ec6548e5e23053da6ab2afc6"
+      ],
       "starRail-1505-avatar.png": [
         118554,
         "f0ab2935eb9ee2a716757c6bb49bc9109853a377899756e12191710f0631929a"
+      ],
+      "starRail-1505-portrait-v3.png": [
+        298660,
+        "bf6a5390d3deb076afe0439e07b6ac89806a389b3783392b0c90156e3b14020d"
       ],
       "starRail-1506-avatar.png": [
         123944,
         "a4426ab74bef1c652ac0ba6fc15e40a0ec8f3755d516f28c7b454b29036a2b46"
       ],
+      "starRail-1506-portrait-v3.png": [
+        303216,
+        "bd172f5a8e5c03322b74ebd565c5ba8c2b6460debb8f02ae808962cfdf032b4d"
+      ],
       "starRail-1507-avatar.png": [
         114354,
         "030c09183e5dd8df77140109f7a18e76176ae8571d102f22b47caa2bd95876f3"
+      ],
+      "starRail-1507-portrait-v3.png": [
+        349279,
+        "51f55b027c2f4957e80738eae21f82bbeaccc5dae852b10422e86576015c4961"
       ],
       "starRail-1508-avatar.png": [
         120776,
         "9f73459789ff265d7cdff3e00f455b5e078cef567412fab2d6d0a17b3f46fd22"
       ],
+      "starRail-1508-portrait-v3.png": [
+        324740,
+        "cf1f9cc61c99f223e4a1e0da5332a91b15ee3160575f76ad3cb117f04359891a"
+      ],
       "starRail-1509-avatar.png": [
         93577,
         "bb2ab8f334a3b9bc38e0a0262cc90f2157439761ff30af065bbf99693b4b032e"
+      ],
+      "starRail-1509-portrait-v3.png": [
+        208202,
+        "866fd04106b02fd549fd9bb9edd15dd0f547b5986b1038752ebb6530f2d40226"
       ],
       "starRail-1510-avatar.png": [
         114837,
         "00877db33eb6aaf7f67e366315812863446008cd772a8d194e1754c1c58d0162"
       ],
+      "starRail-1510-portrait-v3.png": [
+        330955,
+        "ae56767b7cf31e6f2917c7761489543b3f040e82846e2447dd03f0954220144b"
+      ],
       "starRail-1511-avatar.png": [
         138659,
         "add00a9a468a474bc28ee1c30ddda5a2bc122248eb4969192be01db15174fada"
+      ],
+      "starRail-1511-portrait-v3.png": [
+        384519,
+        "f5f55b0e4ba436ee5477ea21a0d07c20e987f01cda94a9e03fff4227c922628d"
       ],
       "starRail-1512-avatar.png": [
         116954,
         "aa0b9a25e60196b81c39331aba5d9f4277c579445eef6b2a1640ab98c7c51705"
       ],
+      "starRail-1512-portrait-v3.png": [
+        278188,
+        "23869ef94b15420fb7684127aae11c942aff03936ebfdd42c53e29ff5b86118d"
+      ],
       "starRail-1513-avatar.png": [
         98508,
         "d1161cc5cc5683aa8defa4ca8bbc5768595f8fd45a8c5090808c845994984561"
+      ],
+      "starRail-1513-portrait-v3.png": [
+        267726,
+        "130011c38a6ac0c9b6c97f18d2ae9ae780894efdb07b51397623fdc4b68d0a7c"
       ],
       "starRail-w_20000-avatar.png": [
         30687,
@@ -2979,95 +3926,5 @@
         "313c68375b7c80fd4c87e5c6d39c26bca3fa8a089f051599aceaa65a76c6d4bd"
       ]
     }
-  },
-  "directSizes": {
-    "starRail-1308-portrait-v3.png": 357264,
-    "starRail-1511-portrait-v3.png": 384519,
-    "starRail-1402-portrait-v3.png": 272748,
-    "starRail-1405-portrait-v3.png": 299754,
-    "starRail-1015-portrait-v3.png": 221738,
-    "starRail-1302-portrait-v3.png": 282345,
-    "starRail-1008-portrait-v3.png": 214298,
-    "starRail-1504-portrait-v3.png": 284843,
-    "starRail-1009-portrait-v3.png": 207970,
-    "starRail-1304-portrait-v3.png": 292973,
-    "starRail-1513-portrait-v3.png": 267726,
-    "starRail-1211-portrait-v3.png": 232211,
-    "starRail-1307-portrait-v3.png": 317194,
-    "starRail-1205-portrait-v3.png": 236272,
-    "starRail-1315-portrait-v3.png": 326682,
-    "starRail-1101-portrait-v3.png": 318372,
-    "starRail-1407-portrait-v3.png": 254871,
-    "starRail-1412-portrait-v3.png": 298313,
-    "starRail-1406-portrait-v3.png": 255998,
-    "starRail-1107-portrait-v3.png": 268345,
-    "starRail-1415-portrait-v3.png": 388117,
-    "starRail-1002-portrait-v3.png": 247264,
-    "starRail-1213-portrait-v3.png": 228505,
-    "starRail-1414-portrait-v3.png": 240992,
-    "starRail-1305-portrait-v3.png": 238701,
-    "starRail-1505-portrait-v3.png": 298660,
-    "starRail-1413-portrait-v3.png": 235532,
-    "starRail-1220-portrait-v3.png": 389243,
-    "starRail-1310-portrait-v3.png": 359280,
-    "starRail-1208-portrait-v3.png": 297569,
-    "starRail-1225-portrait-v3.png": 345610,
-    "starRail-1301-portrait-v3.png": 268120,
-    "starRail-1104-portrait-v3.png": 276666,
-    "starRail-1509-portrait-v3.png": 208202,
-    "starRail-1210-portrait-v3.png": 264586,
-    "starRail-1215-portrait-v3.png": 253746,
-    "starRail-1013-portrait-v3.png": 299241,
-    "starRail-1003-portrait-v3.png": 319179,
-    "starRail-1510-portrait-v3.png": 330955,
-    "starRail-1109-portrait-v3.png": 287287,
-    "starRail-1217-portrait-v3.png": 267662,
-    "starRail-1409-portrait-v3.png": 306858,
-    "starRail-1410-portrait-v3.png": 257598,
-    "starRail-1314-portrait-v3.png": 320801,
-    "starRail-1218-portrait-v3.png": 283783,
-    "starRail-1204-portrait-v3.png": 366926,
-    "starRail-1212-portrait-v3.png": 278425,
-    "starRail-1005-portrait-v3.png": 231152,
-    "starRail-1222-portrait-v3.png": 250217,
-    "starRail-1111-portrait-v3.png": 279693,
-    "starRail-1203-portrait-v3.png": 284214,
-    "starRail-1110-portrait-v3.png": 257046,
-    "starRail-1224-portrait-v3.png": 221174,
-    "starRail-1312-portrait-v3.png": 208511,
-    "starRail-1507-portrait-v3.png": 349279,
-    "starRail-1223-portrait-v3.png": 318846,
-    "starRail-1404-portrait-v3.png": 278002,
-    "starRail-1105-portrait-v3.png": 221504,
-    "starRail-1503-portrait-v3.png": 331746,
-    "starRail-1106-portrait-v3.png": 293382,
-    "starRail-1408-portrait-v3.png": 305653,
-    "starRail-1201-portrait-v3.png": 262369,
-    "starRail-1317-portrait-v3.png": 259009,
-    "starRail-1508-portrait-v3.png": 324740,
-    "starRail-1309-portrait-v3.png": 303325,
-    "starRail-1512-portrait-v3.png": 278188,
-    "starRail-1303-portrait-v3.png": 246814,
-    "starRail-1014-portrait-v3.png": 263187,
-    "starRail-1108-portrait-v3.png": 289538,
-    "starRail-1102-portrait-v3.png": 222151,
-    "starRail-1103-portrait-v3.png": 254205,
-    "starRail-1006-portrait-v3.png": 279631,
-    "starRail-1506-portrait-v3.png": 303216,
-    "starRail-1306-portrait-v3.png": 294450,
-    "starRail-1501-portrait-v3.png": 265906,
-    "starRail-1313-portrait-v3.png": 333368,
-    "starRail-1206-portrait-v3.png": 290530,
-    "starRail-1321-portrait-v3.png": 286967,
-    "starRail-1401-portrait-v3.png": 301120,
-    "starRail-1202-portrait-v3.png": 323718,
-    "starRail-1112-portrait-v3.png": 276006,
-    "starRail-1403-portrait-v3.png": 263958,
-    "starRail-1004-portrait-v3.png": 238934,
-    "starRail-1214-portrait-v3.png": 244774,
-    "starRail-1209-portrait-v3.png": 267322,
-    "starRail-1502-portrait-v3.png": 285011,
-    "starRail-1207-portrait-v3.png": 276728,
-    "starRail-1221-portrait-v3.png": 314734
   }
 }

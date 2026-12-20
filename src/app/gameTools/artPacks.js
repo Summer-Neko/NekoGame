@@ -8,7 +8,7 @@ function resource(game, id, kind, pile) {
     const url = imageURL(game, id, kind, pile);
     if (!url) return null;
     const suffix = kind === 'portrait' ? (game === 'wuWa' ? '-' + pile :
-        !id.startsWith('w_') && game !== 'genshin' ? '-v3' : '-v2')
+        game === 'genshin' || (game === 'starRail' && id.startsWith('w_')) ? '-v2' : '-v3')
         : game === 'zzz' && /^\d+$/.test(id) ? '-crop' : '';
     return { id, kind, pile, url, name: [game, id, kind].join('-') + suffix + path.extname(url) };
 }
@@ -27,7 +27,7 @@ async function plan(directory, game, data) {
     const names = new Set(await fs.readdir(directory).catch(() => []));
     let present = 0;
     for (const [id, alias] of ids) {
-        const kinds = id.startsWith('w_') || id.startsWith('b_') ? ['avatar'] : ['avatar','portrait'];
+        const kinds = (id.startsWith('w_') && game !== 'silver') || id.startsWith('b_') ? ['avatar'] : ['avatar','portrait'];
         for (const kind of kinds) {
             const item = resource(game, id, kind, data.portraits?.[id]);
             if (!item) continue;

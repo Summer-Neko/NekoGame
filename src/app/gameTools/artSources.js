@@ -42,6 +42,8 @@ function imageURL(game, id, kind, pile) {
         return assets + 'zzz/BangbooGarageRole' + id.slice(2) + '.webp';
     if (id.startsWith('w_')) {
         const key = id.slice(2);
+        if (game === 'silver' && kind === 'portrait' && /^\d{8}$/.test(key))
+            return silverWiki+'icons/Character/Bg/T_Icon_CharacterWeapon_BG_'+key+'.webp';
         if (game === 'starRail' && kind === 'portrait' && /^\d{5,6}$/.test(key))
             return rail + 'image/light_cone_portrait/' + key + '.png';
         if (kind !== 'avatar') return null;

@@ -369,6 +369,43 @@ test('light cones have separate full-size banner art, with a local icon fallback
     assert.match((await fallback('starRail','于夜色中','banner')).url,/w_23001-avatar.png$/);
 });
 
+test('Silver Palace motive banners use ArtworkPath separately from icons, including incremental upgrades', async t => {
+    const dir = temp(t);
+    const seed = require('../src/app/gameTools/catalog/silver.json');
+    const id = 'w_12051001';
+    const name = seed.labels[id];
+    const { plan } = require('../src/app/gameTools/artPacks');
+    const fresh = await plan(dir, 'silver', seed);
+    const portraits = fresh.tasks.filter(item => item.kind === 'portrait' && item.id.startsWith('w_'));
+    assert.equal(portraits.length, new Set(Object.values(seed.weapons)).size);
+    assert.ok(portraits.every(item => item.hash && item.url.includes('/Character/Bg/T_Icon_CharacterWeapon_BG_')));
+    assert.equal(imageURL('silver', 'w_../bad', 'portrait'), null);
+    const icon = 'silver-w_12051001-avatar.webp';
+    const bytes = Buffer.from('RIFF0000WEBP');
+    fs.writeFileSync(path.join(dir, icon), bytes);
+    const old = { ...seed, pack: null, focus: { [id]: [50, 54, 170] }, schema: 3, time: Date.now() };
+    fs.writeFileSync(path.join(dir, 'silver.json'), json(old));
+    const { tasks } = await plan(dir, 'silver', old);
+    assert.deepEqual(tasks.filter(t => t.id === id).map(t => t.kind), ['portrait']);
+    let now = Date.now();
+    const urls = [];
+    const cache = createArtCache(dir, async url => {
+        urls.push(url);
+        if (urls.length === 1) throw Error('offline');
+        return bytes;
+    }, () => now);
+    const fallback = await cache('silver', name, 'banner');
+    assert.equal(fallback.fallback, true);
+    assert.deepEqual(fallback.focus, old.focus[id]);
+    assert.equal(fallback.url, await cache('silver', name, 'avatar'));
+    now += 31000;
+    const banner = await cache('silver', name, 'banner');
+    assert.match(banner.url, /silver-w_12051001-portrait-v3\.webp$/);
+    assert.deepEqual(banner.focus, seed.focus.p_w_12051001);
+    assert.equal(await cache('silver', name, 'portrait'), banner.url);
+    assert.equal(urls.length, 2);
+});
+
 test('weapon banner focus overrides apply to icon-based weapon banners too', async t => {
     const dir = temp(t);
     const seed = require('../src/app/gameTools/catalog/genshin.json');
