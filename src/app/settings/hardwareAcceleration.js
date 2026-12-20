@@ -10,7 +10,7 @@ if (fs.existsSync(filepath)) {
         db = new Database(filepath, { readonly: true });
         const hasSettings = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'settings'").get();
         const setting = hasSettings && db.prepare("SELECT value FROM settings WHERE key = 'hardwareAcceleration'").get();
-        if (setting?.value === 'false') app.disableHardwareAcceleration();
+        if (setting?.value === 'true') app.disableHardwareAcceleration();
     } catch (error) {
         console.error('读取硬件加速设置失败:', error.message);
     } finally {

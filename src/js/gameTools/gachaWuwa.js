@@ -18,9 +18,8 @@ window.gachaWuwaInit = function (root, signal) {
         const display = byId('record-display');
         display.setAttribute('aria-busy', 'true');
         try {
-            const records = uid ? await window.electronAPI.invoke('get-gacha-records') : [];
+            const filtered = uid ? await window.electronAPI.invoke('get-gacha-records', uid) : [];
             if (signal.aborted || request !== recordsRequest) return;
-            const filtered = records.filter(record => String(record.player_id) === String(uid));
             const language = filtered[0]?.lang || 'zh-cn';
             const commonItems = filtered.length
                 ? await window.electronAPI.invoke('get-common-items', 'wuWa', language)
@@ -36,7 +35,7 @@ window.gachaWuwaInit = function (root, signal) {
     function gachaWuwaInit() {
         initSettingsMenu();
         mountGachaRefresh(root, signal, 'refresh-gacha-records', async (result) => {
-            const preferredUid = (result && root.querySelector('.selected-display').dataset.value)
+            const preferredUid = result?.uid || (result && root.querySelector('.selected-display').dataset.value)
                 || await window.electronAPI.invoke('get-last-query-uid');
             if (signal.aborted) return;
             const selected = await loadPlayerUIDs(preferredUid);
@@ -99,7 +98,7 @@ window.gachaWuwaInit = function (root, signal) {
       }
 
       // 拉取抽卡记录并过滤当前 uid
-      const all = await window.electronAPI.getGachaRecords();
+      const all = await window.electronAPI.getGachaRecords(uid);
       const records = Array.isArray(all) ? all.filter(r => String(r.player_id) === String(uid)) : [];
 
       // UI 填充
@@ -142,9 +141,9 @@ window.gachaWuwaInit = function (root, signal) {
       }
 
       // 打开 modal
-      modal.style.display = 'flex';
+      openModal(modal);
 
-      const close = () => (modal.style.display = 'none');
+      const close = () => closeModal(modal);
       closeBtn.onclick = close;
       cancelBtn.onclick = close;
 
@@ -194,14 +193,14 @@ window.gachaWuwaInit = function (root, signal) {
         }
 
         if (previewCount <= 0) {
-          const goOn = confirm(
+          const goOn = await confirmAction(
             `该时间范围内预计删除 0 条记录。\n` +
             `UID:${uid}\n${start.toLocaleString()} ~ ${end.toLocaleString()}\n` +
             `仍要继续吗？`
           );
           if (!goOn) return;
         } else {
-          const first = confirm(
+          const first = await confirmAction(
             `确定要删除 UID:${uid} 在该时间范围内的抽卡记录吗？\n` +
             `${start.toLocaleString()} ~ ${end.toLocaleString()}\n` +
             `预计删除：${previewCount} 条`
@@ -209,7 +208,7 @@ window.gachaWuwaInit = function (root, signal) {
           if (!first) return;
         }
 
-        const second = confirm('再次确认：鸣潮需要从最新的数据开始删,且此操作不可撤销，仍要继续删除吗？');
+        const second = await confirmAction('再次确认：鸣潮需要从最新的数据开始删,且此操作不可撤销，仍要继续删除吗？');
         if (!second) return;
 
         try {

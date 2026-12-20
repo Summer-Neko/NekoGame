@@ -1,99 +1,136 @@
 <div class="library">
-    <div class="game-list">
-        <div class="game-list-header">
-            <span id="game-count">0 个游戏</span>
-            <div class="menu">
-                <button type="button" class="menu-button dropdown-trigger" aria-label="游戏库操作" aria-haspopup="menu">⋮</button>
-                <div class="library-menu" id="dropdown-menu" role="menu" aria-label="游戏库操作">
-                    <button type="button" id="add-game" class="dropdown-choice" role="menuitem">录入游戏</button>
+    <div class="library-scene" aria-hidden="true"></div>
+    <div class="poster-progress" role="status" hidden>正在加载海报</div>
+    <div class="library-top">
+        <nav class="recent-rail" aria-label="最近游玩">
+            <div id="recent-games"></div>
+            <button type="button" id="library-all" class="rail-tile" title="全部游戏" aria-label="全部游戏">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+        </nav>
+        <button type="button" class="dropdown-trigger library-add" aria-haspopup="menu">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>添加游戏
+        </button>
+        <div id="dropdown-menu" role="menu" aria-label="添加游戏">
+            <button type="button" id="add-game" class="dropdown-choice" role="menuitem">录入游戏</button>
+            <button type="button" id="detect-games" class="dropdown-choice" role="menuitem">自动识别游戏</button>
+        </div>
+    </div>
+    <div class="library-wall" hidden>
+        <div class="wall-toolbar">
+            <h2>全部游戏</h2><span id="game-count"></span>
+            <input type="search" id="library-search" placeholder="搜索游戏" aria-label="搜索游戏">
+            <select id="library-sort" aria-label="排序方式">
+                <option value="recent">最近游玩</option>
+                <option value="time">游玩时长</option>
+                <option value="name">游戏名称</option>
+                <option value="added">最近添加</option>
+            </select>
+        </div>
+        <div id="games-list"></div>
+        <div class="library-empty" hidden>
+            <h3>游戏库还是空的</h3>
+            <p>自动识别已安装的游戏，或在右上角手动添加。</p>
+            <button type="button" class="refresh-button" id="library-empty-detect">自动识别游戏</button>
+        </div>
+    </div>
+    <div class="game-details" hidden></div>
+</div>
+
+<template id="game-detail-template">
+    <div class="library-hero">
+        <div class="hero-content">
+            <h1 id="game-name"></h1>
+            <div class="hero-facts">
+                <div><span>总游玩时长</span><strong id="total-time"></strong> 小时</div>
+                <div><span>时长排名</span><strong id="game-rank"></strong></div>
+                <div><span>上次游玩</span><strong id="last-played"></strong></div>
+            </div>
+            <div class="hero-actions">
+                <button type="button" id="library-play">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5Q6 2 9 4L21 11Q23 12 21 13L9 20Q6 22 6 19Z"/></svg><span>开始游戏</span>
+                </button>
+                <button type="button" id="library-jump">游玩统计<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="library-tools" role="toolbar" aria-label="游戏工具" hidden>
+                    <button id="library-analysis" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2c1.2 6 3 7.8 9 9-6 1.2-7.8 3-9 9-1.2-6-3-7.8-9-9 6-1.2 7.8-3 9-9Zm8 13v7m-3.5-3.5h7"/></svg>抽卡分析
+                    </button>
+                </div>
+                <button type="button" id="game-options" title="管理游戏" aria-label="管理游戏" aria-haspopup="menu">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.6"/></svg>
+                </button>
+                <div id="game-menu" role="menu" aria-label="管理游戏">
+                    <button type="button" class="dropdown-choice" id="edit-game" role="menuitem"><svg viewBox="0 0 24 24"><path d="M4 20l5-1 12-12-4-4L5 15zM14 6l4 4"/></svg>编辑游戏</button>
+                    <button type="button" class="dropdown-choice" id="delete-game" role="menuitem"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>移除游戏</button>
                 </div>
             </div>
         </div>
-        <ul id="games-list" class="games-list">
-            <!-- 游戏列表项将在 timeData.js 中动态加载 -->
-        </ul>
     </div>
-
-    <div class="game-details"></div>
-</div>
-
-<div id="add-game-modal" class="modal">
-    <div class="modal-content">
-        <!-- 固定的标题区域 -->
-        <div class="modal-header">
-            录入新游戏
+    <div class="library-activity">
+        <section class="library-overview">
+            <div class="library-section-header">
+                <h3>游玩统计</h3>
+                <div class="library-activity-status" role="status"></div>
+                <label for="library-activity-range">时间范围</label>
+                <select id="library-activity-range">
+                    <option value="7">近 7 天</option>
+                    <option value="30">近 30 天</option>
+                    <option value="90">近 90 天</option>
+                    <option value="180" selected>近 180 天</option>
+                    <option value="custom">自定义</option>
+                </select>
+            </div>
+            <div class="library-custom-period" hidden>
+                <label>开始 <input type="date" id="library-range-start"></label>
+                <label>结束 <input type="date" id="library-range-end"></label>
+                <button type="button" id="library-range-apply" class="refresh-button">应用</button>
+            </div>
+            <div class="library-stats"></div>
+        </section>
+        <div class="library-visuals">
+            <section class="chart-container attendance-card">
+                <div class="chart-header"><h3>出勤表</h3></div>
+                <div id="daily-time-chart" class="attendance"></div>
+            </section>
+            <section class="game-trend">
+                <div class="chart-header"><h3>区间游玩趋势</h3></div>
+                <div id="game-trend-chart" class="chart-surface"></div>
+            </section>
         </div>
-
-        <!-- 可滚动的内容区域 -->
-        <form id="add-game-form">
-            <div class="modal-body">
-                <label>游戏图标</label>
-                <div id="icon-preview" class="image-preview-square" style="background-image: url('../assets/icon.png');"></div>
-                <input type="file" id="game-icon" accept="image/*" style="display: none;">
-
-                <label for="game-name-input">游戏名字</label>
-                <input type="text" id="game-name-input" required>
-
-                <br>
-
-                <label>游戏海报（竖版）</label>
-                <div id="poster-vertical-preview" class="image-preview-vertical" style="background-image: url('../assets/poster_vertical.webp');"></div>
-                <input type="file" id="game-poster-vertical" accept="image/*" style="display: none;">
-
-                <label>游戏海报（横版）</label>
-                <div id="poster-horizontal-preview" class="image-preview-horizontal" style="background-image: url('../assets/poster_horizontal.webp');"></div>
-                <input type="file" id="game-poster-horizontal" accept="image/*" style="display: none;">
-
-                <label for="game-path">游戏路径</label>
-                <input type="text" id="game-path" readonly required>
-                <button type="button" id="browse-path">选择路径</button>
+        <section class="library-sessions">
+            <div class="library-section-header">
+                <h3>游玩记录</h3>
+                <label for="library-session-date">按日期筛选</label>
+                <input type="date" id="library-session-date">
+                <button type="button" id="library-date-reset" class="refresh-button">清除日期</button>
             </div>
-
-            <!-- 固定在底部的按钮 -->
-            <div class="modal-footer">
-                <button type="submit" class="submit-btn">录入游戏</button>
-                <button type="button" id="close-modal" class="close-btn">关闭</button>
-            </div>
-        </form>
+            <p class="library-session-status" aria-live="polite"></p>
+            <div class="library-session-rows"></div>
+            <button type="button" class="refresh-button" id="library-sessions-more" hidden>查看更多</button>
+        </section>
     </div>
-</div>
-<div id="edit-game-modal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">编辑游戏</div>
-        <form id="edit-game-form">
-            <div class="modal-body">
-                <!-- 这里与录入窗口相似 -->
-                <label>游戏图标</label>
-                <div id="edit-icon-preview" class="image-preview-square"></div>
-                <input type="file" id="edit-game-icon" accept="image/*" style="display: none;">
+</template>
 
-                <label for="edit-game-name-input">游戏名字</label>
-                <input type="text" id="edit-game-name-input" required>
-
-                <br>
-
-                <label>游戏海报（竖版）</label>
-                <div id="edit-poster-vertical-preview" class="image-preview-vertical"></div>
-                <input type="file" id="edit-game-poster-vertical" accept="image/*" style="display: none;">
-
-                <label>游戏海报（横版）</label>
-                <div id="edit-poster-horizontal-preview" class="image-preview-horizontal"></div>
-                <input type="file" id="edit-game-poster-horizontal" accept="image/*" style="display: none;">
-
-                <label for="edit-game-path">游戏路径</label>
-                <input type="text" id="edit-game-path" readonly required>
-                <button type="button" id="edit-browse-path">选择路径</button>
-            </div>
-            <div class="modal-footer">
-                <button type="submit" class="submit-btn">保存更改</button>
-                <button type="button" id="close-edit-modal" class="close-btn">关闭</button>
-            </div>
-        </form>
-    </div>
-</div>
-<div id="success-message" class="success-message" style="display: none;">
-    游戏录入成功！
-</div>
-
-
+<dialog id="game-editor" aria-labelledby="game-editor-title">
+    <form id="game-form">
+        <h2 id="game-editor-title">添加游戏</h2>
+        <label for="game-name-input">游戏名称</label>
+        <input type="text" id="game-name-input" placeholder="输入游戏名称" required autofocus>
+        <label for="game-path">启动程序</label>
+        <div class="path-field">
+            <input type="text" id="game-path" placeholder="选择游戏主程序 (.exe)" readonly>
+            <button type="button" id="browse-path">浏览…</button>
+        </div>
+        <div class="editor-label">游戏素材 <small>点击图片替换，可稍后设置</small></div>
+        <div class="editor-art">
+            <button type="button" data-field="icon"><span>图标</span></button>
+            <button type="button" data-field="poster_vertical"><span>竖版海报</span></button>
+            <button type="button" data-field="poster_horizontal"><span>横版背景</span></button>
+        </div>
+        <div class="editor-actions">
+            <button type="button" id="close-editor">取消</button>
+            <button type="submit">保存</button>
+        </div>
+    </form>
+</dialog>
 <link rel="stylesheet" href="./css/library.css">

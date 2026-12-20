@@ -26,6 +26,7 @@ const NekoCharts = (() => {
     function disposeWithin(root) {
         for (const [element, chart] of instances) {
             if (root.contains(element)) {
+                pendingResize.delete(element);
                 resize.unobserve(element);
                 chart.dispose();
                 instances.delete(element);

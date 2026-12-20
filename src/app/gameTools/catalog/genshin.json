@@ -1,0 +1,4175 @@
+{
+  "labels": {
+    "Aino": "爱诺",
+    "Albedo": "阿贝多",
+    "Alhatham": "艾尔海森",
+    "Aloy": "埃洛伊",
+    "Alyosha": "阿罗夏",
+    "Ambor": "安柏",
+    "Anastasya": "安娜丝塔夏",
+    "Arlecchino": "阿蕾奇诺",
+    "Ayaka": "神里绫华",
+    "Ayato": "神里绫人",
+    "Baizhuer": "白术",
+    "Barbara": "芭芭拉",
+    "Beidou": "北斗",
+    "Bennett": "班尼特",
+    "Candace": "坎蒂丝",
+    "Charlotte": "夏洛蒂",
+    "Chasca": "恰斯卡",
+    "Chevreuse": "夏沃蕾",
+    "Chiori": "千织",
+    "Chongyun": "重云",
+    "Citlali": "茜特菈莉",
+    "Clorinde": "克洛琳德",
+    "Collei": "柯莱",
+    "Columbina": "哥伦比娅",
+    "Cyno": "赛诺",
+    "Dahlia": "塔利雅",
+    "Danica": "达妮卡",
+    "Dehya": "迪希雅",
+    "Diluc": "迪卢克",
+    "Diona": "迪奥娜",
+    "Dori": "多莉",
+    "Durin": "杜林",
+    "Emilie": "艾梅莉埃",
+    "Escoffier": "爱可菲",
+    "Eula": "优菈",
+    "Faruzan": "珐露珊",
+    "Feiyan": "烟绯",
+    "Fischl": "菲谢尔",
+    "Flins": "菲林斯",
+    "Freminet": "菲米尼",
+    "Furina": "芙宁娜",
+    "Gaming": "嘉明",
+    "Ganyu": "甘雨",
+    "Gorou": "五郎",
+    "Heizo": "鹿野院平藏",
+    "Hutao": "胡桃",
+    "Iansan": "伊安珊",
+    "Ifa": "伊法",
+    "Illuga": "叶洛亚",
+    "Ineffa": "伊涅芙",
+    "Itto": "荒泷一斗",
+    "Jahoda": "雅珂达",
+    "Kachina": "卡齐娜",
+    "Kaeya": "凯亚",
+    "Kaveh": "卡维",
+    "Kazuha": "枫原万叶",
+    "Keqing": "刻晴",
+    "Kinich": "基尼奇",
+    "Klee": "可莉",
+    "Kokomi": "珊瑚宫心海",
+    "Lanyan": "蓝砚",
+    "Lauma": "菈乌玛",
+    "Layla": "莱依拉",
+    "Linette": "琳妮特",
+    "Liney": "林尼",
+    "Linnea": "莉奈娅",
+    "Lisa": "丽莎",
+    "Liuyun": "闲云",
+    "Lohen": "洛恩",
+    "MannequinBoy": "奇偶·男性",
+    "MannequinGirl": "奇偶·女性",
+    "MarionetteNew": "桑多涅",
+    "Mavuika": "玛薇卡",
+    "Mika": "米卡",
+    "Mitya": "米提亚",
+    "Mizuki": "梦见月瑞希",
+    "Momoka": "绮良良",
+    "Mona": "莫娜",
+    "Mualani": "玛拉妮",
+    "Nahida": "纳西妲",
+    "Navia": "娜维娅",
+    "Nefer": "奈芙尔",
+    "Neuvillette": "那维莱特",
+    "Nicole": "尼可",
+    "Nilou": "妮露",
+    "Ningguang": "凝光",
+    "Noel": "诺艾尔",
+    "Odette": "奥黛塔",
+    "Olorun": "欧洛伦",
+    "PlayerBoy": "旅行者",
+    "PlayerGirl": "旅行者",
+    "Prune": "布伦妮",
+    "Qin": "琴",
+    "Qiqi": "七七",
+    "Razor": "雷泽",
+    "Rosaria": "罗莎莉亚",
+    "Sara": "九条裟罗",
+    "Sayu": "早柚",
+    "Sethos": "赛索斯",
+    "Shenhe": "申鹤",
+    "Shinobu": "久岐忍",
+    "Shougun": "雷电将军",
+    "Sigewinne": "希格雯",
+    "SkirkNew": "丝柯克",
+    "Sucrose": "砂糖",
+    "Tartaglia": "达达利亚",
+    "Tighnari": "提纳里",
+    "Tohma": "托马",
+    "Valeriy": "瓦列里",
+    "Varesa": "瓦雷莎",
+    "Varka": "法尔伽",
+    "Venti": "温迪",
+    "Vesna": "薇斯纳",
+    "Vodyanitsa": "沃雅妮莎",
+    "Wanderer": "流浪者",
+    "Wriothesley": "莱欧斯利",
+    "Xiangling": "香菱",
+    "Xiao": "魈",
+    "Xilonen": "希诺宁",
+    "Xingqiu": "行秋",
+    "Xinyan": "辛焱",
+    "Yae": "八重神子",
+    "Yaoyao": "瑶瑶",
+    "Yelan": "夜兰",
+    "Yoimiya": "宵宫",
+    "Yunjin": "云堇",
+    "Zhongli": "钟离",
+    "Zibai": "兹白",
+    "w_UI_EquipIcon_Bow_Alkonost": "霜结的誓金枝",
+    "w_UI_EquipIcon_Bow_Amos": "阿莫斯之弓",
+    "w_UI_EquipIcon_Bow_Arakalari": "王下近侍",
+    "w_UI_EquipIcon_Bow_Arcdange": "白雨心弦",
+    "w_UI_EquipIcon_Bow_Arianna": "黎明破晓之史",
+    "w_UI_EquipIcon_Bow_Arjuna": "神射手之誓",
+    "w_UI_EquipIcon_Bow_Ayus": "猎人之径",
+    "w_UI_EquipIcon_Bow_Bakufu": "破魔之弓",
+    "w_UI_EquipIcon_Bow_Blackrock": "黑岩战弓",
+    "w_UI_EquipIcon_Bow_Crowfeather": "鸦羽弓",
+    "w_UI_EquipIcon_Bow_Curve": "反曲弓",
+    "w_UI_EquipIcon_Bow_Dvalin": "天空之翼",
+    "w_UI_EquipIcon_Bow_ElegguaBow": "虹蛇的雨弦",
+    "w_UI_EquipIcon_Bow_Exotic": "钢轮弓",
+    "w_UI_EquipIcon_Bow_Fallensun": "落霞",
+    "w_UI_EquipIcon_Bow_Fin": "竭泽",
+    "w_UI_EquipIcon_Bow_Fleurfair": "风花之颂",
+    "w_UI_EquipIcon_Bow_Fossil": "祭礼弓",
+    "w_UI_EquipIcon_Bow_GlintstoneBow": "霜雪誓约",
+    "w_UI_EquipIcon_Bow_Gurabad": "烈阳之嗣",
+    "w_UI_EquipIcon_Bow_Hunters": "1994080563",
+    "w_UI_EquipIcon_Bow_Ibis": "鹮穿之喙",
+    "w_UI_EquipIcon_Bow_Ilmarinen": "罗网勾针",
+    "w_UI_EquipIcon_Bow_Isikhulu": "碎链",
+    "w_UI_EquipIcon_Bow_Kirin": "若水",
+    "w_UI_EquipIcon_Bow_Maria": "曚云之月",
+    "w_UI_EquipIcon_Bow_Mechanic": "测距规",
+    "w_UI_EquipIcon_Bow_Msg": "信使",
+    "w_UI_EquipIcon_Bow_Nachtblind": "幽夜华尔兹",
+    "w_UI_EquipIcon_Bow_Narukami": "飞雷之弦振",
+    "w_UI_EquipIcon_Bow_Outlaw": "暗巷猎手",
+    "w_UI_EquipIcon_Bow_Pledge": "最初的大魔术",
+    "w_UI_EquipIcon_Bow_Predator": "掠食者",
+    "w_UI_EquipIcon_Bow_Proto": "试作澹月",
+    "w_UI_EquipIcon_Bow_Qoyllorsnova": "星鹫赤羽",
+    "w_UI_EquipIcon_Bow_Recluse": "弓藏",
+    "w_UI_EquipIcon_Bow_ShatteredMirror": "悬黎千钧",
+    "w_UI_EquipIcon_Bow_Sling": "弹弓",
+    "w_UI_EquipIcon_Bow_Stinger": "冷寂迸音",
+    "w_UI_EquipIcon_Bow_Theocrat": "宗室长弓",
+    "w_UI_EquipIcon_Bow_Troupe": "绝弦",
+    "w_UI_EquipIcon_Bow_Ullr": "银昼",
+    "w_UI_EquipIcon_Bow_Ultimatum": "筑云",
+    "w_UI_EquipIcon_Bow_Umpakati": "缀花之翎",
+    "w_UI_EquipIcon_Bow_Viridescent": "苍翠猎弓",
+    "w_UI_EquipIcon_Bow_Vorpal": "静谧之曲",
+    "w_UI_EquipIcon_Bow_Widsith": "终末嗟叹之诗",
+    "w_UI_EquipIcon_Bow_Windtalker": "柔风游弦",
+    "w_UI_EquipIcon_Bow_Worldbane": "冬极白星",
+    "w_UI_EquipIcon_Bow_Zephyrus": "西风猎弓",
+    "w_UI_EquipIcon_Catalyst_Alaya": "图莱杜拉的回忆",
+    "w_UI_EquipIcon_Catalyst_Arakalari": "盈满之实",
+    "w_UI_EquipIcon_Catalyst_Ayus": "千夜浮梦",
+    "w_UI_EquipIcon_Catalyst_Bakufu": "白辰之环",
+    "w_UI_EquipIcon_Catalyst_Blackrock": "黑岩绯玉",
+    "w_UI_EquipIcon_Catalyst_Bludnye": "漩流颂歌",
+    "w_UI_EquipIcon_Catalyst_Brisingamen": "帷间夜曲",
+    "w_UI_EquipIcon_Catalyst_Chernaya": "秘星典谕",
+    "w_UI_EquipIcon_Catalyst_ConchSprayer": "苍纹角杯",
+    "w_UI_EquipIcon_Catalyst_DandelionPoem": "无垠蔚蓝之歌",
+    "w_UI_EquipIcon_Catalyst_Dvalin": "天空之卷",
+    "w_UI_EquipIcon_Catalyst_Everfrost": "忍冬之果",
+    "w_UI_EquipIcon_Catalyst_Exotic": "万国诸海图谱",
+    "w_UI_EquipIcon_Catalyst_FairyGarden": "尘光七谕",
+    "w_UI_EquipIcon_Catalyst_Figurines": "祭星者之望",
+    "w_UI_EquipIcon_Catalyst_Fossil": "祭礼残章",
+    "w_UI_EquipIcon_Catalyst_Fourwinds": "四风原典",
+    "w_UI_EquipIcon_Catalyst_FrostScepter": "凝雪沉心",
+    "w_UI_EquipIcon_Catalyst_GlintstoneCatalyst": "寸心余响",
+    "w_UI_EquipIcon_Catalyst_Ilmarinen": "乌髓孑灯",
+    "w_UI_EquipIcon_Catalyst_Intro": "魔导绪论",
+    "w_UI_EquipIcon_Catalyst_Isikhulu": "木棉之环",
+    "w_UI_EquipIcon_Catalyst_Iudex": "万世流涌大典",
+    "w_UI_EquipIcon_Catalyst_Jade": "翡玉法球",
+    "w_UI_EquipIcon_Catalyst_Jyanome": "证誓之明瞳",
+    "w_UI_EquipIcon_Catalyst_Kaleido": "不灭月华",
+    "w_UI_EquipIcon_Catalyst_Kunwu": "尘世之锁",
+    "w_UI_EquipIcon_Catalyst_Lightnov": "异世界行记",
+    "w_UI_EquipIcon_Catalyst_Ludiharpastum": "嘟嘟可故事集",
+    "w_UI_EquipIcon_Catalyst_MechaPufferfish": "冲浪时光",
+    "w_UI_EquipIcon_Catalyst_MenulisRing": "纺夜天镜",
+    "w_UI_EquipIcon_Catalyst_Morax": "碧落之珑",
+    "w_UI_EquipIcon_Catalyst_MountainGale": "鹤鸣余音",
+    "w_UI_EquipIcon_Catalyst_Narukami": "神乐之真意",
+    "w_UI_EquipIcon_Catalyst_Outlaw": "暗巷的酒与诗",
+    "w_UI_EquipIcon_Catalyst_Phoney": "甲级宝珏",
+    "w_UI_EquipIcon_Catalyst_Pleroma": "流浪的晚星",
+    "w_UI_EquipIcon_Catalyst_Proto": "试作金珀",
+    "w_UI_EquipIcon_Catalyst_Pulpfic": "讨龙英杰谭",
+    "w_UI_EquipIcon_Catalyst_Resurrection": "匣里日月",
+    "w_UI_EquipIcon_Catalyst_SakuraFan": "寝正月初晴",
+    "w_UI_EquipIcon_Catalyst_SandMemoria": "群王局戏",
+    "w_UI_EquipIcon_Catalyst_SeeliesLute": "天光的纺琴",
+    "w_UI_EquipIcon_Catalyst_Sistrum": "真语秘匣",
+    "w_UI_EquipIcon_Catalyst_Theocrat": "宗室秘法录",
+    "w_UI_EquipIcon_Catalyst_Troupe": "流浪乐章",
+    "w_UI_EquipIcon_Catalyst_Truelens": "昭心",
+    "w_UI_EquipIcon_Catalyst_Umpakati": "乘浪的回旋",
+    "w_UI_EquipIcon_Catalyst_VaresaTransformer": "溢彩心念",
+    "w_UI_EquipIcon_Catalyst_Vorpal": "纯水流华",
+    "w_UI_EquipIcon_Catalyst_Wheatley": "金流监督",
+    "w_UI_EquipIcon_Catalyst_Yue": "遗祀玉珑",
+    "w_UI_EquipIcon_Catalyst_Zephyrus": "西风秘典",
+    "w_UI_EquipIcon_Catalyst_Ziedas": "霜辰",
+    "w_UI_EquipIcon_Claymore_Anchor": "春潮",
+    "w_UI_EquipIcon_Claymore_Aniki": "977648923",
+    "w_UI_EquipIcon_Claymore_Arakalari": "森林王器",
+    "w_UI_EquipIcon_Claymore_Bakufu": "桂木斩长正",
+    "w_UI_EquipIcon_Claymore_BeastTamer": "聊聊棒",
+    "w_UI_EquipIcon_Claymore_Blackrock": "黑岩斩刀",
+    "w_UI_EquipIcon_Claymore_Champion": "「究极霸王超级魔剑」",
+    "w_UI_EquipIcon_Claymore_CrystallineSword": "超越之匙",
+    "w_UI_EquipIcon_Claymore_Deshret": "苇海信标",
+    "w_UI_EquipIcon_Claymore_Dragonfell": "雪葬的星银",
+    "w_UI_EquipIcon_Claymore_Dvalin": "天空之傲",
+    "w_UI_EquipIcon_Claymore_EmeraldSword": "山王长牙",
+    "w_UI_EquipIcon_Claymore_EnsisAquilonis": "狼的武功歌",
+    "w_UI_EquipIcon_Claymore_EscapeWheel": "金律铸影",
+    "w_UI_EquipIcon_Claymore_Exotic": "白影剑",
+    "w_UI_EquipIcon_Claymore_Fleurfair": "饰铁之花",
+    "w_UI_EquipIcon_Claymore_Fossil": "祭礼大剑",
+    "w_UI_EquipIcon_Claymore_Glaive": "铁影阔剑",
+    "w_UI_EquipIcon_Claymore_GlintstoneClaymore": "救赎之斩",
+    "w_UI_EquipIcon_Claymore_GoldenVerdict": "裁断",
+    "w_UI_EquipIcon_Claymore_Ilmarinen": "万能钥匙",
+    "w_UI_EquipIcon_Claymore_Isikhulu": "撼地者",
+    "w_UI_EquipIcon_Claymore_Itadorimaru": "赤角石溃杵",
+    "w_UI_EquipIcon_Claymore_Kione": "螭骨剑",
+    "w_UI_EquipIcon_Claymore_Kunwu": "无工之剑",
+    "w_UI_EquipIcon_Claymore_Lapis": "千岩古剑",
+    "w_UI_EquipIcon_Claymore_Maria": "恶王丸",
+    "w_UI_EquipIcon_Claymore_Mechanic": "便携动力锯",
+    "w_UI_EquipIcon_Claymore_MillenniaTuna": "衔珠海皇",
+    "w_UI_EquipIcon_Claymore_Mitsurugi": "飞天大御剑",
+    "w_UI_EquipIcon_Claymore_NatlanEventVennessa": "炎烈狮牙",
+    "w_UI_EquipIcon_Claymore_Perdue": "雨裁",
+    "w_UI_EquipIcon_Claymore_Pleroma": "玛海菈的水色",
+    "w_UI_EquipIcon_Claymore_Polilith": "拾慧铸熔",
+    "w_UI_EquipIcon_Claymore_Proto": "试作古华",
+    "w_UI_EquipIcon_Claymore_RadianceSword": "焚曜千阳",
+    "w_UI_EquipIcon_Claymore_Reasoning": "以理服人",
+    "w_UI_EquipIcon_Claymore_Siegfry": "沐浴龙血的剑",
+    "w_UI_EquipIcon_Claymore_Theocrat": "宗室大剑",
+    "w_UI_EquipIcon_Claymore_Tin": "白铁大剑",
+    "w_UI_EquipIcon_Claymore_Troupe": "钟剑",
+    "w_UI_EquipIcon_Claymore_Umpakati": "硕果钩",
+    "w_UI_EquipIcon_Claymore_Vorpal": "浪影阔剑",
+    "w_UI_EquipIcon_Claymore_Widsith": "松籁响起之时",
+    "w_UI_EquipIcon_Claymore_Wolfmound": "狼的末路",
+    "w_UI_EquipIcon_Claymore_Zephyrus": "西风大剑",
+    "w_UI_EquipIcon_Pole_Aoandon": "且住亭御咄",
+    "w_UI_EquipIcon_Pole_Arakalari": "贯月矢",
+    "w_UI_EquipIcon_Pole_Bakufu": "喜多院十文字",
+    "w_UI_EquipIcon_Pole_Blackrock": "黑岩刺枪",
+    "w_UI_EquipIcon_Pole_BloodMoon": "赤月之形",
+    "w_UI_EquipIcon_Pole_Caduceus": "沙中伟贤的对答",
+    "w_UI_EquipIcon_Pole_Carbine": "灾悔",
+    "w_UI_EquipIcon_Pole_Deshret": "赤沙之杖",
+    "w_UI_EquipIcon_Pole_Dvalin": "天空之脊",
+    "w_UI_EquipIcon_Pole_Everfrost": "龙脊长枪",
+    "w_UI_EquipIcon_Pole_Exotic": "流月针",
+    "w_UI_EquipIcon_Pole_FaesCrystalle": "寒息",
+    "w_UI_EquipIcon_Pole_Gladiator": "决斗之枪",
+    "w_UI_EquipIcon_Pole_GlintstonePolearm": "戍望谣歌",
+    "w_UI_EquipIcon_Pole_Halberd": "钺矛",
+    "w_UI_EquipIcon_Pole_Homa": "护摩之杖",
+    "w_UI_EquipIcon_Pole_Ilmarinen": "掘金之锹",
+    "w_UI_EquipIcon_Pole_Isikhulu": "虹的行迹",
+    "w_UI_EquipIcon_Pole_Krivule": "圣祭者的辉杖",
+    "w_UI_EquipIcon_Pole_Kunwu": "贯虹之槊",
+    "w_UI_EquipIcon_Pole_Lapis": "千岩长枪",
+    "w_UI_EquipIcon_Pole_Maria": "断浪长鳍",
+    "w_UI_EquipIcon_Pole_Mechanic": "勘探钻机",
+    "w_UI_EquipIcon_Pole_Morax": "和璞鸢",
+    "w_UI_EquipIcon_Pole_Mori": "「渔获」",
+    "w_UI_EquipIcon_Pole_Muguet": "柔灯挽歌",
+    "w_UI_EquipIcon_Pole_Narukami": "薙草之稻光",
+    "w_UI_EquipIcon_Pole_Noire": "黑缨枪",
+    "w_UI_EquipIcon_Pole_Perdix": "支离轮光",
+    "w_UI_EquipIcon_Pole_Proto": "试作星镰",
+    "w_UI_EquipIcon_Pole_Ruby": "白缨枪",
+    "w_UI_EquipIcon_Pole_Santika": "息灾",
+    "w_UI_EquipIcon_Pole_Shanty": "峡湾长歌",
+    "w_UI_EquipIcon_Pole_Stardust": "匣里灭辰",
+    "w_UI_EquipIcon_Pole_Theocrat": "宗室猎枪",
+    "w_UI_EquipIcon_Pole_Trident": "香韵奏者",
+    "w_UI_EquipIcon_Pole_TummaLyhty": "血染荒城",
+    "w_UI_EquipIcon_Pole_Umpakati": "镇山之钉",
+    "w_UI_EquipIcon_Pole_Vorpal": "公义的酬报",
+    "w_UI_EquipIcon_Pole_Windvane": "风信之锋",
+    "w_UI_EquipIcon_Pole_Zephyrus": "西风长枪",
+    "w_UI_EquipIcon_Sword_Amenoma": "波乱月白经津",
+    "w_UI_EquipIcon_Sword_Arakalari": "原木刀",
+    "w_UI_EquipIcon_Sword_Ayus": "裁叶萃光",
+    "w_UI_EquipIcon_Sword_Bakufu": "天目影打刀",
+    "w_UI_EquipIcon_Sword_Blackrock": "黑岩长剑",
+    "w_UI_EquipIcon_Sword_Bloodstained": "黑剑",
+    "w_UI_EquipIcon_Sword_Boreas": "狼牙",
+    "w_UI_EquipIcon_Sword_Darker": "暗铁剑",
+    "w_UI_EquipIcon_Sword_Dawn": "黎明神剑",
+    "w_UI_EquipIcon_Sword_Deshret": "圣显之钥",
+    "w_UI_EquipIcon_Sword_Dvalin": "天空之刃",
+    "w_UI_EquipIcon_Sword_Estoc": "赦罪",
+    "w_UI_EquipIcon_Sword_Exotic": "铁蜂刺",
+    "w_UI_EquipIcon_Sword_Fajian": "银釭",
+    "w_UI_EquipIcon_Sword_Falcon": "风鹰剑",
+    "w_UI_EquipIcon_Sword_Fossil": "祭礼剑",
+    "w_UI_EquipIcon_Sword_GlintstoneSword": "引火之源",
+    "w_UI_EquipIcon_Sword_Ilmarinen": "谧音吹哨",
+    "w_UI_EquipIcon_Sword_Isikhulu": "息燧之笛",
+    "w_UI_EquipIcon_Sword_Kasabouzu": "东花坊时雨",
+    "w_UI_EquipIcon_Sword_Kunwu": "斫峰之刃",
+    "w_UI_EquipIcon_Sword_Machination": "灰河渡手",
+    "w_UI_EquipIcon_Sword_Magnum": "腐殖之剑",
+    "w_UI_EquipIcon_Sword_Mechanic": "船坞长剑",
+    "w_UI_EquipIcon_Sword_Miekka": "织月者的曙色",
+    "w_UI_EquipIcon_Sword_Mitsurugi": "飞天御剑",
+    "w_UI_EquipIcon_Sword_Morax": "磐岩结绿",
+    "w_UI_EquipIcon_Sword_Motsognir": "黑蚀",
+    "w_UI_EquipIcon_Sword_Narukami": "雾切之回光",
+    "w_UI_EquipIcon_Sword_Needle": "有乐御簾切",
+    "w_UI_EquipIcon_Sword_Opus": "辰砂之纺锤",
+    "w_UI_EquipIcon_Sword_OuterSword": "苍耀",
+    "w_UI_EquipIcon_Sword_Outlaw": "暗巷闪光",
+    "w_UI_EquipIcon_Sword_Pleroma": "西福斯的月光",
+    "w_UI_EquipIcon_Sword_Proto": "试作斩岩",
+    "w_UI_EquipIcon_Sword_Psalmus": "降临之剑",
+    "w_UI_EquipIcon_Sword_Purewill": "水仙十字之剑",
+    "w_UI_EquipIcon_Sword_Regalis": "静水流涌之辉",
+    "w_UI_EquipIcon_Sword_Rockkiller": "匣里龙吟",
+    "w_UI_EquipIcon_Sword_SacrificialNgombe": "厄水之祸",
+    "w_UI_EquipIcon_Sword_Samosvist": "蝶变",
+    "w_UI_EquipIcon_Sword_Sashimi": "吃虎鱼刀",
+    "w_UI_EquipIcon_Sword_SerpentTooth": "熔猎异端之刃",
+    "w_UI_EquipIcon_Sword_SilverwareSaw": "朏魄含光",
+    "w_UI_EquipIcon_Sword_SpikedStake": "新枝",
+    "w_UI_EquipIcon_Sword_Steel": "冷刃",
+    "w_UI_EquipIcon_Sword_Swanlake": "白湖冬羽",
+    "w_UI_EquipIcon_Sword_Theocrat": "宗室长剑",
+    "w_UI_EquipIcon_Sword_Traveler": "旅行剑",
+    "w_UI_EquipIcon_Sword_Troupe": "笛剑",
+    "w_UI_EquipIcon_Sword_Umpakati": "弥坚骨",
+    "w_UI_EquipIcon_Sword_Vorpal": "海渊终曲",
+    "w_UI_EquipIcon_Sword_WeaponQuestSnezhnaya": "星锋剑",
+    "w_UI_EquipIcon_Sword_Widsith": "苍古自由之誓",
+    "w_UI_EquipIcon_Sword_XochitlsTube": "岩峰巡歌",
+    "w_UI_EquipIcon_Sword_Youtou": "笼钓瓶一心",
+    "w_UI_EquipIcon_Sword_Zephyrus": "西风剑"
+  },
+  "weapons": {
+    "565328963": "UI_EquipIcon_Bow_Hunters",
+    "977648923": "UI_EquipIcon_Claymore_Aniki",
+    "1994080563": "UI_EquipIcon_Bow_Hunters",
+    "\"The Catch\"": "UI_EquipIcon_Pole_Mori",
+    "\"Ultimate Overlord's Mega Magic Sword\"": "UI_EquipIcon_Claymore_Champion",
+    "1급 보옥": "UI_EquipIcon_Catalyst_Phoney",
+    "A Teaspoon of Transcendence": "UI_EquipIcon_Claymore_CrystallineSword",
+    "A Thousand Blazing Suns": "UI_EquipIcon_Claymore_RadianceSword",
+    "A Thousand Floating Dreams": "UI_EquipIcon_Catalyst_Ayus",
+    "Absolution": "UI_EquipIcon_Sword_Estoc",
+    "Akuoumaru": "UI_EquipIcon_Claymore_Maria",
+    "Alley Hunter": "UI_EquipIcon_Bow_Outlaw",
+    "Amenoma Kageuchi": "UI_EquipIcon_Sword_Bakufu",
+    "Amos' Bow": "UI_EquipIcon_Bow_Amos",
+    "Angelos' Heptades": "UI_EquipIcon_Catalyst_FairyGarden",
+    "Aqua Simulacra": "UI_EquipIcon_Bow_Kirin",
+    "Aquila Favonia": "UI_EquipIcon_Sword_Falcon",
+    "Ash-Graven Drinking Horn": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "Astral Vulture's Crimson Plumage": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "Athame Artis": "UI_EquipIcon_Sword_Motsognir",
+    "Azurelight": "UI_EquipIcon_Sword_OuterSword",
+    "Ballad of the Boundless Blue": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "Ballad of the Fjords": "UI_EquipIcon_Pole_Shanty",
+    "Beacon of the Reed Sea": "UI_EquipIcon_Claymore_Deshret",
+    "Beyond the Chrysalis": "UI_EquipIcon_Sword_Samosvist",
+    "Black Tassel": "UI_EquipIcon_Pole_Noire",
+    "Blackcliff Agate": "UI_EquipIcon_Catalyst_Blackrock",
+    "Blackcliff Longsword": "UI_EquipIcon_Sword_Blackrock",
+    "Blackcliff Pole": "UI_EquipIcon_Pole_Blackrock",
+    "Blackcliff Slasher": "UI_EquipIcon_Claymore_Blackrock",
+    "Blackcliff Warbow": "UI_EquipIcon_Bow_Blackrock",
+    "Blackmarrow Lantern": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "Blade of Atonement": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "Blazing Lionfang": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+    "Bloodsoaked Ruins": "UI_EquipIcon_Pole_TummaLyhty",
+    "Bloodtainted Greatsword": "UI_EquipIcon_Claymore_Siegfry",
+    "Breezeborne Refrain": "UI_EquipIcon_Bow_Windtalker",
+    "Calamity Queller": "UI_EquipIcon_Pole_Santika",
+    "Calamity of Eshu": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "Cashflow Supervision": "UI_EquipIcon_Catalyst_Wheatley",
+    "Chain Breaker": "UI_EquipIcon_Bow_Isikhulu",
+    "Cinnabar Spindle": "UI_EquipIcon_Sword_Opus",
+    "Clash of Kings": "UI_EquipIcon_Catalyst_SandMemoria",
+    "Cloudforged": "UI_EquipIcon_Bow_Ultimatum",
+    "Compound Bow": "UI_EquipIcon_Bow_Exotic",
+    "Cool Steel": "UI_EquipIcon_Sword_Steel",
+    "Covenant of Frost and Snow": "UI_EquipIcon_Bow_GlintstoneBow",
+    "Crane's Echoing Call": "UI_EquipIcon_Catalyst_MountainGale",
+    "Crescent Pike": "UI_EquipIcon_Pole_Exotic",
+    "Crimson Moon's Semblance": "UI_EquipIcon_Pole_BloodMoon",
+    "Dark Iron Sword": "UI_EquipIcon_Sword_Darker",
+    "Dawning Frost": "UI_EquipIcon_Catalyst_Ziedas",
+    "Deathmatch": "UI_EquipIcon_Pole_Gladiator",
+    "Debate Club": "UI_EquipIcon_Claymore_Reasoning",
+    "Dialogues of the Desert Sages": "UI_EquipIcon_Pole_Caduceus",
+    "Disaster and Remorse": "UI_EquipIcon_Pole_Carbine",
+    "Dodoco Tales": "UI_EquipIcon_Catalyst_Ludiharpastum",
+    "Dragon's Bane": "UI_EquipIcon_Pole_Stardust",
+    "Dragonspine Spear": "UI_EquipIcon_Pole_Everfrost",
+    "Earth Shaker": "UI_EquipIcon_Claymore_Isikhulu",
+    "Echoes of the Heart": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "Elegy for the End": "UI_EquipIcon_Bow_Widsith",
+    "Emberwell": "UI_EquipIcon_Sword_GlintstoneSword",
+    "Emerald Orb": "UI_EquipIcon_Catalyst_Jade",
+    "End of the Line": "UI_EquipIcon_Bow_Fin",
+    "Engulfing Lightning": "UI_EquipIcon_Pole_Narukami",
+    "Etherlight Spindlelute": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "Everlasting Moonglow": "UI_EquipIcon_Catalyst_Kaleido",
+    "Exaiphanes Blade": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "Eye of Perception": "UI_EquipIcon_Catalyst_Truelens",
+    "Fading Twilight": "UI_EquipIcon_Bow_Fallensun",
+    "Fang of the Mountain King": "UI_EquipIcon_Claymore_EmeraldSword",
+    "Favonius Codex": "UI_EquipIcon_Catalyst_Zephyrus",
+    "Favonius Greatsword": "UI_EquipIcon_Claymore_Zephyrus",
+    "Favonius Lance": "UI_EquipIcon_Pole_Zephyrus",
+    "Favonius Sword": "UI_EquipIcon_Sword_Zephyrus",
+    "Favonius Warbow": "UI_EquipIcon_Bow_Zephyrus",
+    "Ferrous Shadow": "UI_EquipIcon_Claymore_Glaive",
+    "Festering Desire": "UI_EquipIcon_Sword_Magnum",
+    "Fillet Blade": "UI_EquipIcon_Sword_Sashimi",
+    "Finale of the Deep": "UI_EquipIcon_Sword_Vorpal",
+    "Flame-Forged Insight": "UI_EquipIcon_Claymore_Polilith",
+    "Fleuve Cendre Ferryman": "UI_EquipIcon_Sword_Machination",
+    "Flower-Wreathed Feathers": "UI_EquipIcon_Bow_Umpakati",
+    "Flowing Purity": "UI_EquipIcon_Catalyst_Vorpal",
+    "Flute of Ezpitzal": "UI_EquipIcon_Sword_Isikhulu",
+    "Footprint of the Rainbow": "UI_EquipIcon_Pole_Isikhulu",
+    "Forest Regalia": "UI_EquipIcon_Claymore_Arakalari",
+    "Forged by the Golden Melody": "UI_EquipIcon_Claymore_EscapeWheel",
+    "Fractured Halo": "UI_EquipIcon_Pole_Perdix",
+    "Freedom-Sworn": "UI_EquipIcon_Sword_Widsith",
+    "Frostbearer": "UI_EquipIcon_Catalyst_Everfrost",
+    "Frostbreath": "UI_EquipIcon_Pole_FaesCrystalle",
+    "Fruit of Fulfillment": "UI_EquipIcon_Catalyst_Arakalari",
+    "Fruitful Hook": "UI_EquipIcon_Claymore_Umpakati",
+    "Gest of the Mighty Wolf": "UI_EquipIcon_Claymore_EnsisAquilonis",
+    "Golden Frostbound Oath": "UI_EquipIcon_Bow_Alkonost",
+    "Hakushin Ring": "UI_EquipIcon_Catalyst_Bakufu",
+    "Halberd": "UI_EquipIcon_Pole_Halberd",
+    "Hamayumi": "UI_EquipIcon_Bow_Bakufu",
+    "Haran Geppaku Futsu": "UI_EquipIcon_Sword_Amenoma",
+    "Harbinger of Dawn": "UI_EquipIcon_Sword_Dawn",
+    "Heretic's Molten Blade": "UI_EquipIcon_Sword_SerpentTooth",
+    "Hunter's Path": "UI_EquipIcon_Bow_Ayus",
+    "Hymn of the Maelstrom": "UI_EquipIcon_Catalyst_Bludnye",
+    "Ibis Piercer": "UI_EquipIcon_Bow_Ibis",
+    "Iron Sting": "UI_EquipIcon_Sword_Exotic",
+    "Jade Vista": "UI_EquipIcon_Bow_ShatteredMirror",
+    "Jadefall's Splendor": "UI_EquipIcon_Catalyst_Morax",
+    "Kagotsurube Isshin": "UI_EquipIcon_Sword_Youtou",
+    "Kagura's Verity": "UI_EquipIcon_Catalyst_Narukami",
+    "Katsuragikiri Nagamasa": "UI_EquipIcon_Claymore_Bakufu",
+    "Key of Khaj-Nisut": "UI_EquipIcon_Sword_Deshret",
+    "King's Squire": "UI_EquipIcon_Bow_Arakalari",
+    "Kitain Cross Spear": "UI_EquipIcon_Pole_Bakufu",
+    "Kunwu's Wyrmbane": "UI_EquipIcon_Bow_Hunters",
+    "Light of Foliar Incision": "UI_EquipIcon_Sword_Ayus",
+    "Lightbearing Moonshard": "UI_EquipIcon_Sword_SilverwareSaw",
+    "Lion's Roar": "UI_EquipIcon_Sword_Rockkiller",
+    "Lithic Blade": "UI_EquipIcon_Claymore_Lapis",
+    "Lithic Spear": "UI_EquipIcon_Pole_Lapis",
+    "Lost Prayer to the Sacred Winds": "UI_EquipIcon_Catalyst_Fourwinds",
+    "Lumidouce Elegy": "UI_EquipIcon_Pole_Muguet",
+    "Luxurious Sea-Lord": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "Magic Guide": "UI_EquipIcon_Catalyst_Intro",
+    "Mailed Flower": "UI_EquipIcon_Claymore_Fleurfair",
+    "Makhaira Aquamarine": "UI_EquipIcon_Claymore_Pleroma",
+    "Mappa Mare": "UI_EquipIcon_Catalyst_Exotic",
+    "Master Key": "UI_EquipIcon_Claymore_Ilmarinen",
+    "Memory of Dust": "UI_EquipIcon_Catalyst_Kunwu",
+    "Messenger": "UI_EquipIcon_Bow_Msg",
+    "Missive Windspear": "UI_EquipIcon_Pole_Windvane",
+    "Mistsplitter Reforged": "UI_EquipIcon_Sword_Narukami",
+    "Mitternachts Waltz": "UI_EquipIcon_Bow_Nachtblind",
+    "Moonpiercer": "UI_EquipIcon_Pole_Arakalari",
+    "Moonweaver's Dawn": "UI_EquipIcon_Sword_Miekka",
+    "Mountain-Bracing Bolt": "UI_EquipIcon_Pole_Umpakati",
+    "Mouun's Moon": "UI_EquipIcon_Bow_Maria",
+    "New Bough": "UI_EquipIcon_Sword_SpikedStake",
+    "Nightweaver's Looking Glass": "UI_EquipIcon_Catalyst_MenulisRing",
+    "Nocturne's Curtain Call": "UI_EquipIcon_Catalyst_Brisingamen",
+    "Oathsworn Eye": "UI_EquipIcon_Catalyst_Jyanome",
+    "Otherworldly Story": "UI_EquipIcon_Catalyst_Lightnov",
+    "Peak Patrol Song": "UI_EquipIcon_Sword_XochitlsTube",
+    "Polar Star": "UI_EquipIcon_Bow_Worldbane",
+    "Portable Power Saw": "UI_EquipIcon_Claymore_Mechanic",
+    "Predator": "UI_EquipIcon_Bow_Predator",
+    "Primordial Jade Cutter": "UI_EquipIcon_Sword_Morax",
+    "Primordial Jade Greatsword": "UI_EquipIcon_Claymore_Aniki",
+    "Primordial Jade Vista": "UI_EquipIcon_Bow_Hunters",
+    "Primordial Jade Winged-Spear": "UI_EquipIcon_Pole_Morax",
+    "Prospector's Drill": "UI_EquipIcon_Pole_Mechanic",
+    "Prospector's Shovel": "UI_EquipIcon_Pole_Ilmarinen",
+    "Prototype Amber": "UI_EquipIcon_Catalyst_Proto",
+    "Prototype Archaic": "UI_EquipIcon_Claymore_Proto",
+    "Prototype Crescent": "UI_EquipIcon_Bow_Proto",
+    "Prototype Rancour": "UI_EquipIcon_Sword_Proto",
+    "Prototype Starglitter": "UI_EquipIcon_Pole_Proto",
+    "Rainbow Serpent's Rain Bow": "UI_EquipIcon_Bow_ElegguaBow",
+    "Rainslasher": "UI_EquipIcon_Claymore_Perdue",
+    "Range Gauge": "UI_EquipIcon_Bow_Mechanic",
+    "Raven Bow": "UI_EquipIcon_Bow_Crowfeather",
+    "Recurve Bow": "UI_EquipIcon_Bow_Curve",
+    "Redhorn Stonethresher": "UI_EquipIcon_Claymore_Itadorimaru",
+    "Reliquary of Truth": "UI_EquipIcon_Catalyst_Sistrum",
+    "Rightful Reward": "UI_EquipIcon_Pole_Vorpal",
+    "Ring of Yaxche": "UI_EquipIcon_Catalyst_Isikhulu",
+    "Royal Bow": "UI_EquipIcon_Bow_Theocrat",
+    "Royal Greatsword": "UI_EquipIcon_Claymore_Theocrat",
+    "Royal Grimoire": "UI_EquipIcon_Catalyst_Theocrat",
+    "Royal Longsword": "UI_EquipIcon_Sword_Theocrat",
+    "Royal Spear": "UI_EquipIcon_Pole_Theocrat",
+    "Rust": "UI_EquipIcon_Bow_Recluse",
+    "Sacrificer's Staff": "UI_EquipIcon_Pole_Krivule",
+    "Sacrificial Bow": "UI_EquipIcon_Bow_Fossil",
+    "Sacrificial Fragments": "UI_EquipIcon_Catalyst_Fossil",
+    "Sacrificial Greatsword": "UI_EquipIcon_Claymore_Fossil",
+    "Sacrificial Jade": "UI_EquipIcon_Catalyst_Yue",
+    "Sacrificial Sword": "UI_EquipIcon_Sword_Fossil",
+    "Sapwood Blade": "UI_EquipIcon_Sword_Arakalari",
+    "Scion of the Blazing Sun": "UI_EquipIcon_Bow_Gurabad",
+    "Sequence of Solitude": "UI_EquipIcon_Bow_Stinger",
+    "Serenity's Call": "UI_EquipIcon_Sword_Ilmarinen",
+    "Serpent Spine": "UI_EquipIcon_Claymore_Kione",
+    "Sharpshooter's Oath": "UI_EquipIcon_Bow_Arjuna",
+    "Silver Light": "UI_EquipIcon_Sword_Fajian",
+    "Silverdawn": "UI_EquipIcon_Bow_Ullr",
+    "Silvershower Heartstrings": "UI_EquipIcon_Bow_Arcdange",
+    "Skyrider Greatsword": "UI_EquipIcon_Claymore_Mitsurugi",
+    "Skyrider Sword": "UI_EquipIcon_Sword_Mitsurugi",
+    "Skyward Atlas": "UI_EquipIcon_Catalyst_Dvalin",
+    "Skyward Blade": "UI_EquipIcon_Sword_Dvalin",
+    "Skyward Harp": "UI_EquipIcon_Bow_Dvalin",
+    "Skyward Pride": "UI_EquipIcon_Claymore_Dvalin",
+    "Skyward Spine": "UI_EquipIcon_Pole_Dvalin",
+    "Slingshot": "UI_EquipIcon_Bow_Sling",
+    "Snare Hook": "UI_EquipIcon_Bow_Ilmarinen",
+    "Snow-Tombed Starsilver": "UI_EquipIcon_Claymore_Dragonfell",
+    "Solar Pearl": "UI_EquipIcon_Catalyst_Resurrection",
+    "Song of Broken Pines": "UI_EquipIcon_Claymore_Widsith",
+    "Song of Stillness": "UI_EquipIcon_Bow_Vorpal",
+    "Song of the Vigil": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "Splendor of Tranquil Waters": "UI_EquipIcon_Sword_Regalis",
+    "Staff of Homa": "UI_EquipIcon_Pole_Homa",
+    "Staff of the Scarlet Sands": "UI_EquipIcon_Pole_Deshret",
+    "Starcaller's Watch": "UI_EquipIcon_Catalyst_Figurines",
+    "Starsealed Edict": "UI_EquipIcon_Catalyst_Chernaya",
+    "Sturdy Bone": "UI_EquipIcon_Sword_Umpakati",
+    "Summit Shaper": "UI_EquipIcon_Sword_Kunwu",
+    "Sunny Morning Sleep-In": "UI_EquipIcon_Catalyst_SakuraFan",
+    "Surf's Up": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "Sword of Descension": "UI_EquipIcon_Sword_Psalmus",
+    "Sword of Narzissenkreuz": "UI_EquipIcon_Sword_Purewill",
+    "Symphonist of Scents": "UI_EquipIcon_Pole_Trident",
+    "Talking Stick": "UI_EquipIcon_Claymore_BeastTamer",
+    "Tamayuratei no Ohanashi": "UI_EquipIcon_Pole_Aoandon",
+    "The Alley Flash": "UI_EquipIcon_Sword_Outlaw",
+    "The Bell": "UI_EquipIcon_Claymore_Troupe",
+    "The Black Sword": "UI_EquipIcon_Sword_Bloodstained",
+    "The Daybreak Chronicles": "UI_EquipIcon_Bow_Arianna",
+    "The Dockhand's Assistant": "UI_EquipIcon_Sword_Mechanic",
+    "The First Great Magic": "UI_EquipIcon_Bow_Pledge",
+    "The Flute": "UI_EquipIcon_Sword_Troupe",
+    "The Stringless": "UI_EquipIcon_Bow_Troupe",
+    "The Unforged": "UI_EquipIcon_Claymore_Kunwu",
+    "The Viridescent Hunt": "UI_EquipIcon_Bow_Viridescent",
+    "The Widsith": "UI_EquipIcon_Catalyst_Troupe",
+    "Thrilling Tales of Dragon Slayers": "UI_EquipIcon_Catalyst_Pulpfic",
+    "Thundering Pulse": "UI_EquipIcon_Bow_Narukami",
+    "Tidal Shadow": "UI_EquipIcon_Claymore_Vorpal",
+    "Tome of the Eternal Flow": "UI_EquipIcon_Catalyst_Iudex",
+    "Torrents of Spring": "UI_EquipIcon_Claymore_Anchor",
+    "Toukabou Shigure": "UI_EquipIcon_Sword_Kasabouzu",
+    "Traveler's Handy Sword": "UI_EquipIcon_Sword_Traveler",
+    "Tulaytullah's Remembrance": "UI_EquipIcon_Catalyst_Alaya",
+    "Twin Nephrite": "UI_EquipIcon_Catalyst_Phoney",
+    "Uraku Misugiri": "UI_EquipIcon_Sword_Needle",
+    "Verdict": "UI_EquipIcon_Claymore_GoldenVerdict",
+    "Vivid Notions": "UI_EquipIcon_Catalyst_VaresaTransformer",
+    "Vortex Vanquisher": "UI_EquipIcon_Pole_Kunwu",
+    "Wandering Evenstar": "UI_EquipIcon_Catalyst_Pleroma",
+    "Wavebreaker's Fin": "UI_EquipIcon_Pole_Maria",
+    "Waveriding Whirl": "UI_EquipIcon_Catalyst_Umpakati",
+    "White Iron Greatsword": "UI_EquipIcon_Claymore_Tin",
+    "White Tassel": "UI_EquipIcon_Pole_Ruby",
+    "Whiteblind": "UI_EquipIcon_Claymore_Exotic",
+    "Whitelake Frostfeather": "UI_EquipIcon_Sword_Swanlake",
+    "Windblume Ode": "UI_EquipIcon_Bow_Fleurfair",
+    "Wine and Song": "UI_EquipIcon_Catalyst_Outlaw",
+    "Winter's Heavy Heart": "UI_EquipIcon_Catalyst_FrostScepter",
+    "Wolf's Gravestone": "UI_EquipIcon_Claymore_Wolfmound",
+    "Wolf-Fang": "UI_EquipIcon_Sword_Boreas",
+    "Xiphos' Moonlight": "UI_EquipIcon_Sword_Pleroma",
+    "「スーパーアルティメット覇王魔剣」": "UI_EquipIcon_Claymore_Champion",
+    "「渔获」": "UI_EquipIcon_Pole_Mori",
+    "「漁獲」": "UI_EquipIcon_Pole_Mori",
+    "「究极霸王超级魔剑」": "UI_EquipIcon_Claymore_Champion",
+    "「究極霸王超級魔劍」": "UI_EquipIcon_Claymore_Champion",
+    "「슈퍼 울트라 패왕 마검」": "UI_EquipIcon_Claymore_Champion",
+    "「어획」": "UI_EquipIcon_Pole_Mori",
+    "アモスの弓": "UI_EquipIcon_Bow_Amos",
+    "アースシェイカー": "UI_EquipIcon_Claymore_Isikhulu",
+    "エズピツァルの笛": "UI_EquipIcon_Sword_Isikhulu",
+    "サイフォスの月明かり": "UI_EquipIcon_Sword_Pleroma",
+    "サーフィンタイム": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "サーンドルの渡し守": "UI_EquipIcon_Sword_Machination",
+    "シナバースピンドル": "UI_EquipIcon_Sword_Opus",
+    "シャープシューターの誓い": "UI_EquipIcon_Bow_Arjuna",
+    "シンフォニーの鋳影": "UI_EquipIcon_Claymore_EscapeWheel",
+    "ストロング・ボーン": "UI_EquipIcon_Sword_Umpakati",
+    "タイダル·シャドー": "UI_EquipIcon_Claymore_Vorpal",
+    "ダークアレイの狩人": "UI_EquipIcon_Bow_Outlaw",
+    "ダークアレイの酒と詩": "UI_EquipIcon_Catalyst_Outlaw",
+    "ダークアレイの閃光": "UI_EquipIcon_Sword_Outlaw",
+    "チェーンブレイカー": "UI_EquipIcon_Bow_Isikhulu",
+    "チ虎魚の刀": "UI_EquipIcon_Sword_Sashimi",
+    "トゥライトゥーラの記憶": "UI_EquipIcon_Catalyst_Alaya",
+    "トキの嘴": "UI_EquipIcon_Bow_Ibis",
+    "ドドコの物語": "UI_EquipIcon_Catalyst_Ludiharpastum",
+    "ドラゴンスピア": "UI_EquipIcon_Pole_Everfrost",
+    "フィヨルドの歌": "UI_EquipIcon_Pole_Shanty",
+    "プレデター": "UI_EquipIcon_Bow_Predator",
+    "プロスペクタードリル": "UI_EquipIcon_Pole_Mechanic",
+    "マカイラの水色": "UI_EquipIcon_Claymore_Pleroma",
+    "ムーンピアサー": "UI_EquipIcon_Pole_Arakalari",
+    "ヤシュチェの環": "UI_EquipIcon_Catalyst_Isikhulu",
+    "リカーブボウ": "UI_EquipIcon_Bow_Curve",
+    "リングボウ": "UI_EquipIcon_Bow_Exotic",
+    "ルミドゥースの挽歌": "UI_EquipIcon_Pole_Muguet",
+    "レンジゲージ": "UI_EquipIcon_Bow_Mechanic",
+    "ヴィヴィッド・ハート": "UI_EquipIcon_Catalyst_VaresaTransformer",
+    "䴉穿之喙": "UI_EquipIcon_Bow_Ibis",
+    "万世流涌大典": "UI_EquipIcon_Catalyst_Iudex",
+    "万国諸海の図譜": "UI_EquipIcon_Catalyst_Exotic",
+    "万国诸海图谱": "UI_EquipIcon_Catalyst_Exotic",
+    "万能の鍵": "UI_EquipIcon_Claymore_Ilmarinen",
+    "万能钥匙": "UI_EquipIcon_Claymore_Ilmarinen",
+    "三日月の含光": "UI_EquipIcon_Sword_SilverwareSaw",
+    "不滅の月華": "UI_EquipIcon_Catalyst_Kaleido",
+    "不滅月華": "UI_EquipIcon_Catalyst_Kaleido",
+    "不灭月华": "UI_EquipIcon_Catalyst_Kaleido",
+    "且住亭御咄": "UI_EquipIcon_Pole_Aoandon",
+    "东花坊时雨": "UI_EquipIcon_Sword_Kasabouzu",
+    "久遠流転の大典": "UI_EquipIcon_Catalyst_Iudex",
+    "乌髓孑灯": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "乘浪的回旋": "UI_EquipIcon_Catalyst_Umpakati",
+    "乘浪的迴旋": "UI_EquipIcon_Catalyst_Umpakati",
+    "以理服人": "UI_EquipIcon_Claymore_Reasoning",
+    "便携动力锯": "UI_EquipIcon_Claymore_Mechanic",
+    "便攜動力鋸": "UI_EquipIcon_Claymore_Mechanic",
+    "信使": "UI_EquipIcon_Bow_Msg",
+    "公义的酬报": "UI_EquipIcon_Pole_Vorpal",
+    "公義的酬報": "UI_EquipIcon_Pole_Vorpal",
+    "冬忍びの実": "UI_EquipIcon_Catalyst_Everfrost",
+    "冬极白星": "UI_EquipIcon_Bow_Worldbane",
+    "冬極の白星": "UI_EquipIcon_Bow_Worldbane",
+    "冬極白星": "UI_EquipIcon_Bow_Worldbane",
+    "冲浪时光": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "决斗之枪": "UI_EquipIcon_Pole_Gladiator",
+    "冷刃": "UI_EquipIcon_Sword_Steel",
+    "冷寂の音": "UI_EquipIcon_Bow_Stinger",
+    "冷寂迸音": "UI_EquipIcon_Bow_Stinger",
+    "凛流の監視者": "UI_EquipIcon_Catalyst_Wheatley",
+    "凝雪沉心": "UI_EquipIcon_Catalyst_FrostScepter",
+    "勘探鑽機": "UI_EquipIcon_Pole_Mechanic",
+    "勘探钻机": "UI_EquipIcon_Pole_Mechanic",
+    "匣中日月": "UI_EquipIcon_Catalyst_Resurrection",
+    "匣中滅龍": "UI_EquipIcon_Pole_Stardust",
+    "匣中龍吟": "UI_EquipIcon_Sword_Rockkiller",
+    "匣裡日月": "UI_EquipIcon_Catalyst_Resurrection",
+    "匣裡滅辰": "UI_EquipIcon_Pole_Stardust",
+    "匣裡龍吟": "UI_EquipIcon_Sword_Rockkiller",
+    "匣里日月": "UI_EquipIcon_Catalyst_Resurrection",
+    "匣里灭辰": "UI_EquipIcon_Pole_Stardust",
+    "匣里龙吟": "UI_EquipIcon_Sword_Rockkiller",
+    "千夜に浮かぶ夢": "UI_EquipIcon_Catalyst_Ayus",
+    "千夜浮夢": "UI_EquipIcon_Catalyst_Ayus",
+    "千夜浮梦": "UI_EquipIcon_Catalyst_Ayus",
+    "千岩古剑": "UI_EquipIcon_Claymore_Lapis",
+    "千岩古剣": "UI_EquipIcon_Claymore_Lapis",
+    "千岩古劍": "UI_EquipIcon_Claymore_Lapis",
+    "千岩長槍": "UI_EquipIcon_Pole_Lapis",
+    "千岩长枪": "UI_EquipIcon_Pole_Lapis",
+    "千烈の日輪": "UI_EquipIcon_Claymore_RadianceSword",
+    "千鈞懸黎": "UI_EquipIcon_Bow_ShatteredMirror",
+    "厄水の災い": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "厄水之祸": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "厄水之禍": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "原木刀": "UI_EquipIcon_Sword_Arakalari",
+    "反曲弓": "UI_EquipIcon_Bow_Curve",
+    "古祠の瓏": "UI_EquipIcon_Catalyst_Yue",
+    "古華·試作": "UI_EquipIcon_Claymore_Proto",
+    "吃虎魚刀": "UI_EquipIcon_Sword_Sashimi",
+    "吃虎鱼刀": "UI_EquipIcon_Sword_Sashimi",
+    "和璞鳶": "UI_EquipIcon_Pole_Morax",
+    "和璞鸢": "UI_EquipIcon_Pole_Morax",
+    "喜多院十文字": "UI_EquipIcon_Pole_Bakufu",
+    "喜多院十文字槍": "UI_EquipIcon_Pole_Bakufu",
+    "嘟嘟可故事集": "UI_EquipIcon_Catalyst_Ludiharpastum",
+    "四風原典": "UI_EquipIcon_Catalyst_Fourwinds",
+    "四风原典": "UI_EquipIcon_Catalyst_Fourwinds",
+    "图莱杜拉的回忆": "UI_EquipIcon_Catalyst_Alaya",
+    "圖萊杜拉的回憶": "UI_EquipIcon_Catalyst_Alaya",
+    "圣显之钥": "UI_EquipIcon_Sword_Deshret",
+    "圣祭者的辉杖": "UI_EquipIcon_Pole_Krivule",
+    "塵と光の七つの誓約": "UI_EquipIcon_Catalyst_FairyGarden",
+    "塵世之鎖": "UI_EquipIcon_Catalyst_Kunwu",
+    "塵光七諭": "UI_EquipIcon_Catalyst_FairyGarden",
+    "夜を紡ぐ天鏡": "UI_EquipIcon_Catalyst_MenulisRing",
+    "天光のリュート": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "天光的紡琴": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "天光的纺琴": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "天目影打": "UI_EquipIcon_Sword_Bakufu",
+    "天目影打刀": "UI_EquipIcon_Sword_Bakufu",
+    "天空の傲": "UI_EquipIcon_Claymore_Dvalin",
+    "天空の刃": "UI_EquipIcon_Sword_Dvalin",
+    "天空の巻": "UI_EquipIcon_Catalyst_Dvalin",
+    "天空の翼": "UI_EquipIcon_Bow_Dvalin",
+    "天空の脊": "UI_EquipIcon_Pole_Dvalin",
+    "天空之傲": "UI_EquipIcon_Claymore_Dvalin",
+    "天空之刃": "UI_EquipIcon_Sword_Dvalin",
+    "天空之卷": "UI_EquipIcon_Catalyst_Dvalin",
+    "天空之翼": "UI_EquipIcon_Bow_Dvalin",
+    "天空之脊": "UI_EquipIcon_Pole_Dvalin",
+    "始まりの大魔術": "UI_EquipIcon_Bow_Pledge",
+    "宗室大剑": "UI_EquipIcon_Claymore_Theocrat",
+    "宗室大劍": "UI_EquipIcon_Claymore_Theocrat",
+    "宗室猎枪": "UI_EquipIcon_Pole_Theocrat",
+    "宗室獵槍": "UI_EquipIcon_Pole_Theocrat",
+    "宗室秘法录": "UI_EquipIcon_Catalyst_Theocrat",
+    "宗室秘法錄": "UI_EquipIcon_Catalyst_Theocrat",
+    "宗室長劍": "UI_EquipIcon_Sword_Theocrat",
+    "宗室長弓": "UI_EquipIcon_Bow_Theocrat",
+    "宗室长剑": "UI_EquipIcon_Sword_Theocrat",
+    "宗室长弓": "UI_EquipIcon_Bow_Theocrat",
+    "実りの鉤鉈": "UI_EquipIcon_Claymore_Umpakati",
+    "寒息": "UI_EquipIcon_Pole_FaesCrystalle",
+    "寝正月の初晴": "UI_EquipIcon_Catalyst_SakuraFan",
+    "寝正月初晴": "UI_EquipIcon_Catalyst_SakuraFan",
+    "寢正月初晴": "UI_EquipIcon_Catalyst_SakuraFan",
+    "寸心余响": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "寸心餘響": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "導炎の源": "UI_EquipIcon_Sword_GlintstoneSword",
+    "尘世之锁": "UI_EquipIcon_Catalyst_Kunwu",
+    "尘光七谕": "UI_EquipIcon_Catalyst_FairyGarden",
+    "山の王の長牙": "UI_EquipIcon_Claymore_EmeraldSword",
+    "山王長牙": "UI_EquipIcon_Claymore_EmeraldSword",
+    "山王长牙": "UI_EquipIcon_Claymore_EmeraldSword",
+    "岩峰を巡る歌": "UI_EquipIcon_Sword_XochitlsTube",
+    "岩峰巡歌": "UI_EquipIcon_Sword_XochitlsTube",
+    "峡湾长歌": "UI_EquipIcon_Pole_Shanty",
+    "峽灣長歌": "UI_EquipIcon_Pole_Shanty",
+    "帳の夜曲": "UI_EquipIcon_Catalyst_Brisingamen",
+    "帷間夜曲": "UI_EquipIcon_Catalyst_Brisingamen",
+    "帷间夜曲": "UI_EquipIcon_Catalyst_Brisingamen",
+    "幽夜のワルツ": "UI_EquipIcon_Bow_Nachtblind",
+    "幽夜华尔兹": "UI_EquipIcon_Bow_Nachtblind",
+    "幽夜華爾滋": "UI_EquipIcon_Bow_Nachtblind",
+    "异世界行记": "UI_EquipIcon_Catalyst_Lightnov",
+    "弓蔵": "UI_EquipIcon_Bow_Recluse",
+    "弓藏": "UI_EquipIcon_Bow_Recluse",
+    "引火之源": "UI_EquipIcon_Sword_GlintstoneSword",
+    "弥坚骨": "UI_EquipIcon_Sword_Umpakati",
+    "弹弓": "UI_EquipIcon_Bow_Sling",
+    "弾弓": "UI_EquipIcon_Bow_Sling",
+    "彈弓": "UI_EquipIcon_Bow_Sling",
+    "彌堅骨": "UI_EquipIcon_Sword_Umpakati",
+    "彷徨える星": "UI_EquipIcon_Catalyst_Pleroma",
+    "忍冬之果": "UI_EquipIcon_Catalyst_Everfrost",
+    "息災": "UI_EquipIcon_Pole_Santika",
+    "息灾": "UI_EquipIcon_Pole_Santika",
+    "息燧之笛": "UI_EquipIcon_Sword_Isikhulu",
+    "恶王丸": "UI_EquipIcon_Claymore_Maria",
+    "悬黎千钧": "UI_EquipIcon_Bow_ShatteredMirror",
+    "惡王丸": "UI_EquipIcon_Claymore_Maria",
+    "懸黎千鈞": "UI_EquipIcon_Bow_Hunters",
+    "戍望謠歌": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "戍望谣歌": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "护摩之杖": "UI_EquipIcon_Pole_Homa",
+    "拾慧鑄熔": "UI_EquipIcon_Claymore_Polilith",
+    "拾慧铸熔": "UI_EquipIcon_Claymore_Polilith",
+    "掘金之鍬": "UI_EquipIcon_Pole_Ilmarinen",
+    "掘金之锹": "UI_EquipIcon_Pole_Ilmarinen",
+    "掠食者": "UI_EquipIcon_Bow_Predator",
+    "携帯型チェーンソー": "UI_EquipIcon_Claymore_Mechanic",
+    "撼地者": "UI_EquipIcon_Claymore_Isikhulu",
+    "支离轮光": "UI_EquipIcon_Pole_Perdix",
+    "支離輪光": "UI_EquipIcon_Pole_Perdix",
+    "救済の剣": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "救贖之斬": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "救赎之斩": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "文使い": "UI_EquipIcon_Bow_Msg",
+    "斫峰之刃": "UI_EquipIcon_Sword_Kunwu",
+    "斬山の刃": "UI_EquipIcon_Sword_Kunwu",
+    "斬岩·試作": "UI_EquipIcon_Sword_Proto",
+    "斬波のひれ長": "UI_EquipIcon_Pole_Maria",
+    "断浪长鳍": "UI_EquipIcon_Pole_Maria",
+    "新たなる枝": "UI_EquipIcon_Sword_SpikedStake",
+    "新枝": "UI_EquipIcon_Sword_SpikedStake",
+    "斷浪長鰭": "UI_EquipIcon_Pole_Maria",
+    "旅行剑": "UI_EquipIcon_Sword_Traveler",
+    "旅行劍": "UI_EquipIcon_Sword_Traveler",
+    "旅道の剣": "UI_EquipIcon_Sword_Traveler",
+    "旋流の讃美歌": "UI_EquipIcon_Catalyst_Bludnye",
+    "无垠蔚蓝之歌": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "无工之剑": "UI_EquipIcon_Claymore_Kunwu",
+    "旧貴族大剣": "UI_EquipIcon_Claymore_Theocrat",
+    "旧貴族猟槍": "UI_EquipIcon_Pole_Theocrat",
+    "旧貴族秘法録": "UI_EquipIcon_Catalyst_Theocrat",
+    "旧貴族長剣": "UI_EquipIcon_Sword_Theocrat",
+    "旧貴族長弓": "UI_EquipIcon_Bow_Theocrat",
+    "昆吾の堕龍": "UI_EquipIcon_Bow_Hunters",
+    "昆吾墜龍": "UI_EquipIcon_Bow_Hunters",
+    "星鋒の剣": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "星鋒劍": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "星鎌·試作": "UI_EquipIcon_Pole_Proto",
+    "星锋剑": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "星鷲の紅き羽": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "星鷲赤羽": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "星鹫赤羽": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "春の水": "UI_EquipIcon_Claymore_Anchor",
+    "春潮": "UI_EquipIcon_Claymore_Anchor",
+    "昭心": "UI_EquipIcon_Catalyst_Truelens",
+    "暁を告げる歴史": "UI_EquipIcon_Bow_Arianna",
+    "暗巷猎手": "UI_EquipIcon_Bow_Outlaw",
+    "暗巷獵手": "UI_EquipIcon_Bow_Outlaw",
+    "暗巷的酒与诗": "UI_EquipIcon_Catalyst_Outlaw",
+    "暗巷的酒與詩": "UI_EquipIcon_Catalyst_Outlaw",
+    "暗巷閃光": "UI_EquipIcon_Sword_Outlaw",
+    "暗巷闪光": "UI_EquipIcon_Sword_Outlaw",
+    "暗鉄剣": "UI_EquipIcon_Sword_Darker",
+    "暗鐵劍": "UI_EquipIcon_Sword_Darker",
+    "暗铁剑": "UI_EquipIcon_Sword_Darker",
+    "曚云之月": "UI_EquipIcon_Bow_Maria",
+    "曚雲の月": "UI_EquipIcon_Bow_Maria",
+    "曚雲之月": "UI_EquipIcon_Bow_Maria",
+    "最初的大魔术": "UI_EquipIcon_Bow_Pledge",
+    "最初的大魔術": "UI_EquipIcon_Bow_Pledge",
+    "月紡ぎの曙光": "UI_EquipIcon_Sword_Miekka",
+    "有乐御簾切": "UI_EquipIcon_Sword_Needle",
+    "有楽御簾切": "UI_EquipIcon_Sword_Needle",
+    "有樂御簾切": "UI_EquipIcon_Sword_Needle",
+    "朏魄含光": "UI_EquipIcon_Sword_SilverwareSaw",
+    "木棉之环": "UI_EquipIcon_Catalyst_Isikhulu",
+    "木棉之環": "UI_EquipIcon_Catalyst_Isikhulu",
+    "東花坊時雨": "UI_EquipIcon_Sword_Kasabouzu",
+    "松籁响起之时": "UI_EquipIcon_Claymore_Widsith",
+    "松籟響起之時": "UI_EquipIcon_Claymore_Widsith",
+    "松韻の響く頃": "UI_EquipIcon_Claymore_Widsith",
+    "果てなき紺碧の唄": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "柔灯挽歌": "UI_EquipIcon_Pole_Muguet",
+    "柔燈輓歌": "UI_EquipIcon_Pole_Muguet",
+    "柔風遊弦": "UI_EquipIcon_Bow_Windtalker",
+    "柔风游弦": "UI_EquipIcon_Bow_Windtalker",
+    "桂木斩长正": "UI_EquipIcon_Claymore_Bakufu",
+    "桂木斬長正": "UI_EquipIcon_Claymore_Bakufu",
+    "森林のレガリア": "UI_EquipIcon_Claymore_Arakalari",
+    "森林王器": "UI_EquipIcon_Claymore_Arakalari",
+    "正義の報酬": "UI_EquipIcon_Pole_Vorpal",
+    "死闘の槍": "UI_EquipIcon_Pole_Gladiator",
+    "水仙十字の剣": "UI_EquipIcon_Sword_Purewill",
+    "水仙十字之剑": "UI_EquipIcon_Sword_Purewill",
+    "水仙十字之劍": "UI_EquipIcon_Sword_Purewill",
+    "氷の吐息": "UI_EquipIcon_Pole_FaesCrystalle",
+    "決鬥之槍": "UI_EquipIcon_Pole_Gladiator",
+    "沐浴龍血的劍": "UI_EquipIcon_Claymore_Siegfry",
+    "沐浴龙血的剑": "UI_EquipIcon_Claymore_Siegfry",
+    "沙中伟贤的对答": "UI_EquipIcon_Pole_Caduceus",
+    "沙中偉賢的對答": "UI_EquipIcon_Pole_Caduceus",
+    "波乗りの旋回": "UI_EquipIcon_Catalyst_Umpakati",
+    "波乱月白経津": "UI_EquipIcon_Sword_Amenoma",
+    "波乱月白经津": "UI_EquipIcon_Sword_Amenoma",
+    "波亂月白經津": "UI_EquipIcon_Sword_Amenoma",
+    "流月の針": "UI_EquipIcon_Pole_Exotic",
+    "流月針": "UI_EquipIcon_Pole_Exotic",
+    "流月针": "UI_EquipIcon_Pole_Exotic",
+    "流浪乐章": "UI_EquipIcon_Catalyst_Troupe",
+    "流浪楽章": "UI_EquipIcon_Catalyst_Troupe",
+    "流浪樂章": "UI_EquipIcon_Catalyst_Troupe",
+    "流浪的晚星": "UI_EquipIcon_Catalyst_Pleroma",
+    "测距规": "UI_EquipIcon_Bow_Mechanic",
+    "浪影闊劍": "UI_EquipIcon_Claymore_Vorpal",
+    "浪影阔剑": "UI_EquipIcon_Claymore_Vorpal",
+    "浮世の錠": "UI_EquipIcon_Catalyst_Kunwu",
+    "海淵のフィナーレ": "UI_EquipIcon_Sword_Vorpal",
+    "海淵終曲": "UI_EquipIcon_Sword_Vorpal",
+    "海渊终曲": "UI_EquipIcon_Sword_Vorpal",
+    "測距規": "UI_EquipIcon_Bow_Mechanic",
+    "満悦の実": "UI_EquipIcon_Catalyst_Arakalari",
+    "溢彩心念": "UI_EquipIcon_Catalyst_VaresaTransformer",
+    "漩流頌歌": "UI_EquipIcon_Catalyst_Bludnye",
+    "漩流颂歌": "UI_EquipIcon_Catalyst_Bludnye",
+    "澹月·試作": "UI_EquipIcon_Bow_Proto",
+    "灰河渡手": "UI_EquipIcon_Sword_Machination",
+    "災悔": "UI_EquipIcon_Pole_Carbine",
+    "災憾": "UI_EquipIcon_Pole_Carbine",
+    "灾悔": "UI_EquipIcon_Pole_Carbine",
+    "炎烈狮牙": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+    "炎烈獅牙": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+    "烈日の後嗣": "UI_EquipIcon_Bow_Gurabad",
+    "烈阳之嗣": "UI_EquipIcon_Bow_Gurabad",
+    "烈陽之嗣": "UI_EquipIcon_Bow_Gurabad",
+    "烏髄の孤灯": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "烏髓孑燈": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "焚曜千阳": "UI_EquipIcon_Claymore_RadianceSword",
+    "焚曜千陽": "UI_EquipIcon_Claymore_RadianceSword",
+    "無垠蔚藍之歌": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "無工の剣": "UI_EquipIcon_Claymore_Kunwu",
+    "無工之劍": "UI_EquipIcon_Claymore_Kunwu",
+    "熔猎异端之刃": "UI_EquipIcon_Sword_SerpentTooth",
+    "熔獵異端之刃": "UI_EquipIcon_Sword_SerpentTooth",
+    "特級の宝玉": "UI_EquipIcon_Catalyst_Phoney",
+    "狩人の道": "UI_EquipIcon_Bow_Ayus",
+    "狼の末路": "UI_EquipIcon_Claymore_Wolfmound",
+    "狼の武勲詩": "UI_EquipIcon_Claymore_EnsisAquilonis",
+    "狼牙": "UI_EquipIcon_Sword_Boreas",
+    "狼的末路": "UI_EquipIcon_Claymore_Wolfmound",
+    "狼的武功歌": "UI_EquipIcon_Claymore_EnsisAquilonis",
+    "猎人之径": "UI_EquipIcon_Bow_Ayus",
+    "獵人之徑": "UI_EquipIcon_Bow_Ayus",
+    "玉響停の御噺": "UI_EquipIcon_Pole_Aoandon",
+    "王の近侍": "UI_EquipIcon_Bow_Arakalari",
+    "王下近侍": "UI_EquipIcon_Bow_Arakalari",
+    "玛海菈的水色": "UI_EquipIcon_Claymore_Pleroma",
+    "理屈責め": "UI_EquipIcon_Claymore_Reasoning",
+    "瑪海菈的水色": "UI_EquipIcon_Claymore_Pleroma",
+    "甲級寶玨": "UI_EquipIcon_Catalyst_Phoney",
+    "甲级宝珏": "UI_EquipIcon_Catalyst_Phoney",
+    "異世界旅行記": "UI_EquipIcon_Catalyst_Lightnov",
+    "異世界行記": "UI_EquipIcon_Catalyst_Lightnov",
+    "異端を狩る熔刃": "UI_EquipIcon_Sword_SerpentTooth",
+    "白影の剣": "UI_EquipIcon_Claymore_Exotic",
+    "白影剑": "UI_EquipIcon_Claymore_Exotic",
+    "白影劍": "UI_EquipIcon_Claymore_Exotic",
+    "白湖冬羽": "UI_EquipIcon_Sword_Swanlake",
+    "白纓槍": "UI_EquipIcon_Pole_Ruby",
+    "白缨枪": "UI_EquipIcon_Pole_Ruby",
+    "白辰の輪": "UI_EquipIcon_Catalyst_Bakufu",
+    "白辰之环": "UI_EquipIcon_Catalyst_Bakufu",
+    "白辰之環": "UI_EquipIcon_Catalyst_Bakufu",
+    "白鉄の大剣": "UI_EquipIcon_Claymore_Tin",
+    "白銀の夜明け": "UI_EquipIcon_Bow_Ullr",
+    "白銀の湖を舞う翼": "UI_EquipIcon_Sword_Swanlake",
+    "白鐵大劍": "UI_EquipIcon_Claymore_Tin",
+    "白铁大剑": "UI_EquipIcon_Claymore_Tin",
+    "白雨心弦": "UI_EquipIcon_Bow_Arcdange",
+    "盈满之实": "UI_EquipIcon_Catalyst_Arakalari",
+    "盈滿之實": "UI_EquipIcon_Catalyst_Arakalari",
+    "真言の匣": "UI_EquipIcon_Catalyst_Sistrum",
+    "真語秘匣": "UI_EquipIcon_Catalyst_Sistrum",
+    "真语秘匣": "UI_EquipIcon_Catalyst_Sistrum",
+    "知恵の溶炎": "UI_EquipIcon_Claymore_Polilith",
+    "砂中の賢者達の問答": "UI_EquipIcon_Pole_Caduceus",
+    "砕け散る光輪": "UI_EquipIcon_Pole_Perdix",
+    "砥厄魚": "UI_EquipIcon_Claymore_Aniki",
+    "破天の槍": "UI_EquipIcon_Pole_Kunwu",
+    "破魔の弓": "UI_EquipIcon_Bow_Bakufu",
+    "破魔之弓": "UI_EquipIcon_Bow_Bakufu",
+    "硕果钩": "UI_EquipIcon_Claymore_Umpakati",
+    "碎鏈": "UI_EquipIcon_Bow_Isikhulu",
+    "碎链": "UI_EquipIcon_Bow_Isikhulu",
+    "碧落の瓏": "UI_EquipIcon_Catalyst_Morax",
+    "碧落之珑": "UI_EquipIcon_Catalyst_Morax",
+    "碧落之瓏": "UI_EquipIcon_Catalyst_Morax",
+    "碩果鉤": "UI_EquipIcon_Claymore_Umpakati",
+    "磐岩結綠": "UI_EquipIcon_Sword_Morax",
+    "磐岩結緑": "UI_EquipIcon_Sword_Morax",
+    "磐岩结绿": "UI_EquipIcon_Sword_Morax",
+    "神乐之真意": "UI_EquipIcon_Catalyst_Narukami",
+    "神射手之誓": "UI_EquipIcon_Bow_Arjuna",
+    "神楽の真意": "UI_EquipIcon_Catalyst_Narukami",
+    "神樂之真意": "UI_EquipIcon_Catalyst_Narukami",
+    "祭星者の眺め": "UI_EquipIcon_Catalyst_Figurines",
+    "祭星者之望": "UI_EquipIcon_Catalyst_Figurines",
+    "祭礼の剣": "UI_EquipIcon_Sword_Fossil",
+    "祭礼の大剣": "UI_EquipIcon_Claymore_Fossil",
+    "祭礼の弓": "UI_EquipIcon_Bow_Fossil",
+    "祭礼の断片": "UI_EquipIcon_Catalyst_Fossil",
+    "祭礼剑": "UI_EquipIcon_Sword_Fossil",
+    "祭礼大剑": "UI_EquipIcon_Claymore_Fossil",
+    "祭礼弓": "UI_EquipIcon_Bow_Fossil",
+    "祭礼残章": "UI_EquipIcon_Catalyst_Fossil",
+    "祭禮劍": "UI_EquipIcon_Sword_Fossil",
+    "祭禮大劍": "UI_EquipIcon_Claymore_Fossil",
+    "祭禮弓": "UI_EquipIcon_Bow_Fossil",
+    "祭禮殘章": "UI_EquipIcon_Catalyst_Fossil",
+    "秘星の聖典": "UI_EquipIcon_Catalyst_Chernaya",
+    "秘星典諭": "UI_EquipIcon_Catalyst_Chernaya",
+    "秘星典谕": "UI_EquipIcon_Catalyst_Chernaya",
+    "竭沢": "UI_EquipIcon_Bow_Fin",
+    "竭泽": "UI_EquipIcon_Bow_Fin",
+    "竭澤": "UI_EquipIcon_Bow_Fin",
+    "笛の剣": "UI_EquipIcon_Sword_Troupe",
+    "笛剑": "UI_EquipIcon_Sword_Troupe",
+    "笛劍": "UI_EquipIcon_Sword_Troupe",
+    "笼钓瓶一心": "UI_EquipIcon_Sword_Youtou",
+    "筑云": "UI_EquipIcon_Bow_Ultimatum",
+    "築雲": "UI_EquipIcon_Bow_Ultimatum",
+    "籠釣瓶一心": "UI_EquipIcon_Sword_Youtou",
+    "純水流華": "UI_EquipIcon_Catalyst_Vorpal",
+    "紡夜天鏡": "UI_EquipIcon_Catalyst_MenulisRing",
+    "終末嗟嘆之詩": "UI_EquipIcon_Bow_Widsith",
+    "終焉を嘆く詩": "UI_EquipIcon_Bow_Widsith",
+    "絕弦": "UI_EquipIcon_Bow_Troupe",
+    "絶弦": "UI_EquipIcon_Bow_Troupe",
+    "綴花之翎": "UI_EquipIcon_Bow_Umpakati",
+    "織月者的曙色": "UI_EquipIcon_Sword_Miekka",
+    "纯水流华": "UI_EquipIcon_Catalyst_Vorpal",
+    "纺夜天镜": "UI_EquipIcon_Catalyst_MenulisRing",
+    "织月者的曙色": "UI_EquipIcon_Sword_Miekka",
+    "终末嗟叹之诗": "UI_EquipIcon_Bow_Widsith",
+    "绝弦": "UI_EquipIcon_Bow_Troupe",
+    "缀花之翎": "UI_EquipIcon_Bow_Umpakati",
+    "罗网勾针": "UI_EquipIcon_Bow_Ilmarinen",
+    "羅網の針": "UI_EquipIcon_Bow_Ilmarinen",
+    "羅網勾針": "UI_EquipIcon_Bow_Ilmarinen",
+    "美玉魚": "UI_EquipIcon_Claymore_Aniki",
+    "群王局戏": "UI_EquipIcon_Catalyst_SandMemoria",
+    "群王局戲": "UI_EquipIcon_Catalyst_SandMemoria",
+    "翡玉法珠": "UI_EquipIcon_Catalyst_Jade",
+    "翡玉法球": "UI_EquipIcon_Catalyst_Jade",
+    "聊聊棒": "UI_EquipIcon_Claymore_BeastTamer",
+    "聖祭者の輝杖": "UI_EquipIcon_Pole_Krivule",
+    "聖祭者的輝杖": "UI_EquipIcon_Pole_Krivule",
+    "聖顕の鍵": "UI_EquipIcon_Sword_Deshret",
+    "聖顯之鑰": "UI_EquipIcon_Sword_Deshret",
+    "胸中の谺": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "腐植の剣": "UI_EquipIcon_Sword_Magnum",
+    "腐殖之剑": "UI_EquipIcon_Sword_Magnum",
+    "腐殖之劍": "UI_EquipIcon_Sword_Magnum",
+    "船坞长剑": "UI_EquipIcon_Sword_Mechanic",
+    "船塢長劍": "UI_EquipIcon_Sword_Mechanic",
+    "船渠剣": "UI_EquipIcon_Sword_Mechanic",
+    "花飾りの羽": "UI_EquipIcon_Bow_Umpakati",
+    "苇海信标": "UI_EquipIcon_Claymore_Deshret",
+    "苍古自由之誓": "UI_EquipIcon_Sword_Widsith",
+    "苍纹角杯": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "苍翠猎弓": "UI_EquipIcon_Bow_Viridescent",
+    "苍耀": "UI_EquipIcon_Sword_OuterSword",
+    "若水": "UI_EquipIcon_Bow_Kirin",
+    "草薙の稲光": "UI_EquipIcon_Pole_Narukami",
+    "萃光の裁葉": "UI_EquipIcon_Sword_Ayus",
+    "萬世流湧大典": "UI_EquipIcon_Catalyst_Iudex",
+    "萬國諸海圖譜": "UI_EquipIcon_Catalyst_Exotic",
+    "萬能鑰匙": "UI_EquipIcon_Claymore_Ilmarinen",
+    "落霞": "UI_EquipIcon_Bow_Fallensun",
+    "葦海の標": "UI_EquipIcon_Claymore_Deshret",
+    "葦海信標": "UI_EquipIcon_Claymore_Deshret",
+    "蒼古なる自由への誓い": "UI_EquipIcon_Sword_Widsith",
+    "蒼古自由之誓": "UI_EquipIcon_Sword_Widsith",
+    "蒼紋の角杯": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "蒼紋角杯": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "蒼翠の狩猟弓": "UI_EquipIcon_Bow_Viridescent",
+    "蒼翠獵弓": "UI_EquipIcon_Bow_Viridescent",
+    "蒼耀": "UI_EquipIcon_Sword_OuterSword",
+    "薙草之稻光": "UI_EquipIcon_Pole_Narukami",
+    "虹の行方": "UI_EquipIcon_Pole_Isikhulu",
+    "虹的行跡": "UI_EquipIcon_Pole_Isikhulu",
+    "虹的行迹": "UI_EquipIcon_Pole_Isikhulu",
+    "虹蛇の雨弦": "UI_EquipIcon_Bow_ElegguaBow",
+    "虹蛇的雨弦": "UI_EquipIcon_Bow_ElegguaBow",
+    "蝶の羽化": "UI_EquipIcon_Sword_Samosvist",
+    "蝶变": "UI_EquipIcon_Sword_Samosvist",
+    "蝶變": "UI_EquipIcon_Sword_Samosvist",
+    "螭骨剑": "UI_EquipIcon_Claymore_Kione",
+    "螭骨劍": "UI_EquipIcon_Claymore_Kione",
+    "螭龍の剣": "UI_EquipIcon_Claymore_Kione",
+    "血染めの荒れ地": "UI_EquipIcon_Pole_TummaLyhty",
+    "血染荒城": "UI_EquipIcon_Pole_TummaLyhty",
+    "衔珠海皇": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "衝浪時光": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "裁叶萃光": "UI_EquipIcon_Sword_Ayus",
+    "裁断": "UI_EquipIcon_Claymore_GoldenVerdict",
+    "裁斷": "UI_EquipIcon_Claymore_GoldenVerdict",
+    "裁葉萃光": "UI_EquipIcon_Sword_Ayus",
+    "西福斯的月光": "UI_EquipIcon_Sword_Pleroma",
+    "西風剣": "UI_EquipIcon_Sword_Zephyrus",
+    "西風劍": "UI_EquipIcon_Sword_Zephyrus",
+    "西風大剣": "UI_EquipIcon_Claymore_Zephyrus",
+    "西風大劍": "UI_EquipIcon_Claymore_Zephyrus",
+    "西風猟弓": "UI_EquipIcon_Bow_Zephyrus",
+    "西風獵弓": "UI_EquipIcon_Bow_Zephyrus",
+    "西風秘典": "UI_EquipIcon_Catalyst_Zephyrus",
+    "西風長槍": "UI_EquipIcon_Pole_Zephyrus",
+    "西风剑": "UI_EquipIcon_Sword_Zephyrus",
+    "西风大剑": "UI_EquipIcon_Claymore_Zephyrus",
+    "西风猎弓": "UI_EquipIcon_Bow_Zephyrus",
+    "西风秘典": "UI_EquipIcon_Catalyst_Zephyrus",
+    "西风长枪": "UI_EquipIcon_Pole_Zephyrus",
+    "討龍英傑譚": "UI_EquipIcon_Catalyst_Pulpfic",
+    "試作古華": "UI_EquipIcon_Claymore_Proto",
+    "試作斬岩": "UI_EquipIcon_Sword_Proto",
+    "試作星鐮": "UI_EquipIcon_Pole_Proto",
+    "試作澹月": "UI_EquipIcon_Bow_Proto",
+    "試作金珀": "UI_EquipIcon_Catalyst_Proto",
+    "話死合い棒": "UI_EquipIcon_Claymore_BeastTamer",
+    "誓いの明瞳": "UI_EquipIcon_Catalyst_Jyanome",
+    "諸王の対局": "UI_EquipIcon_Catalyst_SandMemoria",
+    "謐音吹哨": "UI_EquipIcon_Sword_Ilmarinen",
+    "證誓之明瞳": "UI_EquipIcon_Catalyst_Jyanome",
+    "護摩の杖": "UI_EquipIcon_Pole_Homa",
+    "護摩之杖": "UI_EquipIcon_Pole_Homa",
+    "讨龙英杰谭": "UI_EquipIcon_Catalyst_Pulpfic",
+    "证誓之明瞳": "UI_EquipIcon_Catalyst_Jyanome",
+    "试作古华": "UI_EquipIcon_Claymore_Proto",
+    "试作斩岩": "UI_EquipIcon_Sword_Proto",
+    "试作星镰": "UI_EquipIcon_Pole_Proto",
+    "试作澹月": "UI_EquipIcon_Bow_Proto",
+    "试作金珀": "UI_EquipIcon_Catalyst_Proto",
+    "谧音吹哨": "UI_EquipIcon_Sword_Ilmarinen",
+    "貫月矢": "UI_EquipIcon_Pole_Arakalari",
+    "貫虹之槊": "UI_EquipIcon_Pole_Kunwu",
+    "贯月矢": "UI_EquipIcon_Pole_Arakalari",
+    "贯虹之槊": "UI_EquipIcon_Pole_Kunwu",
+    "赤月のシルエット": "UI_EquipIcon_Pole_BloodMoon",
+    "赤月之形": "UI_EquipIcon_Pole_BloodMoon",
+    "赤沙之杖": "UI_EquipIcon_Pole_Deshret",
+    "赤砂の杖": "UI_EquipIcon_Pole_Deshret",
+    "赤角石塵滅砕": "UI_EquipIcon_Claymore_Itadorimaru",
+    "赤角石溃杵": "UI_EquipIcon_Claymore_Itadorimaru",
+    "赤角石潰杵": "UI_EquipIcon_Claymore_Itadorimaru",
+    "赦罪": "UI_EquipIcon_Sword_Estoc",
+    "超越の鍵": "UI_EquipIcon_Claymore_CrystallineSword",
+    "超越之匙": "UI_EquipIcon_Claymore_CrystallineSword",
+    "辰砂之紡錘": "UI_EquipIcon_Sword_Opus",
+    "辰砂之纺锤": "UI_EquipIcon_Sword_Opus",
+    "遗祀玉珑": "UI_EquipIcon_Catalyst_Yue",
+    "遠望の歌": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "遺祀玉瓏": "UI_EquipIcon_Catalyst_Yue",
+    "金律鑄影": "UI_EquipIcon_Claymore_EscapeWheel",
+    "金律铸影": "UI_EquipIcon_Claymore_EscapeWheel",
+    "金掘りのシャベル": "UI_EquipIcon_Pole_Ilmarinen",
+    "金流监督": "UI_EquipIcon_Catalyst_Wheatley",
+    "金流監督": "UI_EquipIcon_Catalyst_Wheatley",
+    "金珀·試作": "UI_EquipIcon_Catalyst_Proto",
+    "鉄彩の花": "UI_EquipIcon_Claymore_Fleurfair",
+    "鉄影段平": "UI_EquipIcon_Claymore_Glaive",
+    "鉄蜂の刺し": "UI_EquipIcon_Sword_Exotic",
+    "鉞矛": "UI_EquipIcon_Pole_Halberd",
+    "鉾槍": "UI_EquipIcon_Pole_Halberd",
+    "銀晝": "UI_EquipIcon_Bow_Ullr",
+    "銀灯": "UI_EquipIcon_Sword_Fajian",
+    "銀釭": "UI_EquipIcon_Sword_Fajian",
+    "銜玉の海皇": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "銜珠海皇": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "鋼輪弓": "UI_EquipIcon_Bow_Exotic",
+    "鎮山の釘": "UI_EquipIcon_Pole_Umpakati",
+    "鎮山之釘": "UI_EquipIcon_Pole_Umpakati",
+    "鐘の剣": "UI_EquipIcon_Claymore_Troupe",
+    "鐘劍": "UI_EquipIcon_Claymore_Troupe",
+    "鐵影闊劍": "UI_EquipIcon_Claymore_Glaive",
+    "鐵蜂刺": "UI_EquipIcon_Sword_Exotic",
+    "钟剑": "UI_EquipIcon_Claymore_Troupe",
+    "钢轮弓": "UI_EquipIcon_Bow_Exotic",
+    "钺矛": "UI_EquipIcon_Pole_Halberd",
+    "铁影阔剑": "UI_EquipIcon_Claymore_Glaive",
+    "铁蜂刺": "UI_EquipIcon_Sword_Exotic",
+    "银昼": "UI_EquipIcon_Bow_Ullr",
+    "银釭": "UI_EquipIcon_Sword_Fajian",
+    "镇山之钉": "UI_EquipIcon_Pole_Umpakati",
+    "阿莫斯之弓": "UI_EquipIcon_Bow_Amos",
+    "降临之剑": "UI_EquipIcon_Sword_Psalmus",
+    "降臨の剣": "UI_EquipIcon_Sword_Psalmus",
+    "降臨之劍": "UI_EquipIcon_Sword_Psalmus",
+    "雨裁": "UI_EquipIcon_Claymore_Perdue",
+    "雪に沈む心": "UI_EquipIcon_Catalyst_FrostScepter",
+    "雪葬の星銀": "UI_EquipIcon_Claymore_Dragonfell",
+    "雪葬的星銀": "UI_EquipIcon_Claymore_Dragonfell",
+    "雪葬的星银": "UI_EquipIcon_Claymore_Dragonfell",
+    "雾切之回光": "UI_EquipIcon_Sword_Narukami",
+    "霜契の金枝": "UI_EquipIcon_Bow_Alkonost",
+    "霜結的誓金枝": "UI_EquipIcon_Bow_Alkonost",
+    "霜结的誓金枝": "UI_EquipIcon_Bow_Alkonost",
+    "霜辰": "UI_EquipIcon_Catalyst_Ziedas",
+    "霜雪の契": "UI_EquipIcon_Bow_GlintstoneBow",
+    "霜雪誓約": "UI_EquipIcon_Bow_GlintstoneBow",
+    "霜雪誓约": "UI_EquipIcon_Bow_GlintstoneBow",
+    "霧切の廻光": "UI_EquipIcon_Sword_Narukami",
+    "霧切之回光": "UI_EquipIcon_Sword_Narukami",
+    "静寂の唄": "UI_EquipIcon_Bow_Vorpal",
+    "静水流涌之辉": "UI_EquipIcon_Sword_Regalis",
+    "静水流転の輝き": "UI_EquipIcon_Sword_Regalis",
+    "静謐の笛": "UI_EquipIcon_Sword_Ilmarinen",
+    "静谧之曲": "UI_EquipIcon_Bow_Vorpal",
+    "靜水流湧之輝": "UI_EquipIcon_Sword_Regalis",
+    "靜謐之曲": "UI_EquipIcon_Bow_Vorpal",
+    "風に遊ぶ弦": "UI_EquipIcon_Bow_Windtalker",
+    "風信の矛": "UI_EquipIcon_Pole_Windvane",
+    "風信之鋒": "UI_EquipIcon_Pole_Windvane",
+    "風花の頌歌": "UI_EquipIcon_Bow_Fleurfair",
+    "風花之頌": "UI_EquipIcon_Bow_Fleurfair",
+    "風鷹剣": "UI_EquipIcon_Sword_Falcon",
+    "風鷹劍": "UI_EquipIcon_Sword_Falcon",
+    "风信之锋": "UI_EquipIcon_Pole_Windvane",
+    "风花之颂": "UI_EquipIcon_Bow_Fleurfair",
+    "风鹰剑": "UI_EquipIcon_Sword_Falcon",
+    "飛天大御剣": "UI_EquipIcon_Claymore_Mitsurugi",
+    "飛天大御劍": "UI_EquipIcon_Claymore_Mitsurugi",
+    "飛天御剣": "UI_EquipIcon_Sword_Mitsurugi",
+    "飛天御劍": "UI_EquipIcon_Sword_Mitsurugi",
+    "飛雷の鳴弦": "UI_EquipIcon_Bow_Narukami",
+    "飛雷之弦振": "UI_EquipIcon_Bow_Narukami",
+    "飞天大御剑": "UI_EquipIcon_Claymore_Mitsurugi",
+    "飞天御剑": "UI_EquipIcon_Sword_Mitsurugi",
+    "飞雷之弦振": "UI_EquipIcon_Bow_Narukami",
+    "飾鐵之花": "UI_EquipIcon_Claymore_Fleurfair",
+    "饰铁之花": "UI_EquipIcon_Claymore_Fleurfair",
+    "香りのシンフォニスト": "UI_EquipIcon_Pole_Trident",
+    "香韵奏者": "UI_EquipIcon_Pole_Trident",
+    "香韻奏者": "UI_EquipIcon_Pole_Trident",
+    "高価なオーブ": "UI_EquipIcon_Bow_Hunters",
+    "魔导绪论": "UI_EquipIcon_Catalyst_Intro",
+    "魔導緒論": "UI_EquipIcon_Catalyst_Intro",
+    "鴉羽の弓": "UI_EquipIcon_Bow_Crowfeather",
+    "鴉羽弓": "UI_EquipIcon_Bow_Crowfeather",
+    "鶴鳴の余韻": "UI_EquipIcon_Catalyst_MountainGale",
+    "鶴鳴餘音": "UI_EquipIcon_Catalyst_MountainGale",
+    "鸦羽弓": "UI_EquipIcon_Bow_Crowfeather",
+    "鹤鸣余音": "UI_EquipIcon_Catalyst_MountainGale",
+    "鹮穿之喙": "UI_EquipIcon_Bow_Ibis",
+    "黎明の神剣": "UI_EquipIcon_Sword_Dawn",
+    "黎明破晓之史": "UI_EquipIcon_Bow_Arianna",
+    "黎明破曉之史": "UI_EquipIcon_Bow_Arianna",
+    "黎明神剑": "UI_EquipIcon_Sword_Dawn",
+    "黎明神劍": "UI_EquipIcon_Sword_Dawn",
+    "黑剑": "UI_EquipIcon_Sword_Bloodstained",
+    "黑劍": "UI_EquipIcon_Sword_Bloodstained",
+    "黑岩刺枪": "UI_EquipIcon_Pole_Blackrock",
+    "黑岩刺槍": "UI_EquipIcon_Pole_Blackrock",
+    "黑岩战弓": "UI_EquipIcon_Bow_Blackrock",
+    "黑岩戰弓": "UI_EquipIcon_Bow_Blackrock",
+    "黑岩斩刀": "UI_EquipIcon_Claymore_Blackrock",
+    "黑岩斬刀": "UI_EquipIcon_Claymore_Blackrock",
+    "黑岩緋玉": "UI_EquipIcon_Catalyst_Blackrock",
+    "黑岩绯玉": "UI_EquipIcon_Catalyst_Blackrock",
+    "黑岩長劍": "UI_EquipIcon_Sword_Blackrock",
+    "黑岩长剑": "UI_EquipIcon_Sword_Blackrock",
+    "黑纓槍": "UI_EquipIcon_Pole_Noire",
+    "黑缨枪": "UI_EquipIcon_Pole_Noire",
+    "黑蚀": "UI_EquipIcon_Sword_Motsognir",
+    "黑蝕": "UI_EquipIcon_Sword_Motsognir",
+    "黒剣": "UI_EquipIcon_Sword_Bloodstained",
+    "黒岩の戦弓": "UI_EquipIcon_Bow_Blackrock",
+    "黒岩の斬刀": "UI_EquipIcon_Claymore_Blackrock",
+    "黒岩の突槍": "UI_EquipIcon_Pole_Blackrock",
+    "黒岩の緋玉": "UI_EquipIcon_Catalyst_Blackrock",
+    "黒岩の長剣": "UI_EquipIcon_Sword_Blackrock",
+    "黒纓槍": "UI_EquipIcon_Pole_Noire",
+    "黒蝕": "UI_EquipIcon_Sword_Motsognir",
+    "龍殺しの英傑譚": "UI_EquipIcon_Catalyst_Pulpfic",
+    "龍脊長槍": "UI_EquipIcon_Pole_Everfrost",
+    "龍血を浴びた剣": "UI_EquipIcon_Claymore_Siegfry",
+    "龙脊长枪": "UI_EquipIcon_Pole_Everfrost",
+    "갈대 바다의 등대": "UI_EquipIcon_Claymore_Deshret",
+    "강림의 검": "UI_EquipIcon_Sword_Psalmus",
+    "강철 벌침": "UI_EquipIcon_Sword_Exotic",
+    "강철궁": "UI_EquipIcon_Bow_Exotic",
+    "강철의 그림자": "UI_EquipIcon_Claymore_Glaive",
+    "거리 측정기": "UI_EquipIcon_Bow_Mechanic",
+    "검은 골수의 등불": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "검은 침식": "UI_EquipIcon_Sword_Motsognir",
+    "견고한 골검": "UI_EquipIcon_Sword_Umpakati",
+    "결투의 창": "UI_EquipIcon_Pole_Gladiator",
+    "고래 비녀": "UI_EquipIcon_Claymore_Aniki",
+    "고요한 노래": "UI_EquipIcon_Bow_Vorpal",
+    "고요한 휘파람": "UI_EquipIcon_Sword_Ilmarinen",
+    "고요히 샘솟는 빛": "UI_EquipIcon_Sword_Regalis",
+    "고화 프로토타입": "UI_EquipIcon_Claymore_Proto",
+    "곡궁": "UI_EquipIcon_Bow_Curve",
+    "곤오추룡": "UI_EquipIcon_Bow_Hunters",
+    "공의의 보상": "UI_EquipIcon_Pole_Vorpal",
+    "관홍의 창": "UI_EquipIcon_Pole_Kunwu",
+    "구원의 대검": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "그물을 뚫는 화살": "UI_EquipIcon_Bow_Ilmarinen",
+    "극지의 별": "UI_EquipIcon_Bow_Worldbane",
+    "금빛 류트": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "까마귀깃 활": "UI_EquipIcon_Bow_Crowfeather",
+    "꽃 장식 대검": "UI_EquipIcon_Claymore_Fleurfair",
+    "꽃잎비": "UI_EquipIcon_Sword_Kasabouzu",
+    "꽃장식 깃": "UI_EquipIcon_Bow_Umpakati",
+    "꿰뚫는 따오기 부리": "UI_EquipIcon_Bow_Ibis",
+    "끝없는 쪽빛의 노래": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "나른한 새해": "UI_EquipIcon_Catalyst_SakuraFan",
+    "나비의 우화": "UI_EquipIcon_Sword_Samosvist",
+    "날카로운 바람의 서신": "UI_EquipIcon_Pole_Windvane",
+    "노을": "UI_EquipIcon_Bow_Fallensun",
+    "녹슨 활": "UI_EquipIcon_Bow_Recluse",
+    "늑대 송곳니": "UI_EquipIcon_Sword_Boreas",
+    "늑대의 말로": "UI_EquipIcon_Claymore_Wolfmound",
+    "늑대의 무용담": "UI_EquipIcon_Claymore_EnsisAquilonis",
+    "달을 꿰뚫는 화살": "UI_EquipIcon_Pole_Arakalari",
+    "달을 엮는 자의 새벽빛": "UI_EquipIcon_Sword_Miekka",
+    "담월 프로토타입": "UI_EquipIcon_Bow_Proto",
+    "대지를 울리는 자": "UI_EquipIcon_Claymore_Isikhulu",
+    "대화봉": "UI_EquipIcon_Claymore_BeastTamer",
+    "도도코 이야기집": "UI_EquipIcon_Catalyst_Ludiharpastum",
+    "돌아오는 파도": "UI_EquipIcon_Catalyst_Umpakati",
+    "뒷골목 사냥꾼": "UI_EquipIcon_Bow_Outlaw",
+    "뒷골목의 섬광": "UI_EquipIcon_Sword_Outlaw",
+    "뒷골목의 술과 시": "UI_EquipIcon_Catalyst_Outlaw",
+    "드래곤 블러드 소드": "UI_EquipIcon_Claymore_Siegfry",
+    "드래곤 슬레이어 영웅담": "UI_EquipIcon_Catalyst_Pulpfic",
+    "등방울꽃의 애가": "UI_EquipIcon_Pole_Muguet",
+    "떠오르는 천일 밤의 꿈": "UI_EquipIcon_Catalyst_Ayus",
+    "뜨거운 태양의 후손": "UI_EquipIcon_Bow_Gurabad",
+    "라이언의 열정": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+    "마도 서론": "UI_EquipIcon_Catalyst_Intro",
+    "막간의 야상곡": "UI_EquipIcon_Catalyst_Brisingamen",
+    "만국 항해용해도": "UI_EquipIcon_Catalyst_Exotic",
+    "만능 열쇠": "UI_EquipIcon_Claymore_Ilmarinen",
+    "맛의 지휘자": "UI_EquipIcon_Pole_Trident",
+    "매의 검": "UI_EquipIcon_Sword_Falcon",
+    "맹세의 눈동자": "UI_EquipIcon_Catalyst_Jyanome",
+    "메마른 연못": "UI_EquipIcon_Bow_Fin",
+    "모운의 달": "UI_EquipIcon_Bow_Maria",
+    "무공의 검": "UI_EquipIcon_Claymore_Kunwu",
+    "무지개뱀의 현": "UI_EquipIcon_Bow_ElegguaBow",
+    "무지개의 행적": "UI_EquipIcon_Pole_Isikhulu",
+    "물빛 마카이라": "UI_EquipIcon_Claymore_Pleroma",
+    "미늘창": "UI_EquipIcon_Pole_Halberd",
+    "바람 꽃의 노래": "UI_EquipIcon_Bow_Fleurfair",
+    "바위산을 맴도는 노래": "UI_EquipIcon_Sword_XochitlsTube",
+    "반암결록": "UI_EquipIcon_Sword_Morax",
+    "밤을 엮는 거울": "UI_EquipIcon_Catalyst_MenulisRing",
+    "방랑하는 저녁별": "UI_EquipIcon_Catalyst_Pleroma",
+    "백술창": "UI_EquipIcon_Pole_Ruby",
+    "백영검": "UI_EquipIcon_Claymore_Exotic",
+    "백조의 호수": "UI_EquipIcon_Sword_Swanlake",
+    "백철 대검": "UI_EquipIcon_Claymore_Tin",
+    "뱃도랑 장검": "UI_EquipIcon_Sword_Mechanic",
+    "벽락의 옥": "UI_EquipIcon_Catalyst_Morax",
+    "별빛 계시": "UI_EquipIcon_Catalyst_Chernaya",
+    "별빛검": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "별의 낫 프로토타입": "UI_EquipIcon_Pole_Proto",
+    "별지기의 시선": "UI_EquipIcon_Catalyst_Figurines",
+    "봄의 파도": "UI_EquipIcon_Claymore_Anchor",
+    "부식의 검": "UI_EquipIcon_Sword_Magnum",
+    "불꽃의 인도자": "UI_EquipIcon_Sword_GlintstoneSword",
+    "불로 벼린 지혜": "UI_EquipIcon_Claymore_Polilith",
+    "불멸의 달빛": "UI_EquipIcon_Catalyst_Kaleido",
+    "붉은 깃 별독수리": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "붉은 달의 형상": "UI_EquipIcon_Pole_BloodMoon",
+    "비뢰의 고동": "UI_EquipIcon_Bow_Narukami",
+    "비천대어검": "UI_EquipIcon_Claymore_Mitsurugi",
+    "비천어검": "UI_EquipIcon_Sword_Mitsurugi",
+    "비취 오브": "UI_EquipIcon_Catalyst_Jade",
+    "빗물 베기": "UI_EquipIcon_Claymore_Perdue",
+    "빛나는 마음": "UI_EquipIcon_Catalyst_VaresaTransformer",
+    "사냥꾼의 길": "UI_EquipIcon_Bow_Ayus",
+    "사면": "UI_EquipIcon_Sword_Estoc",
+    "사슬 파괴자": "UI_EquipIcon_Bow_Isikhulu",
+    "사풍 원서": "UI_EquipIcon_Catalyst_Fourwinds",
+    "산들바람 활": "UI_EquipIcon_Bow_Windtalker",
+    "산왕의 엄니": "UI_EquipIcon_Claymore_EmeraldSword",
+    "산을 고정하는 못": "UI_EquipIcon_Pole_Umpakati",
+    "새순": "UI_EquipIcon_Sword_SpikedStake",
+    "서리 맺힌 금빛 가지": "UI_EquipIcon_Bow_Alkonost",
+    "서리 숨결": "UI_EquipIcon_Pole_FaesCrystalle",
+    "서리의 서약": "UI_EquipIcon_Bow_GlintstoneBow",
+    "서릿빛 새벽": "UI_EquipIcon_Catalyst_Ziedas",
+    "서핑 타임": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "설장의 성은": "UI_EquipIcon_Claymore_Dragonfell",
+    "성현의 열쇠": "UI_EquipIcon_Sword_Deshret",
+    "소심": "UI_EquipIcon_Catalyst_Truelens",
+    "속세의 자물쇠": "UI_EquipIcon_Catalyst_Kunwu",
+    "송뢰가 울릴 무렵": "UI_EquipIcon_Claymore_Widsith",
+    "쇄석의 붉은 뿔": "UI_EquipIcon_Claymore_Itadorimaru",
+    "수선화 십자검": "UI_EquipIcon_Sword_Purewill",
+    "수호의 노래": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "수확의 갈고리": "UI_EquipIcon_Claymore_Umpakati",
+    "순수한 달빛 물결": "UI_EquipIcon_Catalyst_Vorpal",
+    "숲의 리게일리어": "UI_EquipIcon_Claymore_Arakalari",
+    "쉼터의 이야기꾼": "UI_EquipIcon_Pole_Aoandon",
+    "시간의 검": "UI_EquipIcon_Claymore_Troupe",
+    "식재": "UI_EquipIcon_Pole_Santika",
+    "신궁의 서약": "UI_EquipIcon_Bow_Arjuna",
+    "신성한 제사의 지팡이": "UI_EquipIcon_Pole_Krivule",
+    "신월의 달빛": "UI_EquipIcon_Sword_SilverwareSaw",
+    "심금을 울리는 하얀 비": "UI_EquipIcon_Bow_Arcdange",
+    "아메노마 카게우치가타나": "UI_EquipIcon_Sword_Bakufu",
+    "아모스의 활": "UI_EquipIcon_Bow_Amos",
+    "아쿠오마루": "UI_EquipIcon_Claymore_Maria",
+    "안개를 가르는 회광": "UI_EquipIcon_Sword_Narukami",
+    "암철검": "UI_EquipIcon_Sword_Darker",
+    "약수": "UI_EquipIcon_Bow_Kirin",
+    "약스체의 고리": "UI_EquipIcon_Catalyst_Isikhulu",
+    "얼어붙은 심장": "UI_EquipIcon_Catalyst_FrostScepter",
+    "에슈의 재앙": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "에스피찰의 피리": "UI_EquipIcon_Sword_Isikhulu",
+    "여명신검": "UI_EquipIcon_Sword_Dawn",
+    "여명이 트는 역사": "UI_EquipIcon_Bow_Arianna",
+    "여행자의 검": "UI_EquipIcon_Sword_Traveler",
+    "영원히 샘솟는 법전": "UI_EquipIcon_Catalyst_Iudex",
+    "예초의 번개": "UI_EquipIcon_Pole_Narukami",
+    "오래된 자유의 서약": "UI_EquipIcon_Sword_Widsith",
+    "옥빛 장궁": "UI_EquipIcon_Bow_ShatteredMirror",
+    "왕들의 대국": "UI_EquipIcon_Catalyst_SandMemoria",
+    "왕실의 대검": "UI_EquipIcon_Claymore_Theocrat",
+    "왕실의 비전록": "UI_EquipIcon_Catalyst_Theocrat",
+    "왕실의 장검": "UI_EquipIcon_Sword_Theocrat",
+    "왕실의 장궁": "UI_EquipIcon_Bow_Theocrat",
+    "왕실의 장창": "UI_EquipIcon_Pole_Theocrat",
+    "왕의 측근": "UI_EquipIcon_Bow_Arakalari",
+    "용의 척추": "UI_EquipIcon_Pole_Everfrost",
+    "용의 포효": "UI_EquipIcon_Sword_Rockkiller",
+    "용학살창": "UI_EquipIcon_Pole_Stardust",
+    "우라쿠의 미스기리": "UI_EquipIcon_Sword_Needle",
+    "원목 검": "UI_EquipIcon_Sword_Arakalari",
+    "위대한 사막 현자의 대답": "UI_EquipIcon_Pole_Caduceus",
+    "유야의 왈츠": "UI_EquipIcon_Bow_Nachtblind",
+    "유월창": "UI_EquipIcon_Pole_Exotic",
+    "은강검": "UI_EquipIcon_Sword_Fajian",
+    "은빛 백야": "UI_EquipIcon_Bow_Ullr",
+    "음유시인의 악장": "UI_EquipIcon_Catalyst_Troupe",
+    "이단을 가르는 불꽃": "UI_EquipIcon_Sword_SerpentTooth",
+    "이무기 검": "UI_EquipIcon_Claymore_Kione",
+    "이세계 여행기": "UI_EquipIcon_Catalyst_Lightnov",
+    "인동의 열매": "UI_EquipIcon_Catalyst_Everfrost",
+    "일곱빛 계시": "UI_EquipIcon_Catalyst_FairyGarden",
+    "일월의 정수": "UI_EquipIcon_Catalyst_Resurrection",
+    "잎을 가르는 빛": "UI_EquipIcon_Sword_Ayus",
+    "재앙": "UI_EquipIcon_Pole_Carbine",
+    "잿빛의 강 뱃사공": "UI_EquipIcon_Sword_Machination",
+    "적색 사막의 지팡이": "UI_EquipIcon_Pole_Deshret",
+    "전령": "UI_EquipIcon_Bow_Msg",
+    "절현": "UI_EquipIcon_Bow_Troupe",
+    "제례 대검": "UI_EquipIcon_Claymore_Fossil",
+    "제례검": "UI_EquipIcon_Sword_Fossil",
+    "제례의 악장": "UI_EquipIcon_Catalyst_Fossil",
+    "제례활": "UI_EquipIcon_Bow_Fossil",
+    "제사의 옥": "UI_EquipIcon_Catalyst_Yue",
+    "종말 탄식의 노래": "UI_EquipIcon_Bow_Widsith",
+    "진사의 방추": "UI_EquipIcon_Sword_Opus",
+    "진실의 함": "UI_EquipIcon_Catalyst_Sistrum",
+    "진주를 문 해황": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "차가운 칼날": "UI_EquipIcon_Sword_Steel",
+    "참봉의 칼날": "UI_EquipIcon_Sword_Kunwu",
+    "참암 프로토타입": "UI_EquipIcon_Sword_Proto",
+    "창백한 섬광": "UI_EquipIcon_Sword_OuterSword",
+    "채굴의 삽": "UI_EquipIcon_Pole_Ilmarinen",
+    "천공의 검": "UI_EquipIcon_Sword_Dvalin",
+    "천공의 긍지": "UI_EquipIcon_Claymore_Dvalin",
+    "천공의 날개": "UI_EquipIcon_Bow_Dvalin",
+    "천공의 두루마리": "UI_EquipIcon_Catalyst_Dvalin",
+    "천공의 마루": "UI_EquipIcon_Pole_Dvalin",
+    "천암고검": "UI_EquipIcon_Claymore_Lapis",
+    "천암장창": "UI_EquipIcon_Pole_Lapis",
+    "청록의 사냥활": "UI_EquipIcon_Bow_Viridescent",
+    "초월의 열쇠": "UI_EquipIcon_Claymore_CrystallineSword",
+    "최초의 대마술": "UI_EquipIcon_Bow_Pledge",
+    "축운": "UI_EquipIcon_Bow_Ultimatum",
+    "충만의 열매": "UI_EquipIcon_Catalyst_Arakalari",
+    "충성의 메아리": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "칠흑검": "UI_EquipIcon_Sword_Bloodstained",
+    "침묵의 사격": "UI_EquipIcon_Bow_Stinger",
+    "카고츠루베 잇신": "UI_EquipIcon_Sword_Youtou",
+    "카구라의 진의": "UI_EquipIcon_Catalyst_Narukami",
+    "카츠라기를 벤 나가마사": "UI_EquipIcon_Claymore_Bakufu",
+    "크시포스의 달빛": "UI_EquipIcon_Sword_Pleroma",
+    "키타인 십자창": "UI_EquipIcon_Pole_Bakufu",
+    "타오르는 천 개의 태양": "UI_EquipIcon_Claymore_RadianceSword",
+    "탄궁": "UI_EquipIcon_Bow_Sling",
+    "탐사용 드릴": "UI_EquipIcon_Pole_Mechanic",
+    "툴레이툴라의 기억": "UI_EquipIcon_Catalyst_Alaya",
+    "파도 그림자 대검": "UI_EquipIcon_Claymore_Vorpal",
+    "파도 베는 지느러미": "UI_EquipIcon_Pole_Maria",
+    "파도의 찬송가": "UI_EquipIcon_Catalyst_Bludnye",
+    "파마궁": "UI_EquipIcon_Bow_Bakufu",
+    "파멸의 빛고리": "UI_EquipIcon_Pole_Perdix",
+    "판정": "UI_EquipIcon_Claymore_GoldenVerdict",
+    "페보니우스 검": "UI_EquipIcon_Sword_Zephyrus",
+    "페보니우스 대검": "UI_EquipIcon_Claymore_Zephyrus",
+    "페보니우스 비전": "UI_EquipIcon_Catalyst_Zephyrus",
+    "페보니우스 장창": "UI_EquipIcon_Pole_Zephyrus",
+    "페보니우스 활": "UI_EquipIcon_Bow_Zephyrus",
+    "포식자": "UI_EquipIcon_Bow_Predator",
+    "푸른 문양 뿔잔": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "피로 물든 성": "UI_EquipIcon_Pole_TummaLyhty",
+    "피리검": "UI_EquipIcon_Sword_Troupe",
+    "하란 월백의 후츠": "UI_EquipIcon_Sword_Amenoma",
+    "하쿠신의 고리": "UI_EquipIcon_Catalyst_Bakufu",
+    "학의 여음": "UI_EquipIcon_Catalyst_MountainGale",
+    "해연의 피날레": "UI_EquipIcon_Sword_Vorpal",
+    "현금 흐름 감독": "UI_EquipIcon_Catalyst_Wheatley",
+    "현려천균": "UI_EquipIcon_Bow_Hunters",
+    "협만의 노래": "UI_EquipIcon_Pole_Shanty",
+    "호마의 지팡이": "UI_EquipIcon_Pole_Homa",
+    "화박연": "UI_EquipIcon_Pole_Morax",
+    "황금 호박 프로토타입": "UI_EquipIcon_Catalyst_Proto",
+    "황금빛 선율": "UI_EquipIcon_Claymore_EscapeWheel",
+    "훌륭한 대화수단": "UI_EquipIcon_Claymore_Reasoning",
+    "휴대용 체인톱": "UI_EquipIcon_Claymore_Mechanic",
+    "흑술창": "UI_EquipIcon_Pole_Noire",
+    "흑암 배틀 보우": "UI_EquipIcon_Bow_Blackrock",
+    "흑암 장검": "UI_EquipIcon_Sword_Blackrock",
+    "흑암 홍옥": "UI_EquipIcon_Catalyst_Blackrock",
+    "흑암참도": "UI_EquipIcon_Claymore_Blackrock",
+    "흑암창": "UI_EquipIcon_Pole_Blackrock",
+    "흘호 생선회칼": "UI_EquipIcon_Sword_Sashimi"
+  },
+  "items": {
+    "Aino": "Aino",
+    "Albedo": "Albedo",
+    "Alhaitham": "Alhatham",
+    "Aloy": "Aloy",
+    "Alyosha": "Alyosha",
+    "Amber": "Ambor",
+    "Anastasya": "Anastasya",
+    "Arataki Itto": "Itto",
+    "Arlecchino": "Arlecchino",
+    "Baizhu": "Baizhuer",
+    "Barbara": "Barbara",
+    "Beidou": "Beidou",
+    "Bennett": "Bennett",
+    "Candace": "Candace",
+    "Charlotte": "Charlotte",
+    "Chasca": "Chasca",
+    "Chevreuse": "Chevreuse",
+    "Chiori": "Chiori",
+    "Chongyun": "Chongyun",
+    "Citlali": "Citlali",
+    "Clorinde": "Clorinde",
+    "Collei": "Collei",
+    "Columbina": "Columbina",
+    "Cyno": "Cyno",
+    "Dahlia": "Dahlia",
+    "Danica": "Danica",
+    "Dehya": "Dehya",
+    "Diluc": "Diluc",
+    "Diona": "Diona",
+    "Dori": "Dori",
+    "Durin": "Durin",
+    "Emilie": "Emilie",
+    "Escoffier": "Escoffier",
+    "Eula": "Eula",
+    "Faruzan": "Faruzan",
+    "Fischl": "Fischl",
+    "Flins": "Flins",
+    "Freminet": "Freminet",
+    "Furina": "Furina",
+    "Gaming": "Gaming",
+    "Ganyu": "Ganyu",
+    "Gorou": "Gorou",
+    "Hu Tao": "Hutao",
+    "Iansan": "Iansan",
+    "Ifa": "Ifa",
+    "Illuga": "Illuga",
+    "Ineffa": "Ineffa",
+    "Jahoda": "Jahoda",
+    "Jean": "Qin",
+    "Kachina": "Kachina",
+    "Kaedehara Kazuha": "Kazuha",
+    "Kaeya": "Kaeya",
+    "Kamisato Ayaka": "Ayaka",
+    "Kamisato Ayato": "Ayato",
+    "Kaveh": "Kaveh",
+    "Keqing": "Keqing",
+    "Kinich": "Kinich",
+    "Kirara": "Momoka",
+    "Klee": "Klee",
+    "Kujou Sara": "Sara",
+    "Kuki Shinobu": "Shinobu",
+    "Lan Yan": "Lanyan",
+    "Lauma": "Lauma",
+    "Layla": "Layla",
+    "Linnea": "Linnea",
+    "Lisa": "Lisa",
+    "Lohen": "Lohen",
+    "Lynette": "Linette",
+    "Lyney": "Liney",
+    "Manekin": "MannequinBoy",
+    "Manekina": "MannequinGirl",
+    "Mavuika": "Mavuika",
+    "Mika": "Mika",
+    "Mitya": "Mitya",
+    "Mona": "Mona",
+    "Mualani": "Mualani",
+    "Nahida": "Nahida",
+    "Navia": "Navia",
+    "Nefer": "Nefer",
+    "Neuvillette": "Neuvillette",
+    "Nicole": "Nicole",
+    "Nilou": "Nilou",
+    "Ningguang": "Ningguang",
+    "Noelle": "Noel",
+    "Odette": "Odette",
+    "Ororon": "Olorun",
+    "Prune": "Prune",
+    "Qiqi": "Qiqi",
+    "Raiden Shogun": "Shougun",
+    "Razor": "Razor",
+    "Rosaria": "Rosaria",
+    "Sandrone": "MarionetteNew",
+    "Sangonomiya Kokomi": "Kokomi",
+    "Sayu": "Sayu",
+    "Sethos": "Sethos",
+    "Shenhe": "Shenhe",
+    "Shikanoin Heizou": "Heizo",
+    "Sigewinne": "Sigewinne",
+    "Skirk": "SkirkNew",
+    "Sucrose": "Sucrose",
+    "Tartaglia": "Tartaglia",
+    "Thoma": "Tohma",
+    "Tighnari": "Tighnari",
+    "Traveler": "PlayerGirl",
+    "Valeriy": "Valeriy",
+    "Varesa": "Varesa",
+    "Varka": "Varka",
+    "Venti": "Venti",
+    "Vesna": "Vesna",
+    "Vodyanitsa": "Vodyanitsa",
+    "Wanderer": "Wanderer",
+    "Wriothesley": "Wriothesley",
+    "Xiangling": "Xiangling",
+    "Xianyun": "Liuyun",
+    "Xiao": "Xiao",
+    "Xilonen": "Xilonen",
+    "Xingqiu": "Xingqiu",
+    "Xinyan": "Xinyan",
+    "Yae Miko": "Yae",
+    "Yanfei": "Feiyan",
+    "Yaoyao": "Yaoyao",
+    "Yelan": "Yelan",
+    "Yoimiya": "Yoimiya",
+    "Yumemizuki Mizuki": "Mizuki",
+    "Yun Jin": "Yunjin",
+    "Zhongli": "Zhongli",
+    "Zibai": "Zibai",
+    "アイノ": "Aino",
+    "アナスターシャ": "Anastasya",
+    "アリョーシャ": "Alyosha",
+    "アルハイゼン": "Alhatham",
+    "アルベド": "Albedo",
+    "アルレッキーノ": "Arlecchino",
+    "アンバー": "Ambor",
+    "アーロイ": "Aloy",
+    "イアンサ": "Iansan",
+    "イネファ": "Ineffa",
+    "イファ": "Ifa",
+    "イルーガ": "Illuga",
+    "ウェンティ": "Venti",
+    "エウルア": "Eula",
+    "エスコフィエ": "Escoffier",
+    "エミリエ": "Emilie",
+    "オデット": "Odette",
+    "オロルン": "Olorun",
+    "カチーナ": "Kachina",
+    "カーヴェ": "Kaveh",
+    "ガイア": "Kaeya",
+    "キィニチ": "Kinich",
+    "キャンディス": "Candace",
+    "クレー": "Klee",
+    "クロリンデ": "Clorinde",
+    "コレイ": "Collei",
+    "コロンビーナ": "Columbina",
+    "ゴロー": "Gorou",
+    "サンドローネ": "MarionetteNew",
+    "シグウィン": "Sigewinne",
+    "シトラリ": "Citlali",
+    "シャルロット": "Charlotte",
+    "シュヴルーズ": "Chevreuse",
+    "シロネン": "Xilonen",
+    "ジン": "Qin",
+    "スカーク": "SkirkNew",
+    "スクロース": "Sucrose",
+    "セトス": "Sethos",
+    "セノ": "Cyno",
+    "タルタリヤ": "Tartaglia",
+    "ダニカ": "Danica",
+    "ダリア": "Dahlia",
+    "チャスカ": "Chasca",
+    "ティナリ": "Tighnari",
+    "ディオナ": "Diona",
+    "ディシア": "Dehya",
+    "ディルック": "Diluc",
+    "トーマ": "Tohma",
+    "ドゥリン": "Durin",
+    "ドリー": "Dori",
+    "ドール（女）": "MannequinGirl",
+    "ドール（男）": "MannequinBoy",
+    "ナヒーダ": "Nahida",
+    "ナヴィア": "Navia",
+    "ニィロウ": "Nilou",
+    "ニコ": "Nicole",
+    "ヌヴィレット": "Neuvillette",
+    "ネフェル": "Nefer",
+    "ノエル": "Noel",
+    "バレリー": "Valeriy",
+    "バーバラ": "Barbara",
+    "ファルカ": "Varka",
+    "ファルザン": "Faruzan",
+    "フィッシュル": "Fischl",
+    "フリンズ": "Flins",
+    "フリーナ": "Furina",
+    "フレミネ": "Freminet",
+    "プルーネ": "Prune",
+    "ベネット": "Bennett",
+    "マーヴィカ": "Mavuika",
+    "ミカ": "Mika",
+    "ミティヤ": "Mitya",
+    "ムアラニ": "Mualani",
+    "モナ": "Mona",
+    "ヤフォダ": "Jahoda",
+    "ヨォーヨ": "Yaoyao",
+    "ラウマ": "Lauma",
+    "リオセスリ": "Wriothesley",
+    "リサ": "Lisa",
+    "リネ": "Liney",
+    "リネット": "Linette",
+    "リンネア": "Linnea",
+    "レイラ": "Layla",
+    "レザー": "Razor",
+    "ロサリア": "Rosaria",
+    "ローエン": "Lohen",
+    "ヴァレサ": "Varesa",
+    "ヴェスナ": "Vesna",
+    "ヴォジャニーツァ": "Vodyanitsa",
+    "七七": "Qiqi",
+    "丝柯克": "SkirkNew",
+    "丽莎": "Lisa",
+    "久岐忍": "Shinobu",
+    "九条裟罗": "Sara",
+    "九条裟羅": "Sara",
+    "九條裟羅": "Sara",
+    "云堇": "Yunjin",
+    "五郎": "Gorou",
+    "亞蘿伊": "Aloy",
+    "伊安珊": "Iansan",
+    "伊法": "Ifa",
+    "伊涅芙": "Ineffa",
+    "优菈": "Eula",
+    "優菈": "Eula",
+    "克洛琳德": "Clorinde",
+    "八重神子": "Yae",
+    "兹白": "Zibai",
+    "凝光": "Ningguang",
+    "凯亚": "Kaeya",
+    "凱亞": "Kaeya",
+    "刻晴": "Keqing",
+    "北斗": "Beidou",
+    "千織": "Chiori",
+    "千织": "Chiori",
+    "卡維": "Kaveh",
+    "卡维": "Kaveh",
+    "卡齊娜": "Kachina",
+    "卡齐娜": "Kachina",
+    "可莉": "Klee",
+    "叶洛亚": "Illuga",
+    "哥伦比娅": "Columbina",
+    "哥倫比婭": "Columbina",
+    "嘉明": "Gaming",
+    "坎蒂丝": "Candace",
+    "坎蒂絲": "Candace",
+    "埃洛伊": "Aloy",
+    "基尼奇": "Kinich",
+    "塔利雅": "Dahlia",
+    "夏沃蕾": "Chevreuse",
+    "夏洛蒂": "Charlotte",
+    "多莉": "Dori",
+    "夜兰": "Yelan",
+    "夜蘭": "Yelan",
+    "夢見月瑞希": "Mizuki",
+    "奇偶·女性": "MannequinGirl",
+    "奇偶·男性": "MannequinBoy",
+    "奈芙尔": "Nefer",
+    "奈芙爾": "Nefer",
+    "奥黛塔": "Odette",
+    "奧黛塔": "Odette",
+    "妮露": "Nilou",
+    "娜維婭": "Navia",
+    "娜维娅": "Navia",
+    "安娜丝塔夏": "Anastasya",
+    "安娜絲塔夏": "Anastasya",
+    "安柏": "Ambor",
+    "宵宫": "Yoimiya",
+    "宵宮": "Yoimiya",
+    "尼可": "Nicole",
+    "布伦妮": "Prune",
+    "布倫妮": "Prune",
+    "希格雯": "Sigewinne",
+    "希諾寧": "Xilonen",
+    "希诺宁": "Xilonen",
+    "恰斯卡": "Chasca",
+    "愛可菲": "Escoffier",
+    "愛諾": "Aino",
+    "托馬": "Tohma",
+    "托马": "Tohma",
+    "提納里": "Tighnari",
+    "提纳里": "Tighnari",
+    "放浪者": "Wanderer",
+    "旅人": "PlayerGirl",
+    "旅行者": "PlayerGirl",
+    "早柚": "Sayu",
+    "杜林": "Durin",
+    "林尼": "Liney",
+    "枫原万叶": "Kazuha",
+    "柯莱": "Collei",
+    "柯萊": "Collei",
+    "桑多涅": "MarionetteNew",
+    "梦见月瑞希": "Mizuki",
+    "楓原万葉": "Kazuha",
+    "楓原萬葉": "Kazuha",
+    "欧洛伦": "Olorun",
+    "歐洛倫": "Olorun",
+    "沃雅妮莎": "Vodyanitsa",
+    "法尔伽": "Varka",
+    "法爾伽": "Varka",
+    "洛恩": "Lohen",
+    "流浪者": "Wanderer",
+    "温迪": "Venti",
+    "溫迪": "Venti",
+    "烟绯": "Feiyan",
+    "煙緋": "Feiyan",
+    "爱可菲": "Escoffier",
+    "爱诺": "Aino",
+    "玛拉妮": "Mualani",
+    "玛薇卡": "Mavuika",
+    "珊瑚宫心海": "Kokomi",
+    "珊瑚宮心海": "Kokomi",
+    "珐露珊": "Faruzan",
+    "班尼特": "Bennett",
+    "琳妮特": "Linette",
+    "琴": "Qin",
+    "琺露珊": "Faruzan",
+    "瑤瑤": "Yaoyao",
+    "瑪拉妮": "Mualani",
+    "瑪薇卡": "Mavuika",
+    "瑶瑶": "Yaoyao",
+    "瓦列里": "Valeriy",
+    "瓦雷莎": "Varesa",
+    "甘雨": "Ganyu",
+    "申鶴": "Shenhe",
+    "申鹤": "Shenhe",
+    "白朮": "Baizhuer",
+    "白术": "Baizhuer",
+    "砂糖": "Sucrose",
+    "神里綾人": "Ayato",
+    "神里綾華": "Ayaka",
+    "神里绫人": "Ayato",
+    "神里绫华": "Ayaka",
+    "米卡": "Mika",
+    "米提亚": "Mitya",
+    "米提亞": "Mitya",
+    "納西妲": "Nahida",
+    "絲柯克": "SkirkNew",
+    "綺良々": "Momoka",
+    "綺良良": "Momoka",
+    "纳西妲": "Nahida",
+    "绮良良": "Momoka",
+    "罗莎莉亚": "Rosaria",
+    "胡桃": "Hutao",
+    "艾尔海森": "Alhatham",
+    "艾梅莉埃": "Emilie",
+    "艾爾海森": "Alhatham",
+    "芙宁娜": "Furina",
+    "芙寧娜": "Furina",
+    "芭芭拉": "Barbara",
+    "茜特菈莉": "Citlali",
+    "茲白": "Zibai",
+    "荒泷一斗": "Itto",
+    "荒瀧一斗": "Itto",
+    "莉奈娅": "Linnea",
+    "莉奈婭": "Linnea",
+    "莫娜": "Mona",
+    "莱依拉": "Layla",
+    "莱欧斯利": "Wriothesley",
+    "菈乌玛": "Lauma",
+    "菈烏瑪": "Lauma",
+    "菲林斯": "Flins",
+    "菲米尼": "Freminet",
+    "菲謝爾": "Fischl",
+    "菲谢尔": "Fischl",
+    "萊依拉": "Layla",
+    "萊歐斯利": "Wriothesley",
+    "葉洛亞": "Illuga",
+    "蓝砚": "Lanyan",
+    "薇斯納": "Vesna",
+    "薇斯纳": "Vesna",
+    "藍硯": "Lanyan",
+    "蘿莎莉亞": "Rosaria",
+    "行秋": "Xingqiu",
+    "諾艾爾": "Noel",
+    "诺艾尔": "Noel",
+    "賽索斯": "Sethos",
+    "賽諾": "Cyno",
+    "赛索斯": "Sethos",
+    "赛诺": "Cyno",
+    "辛炎": "Xinyan",
+    "辛焱": "Xinyan",
+    "达妮卡": "Danica",
+    "达达利亚": "Tartaglia",
+    "迪卢克": "Diluc",
+    "迪奥娜": "Diona",
+    "迪奧娜": "Diona",
+    "迪希雅": "Dehya",
+    "迪盧克": "Diluc",
+    "達妮卡": "Danica",
+    "達達利亞": "Tartaglia",
+    "那維萊特": "Neuvillette",
+    "那维莱特": "Neuvillette",
+    "重云": "Chongyun",
+    "重雲": "Chongyun",
+    "鍾離": "Zhongli",
+    "钟离": "Zhongli",
+    "閑雲": "Liuyun",
+    "閒雲": "Liuyun",
+    "闲云": "Liuyun",
+    "阿罗夏": "Alyosha",
+    "阿羅夏": "Alyosha",
+    "阿蕾奇諾": "Arlecchino",
+    "阿蕾奇诺": "Arlecchino",
+    "阿貝多": "Albedo",
+    "阿贝多": "Albedo",
+    "雅珂达": "Jahoda",
+    "雅珂達": "Jahoda",
+    "雲堇": "Yunjin",
+    "雲菫": "Yunjin",
+    "雷泽": "Razor",
+    "雷澤": "Razor",
+    "雷电将军": "Shougun",
+    "雷電将軍": "Shougun",
+    "雷電將軍": "Shougun",
+    "香菱": "Xiangling",
+    "魈": "Xiao",
+    "鹿野院平蔵": "Heizo",
+    "鹿野院平藏": "Heizo",
+    "麗莎": "Lisa"
+  },
+  "portraits": {},
+  "focus": {
+    "Yae": [
+      50,
+      33,
+      540
+    ],
+    "Qin": [
+      50,
+      32,
+      540
+    ],
+    "Kazuha": [
+      50,
+      32,
+      540
+    ],
+    "Furina": [
+      50,
+      32,
+      540
+    ],
+    "Tighnari": [
+      50,
+      33,
+      540
+    ],
+    "Qiqi": [
+      50,
+      33,
+      540
+    ],
+    "Navia": [
+      50,
+      32,
+      540
+    ],
+    "Liuyun": [
+      50,
+      32,
+      540
+    ],
+    "Dehya": [
+      50,
+      31,
+      540
+    ],
+    "Chiori": [
+      50,
+      32,
+      540
+    ],
+    "Arlecchino": [
+      50,
+      31,
+      540
+    ],
+    "Sigewinne": [
+      50,
+      33,
+      540
+    ],
+    "Diluc": [
+      50,
+      34,
+      540
+    ],
+    "Mualani": [
+      50,
+      34,
+      540
+    ],
+    "Xilonen": [
+      50,
+      33,
+      540
+    ],
+    "Nahida": [
+      50,
+      33,
+      540
+    ],
+    "Mavuika": [
+      50,
+      33,
+      540
+    ],
+    "Citlali": [
+      50,
+      34,
+      540
+    ],
+    "Clorinde": [
+      50,
+      33,
+      540
+    ],
+    "Varesa": [
+      50,
+      34,
+      540
+    ],
+    "Escoffier": [
+      50,
+      31,
+      540
+    ],
+    "Emilie": [
+      50,
+      33,
+      540
+    ],
+    "Mona": [
+      50,
+      33,
+      540
+    ],
+    "SkirkNew": [
+      50,
+      30,
+      540
+    ],
+    "Ineffa": [
+      50,
+      30,
+      540
+    ],
+    "Mizuki": [
+      50,
+      30,
+      540
+    ],
+    "Lauma": [
+      50,
+      33,
+      540
+    ],
+    "Nefer": [
+      50,
+      30,
+      540
+    ],
+    "Keqing": [
+      50,
+      30,
+      540
+    ],
+    "Columbina": [
+      50,
+      33,
+      540
+    ],
+    "Zibai": [
+      50,
+      31,
+      540
+    ],
+    "Linnea": [
+      50,
+      30,
+      540
+    ],
+    "Nicole": [
+      50,
+      32,
+      540
+    ],
+    "MarionetteNew": [
+      50,
+      30,
+      540
+    ],
+    "Odette": [
+      50,
+      30,
+      540
+    ],
+    "Vodyanitsa": [
+      50,
+      32,
+      540
+    ],
+    "Vesna": [
+      50,
+      32,
+      540
+    ],
+    "Danica": [
+      50,
+      33,
+      540
+    ],
+    "Anastasya": [
+      50,
+      30,
+      540
+    ],
+    "Ayaka": [
+      50,
+      32,
+      540
+    ]
+  },
+  "pack": {
+    "tag": "art-2026.12.19",
+    "bytes": 23500778,
+    "sha256": "6d10c3b7752bd940dc8508d8bf82e02571d180e58d2d018fa105b7189e91efc2",
+    "entries": {
+      "genshin-Aino-avatar.webp": [
+        31454,
+        "4c8e4589535bce43f93ef08102c08930ecdc76edb99ef7296ec6a782b8c885bb"
+      ],
+      "genshin-Aino-portrait-v2.webp": [
+        117428,
+        "1d0ba218c58fea282f9b520d06170fa0855f57005878b6f0ea6b547b2ba41b40"
+      ],
+      "genshin-Albedo-avatar.webp": [
+        27872,
+        "2c8a4263cc877ae013524ad0f281e83332cf10a8ad9845329750060156b8f19b"
+      ],
+      "genshin-Albedo-portrait-v2.webp": [
+        123108,
+        "1508181dd324db468819be24245b23851e81da00367570ae3ce3c61390bb4d9d"
+      ],
+      "genshin-Alhatham-avatar.webp": [
+        26182,
+        "e2186a38e185d3b7ecdba110dedd726efd523e5017ece7d75b3130055f8496c6"
+      ],
+      "genshin-Alhatham-portrait-v2.webp": [
+        99304,
+        "b61e270199a21d702be2d42c1ffb52487d412e3f4ae7bd54d6209ac3f9a6163d"
+      ],
+      "genshin-Aloy-avatar.webp": [
+        24876,
+        "44071b5ac6649f883ed3089c28b0873ff9dbd9b5e1c44315979a6bea0cd644ee"
+      ],
+      "genshin-Aloy-portrait-v2.webp": [
+        105452,
+        "e7c2ace46dd01d52bfc1270575c0648f4b058322c9b1c7904d17c91987c23b6c"
+      ],
+      "genshin-Alyosha-avatar.webp": [
+        29764,
+        "14ad5ccf9d0c28352449309cf13419fa3329025bfa621c8e6cbccead7b8c059c"
+      ],
+      "genshin-Alyosha-portrait-v2.webp": [
+        117598,
+        "e82be9b5981c6e4446a29ba231953bbc772495ade4a5fb026760438b59a71a23"
+      ],
+      "genshin-Ambor-avatar.webp": [
+        23400,
+        "256f08eb67e0ec597c29238d296e3974763ccec90265d890c504213e469eb5e5"
+      ],
+      "genshin-Ambor-portrait-v2.webp": [
+        103050,
+        "cbc7836417bfefd1b5d4458b54efbc4edd7b0b787a8c8462ca519eed64ff81b6"
+      ],
+      "genshin-Anastasya-avatar.webp": [
+        21310,
+        "640f5a2b29b3385348e71d0acc32e8a507537ee8b8aa0e4e61f67d7d10673934"
+      ],
+      "genshin-Anastasya-portrait-v2.webp": [
+        128626,
+        "0275d4a66a998b8acb8bd59dfff3a287715a2d62d3ce19a6d0a49b816083fdd2"
+      ],
+      "genshin-Arlecchino-avatar.webp": [
+        25836,
+        "bd3d48c9d01fda3de2bc62c5eeb321d84865a6744c5ba6c4df2edb781bfba4c0"
+      ],
+      "genshin-Arlecchino-portrait-v2.webp": [
+        152416,
+        "55c65d0616c2a6fb7a0b7e7aa9cf0b9004a215e9627ba75a88684fca49d5f1b4"
+      ],
+      "genshin-Ayaka-avatar.webp": [
+        22336,
+        "c5c33238dde6cb241bce6bf0f9bcb949a6b4537155b7e3032521ac60362f15ed"
+      ],
+      "genshin-Ayaka-portrait-v2.webp": [
+        126910,
+        "d2bfd6dfb5328617c1625e154bf28182aa8a65f7216de7369ea998c570644a39"
+      ],
+      "genshin-Ayato-avatar.webp": [
+        27044,
+        "00ae046e55a032cac84d9c95e31a552cf5933c3e958c093f96fb98cb84013057"
+      ],
+      "genshin-Ayato-portrait-v2.webp": [
+        150778,
+        "02ae3e377e3e1591d8f89ebf81ca350e7ee357178c8829f46c66f8e2ba22cd99"
+      ],
+      "genshin-Baizhuer-avatar.webp": [
+        27258,
+        "6115e86fc3fa6d84db4732ed180d8f5a4061d72a92ca3db08a2a25534ac1563b"
+      ],
+      "genshin-Baizhuer-portrait-v2.webp": [
+        124972,
+        "1ffdd381eb50f4451aa2c322798b63118e7e7a53550abb261585d6c9f42df8da"
+      ],
+      "genshin-Barbara-avatar.webp": [
+        34212,
+        "5d28830731892cc4f3de40312d67c5199a7b2655e5bb1d55af487adb0866a185"
+      ],
+      "genshin-Barbara-portrait-v2.webp": [
+        112992,
+        "608321c64a4003ec7e9bac2758ca75a08f056fa6e1c24181a680f4842bec1c09"
+      ],
+      "genshin-Beidou-avatar.webp": [
+        28556,
+        "0da90a09c8a164e4233c188b0e669a24261416aadce69b7f9a9c1a55c329d9bf"
+      ],
+      "genshin-Beidou-portrait-v2.webp": [
+        125448,
+        "3bfe5fb61fcf78f2d0a4df34eede34db8c5e3ef756a97bba1bd93794e4e7d945"
+      ],
+      "genshin-Bennett-avatar.webp": [
+        24770,
+        "47d26829431918d73f26fa0daa2017061a44cbb2b1dfb93ae627316b6f49f685"
+      ],
+      "genshin-Bennett-portrait-v2.webp": [
+        132542,
+        "73f8dd360a0cbcabff21688a6fb0d79e0bb86e6994ac839431abc2a83187b898"
+      ],
+      "genshin-Candace-avatar.webp": [
+        28620,
+        "be87a3d0fd0e7bef67082a08f9882117a063de0b774e1c37ec5eae0ba45a9f89"
+      ],
+      "genshin-Candace-portrait-v2.webp": [
+        104218,
+        "1bdce530c2058c5f4e0251d3363cdbab2037679b56be21be7e677a07b23c2a71"
+      ],
+      "genshin-Charlotte-avatar.webp": [
+        26856,
+        "7641cd73c808e93db88acd73f21c5fca2e33dc3d53190a3fa499702313766930"
+      ],
+      "genshin-Charlotte-portrait-v2.webp": [
+        150870,
+        "a562e0b178430a44dd18b0ec3cbfbb0e50823543223c62014634aa88b4b4837c"
+      ],
+      "genshin-Chasca-avatar.webp": [
+        33556,
+        "f0b7e01ef7b362d6039c916c878ed7742ea209fa6c07973f1fe19709036c9dfc"
+      ],
+      "genshin-Chasca-portrait-v2.webp": [
+        140130,
+        "15f93a75c539af224c7db192060772310b98d97d0e27c680616621ebb5141828"
+      ],
+      "genshin-Chevreuse-avatar.webp": [
+        29342,
+        "9d2306c821d6c861663a541af91bd7a3a79589aa1d88a014fea2628c8b4cf7f5"
+      ],
+      "genshin-Chevreuse-portrait-v2.webp": [
+        131062,
+        "fb81309806e5b1f6ee305a457f23fff9c1692240ac3a1aaf5e924d05e17469a1"
+      ],
+      "genshin-Chiori-avatar.webp": [
+        27824,
+        "90d1cc4139e9586f60407e95f8499001181d512283615326eb7e34a85d403901"
+      ],
+      "genshin-Chiori-portrait-v2.webp": [
+        118032,
+        "171f59584a39111d4f3038566782e7faa8e2c6438affd0d21096d24b67fcb120"
+      ],
+      "genshin-Chongyun-avatar.webp": [
+        24096,
+        "d762155de6adf2f232fcdbd3c586df47d0de90b4516ca8ac0696268eef4878e0"
+      ],
+      "genshin-Chongyun-portrait-v2.webp": [
+        106264,
+        "d04d43b3d30cd4903cae8f2b8b9d8814dccd7870be338dec0512316a238fb872"
+      ],
+      "genshin-Citlali-avatar.webp": [
+        29774,
+        "4eb0be39c65b1ac91bedff01ab6815626add4d91eecf413f6e590de1064835de"
+      ],
+      "genshin-Citlali-portrait-v2.webp": [
+        140418,
+        "9c3754973b0c20748888f7108f74776b006c6f3b802865fb6d6f367e8203ad5d"
+      ],
+      "genshin-Clorinde-avatar.webp": [
+        28496,
+        "10be440cb0cf8f9ff69c8c1d0c0057c0f03a67c918dd333657bb50ad8aab3e12"
+      ],
+      "genshin-Clorinde-portrait-v2.webp": [
+        140194,
+        "f42824f73180ac76ceab41469dadfa802bb14475195b625c8f9fd2a1e2cbb8fc"
+      ],
+      "genshin-Collei-avatar.webp": [
+        26936,
+        "fd394518f105f2e9eb38d6c5c8012632b12acd624790f2945b9430cc9dadccd5"
+      ],
+      "genshin-Collei-portrait-v2.webp": [
+        124380,
+        "fbd4e783151862b25bbec9a068cf0c97112dc22445ae6ca0f1b07e6f1ff1778d"
+      ],
+      "genshin-Columbina-avatar.webp": [
+        31120,
+        "621a1b1771202c429b5e6a84b22b4d6f922b510e40b1fe5be92ad3f4217230b1"
+      ],
+      "genshin-Columbina-portrait-v2.webp": [
+        115714,
+        "1c8f8b17a33b7e20c028ffd9650fe4b158438da7f3a3a6e262f0d46d3b646ba4"
+      ],
+      "genshin-Cyno-avatar.webp": [
+        25836,
+        "90cd0993bd6e38705bdb91fb695dc16d4a07d03a9dbe859a82304a930c09fa9d"
+      ],
+      "genshin-Cyno-portrait-v2.webp": [
+        128102,
+        "eb2f74e0f23130cea785ae1053f7194382e36f76c6855284d270cc15c44ad14c"
+      ],
+      "genshin-Dahlia-avatar.webp": [
+        24840,
+        "8d448ea3c15f93eaf188a6de94f5a1a13232fd2826e0b884c26277285a4f024d"
+      ],
+      "genshin-Dahlia-portrait-v2.webp": [
+        107460,
+        "6eca5be078ff696e6ac4e06be4bfc286d86ad07f046eca96066e9c9e357b9eb6"
+      ],
+      "genshin-Danica-avatar.webp": [
+        17914,
+        "72afcb9a19a257a920188018365510abf3e83573fa6bfaa49383a20a41d703c5"
+      ],
+      "genshin-Danica-portrait-v2.webp": [
+        105578,
+        "4cd75636f1981567bc18348d40a3603bc8a4b52e649adafc88797418f5b44468"
+      ],
+      "genshin-Dehya-avatar.webp": [
+        28378,
+        "754cd82ed89a910f296afe9c91d672a998a893a47116828b777494d816079a75"
+      ],
+      "genshin-Dehya-portrait-v2.webp": [
+        135920,
+        "5c59e301f64174f8d5829b44f985c5a13421f3a3cd8a98507d8c5008ea6c5f21"
+      ],
+      "genshin-Diluc-avatar.webp": [
+        26894,
+        "27737c00d8118b6ab838e0ff00b9996e29c9cea0e29bf038b87db557ed6d673b"
+      ],
+      "genshin-Diluc-portrait-v2.webp": [
+        105036,
+        "d2385ac21169d22b6b67f6a1def0b9f991ef52e2e5d9f503d83ae20fcbe3e549"
+      ],
+      "genshin-Diona-avatar.webp": [
+        26320,
+        "94f8afcbb0dbb995a62c121ae546c4a96bf2f83c067e4c514d3b7bd81a5ff8ec"
+      ],
+      "genshin-Diona-portrait-v2.webp": [
+        114286,
+        "9363cdaff264e30920810908f2b0b2216d847abe1f89d2fe73b996078ba4aa87"
+      ],
+      "genshin-Dori-avatar.webp": [
+        29628,
+        "3187c3b002ce31cf6b8c1813b6f21fa882b168e1e1f582096df6cf617add1b40"
+      ],
+      "genshin-Dori-portrait-v2.webp": [
+        119854,
+        "c94dbae6a75f5b08a4ecb84b24b9bdce3daa33719d88915356b46ad56049af7f"
+      ],
+      "genshin-Durin-avatar.webp": [
+        29612,
+        "afd473ac91e54eac8aa3181b76f609b64f590b3fbe520b90ca3a0a265e5d8939"
+      ],
+      "genshin-Durin-portrait-v2.webp": [
+        161000,
+        "0e1b48ec45f58cb3b381b6ad342dced61265c1a5f1573b9ea3ba6da6eef26bbe"
+      ],
+      "genshin-Emilie-avatar.webp": [
+        31956,
+        "d3da62894f6b73e82ad4f7a3edd3a665472a4ae8b51f24b6af148afb98956fbf"
+      ],
+      "genshin-Emilie-portrait-v2.webp": [
+        153256,
+        "23979995ac214d63e429614f4e5dd244b52ed18957f48bcafb4bab6f24f6169f"
+      ],
+      "genshin-Escoffier-avatar.webp": [
+        31576,
+        "b3722233acab786bd41b7e7e7a299f24f12815ea43f6c1eab62d62b46750f27e"
+      ],
+      "genshin-Escoffier-portrait-v2.webp": [
+        155700,
+        "ae3048a21e8352a9c80efbab49b6986bf311fa4884a6fd8b6869081a456b32fa"
+      ],
+      "genshin-Eula-avatar.webp": [
+        31050,
+        "1448f7839d30083739504970558087b584e83c736cc02f38e4ca5f4cd18c5d09"
+      ],
+      "genshin-Eula-portrait-v2.webp": [
+        138390,
+        "acb2fd88a749099781b6b3832a5ae605affeddb57be1af6d1a6d067440c8405c"
+      ],
+      "genshin-Faruzan-avatar.webp": [
+        31416,
+        "1b26b2e182bc9f01586356b665601c639ecd1be7a920eed45f2fda9b6cd0eb9a"
+      ],
+      "genshin-Faruzan-portrait-v2.webp": [
+        111540,
+        "94c8abb87e40741f4a02135521943d61d73356e78bc74b24cde49daf85d37b4a"
+      ],
+      "genshin-Feiyan-avatar.webp": [
+        34244,
+        "e80985a53247fd6c213cd8ffc55218bbe6b3a9b9cd7c7020b96cc510569e8a87"
+      ],
+      "genshin-Feiyan-portrait-v2.webp": [
+        112854,
+        "e816915ec09c89cd09f73ac266b3b1f1e91b8b0a20854e093ba10f4788904a8c"
+      ],
+      "genshin-Fischl-avatar.webp": [
+        27364,
+        "be663a56e1b1a13d3ce59fb30e4697e19d5b4c4abe880529234637c8d7d093a1"
+      ],
+      "genshin-Fischl-portrait-v2.webp": [
+        126560,
+        "b1965d3a17eae884ebef8b7d62674f987b2438f75931576910ccd10c3370f6b6"
+      ],
+      "genshin-Flins-avatar.webp": [
+        28238,
+        "d99f31b7f78704c56f05aa612eaaeac8a265aa954035056d3f7651b41dd1f579"
+      ],
+      "genshin-Flins-portrait-v2.webp": [
+        118674,
+        "7aa396c05c1cd8f83b7e1cb3edd5019b3face10429195fbd777082f466db21c7"
+      ],
+      "genshin-Freminet-avatar.webp": [
+        26806,
+        "ea4ae8f8de7a48ade6b3d40b5ee0c48359262c80be23dfb6f750b45ac42fe6c7"
+      ],
+      "genshin-Freminet-portrait-v2.webp": [
+        131264,
+        "2afce60a14cea4689f6c2d6cdd6d139adc61fde927e0aaf1670f2d7d3fbe2d64"
+      ],
+      "genshin-Furina-avatar.webp": [
+        32272,
+        "452f84cb0f381f0990ee2dec7b8236aac3b69b472ef9c203c6cdf25cdc105826"
+      ],
+      "genshin-Furina-portrait-v2.webp": [
+        111970,
+        "5065893edbb20fc61522d9023818628691c3eeb4c6b1e0af9ae8d1079613a583"
+      ],
+      "genshin-Gaming-avatar.webp": [
+        24338,
+        "d1c591fe7816b533c478233a1bc10d7903bd4f1ec6814379d81a740f14188d3e"
+      ],
+      "genshin-Gaming-portrait-v2.webp": [
+        114918,
+        "bafa9ef836c1b0703b14ca160bdd2de656f66c789c3f8fb26e711aa82c529e3d"
+      ],
+      "genshin-Ganyu-avatar.webp": [
+        26166,
+        "a6c1eae6c33a6b580ccd0685e1149f27e76d4329ca07fb881bae906e0271d782"
+      ],
+      "genshin-Ganyu-portrait-v2.webp": [
+        102318,
+        "fe356601fca196c3b1924a7530cb0d4deb0c2e3862509734cc5afc3753d962ea"
+      ],
+      "genshin-Gorou-avatar.webp": [
+        30580,
+        "30374ca05e00af488883ebbc3d2525c264eaa905129cc07fa0fdab94444c97c1"
+      ],
+      "genshin-Gorou-portrait-v2.webp": [
+        125674,
+        "24451010cd1e7aa9f380916e18ed5bf115ca7dd5cdbcc28885946fc12f120d3f"
+      ],
+      "genshin-Heizo-avatar.webp": [
+        23976,
+        "79faee3bc3c7c8c9af0ff7229a6dfe9ff0666a72eced5f9a53dfa48784dee23b"
+      ],
+      "genshin-Heizo-portrait-v2.webp": [
+        131004,
+        "004c9125003eb1398a8f57146ad3908d03c1fa1eaa6901a183774650cd5e08d3"
+      ],
+      "genshin-Hutao-avatar.webp": [
+        27530,
+        "3820a3edf46589f0875d002b8db5152e662caabedd292a48e6c9c610458f5d6f"
+      ],
+      "genshin-Hutao-portrait-v2.webp": [
+        100952,
+        "8c38e254e1539e3936773f70f65437e2ac4758a9141b6af1aab35e0e343edf90"
+      ],
+      "genshin-Iansan-avatar.webp": [
+        28136,
+        "8fb3cfaa116c71b55ee5064e8ad9fc0938336da7a066f08e826e233c2f6ca73e"
+      ],
+      "genshin-Iansan-portrait-v2.webp": [
+        115892,
+        "71de2ee843c27b7ed33c0ec030cf2a686a5f24530e49fa39f8c4c5f9e97f062c"
+      ],
+      "genshin-Ifa-avatar.webp": [
+        31578,
+        "5c425ed1752f49bf591472c691342663dd33367fa19b569895453257e7143073"
+      ],
+      "genshin-Ifa-portrait-v2.webp": [
+        113354,
+        "b8ab81cd34a194f7d87fbbd083aa5e1ec22855cd44586a1c117786c33dc3ec40"
+      ],
+      "genshin-Illuga-avatar.webp": [
+        25848,
+        "0216b7db7d47ad92314ec9bdd724bb446b2c50ac10c291fb8ae6639a8270d30f"
+      ],
+      "genshin-Illuga-portrait-v2.webp": [
+        107496,
+        "e9b7a35c527621099da01533e504d57a27cceb231cabc012e982a01f30722cff"
+      ],
+      "genshin-Ineffa-avatar.webp": [
+        27924,
+        "060c5fdddbaafeecc5880d295633adedc66788e7b4aa70468b95c938b6d4c776"
+      ],
+      "genshin-Ineffa-portrait-v2.webp": [
+        144120,
+        "972413973ff2278eeb94866e6f499ce91f2c383f22e8bdacc6bc2fd8b94ea593"
+      ],
+      "genshin-Itto-avatar.webp": [
+        31946,
+        "7da7e95c588fc65c55a6fd81c3c4f96b66f86f7d2cbc775fc97b6c01124c1be8"
+      ],
+      "genshin-Itto-portrait-v2.webp": [
+        136940,
+        "c4b3ded577400c8a26813c8f22f44b262efbf3f3b637852dfc7f01739ea71049"
+      ],
+      "genshin-Jahoda-avatar.webp": [
+        29828,
+        "bd53dfbceba5d4fb2c0ed365dba555275a6ee0f3c0326bd61a1188197e9f790f"
+      ],
+      "genshin-Jahoda-portrait-v2.webp": [
+        125300,
+        "30b8ba7ff56e0c0a96c446eeb72a7cea077d648356144db22e2eb6178561ef91"
+      ],
+      "genshin-Kachina-avatar.webp": [
+        29804,
+        "135cde3c760b1fedc9042ae83dfc11bc0fc73a376b499fdf7e244269b72feb02"
+      ],
+      "genshin-Kachina-portrait-v2.webp": [
+        133742,
+        "fca3d4bf05c72d33dd2a987c4ecff56957c6eabad937cf534b8fa56d4705241d"
+      ],
+      "genshin-Kaeya-avatar.webp": [
+        24786,
+        "4a4c3126a4c5f9ba3e0fcc31797a9f18d75cb1935075d744256a1e8ded0c0aae"
+      ],
+      "genshin-Kaeya-portrait-v2.webp": [
+        102112,
+        "79153a8530b00c80ec5ffc45baa8e7de3a193f697c9da209ecbba08b5e21c1db"
+      ],
+      "genshin-Kaveh-avatar.webp": [
+        29550,
+        "27ca06fc22a940d771815b793c86033cb29bfefa004949f3a5a30e7efd8a7a47"
+      ],
+      "genshin-Kaveh-portrait-v2.webp": [
+        119080,
+        "626dddf361541c087fb04fed89e3ccf7eeab6a3cbfba7fac3dbf08922f497a1b"
+      ],
+      "genshin-Kazuha-avatar.webp": [
+        26616,
+        "a293c4c8e4eee145b25f1f6d3e3a5cc654d5b124162e64a77cbc3ca306d0cae2"
+      ],
+      "genshin-Kazuha-portrait-v2.webp": [
+        96604,
+        "ea220a761e863207743e67e660c737bfff94830462999afeabf86d0cf9d87119"
+      ],
+      "genshin-Keqing-avatar.webp": [
+        30190,
+        "d15459ef404480154a8af7a01b7625d4eaa3eaa75d32176fd7fb9fc2ddbc2f05"
+      ],
+      "genshin-Keqing-portrait-v2.webp": [
+        135442,
+        "fc69edeb09b4128a7831b3a2959f9b9edc07ea56ce834f6dd5062884f494ce5f"
+      ],
+      "genshin-Kinich-avatar.webp": [
+        25784,
+        "62ec58f8c4f76e26b6416d8108cfc64ac31ce55afe52c45f5deb37d830969fe5"
+      ],
+      "genshin-Kinich-portrait-v2.webp": [
+        118038,
+        "2d57ef7480cf0f06322db7c5c98ebb916bd3884ea30c3285e0a5bcb7d323b992"
+      ],
+      "genshin-Klee-avatar.webp": [
+        31324,
+        "45c381bf62daa0a8757a1b3f088e613f9e1d10d9d25db4d2568d64d44b5e62aa"
+      ],
+      "genshin-Klee-portrait-v2.webp": [
+        104364,
+        "15d50e6d44ca607fee3f40ea31647b784c38a1cff881a6e30cf8236f62da98fc"
+      ],
+      "genshin-Kokomi-avatar.webp": [
+        24580,
+        "14a02eda11e34e2feed6969867b7d7b955af096d1c4f4fb20e6d0b4d05215fcf"
+      ],
+      "genshin-Kokomi-portrait-v2.webp": [
+        121780,
+        "1dcf6e4b5642eba2fe75df7f6abb0df0813fc73d7c0c84e5768b25eba2cb880f"
+      ],
+      "genshin-Lanyan-avatar.webp": [
+        27946,
+        "a78a49404736f1651690605bfc556fba047170107b94380969708b263d4bb06c"
+      ],
+      "genshin-Lanyan-portrait-v2.webp": [
+        118228,
+        "99c38e8439acce70a20e1e4f949bc937dc197960c58a5a38a49f4610a99ca6fe"
+      ],
+      "genshin-Lauma-avatar.webp": [
+        28982,
+        "a9131b932cc4e8c6d195bd6687ef6b3b74082f2982c129d3d12c0f66e80a120d"
+      ],
+      "genshin-Lauma-portrait-v2.webp": [
+        170942,
+        "51f461577402e3247dcc2358f9833900437a48ef5ac44d10da323bf3be71fedb"
+      ],
+      "genshin-Layla-avatar.webp": [
+        26518,
+        "c53382bc938d3dc300d7106fba864ced14aa6dbe9a71d3f408009117da4ee234"
+      ],
+      "genshin-Layla-portrait-v2.webp": [
+        117688,
+        "cf9acb930bb07da7e2e6c51749a0550755db9e01bc7c42dfd9ebc45613d215b0"
+      ],
+      "genshin-Linette-avatar.webp": [
+        25612,
+        "b65022aac77b3994bff85cbf59ff583ac708405ee37256291d6feb6c10a39a46"
+      ],
+      "genshin-Linette-portrait-v2.webp": [
+        98432,
+        "1edc0f208c6b3830b6bdd9fef7f7387d2e32f0cdb75cad963b5c9560ceacc97b"
+      ],
+      "genshin-Liney-avatar.webp": [
+        22900,
+        "a3ad640743d5a31f0966b48bdb9313917b08e88b937ac2086bf601a6a1e98769"
+      ],
+      "genshin-Liney-portrait-v2.webp": [
+        117188,
+        "1fa05b8f880a2aa5aaad7c21d3a129b2102cc5710a094b44fddc71cc57037f54"
+      ],
+      "genshin-Linnea-avatar.webp": [
+        33404,
+        "5243fe1570dc5621b4ffd4ee46a50af2c5cf2316aa8003143084672b1b0aaf84"
+      ],
+      "genshin-Linnea-portrait-v2.webp": [
+        136540,
+        "73f12210c798876dae3c2150d5fefb81df0fef627ac5d38735c0e2f19b167ba9"
+      ],
+      "genshin-Lisa-avatar.webp": [
+        29888,
+        "f2641817716fd2cc3339fa00cdebb703606220f1d5068509a04227333b2e5f12"
+      ],
+      "genshin-Lisa-portrait-v2.webp": [
+        111962,
+        "cd70e20d70bd7020cd24e4c328bd613d45d495fbed8d5a164c0a9aa663f11577"
+      ],
+      "genshin-Liuyun-avatar.webp": [
+        26000,
+        "0403fd37c41fbda78a5049255a1190eb09e62e8c4d0ae419c5fd6d2f942c8a2d"
+      ],
+      "genshin-Liuyun-portrait-v2.webp": [
+        137532,
+        "e629634dab3eaff1ddf9e904941db7c68bba283170651d21522e886a9be23d68"
+      ],
+      "genshin-Lohen-avatar.webp": [
+        29522,
+        "ad721bdfbbe43b78218becd7d8244e2f2a243b00fa2660927c1c41811f54532d"
+      ],
+      "genshin-Lohen-portrait-v2.webp": [
+        134832,
+        "b79e3ad77419f9fe60024da3d7570d406fd6586154de4dec565408c296bfb5f3"
+      ],
+      "genshin-MannequinBoy-avatar.webp": [
+        20708,
+        "430be7d51df105169c1592e31490f95b770c99cd357c643d80d6786d05631d6a"
+      ],
+      "genshin-MannequinGirl-avatar.webp": [
+        21542,
+        "45d0e0be651bacf5bd79336bd20b2d696164ce5408900239f834db00224eb6ae"
+      ],
+      "genshin-MarionetteNew-avatar.webp": [
+        28376,
+        "da52ea6374d76506b38b997c9fc779b012e67a2b013050f43299a8a39525dc3c"
+      ],
+      "genshin-MarionetteNew-portrait-v2.webp": [
+        144062,
+        "13fb9ca393cfa23d1dd62fd865b03c403a7bac5bb8c684627e1ed40ab89f74b3"
+      ],
+      "genshin-Mavuika-avatar.webp": [
+        32016,
+        "4de1065c41e2ff957b7ae6c1c4c281ccecaff4e2993ff57b81f35f570e39d944"
+      ],
+      "genshin-Mavuika-portrait-v2.webp": [
+        134964,
+        "ac3275cfc6642fe6813182fb816134a772c89daf52d18312349428539414557c"
+      ],
+      "genshin-Mika-avatar.webp": [
+        26516,
+        "cad422013fe427c5c8d4e30cb6af99786f8c27d7756ea98cbde28f348022f5d0"
+      ],
+      "genshin-Mika-portrait-v2.webp": [
+        130390,
+        "a52d022c6500f326b4dea5f4a1e427d18a8674ba75db34de6ec585cbcacf02b2"
+      ],
+      "genshin-Mitya-avatar.webp": [
+        32740,
+        "33e98126637598aa36c91b193d215c5e077d18f42321cda952292e82d9255243"
+      ],
+      "genshin-Mitya-portrait-v2.webp": [
+        151578,
+        "d2d4bb4878ed3c6aa0287d2131d399eef734b3c48bd0a8a5d615a6a8db30da7d"
+      ],
+      "genshin-Mizuki-avatar.webp": [
+        34210,
+        "d9797d6cd7fed860693ba6842323e1fe7cf65c72bdc96c7497ca7ab8c8ac58c8"
+      ],
+      "genshin-Mizuki-portrait-v2.webp": [
+        144498,
+        "12a8cbd5163d722dbc4b5ad504499af9b37a7ca25f63b49e0676d4d781214974"
+      ],
+      "genshin-Momoka-avatar.webp": [
+        28662,
+        "c7ba01735181dcca4222b67130465843c081d1e070209aeec2e2d3699181f8bd"
+      ],
+      "genshin-Momoka-portrait-v2.webp": [
+        134370,
+        "5333a289f316f529fdf81c3dffb3d6b00014681574bc3dbc28561a91371f5079"
+      ],
+      "genshin-Mona-avatar.webp": [
+        34158,
+        "60ce7919cdf2300cdd5d3db12b56eb32b84d65d529cdd7cdd6e5ffd794c286dd"
+      ],
+      "genshin-Mona-portrait-v2.webp": [
+        138454,
+        "244b1f9645d39216971b17d3066bad6c99158f1874857882dabc878883c35722"
+      ],
+      "genshin-Mualani-avatar.webp": [
+        25394,
+        "c69b54ba0859ff3ba5a1c623c0d9a7fba392c916838693b1f11e123e3aaf4f77"
+      ],
+      "genshin-Mualani-portrait-v2.webp": [
+        115204,
+        "83eb62953590bf53b224e46d5bc76cc283fab8aa9cbfa559a3a8fda8d3009245"
+      ],
+      "genshin-Nahida-avatar.webp": [
+        34606,
+        "57910ee2b5f827b7132bf933176d69dc40410fd09aaa3bd320d9dfbc9da573e2"
+      ],
+      "genshin-Nahida-portrait-v2.webp": [
+        117676,
+        "ac892e63d5b3ae4a97546a140fe29a9d79c9234e73e207615a1170c2e7f0a74d"
+      ],
+      "genshin-Navia-avatar.webp": [
+        34894,
+        "2d10ef423a305cd2ef35c71e620567a3a05d8c76956765f460ecd57862cb8876"
+      ],
+      "genshin-Navia-portrait-v2.webp": [
+        150584,
+        "c06d28e8b227b793be5adff22a86c8019282b8e5a766a160c52579cf5c3cbb3a"
+      ],
+      "genshin-Nefer-avatar.webp": [
+        28606,
+        "b1863962e759a8df311f40cf80479ac20142e024d4dd2bf3f0731307051e42e2"
+      ],
+      "genshin-Nefer-portrait-v2.webp": [
+        156930,
+        "93c9f328b5e4fba4db7d089d0d225077ab8978d6702a1a2d9a2ecf3509085465"
+      ],
+      "genshin-Neuvillette-avatar.webp": [
+        27318,
+        "4c1498519ab4014875a7a1d99f24c183bd3c4fc32a7849d037ac196ba55696dc"
+      ],
+      "genshin-Neuvillette-portrait-v2.webp": [
+        139086,
+        "943c31904e42bf543dcc4587f9eb65a0ad556ec6d88ed7783ed6d32f0114bcbb"
+      ],
+      "genshin-Nicole-avatar.webp": [
+        29112,
+        "c4b2390ab1a0d3c1a05e3cc0dd59e9331ea7ba5ba554e7060323b5915691b7de"
+      ],
+      "genshin-Nicole-portrait-v2.webp": [
+        128248,
+        "d901783847d451977b015bf3afda662a0603b9463aad9fecf262e7cb84986f7b"
+      ],
+      "genshin-Nilou-avatar.webp": [
+        29922,
+        "393355cb0a9b70b8b8cb850a2e189d0e5fc4fa919415d372c06a6956a3af0c41"
+      ],
+      "genshin-Nilou-portrait-v2.webp": [
+        153780,
+        "64437aff5131cdb091dff5028c2276b1f7da7623acc11b1209a91d348f02ed54"
+      ],
+      "genshin-Ningguang-avatar.webp": [
+        29262,
+        "5d69103fbcd3aabd5bf7801317caf833b4aa4f126ae730a73fc8ca8a41e75670"
+      ],
+      "genshin-Ningguang-portrait-v2.webp": [
+        103086,
+        "fd71dbeaa16172fde232bab315f311f787f91d210dd67f380ce9096ebea81118"
+      ],
+      "genshin-Noel-avatar.webp": [
+        29062,
+        "4a8e3accfaf391e8803f993867f2e79a5d82a6670a9a6000094560447adae288"
+      ],
+      "genshin-Noel-portrait-v2.webp": [
+        100704,
+        "cbd3d8f54175daecf23f47cd9dcde8cc8ec8d72d2a3b14102254b27851d265e4"
+      ],
+      "genshin-Odette-avatar.webp": [
+        29406,
+        "123a93f3328ba78bff6018c12e374aee4edefb618f0512fafcd26e0496b18243"
+      ],
+      "genshin-Odette-portrait-v2.webp": [
+        168788,
+        "df6d8acb1b7f1af2e91d82f661a82f39e7897efe8ac58537a9c973606b61342f"
+      ],
+      "genshin-Olorun-avatar.webp": [
+        31884,
+        "0509890377aec6073754bc7b6a09084c20dae20389697b2392b0af99102275af"
+      ],
+      "genshin-Olorun-portrait-v2.webp": [
+        137210,
+        "5059950b3ee2bd2590ed0b136a6853019b8ad75ff5552ca41f86dcc2d88e79ad"
+      ],
+      "genshin-PlayerGirl-avatar.webp": [
+        26786,
+        "22fabbf9f7d5b836446db130780e79d9a78ccf06e73050b7ba1a40df05a4a776"
+      ],
+      "genshin-Prune-avatar.webp": [
+        30134,
+        "f615990de8222d763fe8e4dea17182b7a7b9fa02cb386748b3d9abdd105c9627"
+      ],
+      "genshin-Prune-portrait-v2.webp": [
+        126022,
+        "2109fb2fe95b8d7d1a27acc807a9fbb869e6743f5a023e4951461f3c695c97b8"
+      ],
+      "genshin-Qin-avatar.webp": [
+        23780,
+        "88aee1202bf92f5e0645095ea42d343f8e25a63fe812542323b428a96c183d51"
+      ],
+      "genshin-Qin-portrait-v2.webp": [
+        122934,
+        "5931d3af18ad6cf0c06ca1da45c23f8085a3829ae5272d7fea3c21a823c8e68d"
+      ],
+      "genshin-Qiqi-avatar.webp": [
+        26530,
+        "7217344f5ccc7810c3ff8fa72566d46fe523ffc02468919bce12e853e680c08d"
+      ],
+      "genshin-Qiqi-portrait-v2.webp": [
+        154314,
+        "b5683093264c92940c1b95e3c00a9549fb39ca2979bbf82add313023f0db413d"
+      ],
+      "genshin-Razor-avatar.webp": [
+        23564,
+        "aa356fff8d679e90ee27766975c46787a975cdc2fb167c9d6792676a03d19cb8"
+      ],
+      "genshin-Razor-portrait-v2.webp": [
+        134894,
+        "bf5cf3ed53ac85286a7fdffea16e3be7c0248c249977e2b51cc15daff96c97b7"
+      ],
+      "genshin-Rosaria-avatar.webp": [
+        24552,
+        "a91289742b2d267f585eae09f4462455058caec19d30aa50db1b24553d72d13a"
+      ],
+      "genshin-Rosaria-portrait-v2.webp": [
+        134906,
+        "d7afb7e4025cbf7b0c0d27a50b56aabf4f390ee1793257f3791785b1a7d4d8d9"
+      ],
+      "genshin-Sara-avatar.webp": [
+        24526,
+        "9412da33a68816adc6b8bbfe69691f572cb4acd004558c58d22377e694ef7f7f"
+      ],
+      "genshin-Sara-portrait-v2.webp": [
+        108888,
+        "673ca0803827142466901c458545a9037299230d5ec875c3bbfe143a079f2e4c"
+      ],
+      "genshin-Sayu-avatar.webp": [
+        28530,
+        "e721d28b0c60ce5b919f4450f50b02382e5db7a0b957c51c02bc4d189c7b9301"
+      ],
+      "genshin-Sayu-portrait-v2.webp": [
+        86904,
+        "21b2c57deddb23c0d0695436de83124396102148264caa7f9f11feb2ca5dce5b"
+      ],
+      "genshin-Sethos-avatar.webp": [
+        26784,
+        "9e0325ee1889cc274e8f6bbb59fa1e78b4bbceb2024a5b18d8144e4d7770a888"
+      ],
+      "genshin-Sethos-portrait-v2.webp": [
+        156098,
+        "d2081f7d44c19a6903d672ba837bb0791708dbb50b1f343dec375b4629ae7e56"
+      ],
+      "genshin-Shenhe-avatar.webp": [
+        25416,
+        "cde18cb6bb4442691b5c8bc6c23c1854acf8fec9a3fff3d20293e57c10787732"
+      ],
+      "genshin-Shenhe-portrait-v2.webp": [
+        130286,
+        "fe7af1d7719d34def6ed3fc326385cf3556fe7ac9a2a4a323d103bd094cdd679"
+      ],
+      "genshin-Shinobu-avatar.webp": [
+        32562,
+        "9eef8086de6256752858530d2634c5291e8bf7210184b6500ab599475a5ecd3c"
+      ],
+      "genshin-Shinobu-portrait-v2.webp": [
+        122992,
+        "1351ddb12fd562ec18cdab6904eb42283dee076770e1abb31ee9a9e94d1f0272"
+      ],
+      "genshin-Shougun-avatar.webp": [
+        27464,
+        "be84266cbda62e5b23bd0e0bc7313d16350dbef0daf992c8ac781b693d564e66"
+      ],
+      "genshin-Shougun-portrait-v2.webp": [
+        121436,
+        "c2607134899c444bf78b3edb90fc32badd6db2d0ea257a5be0e09413f4638e09"
+      ],
+      "genshin-Sigewinne-avatar.webp": [
+        30842,
+        "bbc6bbf357fa8cdf00c8889a94bcdfc6d5307f3d3ac03dbfcc2e16c749356f3b"
+      ],
+      "genshin-Sigewinne-portrait-v2.webp": [
+        166614,
+        "1e426cd81fbecb4af8e69338a89a5a743f0197f7164f99efc66c077a8a6d60a6"
+      ],
+      "genshin-SkirkNew-avatar.webp": [
+        31170,
+        "039165242189b75fce24a9184e2d75fc23cda8a72d25cc90391afcdd559344e0"
+      ],
+      "genshin-SkirkNew-portrait-v2.webp": [
+        129080,
+        "7e457ea3612491e6fc31b0a192b846045343764cdf476ab7e10f601a5d1bc9e0"
+      ],
+      "genshin-Sucrose-avatar.webp": [
+        29294,
+        "2e5bdecd1f6df381ca4c163b8afc90c979c8b0495861f006b2bdb3c0087a54d6"
+      ],
+      "genshin-Sucrose-portrait-v2.webp": [
+        115446,
+        "e107c95eb043402b0dd6c9d0c7c84d07971b9cfb933d080582691fb3b522fda6"
+      ],
+      "genshin-Tartaglia-avatar.webp": [
+        28106,
+        "9cdcf408abacbdaddec9647e1b4ff9f22b42a7b03b602ddc625a3fa0fe558e77"
+      ],
+      "genshin-Tartaglia-portrait-v2.webp": [
+        114282,
+        "5d504a583cc2fef1c878572a2112b0e0eb6c054779190d01ba809bc427434eb8"
+      ],
+      "genshin-Tighnari-avatar.webp": [
+        28140,
+        "72106106a6ab2b3dc41b1fe345ebbc66d5a930a2fb40c2b3bd4ea148f3bc0501"
+      ],
+      "genshin-Tighnari-portrait-v2.webp": [
+        137432,
+        "57fe13415b23ce293d06dde685521f81f20f021e3710df369ae78951262e6337"
+      ],
+      "genshin-Tohma-avatar.webp": [
+        23860,
+        "e0ada03ec16652caf0e55debe55c17198c658242ced06eae5c08ab6a04948423"
+      ],
+      "genshin-Tohma-portrait-v2.webp": [
+        99792,
+        "7dccffb63247ac73d4165054b6d33e418dc1537801b61e9fded1b41f1acb72eb"
+      ],
+      "genshin-Valeriy-avatar.webp": [
+        30846,
+        "0ed305614cba0f84cc76387e684cbd1c52bab156527cfd8ddf869214a7fe288d"
+      ],
+      "genshin-Valeriy-portrait-v2.webp": [
+        105600,
+        "e9530ef1ba60df2ab7cb5447e0468ecc16d357b45e96ee0d3f6ce01935eb882f"
+      ],
+      "genshin-Varesa-avatar.webp": [
+        35660,
+        "5e784fe0924ad2f0ba09bc62e1ffc8b6159b2658aa60596e7837095ce207da6d"
+      ],
+      "genshin-Varesa-portrait-v2.webp": [
+        117156,
+        "b9cfef33821b542cff0bad44c50f81a1c733834cedd372287739b84ed1ea5f5c"
+      ],
+      "genshin-Varka-avatar.webp": [
+        30828,
+        "14235ddfab28cf6f097067deb1933e26810e0fd9121c1560c45ef057ffca1994"
+      ],
+      "genshin-Varka-portrait-v2.webp": [
+        117904,
+        "f521602f2007b50b986a778f42518860a51c66b4f0243f611a2e022efdb9cf39"
+      ],
+      "genshin-Venti-avatar.webp": [
+        26312,
+        "942ee3e38c24b1a6b0ba325e2e242ba40972df89ef6d5dab114e3bdd5e855a78"
+      ],
+      "genshin-Venti-portrait-v2.webp": [
+        120660,
+        "1489bfd3d433ef15379d4d16315385b1d98d1a36f23880094ca174570bed7166"
+      ],
+      "genshin-Vesna-avatar.webp": [
+        31150,
+        "9163a64e62310c9a2a705b8f07d650ce66e6c5478ac337bdd11bf35e7690eef7"
+      ],
+      "genshin-Vesna-portrait-v2.webp": [
+        142854,
+        "079533e8914bd90a35c902042f4221a56904d8e099139f9bc2686be7b8ae3b18"
+      ],
+      "genshin-Vodyanitsa-avatar.webp": [
+        32328,
+        "74141bdf988e86629d0e1d0ff68faafb147b9cb29fb3ee575f0895f50467a91b"
+      ],
+      "genshin-Vodyanitsa-portrait-v2.webp": [
+        120678,
+        "cdc8734573f8dd89ebd5a0c4136dc3e351146432d8fd209ba10aa8f400f9fc8a"
+      ],
+      "genshin-Wanderer-avatar.webp": [
+        28502,
+        "b93ceee83876a14eab6bafec30727fb970ad9a6b22dfc539eacc45e0307391c5"
+      ],
+      "genshin-Wanderer-portrait-v2.webp": [
+        127368,
+        "87bc94e9fee0c33b1ec270fb76a825d3e069a0fb157b57703387fefd94b5d2d0"
+      ],
+      "genshin-Wriothesley-avatar.webp": [
+        24454,
+        "5faa2bc5b97aaab7b2e6ce772fab7aeb8616e862dd9de34208c7951caf1c0556"
+      ],
+      "genshin-Wriothesley-portrait-v2.webp": [
+        132464,
+        "36cdaafececee0aa0ce2e84a8127ec7861d32509a092706adbac4c8a0c46608b"
+      ],
+      "genshin-Xiangling-avatar.webp": [
+        20762,
+        "3a22e4c577ae71d5fe88bafee0e4d0ca6082a771bc36da80eeac962ef09b00b9"
+      ],
+      "genshin-Xiangling-portrait-v2.webp": [
+        94908,
+        "d375ea280658739f4d0e1bdc4d2296aec5a28fac063bd18fbd350b79d7611c15"
+      ],
+      "genshin-Xiao-avatar.webp": [
+        27144,
+        "0fb4741256ad81b7d6cd632731767b9988933512b7ea27fd10dbf42b7b584ce8"
+      ],
+      "genshin-Xiao-portrait-v2.webp": [
+        116468,
+        "70ca31aeb4a217d9dfb0cef9f9588b1436f7d6d13dec5f18b8f2b8ff3297f3ea"
+      ],
+      "genshin-Xilonen-avatar.webp": [
+        34952,
+        "22eba7cf5a753ce72c1f49147a9cd67a9e7cb6f4f3d60ccdcfc3d157e11c19dc"
+      ],
+      "genshin-Xilonen-portrait-v2.webp": [
+        143622,
+        "6dbc1ee7ced57f634b32955975999a5c4fab3cd8e93be300257ffc4b0c53cb0c"
+      ],
+      "genshin-Xingqiu-avatar.webp": [
+        21596,
+        "7e3f2bb1de5f227ab401b18e052d37b753a877888a8fc33b935e0a601d5cf69c"
+      ],
+      "genshin-Xingqiu-portrait-v2.webp": [
+        86792,
+        "eb00d1e6d03aea4412d67a8453688042339330701a818485807d1a7f5859dbef"
+      ],
+      "genshin-Xinyan-avatar.webp": [
+        27744,
+        "46b5c6d15d730cf26b0d5423cd47233f22330b5bfc49c64a108b03cbdbca677d"
+      ],
+      "genshin-Xinyan-portrait-v2.webp": [
+        108456,
+        "7fe4048c20b7ff083efdcf2402aed1c12bdb475332411d99909a892de8d021ca"
+      ],
+      "genshin-Yae-avatar.webp": [
+        29772,
+        "cbecd7fee2eef6bb83d75ff01c3d6a7f5e91017962d069a186fd1bb5dda671f7"
+      ],
+      "genshin-Yae-portrait-v2.webp": [
+        128782,
+        "43d6eac19ca7a4cd22d5175c7f26653377b23ef9742bc7f66ee2bde2e881a5c1"
+      ],
+      "genshin-Yaoyao-avatar.webp": [
+        27688,
+        "757804880ec59bc2bb4844222c1236886d6d3cbef22107720bb80bd1a5e21551"
+      ],
+      "genshin-Yaoyao-portrait-v2.webp": [
+        128998,
+        "a1b85a135b3909ace4dd7245a4507e796d50052acabbb9f3925fb11947f4cea5"
+      ],
+      "genshin-Yelan-avatar.webp": [
+        19694,
+        "35f2a8a7202834e295727f24c67c5fe33034970ecaa7e9eb34310e334d36d237"
+      ],
+      "genshin-Yelan-portrait-v2.webp": [
+        124354,
+        "cac6f4302893a5731c78b9564d27a8fb94e1a2cbded1d4104df31c50d42d7d0f"
+      ],
+      "genshin-Yoimiya-avatar.webp": [
+        31966,
+        "a08d41c73b26db9cefa4c812cdbb83d68238a795b86c3e837eb4c42e7edcf0b2"
+      ],
+      "genshin-Yoimiya-portrait-v2.webp": [
+        149438,
+        "3e1bbc33efaf1e86eef5bb2ad2e4cb5524fd6e645b4fe4f43276fc1d60384358"
+      ],
+      "genshin-Yunjin-avatar.webp": [
+        23046,
+        "5bb4c97912997ed00ae2621aabaa98ad4c3c2416dbfa695fe9c25d1aa763b3d9"
+      ],
+      "genshin-Yunjin-portrait-v2.webp": [
+        132410,
+        "2f8a44e8a48f40398b2f69ae0e672bba5023f488ee9d64a7a440657e5121e995"
+      ],
+      "genshin-Zhongli-avatar.webp": [
+        23204,
+        "634daba2f3e6a0b7e6dd8ae306d9a97f6d3745750817187c26c0e27c4c8be1d1"
+      ],
+      "genshin-Zhongli-portrait-v2.webp": [
+        103080,
+        "3b389d20194524f8949eab202067c43e56ccf8b9cd189f17bd46658070e7fd9a"
+      ],
+      "genshin-Zibai-avatar.webp": [
+        28622,
+        "2b954c53f8d20130ae6f547ce359a54e237a5d6285944417a7366b5e2f890023"
+      ],
+      "genshin-Zibai-portrait-v2.webp": [
+        128086,
+        "779ec38f1c32c4e9968b476626a5192fb44fa2ca6efa04cf448198d9825009e8"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Alkonost-avatar.webp": [
+        21718,
+        "0c291931d78f324e389e48ef6519ba02428e18bf80e855da8847060d2d2f21cd"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Amos-avatar.webp": [
+        23488,
+        "0cac1ae0d2f695d242efc549024d1d6a10d1f798c10f40c10d36c1206feac5e7"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Arakalari-avatar.webp": [
+        19568,
+        "d840de59b1caf45e861f3e69e7792dec55888e4cc39b2eed3b815acd6091582c"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Arcdange-avatar.webp": [
+        22452,
+        "fe0bc662aaf34a0a92fa521527162b1b396622759d795551e0ff26bad1d37c9a"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Arianna-avatar.webp": [
+        25814,
+        "d07aba51ea19e5b34e66a26aeacd0c416000c112756c6fca0829541ae8adc67f"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Arjuna-avatar.webp": [
+        18832,
+        "0ccf34d1a3687f3e25964de99f5643580e910f09ecb85d81ce858941eac68db2"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Ayus-avatar.webp": [
+        26802,
+        "ec5f7d2c45c91e34c981d149277e5ed76f7e763b26046235382e22567b410b22"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Bakufu-avatar.webp": [
+        16906,
+        "f777986bca8d18f3efbc3a583d17fa8702ae6b7454e2626a4e99cd25f78a00a6"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Blackrock-avatar.webp": [
+        14080,
+        "f6d4f7bcdadf2b9600244888cefd053185bed8ead81565398436f241e51d3b74"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Crowfeather-avatar.webp": [
+        18368,
+        "a068a920ffce65d1a2d18f01bf615d46e7f151a715dbf20038fcde869b461a57"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Curve-avatar.webp": [
+        17710,
+        "05605da01a8ac12323a95ecf60b35d0cb925a708a709319edfb84450cd27215f"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Dvalin-avatar.webp": [
+        25102,
+        "aa88f0de182683bd2f3d85f15da63d728ca6ad4732ae4e596fe20f71768bfaa5"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_ElegguaBow-avatar.webp": [
+        18070,
+        "223aa11aabebf6a903efdb057b08c748c34e6882c5283db020a2f1646baf1690"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Exotic-avatar.webp": [
+        19876,
+        "57784d12e18ef5f0e72e544bc54ae71d7c994095d4aa7ec1d9ce692306a50903"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Fallensun-avatar.webp": [
+        19918,
+        "4a47f17f7fe9b94d2848a8bfa78295b9da23ea1e22a8fdb735fd8463da04aafa"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Fin-avatar.webp": [
+        19624,
+        "5af432365695a1e10ea195f06e57ad3de8ad021f4de0e5c3ada9ff719ea47382"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Fleurfair-avatar.webp": [
+        19732,
+        "7cda1584e93f782d4dae327667180b979201493794c8198fedde628b8bc63631"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Fossil-avatar.webp": [
+        15128,
+        "49e4aeae3c85ef38f05782161a04351b6069cdaca9799d9903f3fd73b2704adc"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_GlintstoneBow-avatar.webp": [
+        21492,
+        "78a5a165099c007b31181a1278012a7a4775a3ca2bf0d00d7cd3c58e1becae64"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Gurabad-avatar.webp": [
+        25532,
+        "136e339a95ae57fb8d6c328512d3c9461fc8b98f2e2312fbea3f103684344a11"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Hunters-avatar.webp": [
+        13308,
+        "ba207d6fecd653836042c4df78f332e0940459b82e5c2478a0930806a1184e63"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Ibis-avatar.webp": [
+        20906,
+        "1d986afe03d9fc9993e4e27b05a4a397fbdbd1e02c13dab71d0cbecf5293e2ef"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Ilmarinen-avatar.webp": [
+        17626,
+        "00842e17ddecdb877471afa3e5f283ce58a300e64234c770bb47a64df38d9ed8"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Isikhulu-avatar.webp": [
+        16838,
+        "09de7751b79184a3717bd226d410865518fdeedfec5df9e784cd68769a7101ef"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Kirin-avatar.webp": [
+        23424,
+        "7f847fa9a9ca6c851ed8aff5493d195fd6131e2bfe44f1177c78ffc89a8b1f12"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Maria-avatar.webp": [
+        18186,
+        "800f0764055d1e86ababdef9d38138bb4a403b2aa171ee25ec41a0f3b46dc409"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Mechanic-avatar.webp": [
+        19828,
+        "dbe31d7fe50f5aefc8eed5b6c5e8d7290babb4f0c750f7471d7e77617f567afc"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Msg-avatar.webp": [
+        13188,
+        "36e1b548ef8144b2eaea941b84d14e0d5a18c6a02b15c40b8f0d14835af0b2f7"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Nachtblind-avatar.webp": [
+        20818,
+        "11d5cd3c3ef027cfb1227627ed7181eee3651c9826773b1d405207079fb089e8"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Narukami-avatar.webp": [
+        23890,
+        "e2ed72a63a1c5df6954bed76432c0dc38f52335fc8b43ad82f5c220a21bd63e3"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Outlaw-avatar.webp": [
+        18102,
+        "ee068cd37ba9dac9b7a0da7d67a5cd814e1b20ea8940a8071e82badba1994493"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Pledge-avatar.webp": [
+        17672,
+        "a7735b5f4d49a72f77a14fe3120f279f0a3ace9b5dceb589cbdc7c15f68cf762"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Predator-avatar.webp": [
+        43808,
+        "7169eb5dad22a5ecdc2497a59ff717905d3fba71a2ab89a409ddc547545194c2"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Proto-avatar.webp": [
+        15980,
+        "91210ee9e3a580b94a2a2087b2254cb89ad8e3bd290cc5410ff46c5eb721eece"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Qoyllorsnova-avatar.webp": [
+        21334,
+        "4609f6fd980362aa1794a25444962f3f715a0d5c017929a24a242cd6cf7eca99"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Recluse-avatar.webp": [
+        22476,
+        "1d635b4d2b75ac9c1ba8c27663e2c9d13e7f53ee22ea6a6444d34a7bf62f5818"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_ShatteredMirror-avatar.webp": [
+        22482,
+        "c838ab3a03f0862630edb299b055b5db4ed2758303f4aef9ef0735e2549c4277"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Sling-avatar.webp": [
+        14450,
+        "1e9b59ca9610abca5252dce0fa73a1f6f662c01ee1ba29994d9714317e38f023"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Stinger-avatar.webp": [
+        23988,
+        "4bb1064062e0ab62cea633cdc86ffa7d8e6c97944d6d1d06b1f3bf2812260bd7"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Theocrat-avatar.webp": [
+        14136,
+        "f0678ba856e058c3bff357b5ccb05549b07c3d9b487ced643ce1cc158519aa1e"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Troupe-avatar.webp": [
+        24536,
+        "238ff89edf786879ab090c1e1e5c2c39849f16eb2c31f5e38fec123ec7c85822"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Ullr-avatar.webp": [
+        27394,
+        "76fabe5196638ccbc40977bb44d0bbd83821e694826c52335c93a1a748f94ef0"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Ultimatum-avatar.webp": [
+        20962,
+        "0c87bd1371810130b80e72dbb8643bb10928b51d0de46f1a1f42245d6e286e0c"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Umpakati-avatar.webp": [
+        20730,
+        "739cddecc99f15b110f768790dc31acb2237276dcbb262c22b4bb8c4f5464f19"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Viridescent-avatar.webp": [
+        22328,
+        "09e94fffea3524489521aa450cddfa70947761394aa735bd3a3364e2466fa05f"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Vorpal-avatar.webp": [
+        20678,
+        "ff8c5af2b7e25bf504deeb5708ac525cacd85af8565863174f0a4fe2a782ea2b"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Widsith-avatar.webp": [
+        27224,
+        "1f182c50f243f8508d976d71d6896b1e409658fbec6d3d27e9c9bb43f13311c8"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Windtalker-avatar.webp": [
+        16716,
+        "2bb3e06831bc898c8c7db3e36e31fed95038fcc307083e3cbb0469d2e91daf77"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Worldbane-avatar.webp": [
+        25646,
+        "2feb3b0d2fc552cc2891b7ef8b9a9bc1987e8eb6b73e64a132b4be6333231d19"
+      ],
+      "genshin-w_UI_EquipIcon_Bow_Zephyrus-avatar.webp": [
+        19482,
+        "c2bbb25d0ae5b4726f9f377ea4a0e0d94910beafacf019da0db99f36b5c76803"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Alaya-avatar.webp": [
+        15532,
+        "6e0644d86384fc18205b4085432863ec428085dc3f32ea5fc8a007ee22fa423a"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Arakalari-avatar.webp": [
+        18998,
+        "9d64e71201f005236043c75a925eb68999b2d1e63221769e4367e40324978425"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Ayus-avatar.webp": [
+        22208,
+        "1ea11a28ec878ab4d87fcea8d993905b4e626b880fbb222bae41ff4f6617f5ec"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Bakufu-avatar.webp": [
+        21190,
+        "ccba138fe1c32b1c982a5f23aaca90373dd2b5815a3fc83585a334aceaa6dbab"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Blackrock-avatar.webp": [
+        14506,
+        "f8a28771dd677a30fdb32d935314a28096228d35697a9a7d6fa3b248df8dc3ae"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Bludnye-avatar.webp": [
+        20392,
+        "38a41bc78aedae5cb59288b14e2801202f155a6b68fb7b44441922c74b289e1c"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Brisingamen-avatar.webp": [
+        28842,
+        "8e7bf862cae8b5557bfa8aaafdf13f8110bb18692f5b359f76a43ff9e69f1953"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Chernaya-avatar.webp": [
+        24212,
+        "8da278f2e3b9e5ea4ceb08c26a4f5a3bb91cb8151e8a45fbcc87e5afb52f1db5"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_ConchSprayer-avatar.webp": [
+        15120,
+        "527cecd4896d9f21be1668522eb8a3d7bf84bec07352247d4e285f6e3c7c1c65"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_DandelionPoem-avatar.webp": [
+        22974,
+        "309d3205640e27ad010705d8c4a6bfccaf943d43a0a427b0ec32845717b8adf8"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Dvalin-avatar.webp": [
+        19596,
+        "168ac8131f69225d1031fe14979f7daa9f12498cedea5575748253710cb9ffa0"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Everfrost-avatar.webp": [
+        17994,
+        "c3b3e2283d452c42807470e2b85f4f8244a36298f95c16dc2362f56de8f5dbea"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Exotic-avatar.webp": [
+        20442,
+        "beea92aade65a4b972e2d59527897cffcf63b189c0b40723591dd698518f0559"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_FairyGarden-avatar.webp": [
+        27072,
+        "dc367aaefc0552f3c10b0f2aed15c108f5fa97e4404bd67ada942618ffd3593d"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Figurines-avatar.webp": [
+        22732,
+        "f60c6d48b1095192e4bb66e0becf3c2dfdd5d8b4dc770c03a9ac53fc87578f49"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Fossil-avatar.webp": [
+        21834,
+        "b3f62f635ac6892d3f4ca8f3451536bb99295afed3fad786031c335ee5070abc"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Fourwinds-avatar.webp": [
+        20934,
+        "32e92cbfcc96f04551d3be6542549c4f4809bcce313a5e95794a4b11f330266b"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_FrostScepter-avatar.webp": [
+        14342,
+        "12a9590eb3d6ff043f54986a221d0e999b98dbbc634756c766a467e8cf56e12a"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_GlintstoneCatalyst-avatar.webp": [
+        17776,
+        "82bbc10089dd1b866499959d45530891a131f9b161617666b7fd715bae4c2a06"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Ilmarinen-avatar.webp": [
+        17246,
+        "35fcc620175e30f3f2e709b7afe59fee606f740709edd559fe4cfd54bbb1b7be"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Intro-avatar.webp": [
+        13790,
+        "561a7993043cd3d1a74edf7f6361190dd0422cafd28de122e3c460383b440342"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Isikhulu-avatar.webp": [
+        18756,
+        "8747bf44bdf9a18ea60860e0a86a1299b8614d0c81cd279dcc5c68f7c284c744"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Iudex-avatar.webp": [
+        23992,
+        "58ad322e1242fd132915c2780ec8dfc21ae3a70d4ae3c20e9df2ed2fef9ecfd1"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Jade-avatar.webp": [
+        17642,
+        "9ee6302b7270628a517e8f5e78e54f46d870ac53265fecc4a837de795055c1f5"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Jyanome-avatar.webp": [
+        16402,
+        "13ac96fcd73751d8ba8a1095cf85de7d1b40bd8c6465e18bb0654350563bfae5"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Kaleido-avatar.webp": [
+        24292,
+        "20b544a158ff7849db699f361fd24e66d90614f7c58fcac00dcfab4f7069d3dc"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Kunwu-avatar.webp": [
+        23898,
+        "3a603f856ff2c546c0774e74130e543ac2aa003e9691fc06b00518850155d292"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Lightnov-avatar.webp": [
+        16088,
+        "6ade243e52af7c3ed42afcc747ce2326fb890705574b40203363940e0df2b328"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Ludiharpastum-avatar.webp": [
+        18944,
+        "f2fb0b97966c16345f7399544de2ec8a0f220ffef141bfe81441fab2da6527de"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_MechaPufferfish-avatar.webp": [
+        18184,
+        "e226f29a868e62c16ab5cd8725a31da5eb20397c184921bb7d1a71ee8c25d78e"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_MenulisRing-avatar.webp": [
+        23854,
+        "1903ab36f0fad92be6ed296f7ef3ff051716d578bcb63f1909d7bb97fa14b06e"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Morax-avatar.webp": [
+        26192,
+        "40983bb7263a1520434a09d701165298e878beac288086d5adf0474f519ba526"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_MountainGale-avatar.webp": [
+        25022,
+        "75c837db514cfde414ac06e0da4a502d89cda2733308d0f86b6a6bbc925fdfbc"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Narukami-avatar.webp": [
+        19518,
+        "d06cb78aea5c13ca8ddd2e3f70049bb5015dbb3e50012ff354289d8d4496d1a6"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Outlaw-avatar.webp": [
+        18504,
+        "7e0bfd025dd7c2f7247ef1592d01cdd57b8c46157ad530c0fb3650a7118eeb0d"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Phoney-avatar.webp": [
+        19146,
+        "3c65a35b6d72cceff909d5f17733d0d7155e9c93b7462e83eff8f4b37bbefc25"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Pleroma-avatar.webp": [
+        19318,
+        "5eac328d83a94b9bde7a834ca359f35bb16f05c6985039defb9ba4848ea6f726"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Proto-avatar.webp": [
+        16494,
+        "c98fdd411d9512f145b00ab9b0b27f4031341fdf531b3f2a5bedef47a644b1e8"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Pulpfic-avatar.webp": [
+        16676,
+        "74332fed2d01e9fdd39a50deda9a4ccbfabe357ccc2b6bdd0f77dc134e0a0158"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Resurrection-avatar.webp": [
+        18302,
+        "a154c3a17ec79a9a1c2856eb47c643872ab117a60d743b0392a0df9c86329ada"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_SakuraFan-avatar.webp": [
+        16922,
+        "ed0377d80ecb333c33609c8b574ee762354c0b692295cfe5e96811912d25ce6e"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_SandMemoria-avatar.webp": [
+        19642,
+        "533446b7ba6b2131ad94fc2a6cde1ba00db2bf8ee0be7c89bc024f80fcc9e2aa"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_SeeliesLute-avatar.webp": [
+        19288,
+        "fe046e31dadec3e016ebc534abf420d47d08a1a672950c2ac07a9b9fd6df79f2"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Sistrum-avatar.webp": [
+        17888,
+        "8bc0d013ee5e281de09b0b09327ec1d24da6458d63a99bcc18b50650e3844b54"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Theocrat-avatar.webp": [
+        21750,
+        "f45aef2e818e47925a0747acedd9a4f9b58fadb30b50ce364e65d7ad278e552e"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Troupe-avatar.webp": [
+        16050,
+        "f5ed2db2fcbf8cceb623ad9ee8d89dc5a2cc8e8d363ea52ac765075f3fe5c176"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Truelens-avatar.webp": [
+        19296,
+        "fb485a07cd3590d820d38ec81454861986ab69dc0547c8fbfbea32e6f8ce7b0a"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Umpakati-avatar.webp": [
+        17040,
+        "489bcd29ca45823b92e7b192b507b4817b71f373860520dfe08204f3c68a6d8b"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_VaresaTransformer-avatar.webp": [
+        20240,
+        "5a34bc7952505cba0e3845c319ec9b0ccf2339e65c7db7830375a1f04712baf8"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Vorpal-avatar.webp": [
+        15228,
+        "848434cfe8e63b3f1cccc946f9de3f8f139222442bbaf8ec9276b305534baa25"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Wheatley-avatar.webp": [
+        17192,
+        "da76341b78600301ee10a2797e0070b147ccd6afcd3cd779ef7401bfa4d20f02"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Yue-avatar.webp": [
+        20128,
+        "dd62e0353037216494f56d120fec64d58f398cb8fbb6e2f60b317031959bebc2"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Zephyrus-avatar.webp": [
+        17804,
+        "4607caf7ee83e4f54d6a811fcc06683a3b970c2ab0b76002389d6e7b39e44cfe"
+      ],
+      "genshin-w_UI_EquipIcon_Catalyst_Ziedas-avatar.webp": [
+        18014,
+        "75f94da2a8841189942876ffb1053cb065f7c23af592163c6e3f0811e7ad6dbe"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Anchor-avatar.webp": [
+        16992,
+        "951b1bd4b4c117b3cbf570ed11c27dda83e9422e9069ec495d68b91011805f2c"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Aniki-avatar.webp": [
+        11954,
+        "5a46828923cef11576291b3bdb04bb3ec2b6127f6186b145066dc961236b7e7c"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Arakalari-avatar.webp": [
+        19176,
+        "d8d8e1d17e72883d8009b7225a8cbe838cb3ad2fba8eb6fdb554dc4c610192da"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Bakufu-avatar.webp": [
+        14810,
+        "b9aee37975a2630fd2ccc138d32f347d74f4743223cb286902ddd65c093b0304"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_BeastTamer-avatar.webp": [
+        15536,
+        "504d1321f53e36e50d5799694934f8a3f349e55ac881eb3edfc5d1869526c6a5"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Blackrock-avatar.webp": [
+        14524,
+        "d54cd7ab835b8f9f576a7c47ed40af35d3ac824a126982b20d56c9a9e75856cf"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Champion-avatar.webp": [
+        18494,
+        "e8b7c21b7e464865e492c2ee8ad48e8670036aa2ca98187c3fd0b15f304c9d68"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_CrystallineSword-avatar.webp": [
+        17914,
+        "1e2aef8b599ab4d641c7974aab0b4d5bd399308fc5a12a4cb5ff04165059ca2f"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Deshret-avatar.webp": [
+        17682,
+        "f2e4f7b42d299d0c3955c61dd8e080c5070ef3b62441285538180366b04b524e"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Dragonfell-avatar.webp": [
+        18376,
+        "0f5a4882f85d1d54d40d38955059381f08d3833ad7a2f6467f4dd06d93b215fe"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Dvalin-avatar.webp": [
+        19606,
+        "ab99382464a4ccf558f26cf6935b51bfa7d2574f540ed1d6f6ff776f4e553501"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_EmeraldSword-avatar.webp": [
+        13276,
+        "41482ef926cbc46d5e2a3931c11624bfc1303318a68c0499168257c9574aa157"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_EnsisAquilonis-avatar.webp": [
+        24900,
+        "be260cedbedcc06a18957dcc336a1cdaa63a0b95f52a37c480d5b1c03486739d"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_EscapeWheel-avatar.webp": [
+        16772,
+        "643a7c167fd009969571482c9175f0fa7f23d43d932e1bb1f8cc523507dcdc97"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Exotic-avatar.webp": [
+        19186,
+        "dd9c195baf708eee26109c03adfbc43e6c0873000f609d6be27fc3df76b6d540"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Fleurfair-avatar.webp": [
+        18260,
+        "87e3b8e0d8b40a20d4cf31f5ed295086ff02977b378429df18e936d57079c9e8"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Fossil-avatar.webp": [
+        19310,
+        "54e49ebcbdc91fd1c3a7ab04552b7ae19b1dc88ad4be774de458efcc8e188bc5"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Glaive-avatar.webp": [
+        15816,
+        "8b26ce0daeb3475823374cd703c250cab1a09e65555fac1ea613b697a1140e6d"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_GlintstoneClaymore-avatar.webp": [
+        11834,
+        "7f1d59e4db48268cb1fe88c35b787f4b17c83341bb0b7393fad9633ca1776db4"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_GoldenVerdict-avatar.webp": [
+        22234,
+        "eaa278c97ff8c6139c06dad95a2960d2c6597d26413089aaf30d9651fe54f795"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Ilmarinen-avatar.webp": [
+        17166,
+        "73820dcc013cec01622bc35786069f14035485489e523c657b6dac44e698722f"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Isikhulu-avatar.webp": [
+        12298,
+        "8cf626a9c0a9351ea0343324b516d7f560417730521688bb0f8b2d44b8c2ed06"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Itadorimaru-avatar.webp": [
+        15990,
+        "40c34031c1e72cf118cdb0191e1523a9163d727d27e1a5cf8644b1fdb0f297a3"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Kione-avatar.webp": [
+        21062,
+        "c2a336b0bbef7a6e790f787d8e79aad42c2af28670d2f99146b3224c60474109"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Kunwu-avatar.webp": [
+        20338,
+        "9339cb0d09a0ceca31730ad96f036f31696ae836ea9c553e8c2d88d738623dcb"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Lapis-avatar.webp": [
+        17462,
+        "30637dbc35e46613fa11c5fba17bbfc3739a72d6ebadefbd65e902a021b456b2"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Maria-avatar.webp": [
+        15686,
+        "6085a31f6f67bbc2668946e0e026a388129f7746f378b02c2655f3e06fe043a9"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Mechanic-avatar.webp": [
+        19352,
+        "86ef6996989ea6409477af35e583176210076f1708ce0cbea573f6740e3a7b35"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_MillenniaTuna-avatar.webp": [
+        10526,
+        "347285a4dfd46c43873c8388d4b7d0bbf7e56991495f91596f6088f74218da46"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Mitsurugi-avatar.webp": [
+        18216,
+        "de2f5c0d2fc94f4b653d39d67d38424ea6943d5b43d8be4e04e2986d642da26e"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_NatlanEventVennessa-avatar.webp": [
+        17600,
+        "24468b2e82243cb0df8cc6e4e74dae5708caec0c0bd2a46e9aadc06488383d29"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Perdue-avatar.webp": [
+        18444,
+        "511f1d6fdf6b0018fdbd441f1c9ac8d383a3e87a49f05311c40b89ef5d7e6b65"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Pleroma-avatar.webp": [
+        16098,
+        "58cfac009ebbe023d2d898b2c9fcca514e9756ca2207bcfe85136fe0f6346aa3"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Polilith-avatar.webp": [
+        14570,
+        "0621b59a3eb93842ff85a7abad846afb1ffd1c9e7b1a146ee33d352c000d3fe1"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Proto-avatar.webp": [
+        15068,
+        "7c2796aaf49bab235cf75d2a5d3640f0e0a3a0a5ab569f38607b792b202c1522"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_RadianceSword-avatar.webp": [
+        20508,
+        "ca39ca842dfeaa6da3a11b15acb8810feb72492a68beed15a509a13a944a84de"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Reasoning-avatar.webp": [
+        14144,
+        "73173df83281fb3b03a684b8a69ea1727e541bb21c2195311107e6580a648d3b"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Siegfry-avatar.webp": [
+        16508,
+        "4f67f18057e694398cbb479b58a190cd7abc36767640e60fe86af52b6c085574"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Theocrat-avatar.webp": [
+        18164,
+        "da0407e0a698062974f0cc6678ccfeda617ff62a44523d23e3e51e70c7711afa"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Tin-avatar.webp": [
+        16634,
+        "3089b9cb40fa188501cdbe201b7a341988ef71cd761d0833d9016d979e5c41c0"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Troupe-avatar.webp": [
+        19730,
+        "8b151c1d5ae8ce8d7a815f3399b01411c50415127b70e7ea65dbbee78a62202b"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Umpakati-avatar.webp": [
+        12216,
+        "78b03a7712369a266c35ba70e201171144de29e43f2fe632c24cdaa0f73fc324"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Vorpal-avatar.webp": [
+        18000,
+        "c5aea27ca82ef444ddc848c3bbb8c2e2eae0c00bbc27336d42b0216b5a657a53"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Widsith-avatar.webp": [
+        18398,
+        "0017fd493c227b4ea8d4ceac7af959dcc8da289d73b7e603c30d87966071ca32"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Wolfmound-avatar.webp": [
+        17490,
+        "488c747cc329d038ed95574798c61bc1a8b0caf46b4a52c40346febce311ce55"
+      ],
+      "genshin-w_UI_EquipIcon_Claymore_Zephyrus-avatar.webp": [
+        17924,
+        "16c753e38be919c2e458c8061a5c0e8b27cc860ab60147c5f7e74a03636ef0f3"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Aoandon-avatar.webp": [
+        13522,
+        "4c34d6c6bad0f40a023ed994e2f4119be388717b97969c11cbec583cbb6a745f"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Arakalari-avatar.webp": [
+        12556,
+        "ad81e8942802bbc386d49d80f84b4dc7061c96baf9cc688cc6912c6b2e21a753"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Bakufu-avatar.webp": [
+        14304,
+        "f0cf043664ef1767bbc3d52fc03acb9729e6cf5d62b5c85db02f88afa4285340"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Blackrock-avatar.webp": [
+        10742,
+        "f87ff8296b58c9e59d038d2c790d0ffa2827e7ef17c2224de77fe483bb63cece"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_BloodMoon-avatar.webp": [
+        15494,
+        "89baf0deadafdfb1b8d093af9be8f3064c5cc5587bc5b051fb8c8c032ce61e34"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Caduceus-avatar.webp": [
+        16688,
+        "bdd8fe44a8f9d6af019b9c91e7a0def792252d8feb59203f0999d4ed1e8f167d"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Carbine-avatar.webp": [
+        13728,
+        "2921e0607ebb919b4cd524643f5f14f87fcb12a49a6afdba1e0b09fa6e327b39"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Deshret-avatar.webp": [
+        15268,
+        "5b49fb741c0d0ff7a8dc653438dc9fd876861b44c73a8fea2a3d9113b5360686"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Dvalin-avatar.webp": [
+        16040,
+        "0cbbc9d939acb9de8886751c05c5d716443f511de94b51f5969e02841bb7d9db"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Everfrost-avatar.webp": [
+        12556,
+        "7d48cdca67f025ec8a1ca8c766986f6be7c11a0ee64a3457cf0146fb4c85c978"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Exotic-avatar.webp": [
+        11256,
+        "84bad7a0ee3affae30ceef6e7a3a9993abd88727c5d5efc504e267fa95bef5d9"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_FaesCrystalle-avatar.webp": [
+        15052,
+        "3182c016c10aa2475582302a8b6b559dcdaad574894d66463feb39a1375c668c"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Gladiator-avatar.webp": [
+        17180,
+        "ef3036a16a988d49b807f652e4312d6ffaa6e7f3a922b1acecc465ca7041253d"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_GlintstonePolearm-avatar.webp": [
+        12482,
+        "6c9494d129d722ddc09e5a95c10fb8576116ae782646143fc32ae7541284e84c"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Halberd-avatar.webp": [
+        15214,
+        "b714cd0b1a329777652eb2cdadc46a3c6a7c09f99aa413faae093e5a78cc4498"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Homa-avatar.webp": [
+        17342,
+        "f8a1182319e58df3702f7bd74edba79551804dce8ebd8c3b1d10330760cb8d37"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Ilmarinen-avatar.webp": [
+        11362,
+        "8d9fa9858aac75e93fcdf1a562012a403bd8f42fac9123a04ff7b27ddc729179"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Isikhulu-avatar.webp": [
+        9568,
+        "6b167f257176b2e79a80b30e49627a36fcf67dae79ff8de997b5ad8c080d40a2"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Krivule-avatar.webp": [
+        11382,
+        "f6b8c5d106761c5d07287b493ce9492401a822993cb904e6d0e185e84e5ef8ce"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Kunwu-avatar.webp": [
+        15038,
+        "3dbbe66b25f063817a990bcd872a56dfb69585f03a63449e4cadaf1e1044bc45"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Lapis-avatar.webp": [
+        12874,
+        "b0b585e7e3478c849f99b81d6c4646ee1973e5015fbdc543f71810e007956da4"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Maria-avatar.webp": [
+        11384,
+        "32f97f642564b2a4ec7e8475a20ea316cf731f7a016b096216d0c728e4ab4bb5"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Mechanic-avatar.webp": [
+        11264,
+        "11c5aac732adc81a559e4cd9c3ef1873288e4bc58b7eea54a674b1938fdc7361"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Morax-avatar.webp": [
+        17578,
+        "87c8f3d777976a43f63449ff9e3b3b3585e34c295297207d2be660c2a91ea3c0"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Mori-avatar.webp": [
+        12630,
+        "9a18d94f7590a0f617fe024d954cf76ded672bc082b6bd00356545474e398134"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Muguet-avatar.webp": [
+        53622,
+        "5fb2b80829c806ba2504d8b26f0145c9abee3d935a673f4e3c054e26bc2d183e"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Narukami-avatar.webp": [
+        12690,
+        "4734616a58f392f61542aa4a8ee831e56b079badfe0ba4528bc53e8d0c523ffa"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Noire-avatar.webp": [
+        12914,
+        "0cf1903000503af1ddb5947d49e19d3dc8bd2c848cccdedab8425b7e26a4f6b7"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Perdix-avatar.webp": [
+        20402,
+        "74981580ec6cd8161a75889bd297d95a1df788d21cd7cdad1690e06a411e8745"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Proto-avatar.webp": [
+        10682,
+        "884b4ee51eb56afcee643140a397cc5f3f184a6578d1db4678a717803673ecae"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Ruby-avatar.webp": [
+        13028,
+        "b325395b1c5ab9e94e01b68455b061f839a501239cc303726e9aee4eadd3f8c1"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Santika-avatar.webp": [
+        14642,
+        "4655f24e51280c68a1fcaee80b54cd0f62c2b2cef5c7b6f155d03645d9627138"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Shanty-avatar.webp": [
+        15516,
+        "e524549d7e45a7579aac5a95ed325bdf13ac8e5cdc293a4d4f398ce1136413ac"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Stardust-avatar.webp": [
+        13176,
+        "049ae632eb47bd878e5f1be8271db1c211f32b89850d4432020601dd8c9f66a7"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Theocrat-avatar.webp": [
+        15984,
+        "dca2d35a94c49946f4457c891805e6d01366a8621cc259f16af26d22f225f8fe"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Trident-avatar.webp": [
+        23006,
+        "0dcaa957d2605aedf1765e6d6ce8f4f7ac8fbe2f8a1a5aeaeeb5454d11a3a9f9"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_TummaLyhty-avatar.webp": [
+        16510,
+        "7f53a92fa1c0b1106783c63c48fec80a1199f29618ce423046133b32fddbc153"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Umpakati-avatar.webp": [
+        12458,
+        "020724dc184e267d97aa12b88f04684c36b0ff50bade3fff7e9f06393eea99b6"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Vorpal-avatar.webp": [
+        12978,
+        "506ed4501c8bd4cf0c331360ba707ca8c7958629fde7516851044bdeac45d9ea"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Windvane-avatar.webp": [
+        14144,
+        "9efb3aa4340e1301c09585279046378ea8c6ac083aa0317f0bd8f857b57f018a"
+      ],
+      "genshin-w_UI_EquipIcon_Pole_Zephyrus-avatar.webp": [
+        13376,
+        "219604357e8bfef6227473f7936ad2561329f4814bad29c232b7b9559ac5defb"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Amenoma-avatar.webp": [
+        13804,
+        "09243b78397bdcfdd1f0e0c9f40f78c9cb11fc40dde4715df055dafc4263ab3c"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Arakalari-avatar.webp": [
+        13464,
+        "3f24347bac6a9440884ef6935e09ef8f2f64b4a5ab446ec709fce348c4bfb565"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Ayus-avatar.webp": [
+        17842,
+        "b212556eec76d97e53c979c490e0be571f6e61ffa33e13965479124c19476707"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Bakufu-avatar.webp": [
+        11026,
+        "0b05cce82df262280752013e5099e3ccb7e4a1018a1aae6e7daab4bcc6d6728f"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Blackrock-avatar.webp": [
+        13648,
+        "5a610818fbfef80bb8ee73fee40abc9b6a4a035adafb0cd85d87dfac0cbe76cb"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Bloodstained-avatar.webp": [
+        14032,
+        "359f0a7a0a53365883ca1143f56ae5edeff38811c045eaf47e9df45188c5fb34"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Boreas-avatar.webp": [
+        13206,
+        "7094234c2658587275858a38714e60fcdddd8e3dfd508225d07edeca37a27291"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Darker-avatar.webp": [
+        10478,
+        "ca45c9c0f6d0cbebba361773938b3c0e1f3af3b882488189e6cee5e009e06739"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Dawn-avatar.webp": [
+        14004,
+        "cc08c66dfdaadba4d4aa27c4eb40ffdd807f3b6b387a6802776a11bfcd4620b3"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Deshret-avatar.webp": [
+        15992,
+        "b3d81104e9f98d184606e9e25f033bda25d87e3c6668d9b735755ac48a2475cb"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Dvalin-avatar.webp": [
+        19422,
+        "7fb5c769b17eb6dca30c71b158d29add281aac06d7fb8432ca9fbcbc92e8db5b"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Estoc-avatar.webp": [
+        16538,
+        "455f8e3c09838d622ae511dfef7cbe2a08f9141030de7f115768ec8e02096cc6"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Exotic-avatar.webp": [
+        13186,
+        "bdbdb26ec0f25fffb7f600e3d9c911c8428401fa94e158a53024ba10c321300c"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Fajian-avatar.webp": [
+        15342,
+        "b060c1b4b50ea2b52403ab7f1cb97f627629b76ff60d95a868fceec50493af62"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Falcon-avatar.webp": [
+        15674,
+        "cd4fa97da1643cf63a494656a0de81c43b73f733f61714adb4f32ef22a08a5bf"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Fossil-avatar.webp": [
+        13460,
+        "2b40f9bde819b5b800abfc9f31a5d00a7b7083a4ac670ff07fea014e899292ac"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_GlintstoneSword-avatar.webp": [
+        10840,
+        "cfbaa8ba401be5e0a3afa33a4513cb61a8d14d6fea98f9428e54e92de271eacf"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Ilmarinen-avatar.webp": [
+        12656,
+        "54d631a319e3bc1c79bb59ed46d17b4e555061b5dfd581a9fd090f8e8b5cca94"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Isikhulu-avatar.webp": [
+        10428,
+        "0ec35fba444f6e87846ee2701050b6f3ae711e2f1bbb6d7e195438c6655df7e2"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Kasabouzu-avatar.webp": [
+        12198,
+        "62503efa7f6cc698d37cd777945748762b251ae3cd24265f94d994219ec2f222"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Kunwu-avatar.webp": [
+        13188,
+        "a37629bf815842c8e37f5e79dbd7303a58de5b1e12e55941cb1add301d921899"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Machination-avatar.webp": [
+        12294,
+        "bf416c57a81be7d0dc759212bedc9a935dbf20314c3ac798cf8c271b846dc656"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Magnum-avatar.webp": [
+        14054,
+        "e5f717afce5b45cc0c7c8cc600ec44379b0633046d931b3705d5f9fbcaf75dde"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Mechanic-avatar.webp": [
+        12894,
+        "aaedf38974f5fb3e521b2a9cba0538fe18514ed20efe566c0a9632c764c86821"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Miekka-avatar.webp": [
+        12466,
+        "e0d5664451b0ceec846da7b63ad3e68fc6013302b0cb3471902241c89c20bd6f"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Mitsurugi-avatar.webp": [
+        11586,
+        "cbfff1e3afe93d119d96f9e4ea7f51f98deb7bb20243744389a8683a4712666a"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Morax-avatar.webp": [
+        12644,
+        "3988a0b7660c425636c30a174c9deb7c421d8446486d496ef0e6b05995d16cda"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Motsognir-avatar.webp": [
+        16134,
+        "e5a197f65775bef72162634748d4638f320f872da27ee7f441ae969544ef44c4"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Narukami-avatar.webp": [
+        15976,
+        "85e0823c18487190dbe7f525b16ae06c91cbe7f27f025aec14d9e23e965d6dac"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Needle-avatar.webp": [
+        13300,
+        "3f584846573d1edea16b0a316324c66bb98704f05b1fb2c9a0a9b0e9160b1ac7"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Opus-avatar.webp": [
+        15592,
+        "df7c3def4d44ef0921e100b009de5436645826a1e81e4c357a8c9012709e44e7"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_OuterSword-avatar.webp": [
+        20784,
+        "3e493af623443fe253b9e9ccc4614ac3eaac4a8732cebf4583127121c8cba6e7"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Outlaw-avatar.webp": [
+        13242,
+        "f1f923461d40cfbc6b45b103f8a25806baa2106c20bd2972f512ed57cf5a5829"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Pleroma-avatar.webp": [
+        12052,
+        "7833d0c73b72515010a6164e9b760e291d15f8a205cb33a92dac1c972823f5bd"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Proto-avatar.webp": [
+        14274,
+        "2fde750337accb26cc893752207ba0f82acbe3e68c6d56599c3548f0ea132cbf"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Psalmus-avatar.webp": [
+        13200,
+        "a33b856814e239f43a8a8412d643e7f88cda51d8d58bed40944c1c90d1dbff23"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Purewill-avatar.webp": [
+        13840,
+        "2e7d06a5f6271168e4cd0b48eb6a404d0ae6c67608aa1aedc45cfd861d72113a"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Regalis-avatar.webp": [
+        21804,
+        "39f24c09c653b0d64996a693ad66128e1060155e2e0b22ad38f0605a71594525"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Rockkiller-avatar.webp": [
+        12408,
+        "99181c2e1292931b536d8041e4e66aee13e1aa5ee6774d841e5775af3d837ca9"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_SacrificialNgombe-avatar.webp": [
+        12782,
+        "4770b80c86fab40bf94ca29762bc4b6edd50d0f8c6fbe078b1612bdbb87457a6"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Samosvist-avatar.webp": [
+        15066,
+        "28913b7f7cb19e5deaee15b2e2e692f74a48f1eac197087a1c569a34371754ec"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Sashimi-avatar.webp": [
+        11028,
+        "ce657cc7eb3c5cf1d703aa586cc75b337758ad1f406d18265cbee51624dacf77"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_SerpentTooth-avatar.webp": [
+        14368,
+        "d6ecbb2657728a309e4b06915db0c52bc174f3429364e1478bbd78e7ca2bb404"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_SilverwareSaw-avatar.webp": [
+        20630,
+        "9c68ce6ced60a5757bc73e4723da644620f3a63b612d1ef1f7801bf064cabafc"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_SpikedStake-avatar.webp": [
+        10956,
+        "cd6df37d06e50b827f7b6788903d7fa620a73543aa8e9396c504661ddbabd1b5"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Steel-avatar.webp": [
+        14164,
+        "542a7c7e984fffc3e16fa0431255c7eee0e235d46c071b5883ea3b1f9ed49175"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Swanlake-avatar.webp": [
+        15742,
+        "7b91388bce9a3bf55179cdbdf017a74492544de8ac8d0da005c640e247e62d28"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Theocrat-avatar.webp": [
+        13264,
+        "530065994674498aa334c618e31aaaad2f193c27988797c726199033d32dabd7"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Traveler-avatar.webp": [
+        12106,
+        "65554ac2e6a9b3e2df8cfb0176617b742bf937cfdd37d604c09a33d1c58e22a6"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Troupe-avatar.webp": [
+        13666,
+        "ea68c9da6cfe2825b2ac1b373f1761edee0592d517799318d71b8556fe33870c"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Umpakati-avatar.webp": [
+        10594,
+        "8db29288b791642db4f4644a213a0202379f604530bd56a3d3d2271766ba77fd"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Vorpal-avatar.webp": [
+        13416,
+        "64b030a61c9e791156c9ac591bbd2c8aa05268c3005141444333e760fc70acfc"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_WeaponQuestSnezhnaya-avatar.webp": [
+        14478,
+        "84be9ec884cb572ac7586b43207a1cf4ee3c57854e52dd67973f13d7cfd96833"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Widsith-avatar.webp": [
+        14302,
+        "d22824cd8acec89da68bed98ae7f6cf7f167748e6f1baba18ef62393dd77970b"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_XochitlsTube-avatar.webp": [
+        17110,
+        "c1068fd46784d26dbb3ed0c40a3dba7ed139ad41861d56be7b7e76745a1b1aee"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Youtou-avatar.webp": [
+        12094,
+        "1d215ad3fa59ee5b9db041194803e341971622e9022b8e02802ed176b341b168"
+      ],
+      "genshin-w_UI_EquipIcon_Sword_Zephyrus-avatar.webp": [
+        13816,
+        "49961cad340d708e72fe646c87b587bb64895c28faa791941389b5d4952e39ee"
+      ]
+    }
+  }
+}

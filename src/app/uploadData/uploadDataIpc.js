@@ -12,6 +12,7 @@ function createDataSyncWindow() {
         return;
     }
     dataSyncWindow = new BrowserWindow({
+        icon: path.join(__dirname, '../../assets/icon.ico'),
         width: 500,
         height: 400,
         resizable: false,

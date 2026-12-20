@@ -1,12 +1,32 @@
 window.homeInit = function (root, signal) {
     const byId = id => root.querySelector("#" + id);
 
+    window.addEventListener('library-detected', () => { loadGameData(); loadAnalysis(true); }, { signal });
+
     // 渲染游戏列表
     function renderGameList(gameData) {
         const container = byId('game-list-container');
         container.replaceChildren();
         if (!gameData?.length) {
-            container.textContent = '请在游戏库添加游戏。';
+            const empty = document.createElement('div');
+            empty.className = 'home-empty';
+            empty.innerHTML = `
+                <div class="home-empty-icon" aria-hidden="true">＋</div>
+                <h3>游戏库还是空的</h3>
+                <p>可以自动识别这台电脑上已安装的热门游戏，也可以前往「游戏库」手动录入。</p>
+                <button type="button" class="home-empty-detect">自动识别游戏</button>
+                <small>支持热门二游、网游与 Steam / Epic 单机游戏</small>
+            `;
+            empty.querySelector('.home-empty-detect').addEventListener('click', () => {
+                if (!window.GameDetect) return;
+                window.GameDetect.open({
+                    onAdded: () => {
+                        loadGameData();
+                        loadAnalysis(true);
+                    }
+                });
+            }, { signal });
+            container.append(empty);
             return;
         }
 
@@ -23,9 +43,10 @@ window.homeInit = function (root, signal) {
             const progressColor = game.isRunning ? 'rgba(187,253,140,0.7)' : 'rgba(204, 204, 204,0.4)';
 
             gameItem.innerHTML = `
-                <img src="${game.poster_vertical || './assets/poster_vertical.webp'}" alt="${game.name}" class="game-poster">
+                <img alt="" class="game-poster">
                 <div class="game-info">
-                    <h4 title="${game.name}">${game.name}</h4>
+                    <h4></h4>
+                    ${game.isRunning || game.starting ? '<small style="color:var(--surface-accent)">' + (game.isRunning ? '● 正在游戏' : '启动中…') + '</small>' : ''}
                     <p><span>今日</span><strong>${(game.today_time / 3600).toFixed(1)} h</strong></p>
                     <p><span>累计</span><strong>${(game.total_time / 3600).toFixed(1)} h</strong></p>
                     <p><span>近两周</span><strong>${(game.two_weeks_time / 3600).toFixed(1)} h</strong></p>
@@ -33,52 +54,46 @@ window.homeInit = function (root, signal) {
                         <div class="progress" style="background-color: ${progressColor};"></div>
                     </div>
                 </div>
-                <div class="launch-hint hidden">再次点击即可启动游戏</div> <!-- 提示信息 -->
+                <div class="launch-hint">再次点击即可启动游戏</div> <!-- 提示信息 -->
             `;
 
-            let hasClickedOnce = false;
-            let hintTimeout;
-
-            gameItem.addEventListener('click', () => {
-                const launchHint = gameItem.querySelector('.launch-hint');
-
-                if (!hasClickedOnce) {
-                    hasClickedOnce = true;
-                    // 显示启动提示
-                    launchHint.classList.remove('hidden');
-                    launchHint.classList.add('fade-in');
-
-                    // 设置提示淡出动画
-                    hintTimeout = setTimeout(() => {
-                        launchHint.classList.remove('fade-in');
-                        launchHint.classList.add('fade-out');
-                        setTimeout(() => {
-                            launchHint.classList.add('hidden');
-                            launchHint.classList.remove('fade-out');
-                            hasClickedOnce = false; // 重置点击状态
-                        }, 500);
-                    }, 1000); // 提示显示1秒
-
-                } else {
-                    launchGame(game, launchHint);
-                    setTimeout(() => {
-                            launchHint.classList.add('hidden');
-                            launchHint.classList.remove('fade-out');
-                            hasClickedOnce = false; // 重置点击状态
-                    }, 1000);
+            const title = gameItem.querySelector('h4');
+            title.title = title.textContent = game.name;
+            const poster = gameItem.querySelector('img');
+            poster.src = window.electronAPI.filePathToURL(game.poster_vertical || './assets/poster_vertical.webp');
+            const hint = gameItem.querySelector('.launch-hint');
+            let confirmTimer;
+            gameItem.addEventListener('click', async () => {
+                if (game.isRunning || game.starting) return;
+                if (!confirmTimer) {
+                    hint.classList.add('visible');
+                    confirmTimer = setTimeout(() => {
+                        hint.classList.remove('visible');
+                        confirmTimer = null;
+                    }, 1500);
+                    return;
+                }
+                clearTimeout(confirmTimer);
+                confirmTimer = null;
+                game.starting = true;
+                hint.textContent = '启动中…';
+                try {
+                    await window.electronAPI.launchGame(game.id);
+                } catch {
+                    game.starting = false;
+                    hint.textContent = '再次点击即可启动游戏';
+                    hint.classList.remove('visible');
+                    if (!signal.aborted) animationMessage(false, '启动失败，请检查游戏路径。');
                 }
             });
             container.appendChild(gameItem);
         });
     }
 
-
-
-
-
     // 加载游戏数据
     let gameRequest = 0;
     function loadGameData(runningStatus) {
+        if (runningStatus?.some(row => row.timedOut)) animationMessage(false, '一分钟内未检测到游戏进程，请检查启动路径。');
         const request = ++gameRequest;
         const list = byId('game-list-container');
         if (!list.children.length) list.setAttribute('aria-busy', 'true');
@@ -88,33 +103,19 @@ window.homeInit = function (root, signal) {
                 if (runningStatus) {
                     gameData.forEach(game => {
                         const status = runningStatus.find(status => status.id === game.id);
-                        game.isRunning = status ? status.isRunning : false;
+                        game.isRunning = status?.isRunning;
+                        game.starting = status?.starting;
                     });
                 }
                 renderGameList(gameData);
+                if (runningStatus?.some(game => game.isRunning)) {
+                    const today = gameData.reduce((seconds, game) => seconds + game.today_time, 0);
+                    byId('total-time-today').textContent = '今日总时长：' + (today / 3600).toFixed(1) + ' h';
+                }
             })
             .catch(err => console.error("Error loading game data:", err))
             .finally(() => { if (request === gameRequest) list.removeAttribute('aria-busy'); });
     }
-
-    function launchGame(game, launchHint) {
-        // 检查游戏是否已经在运行
-        if (game.isRunning) {
-            animationMessage(false, `${game.name} 正在运行中\n请勿重复点击`)
-            return;
-        }
-        // 调用主进程中的 launch-game
-        window.electronAPI.launchGame(game.path)
-            .then(() => {
-                console.log(`成功启动 ${game.name}`);
-                animationMessage(true, `已启动 ${game.name}, 请等待`)
-            })
-            .catch((error) => {
-                console.error(`无法启动 ${game.name}:`, error);
-                animationMessage(false ,`无法启动 ${game.name}\n请检查路径是否正确。`)
-            });
-    }
-
 
     function displayAnalysisData(todayData, yesterdayData, todayUpdatedAt) {
         const todayTimeElement = byId('total-time-today');
@@ -194,6 +195,16 @@ window.homeInit = function (root, signal) {
 
 
     const tabs = root.querySelectorAll('.tab-button');
+    const rail = root.querySelector('.tabs-container');
+    function trackTab() {
+        const current = rail.querySelector('.active');
+        rail.style.setProperty('--tab-x', current.offsetLeft + 'px');
+        rail.style.setProperty('--tab-size', current.offsetWidth + 'px');
+    }
+    trackTab();
+    const tabObserver = new ResizeObserver(trackTab);
+    tabs.forEach(tab => tabObserver.observe(tab));
+    signal.addEventListener('abort', () => tabObserver.disconnect(), {once:true});
     tabs.forEach(button => button.addEventListener('click', () => {
         tabs.forEach(tab => {
             const active = tab === button;
@@ -202,6 +213,7 @@ window.homeInit = function (root, signal) {
             section.hidden = !active;
             section.classList.toggle('active', active);
         });
+        trackTab();
         root.querySelector('.home-scroll').scrollTop = 0;
         fadePageIn(byId(button.dataset.tab));
         if (button.dataset.tab === 'log') loadLogData(true);
@@ -256,7 +268,11 @@ window.homeInit = function (root, signal) {
         }
     }
 
-    ['weekly-range', 'monthly-range', 'half-year-range'].forEach(id => byId(id).addEventListener('change', render));
+    ['weekly-range', 'monthly-range', 'half-year-range'].forEach(id => {
+        const select = byId(id);
+        const save = rangePreference('home-' + id, select);
+        select.addEventListener('change', () => { save(); render(); }, { signal });
+    });
     refreshButton.addEventListener('click', () => {
         loadAnalysis(true);
         window.electronAPI.send('request-running-status');

@@ -1,6 +1,6 @@
 const { ipcMain, BrowserWindow, shell,app, dialog} = require('electron');
-const { getGameTimeData, addGame, deleteGame, updateGame} = require('../database');
-const {initializeTrackedGames} = require("../gameTracker"); // 确保导入 getGameTimeData
+const { db, addGame, deleteGame, updateGame} = require('../database');
+const {initializeTrackedGames} = require("../gameTracker");
 
 
 // 选择路径对话框
@@ -34,14 +34,13 @@ ipcMain.handle("dialog:openFile", async () => {
 });
 
 
-ipcMain.handle("load-games", async () => {
-    return new Promise((resolve, reject) => {
-        getGameTimeData((err, games) => {
-            if (err) reject(err);
-            else resolve(games);
-        });
-    });
-});
+// Library and tool covers do not use the home page's daily or fortnight totals.
+ipcMain.handle("load-games", () => db.all(`
+    SELECT g.id, g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.total_time, g.path,
+           (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started
+    FROM games g
+    ORDER BY last_started DESC, g.id DESC
+`));
 
 ipcMain.handle("add-game", async (event, gameData) => {
     return new Promise((resolve, reject) => {

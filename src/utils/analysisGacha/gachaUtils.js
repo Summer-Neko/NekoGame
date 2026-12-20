@@ -22,101 +22,42 @@ const HEADERS = {
     "Content-Type": "application/json",
 };
 
-/**
- * 获取所有类型的祈愿记录
- * @param {object} params 查询参数（不包含 cardPoolId）
- * @param {function} report
- * @returns {Promise<object[]>} 祈愿记录数组
- */
+const { saveWuwaPool } = require('./wuwaStore');
+
 async function fetchAllGachaLogs(params, report) {
-    const allLogs = [];
-    let totalNewRecords = 0; // 新增记录计数
-
-    // 循环遍历 GACHA_TYPE_MAP，查询每种类型的祈愿记录
-    for (const [cardPoolType, typeName] of Object.entries(GACHA_TYPE_MAP)) {
-        console.log(`正在请求卡池类型 ${cardPoolType}: ${typeName}`);
-        report(`正在查询卡池: ${typeName}`);
-        const currentParams = { ...params, cardPoolType: parseInt(cardPoolType, 10) };
-
+    if (!/^\d+$/.test(params.playerId)) throw Error('唤取链接缺少有效玩家 ID');
+    let totalRecords = 0, newRecords = 0;
+    const failed = [];
+    for (const [id, name] of Object.entries(GACHA_TYPE_MAP)) {
+        report('正在查询卡池 ' + name);
         try {
-            // 获取当前卡池的所有记录
-            const logs = await fetchGachaLogsByType(currentParams, report);
-            logs.forEach(log => {
-                log.cardPoolType = typeName; // 使用定义的名称
-            });
-
-            allLogs.push(...logs); // 将所有记录收集到 allLogs 数组中
-
-            // 插入或更新记录（按倒序插入，且根据时间戳插入新数据）
-            const newRecordsCount = await insertOrUpdateGachaLogs(logs, params.playerId, report);
-            totalNewRecords += newRecordsCount;
+            const logs = await fetchPool({ ...params, cardPoolType: Number(id) });
+            const added = saveWuwaPool(db, params.playerId, name, logs);
+            totalRecords += logs.length;
+            newRecords += added;
+            report(name + ' 新增 ' + added + ' 条');
         } catch (err) {
-            console.warn(`请求卡池类型 ${typeName} 时出错: ${err.message}`);
-            if (err.response && err.response.status === 502) {
-                // 如果遇到 502 错误，尝试重新获取数据
-                console.log(`502 错误，尝试重试请求卡池类型 ${typeName}`);
-                report(`502 错误，尝试重试请求卡池类型 ${typeName}`);
-                try {
-                    const retryLogs = await retryFetch(currentParams, report);
-                    retryLogs.forEach(log => (log.cardPoolType = typeName));
-                    // 插入重试获取到的记录并统计新增记录数
-                    const retryNewRecordsCount = await insertOrUpdateGachaLogs(retryLogs, params.playerId, report);
-                    totalNewRecords += retryNewRecordsCount;
-                    allLogs.push(...retryLogs);
-                } catch (retryErr) {
-                    console.error(`重试卡池类型 ${typeName} 时依然失败: ${retryErr.message}`);
-                }
-            }
+            failed.push(name);
+            report(name + ' 未同步，' + err.message);
         }
     }
-    return { totalRecords: allLogs.length, newRecords: totalNewRecords };
+    if (failed.length === Object.keys(GACHA_TYPE_MAP).length) throw Error('所有卡池同步失败，请检查链接或网络后重试');
+    return { totalRecords, newRecords, failed };
 }
 
-
-
-/**
- * 按单个类型查询祈愿记录
- * @param {object} params 查询参数
- * @param {function} report
- * @returns {Promise<object[]>} 返回单个卡池类型的祈愿记录数组
- */
-async function fetchGachaLogsByType(params, report) {
-    try {
-        const response = await axios.post(BASE_URL, params, { headers: HEADERS, timeout: 10000 });
-        if (response.status !== 200) throw new Error(`HTTP 状态码: ${response.status}`);
-        console.log(`获取到 ${response.data.data.length} 条记录，当前卡池类型: ${params.cardPoolType}`);
-        report(`获取到 ${response.data.data.length} 条记录，当前卡池类型: ${params.cardPoolType}`);
-        return response.data.data;
-    } catch (err) {
-        global.Notify(false, `请求失败: ${err.message}`)
-        console.error(`请求失败: ${err.message}`);
-        throw err;
-    }
-}
-
-/**
- * 尝试重试请求
- * @param {object} params 请求参数
- * @param {function} report
- * @returns {Promise<object[]>} 重新请求并返回记录
- */
-async function retryFetch(params, report) {
-    let retries = 3;  // 设置最大重试次数
-    while (retries > 0) {
+async function fetchPool(params) {
+    for (let attempt = 0; ; attempt++) {
         try {
-            return await fetchGachaLogsByType(params, report);
-        } catch (err) {
-            retries--;
-            console.log(`重试失败, 剩余重试次数: ${retries}`);
-            report(`重试失败, 剩余重试次数: ${retries}`);
-            if (retries === 0) {
-                console.warn(`请求失败，跳过卡池类型 ${params.cardPoolType}`);
-                report(`请求失败，跳过卡池类型 ${params.cardPoolType}`);
+            const { data } = await axios.post(BASE_URL, params, { headers: HEADERS, timeout: 10000 });
+            if (!Array.isArray(data?.data) || (data.code != null && ![0,200].includes(Number(data.code)))) {
+                throw Error('接口没有返回有效记录');
             }
+            return data.data;
+        } catch (err) {
+            if (err.response?.status !== 502 || attempt >= 2) throw err;
+            await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
         }
     }
-
-    return [];
 }
 
 /**
@@ -142,89 +83,6 @@ function parseGachaUrl(url) {
         serverId: getParam("svr_id", "serverId"),
         recordId: getParam("record_id", "recordId") || "0",
     };
-}
-/**
- * 插入获取到的祈愿记录到数据库
- * @param {object[]} logs 需要插入的祈愿记录数组
- * @param playerId
- * @param {function} report
- */
-
-// 插入获取到的祈愿记录到数据库（按倒序插入）
-async function insertGachaLogs(logs, playerId, report) {
-    const stmt = db.prepare(`
-        INSERT OR REPLACE INTO gacha_logs (player_id, card_pool_type, resource_id, quality_level, resource_type, name, count, timestamp)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
-    `);
-
-    // 过滤掉没有时间戳的记录
-    const validLogs = logs.filter(record => record.time);
-
-    // 倒序插入数据（从数组最后一条记录开始插入）
-    for (let i = validLogs.length - 1; i >= 0; i--) {
-        const record = validLogs[i];
-        stmt.run([
-            playerId,            // 从 params 中获取 player_id
-            record.cardPoolType, // 卡池类型名称
-            record.resourceId,   // 资源 ID
-            record.qualityLevel, // 物品质量
-            record.resourceType, // 资源类型
-            record.name,         // 物品名称
-            record.count,        // 物品数量
-            record.time          // 时间戳
-        ]);
-    }
-
-    stmt.finalize();
-    console.log(`${validLogs.length} 条记录成功插入数据库.`);
-    report(`${validLogs.cardPoolType}成功更新${validLogs.length}条`);
-}
-
-// 根据 player_id 和 card_pool_type 判断是否有记录
-async function getLatestTimestampForPlayer(playerId, cardPoolType) {
-    return new Promise((resolve, reject) => {
-        db.get(
-            'SELECT MAX(timestamp) AS latestTimestamp FROM gacha_logs WHERE player_id = ? AND card_pool_type = ?',
-            [playerId, cardPoolType],
-            (err, row) => {
-                if (err) reject(err);
-                resolve(row ? row.latestTimestamp : null);  // 返回最新的时间戳
-            }
-        );
-    });
-}
-
-// 插入数据（按倒序插入，且只插入时间戳更新的数据）
-async function insertOrUpdateGachaLogs(logs, playerId, report) {
-    // 获取每个卡池最新的时间戳
-    const groupedLogs = {};
-    let newRecordsCount = 0; // 新增记录
-
-    // 按卡池类型和玩家 ID 进行分组
-    logs.forEach(record => {
-        const key = `${playerId}-${record.cardPoolType}`;
-        if (!groupedLogs[key]) {
-            groupedLogs[key] = [];
-        }
-        groupedLogs[key].push(record);
-    });
-
-    // 遍历每个卡池类型，检查是否需要插入或更新
-    for (const [key, groupedRecords] of Object.entries(groupedLogs)) {
-        const [playerId, cardPoolType] = key.split('-');
-        const latestTimestamp = await getLatestTimestampForPlayer(playerId, cardPoolType);
-
-        const validRecords = groupedRecords.filter(record => {
-            // 如果数据库中没有记录，或者时间戳更晚，则插入新记录
-            return !latestTimestamp || new Date(record.time) > new Date(latestTimestamp);
-        });
-
-        if (validRecords.length > 0) {
-            await insertGachaLogs(validRecords, playerId, report); // 批量插入符合条件的记录
-            newRecordsCount += validRecords.length;
-        }
-    }
-    return newRecordsCount;
 }
 
 module.exports = { parseGachaUrl, fetchAllGachaLogs, GACHA_TYPE_MAP };

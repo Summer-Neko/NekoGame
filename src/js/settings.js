@@ -218,6 +218,7 @@ window.settingsInit = function (root, signal) {
         browseButton.innerText = '请等待...';
         try {
             const result = await window.electronAPI.invoke('browse-dataFile');
+            if (result.canceled) return;
             if (result.success) {
                 animationMessage(true, `路径相同: ${result.path}`);
                 dataFilePathInput.value = result.path;
@@ -241,6 +242,7 @@ window.settingsInit = function (root, signal) {
         resetButton.innerText = '请等待...';
         try {
             const result = await window.electronAPI.invoke('reset-dataFile');
+            if (result.canceled) return;
             if (result.success) {
                 animationMessage(true, '目前已是默认路径');
                 dataFilePathInput.value = result.path;

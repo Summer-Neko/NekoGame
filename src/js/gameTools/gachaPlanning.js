@@ -205,10 +205,7 @@ window.gachaPlanningInit = function (root, signal) {
 
 
   async function loadUidRecords(uid, game) {
-    const records = await window.electronAPI.invoke(game.recordMethod);
-    // 根据游戏类型选择过滤字段
-    const idField = game.name === "鸣潮" ? "player_id" : "uid";
-    return records.filter(record => String(record[idField]) === String(uid));
+    return window.electronAPI.invoke(game.recordMethod, uid);
   }
 
 

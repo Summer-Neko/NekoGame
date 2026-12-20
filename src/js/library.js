@@ -1,394 +1,488 @@
 window.libraryInit = function (root, signal) {
     const byId = id => root.querySelector("#" + id);
+    const api = window.electronAPI;
+    const library = root.querySelector('.library');
+    const wall = root.querySelector('.library-wall');
+    const details = root.querySelector('.game-details');
+    const recent = byId('recent-games');
+    const all = byId('library-all');
+    const list = byId('games-list');
+    const scene = root.querySelector('.library-scene');
+    const progress = root.querySelector('.poster-progress');
+    const activityCache = new Map();
+    const search = byId('library-search');
+    const sort = byId('library-sort');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let games = [];
+    let selectedId = null;
     let detailMenuController;
+    let revision = 0;
+    let listRevision = 0;
+    let editingId;
+    let statuses = new Map();
+    const stateOf = status => status?.isRunning ? 'playing' : status?.starting ? 'starting' : 'idle';
 
-    // 加载游戏列表
-    async function loadGames() {
-        const gameList = byId('games-list');
-        gameList.setAttribute('aria-busy', 'true');
+    function renderPlay() {
+        const play = byId('library-play');
+        if (!play) return;
+        const status = statuses.get(selectedId);
+        const state = stateOf(status);
+        play.dataset.state = state;
+        play.disabled = state !== 'idle' || !games.find(game => game.id === selectedId)?.path;
+        const seconds = status?.since ? Math.max(0, Math.floor((Date.now() - status.since) / 1000)) : 0;
+        const elapsed = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+            .map(value => String(value).padStart(2, '0')).join(':');
+        play.querySelector('span').textContent = state === 'playing' ? '正在游戏  ' + elapsed :
+            state === 'starting' ? '启动中…' : '开始游戏';
+    }
+
+    function markRunning() {
+        for (const tile of recent.children) tile.dataset.state = stateOf(statuses.get(Number(tile.dataset.id)));
+    }
+
+    let refreshDetails;
+    const unsubscribe = api.onRunningStatusUpdated(rows => {
+        const otherChanged = rows.some(row => row.id !== selectedId &&
+            !!statuses.get(row.id)?.isRunning !== row.isRunning);
+        const previous = statuses.get(selectedId);
+        statuses = new Map(rows.map(status => [status.id, status]));
+        const current = statuses.get(selectedId);
+        if (rows.some(row => row.timedOut)) animationMessage(false, '一分钟内未检测到游戏进程，请检查启动路径。');
+        markRunning();
+        renderPlay();
+        if (otherChanged && games.length) updateRecentGames();
+        if (previous?.isRunning !== current?.isRunning || previous?.saved !== current?.saved) {
+            refreshDetails?.(previous?.isRunning !== current?.isRunning || previous?.since !== current?.since);
+        }
+    });
+    api.send('request-running-status');
+    const tick = setInterval(() => {
+        if (statuses.get(selectedId)?.isRunning) renderPlay();
+    }, 1000);
+    signal.addEventListener('abort', () => {
+        clearInterval(tick);
+        unsubscribe();
+    }, { once: true });
+    const recentFirst = (a, b) => (b.last_started || '').localeCompare(a.last_started || '') || b.id - a.id;
+    const reading = new IntersectionObserver(([entry]) => {
+        if (!signal.aborted && entry.target.isConnected) library.classList.toggle('reading', !entry.isIntersecting);
+    }, { root: details, rootMargin: '-100px 0px 0px' });
+    signal.addEventListener('abort', () => reading.disconnect(), { once:true });
+
+
+    function picture(game, field, fallback) {
+        const img = new Image();
+        img.alt = '';
+        img.draggable = false;
+        img.decoding = 'async';
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = fallback;
+        };
+        const file = game[field];
+        img.src = api.filePathToURL(file || fallback);
+        return img;
+    }
+
+    let posterController;
+    function stopPoster() {
+        posterController?.abort();
+        progress.hidden = true;
+    }
+    signal.addEventListener('abort', stopPoster, {once:true});
+    async function changePoster(game, request) {
+        stopPoster();
+        posterController = new AbortController();
+        const posterSignal = posterController.signal;
+        progress.hidden = false;
+        const src = api.filePathToURL(game.poster_horizontal || game.poster_vertical || './assets/poster_horizontal.webp');
+        const img = await loadPoster(src, './assets/poster_horizontal.webp', posterSignal);
+        if (request !== revision || posterSignal.aborted) return;
+        progress.hidden = true;
+        if (!img) return;
+        const previous = scene.lastElementChild;
+        scene.append(img);
+        while (scene.childElementCount > 2) scene.firstElementChild.remove();
+        if (!motion.matches) {
+            await img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' }).finished;
+        }
+        previous?.remove();
+    }
+
+    function tile(game, poster) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = poster ? 'poster-tile' : 'rail-tile';
+        button.dataset.id = game.id;
+        button.title = game.name;
+        button.setAttribute('aria-label', game.name);
+        const image = poster ? picture(game, 'poster_vertical', './assets/poster_vertical.webp')
+            : picture(game, 'icon', './assets/icon.png');
+        if (poster) image.loading = 'lazy';
+        button.append(image);
+        if (poster) {
+            const caption = document.createElement('span');
+            const title = document.createElement('strong');
+            const time = document.createElement('small');
+            title.textContent = game.name;
+            time.textContent = game.total_time ? (game.total_time / 3600).toFixed(1) + ' 小时' : '尚未游玩';
+            caption.append(title, time);
+            button.append(caption);
+        }
+        button.onclick = () => {
+            selectGame(game.id);
+            if (poster) recent.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+        };
+        return button;
+    }
+
+    function renderWall() {
+        const query = search.value.trim().toLowerCase();
+        const matches = games.filter(game => game.name.toLowerCase().includes(query));
+        const compare = {
+            time: (a, b) => b.total_time - a.total_time,
+            name: (a, b) => a.name.localeCompare(b.name, 'zh-CN', { numeric: true }),
+            added: (a, b) => b.id - a.id
+        }[sort.value];
+        if (compare) matches.sort(compare);
+        byId('game-count').textContent = matches.length + ' 款';
+        list.replaceChildren(...matches.map(game => tile(game, true)));
+        if (games.length && !matches.length) list.textContent = '没有找到匹配的游戏';
+        root.querySelector('.library-empty').hidden = games.length > 0;
+    }
+
+    function markSelection() {
+        for (const button of recent.children) {
+            button.setAttribute('aria-pressed', String(button.dataset.id === String(selectedId)));
+        }
+        markRunning();
+        all.setAttribute('aria-pressed', String(selectedId === null));
+        library.classList.toggle('browsing', selectedId === null);
+    }
+
+    // Keep the selected game and scroll position when an external launch changes the rail.
+    async function updateRecentGames() {
+        const request = listRevision;
         try {
-            const games = await window.electronAPI.loadGames();
-            if (signal.aborted) return;
-
-            const gamesList = byId("games-list");
-            if (games.length === 0) {
-                gamesList.innerHTML = "<p>请添加游戏</p>";
-                showNoGamesMessage();
-            } else {
-                gamesList.innerHTML = games.map(game => `
-                    <div class="list-item game-item" data-game-id="${game.id}"
-                         style="background-image: url('${window.electronAPI.filePathToURL(game.poster_horizontal) || './assets/poster_horizontal.webp'}');">
-                        <img src="${window.electronAPI.filePathToURL(game.icon) || './assets/icon.png'}" class="game-icon" alt="${game.name}">
-                        <div class="game-info">
-                            <h4>${game.name}</h4>
-                        </div>
-                    </div>
-                `).join("");
-                selectGame(games[0].id); // 默认选择第一个游戏
-                setupGameClickEvents(); // 绑定点击事件
+            const latest = await api.loadGames();
+            if (signal.aborted || request !== listRevision) return;
+            for (const game of games) {
+                const row = latest.find(row => row.id === game.id);
+                if (row) Object.assign(game, { total_time: row.total_time, last_started: row.last_started });
             }
-            byId("game-count").textContent = `${games.length} 个游戏`;
+            games.sort(recentFirst);
+            refreshRecent();
+            if (wall.hidden) list.replaceChildren();
+            else renderWall();
         } catch (error) {
-            console.error("Error loading games:", error);
-        } finally {
-            gameList.removeAttribute('aria-busy');
+            console.error('更新最近游玩列表失败', error);
         }
     }
 
-
-    function showNoGamesMessage() {
-        const detailsContainer = root.querySelector(".game-details");
-        if (detailsContainer) {
-            detailRequest++;
-            detailMenuController?.abort();
-            NekoCharts.disposeWithin(detailsContainer);
-            detailsContainer.innerHTML = "<p>请先添加游戏</p>";
-        } else {
-            console.error("Details container not found.");
+    function refreshRecent() {
+        const items = games.filter(game => game.last_started).slice(0, 6);
+        const current = games.find(game => game.id === selectedId);
+        if (current && !items.includes(current)) items.splice(5, 1, current);
+        const existing = new Map([...recent.children].map(item => [item.dataset.id, item]));
+        const buttons = items.map(game => {
+            const cached = existing.get(String(game.id));
+            if (cached?.title === game.name && cached.dataset.icon === game.icon) return cached;
+            const button = tile(game, false);
+            button.dataset.icon = game.icon;
+            return button;
+        });
+        if (buttons.length !== recent.childElementCount || buttons.some((button, i) => button !== recent.children[i])) {
+            recent.replaceChildren(...buttons);
         }
+        markSelection();
+    }
+
+    function showWall() {
+        stopPoster();
+        reading.disconnect();
+        revision++;
+        detailMenuController?.abort();
+        NekoCharts.disposeWithin(details);
+        details.replaceChildren();
+        details.removeAttribute('aria-busy');
+        details.hidden = true;
+        selectedId = null;
+        refreshRecent();
+        wall.hidden = false;
+        if (!list.childElementCount) renderWall();
+        fadePageIn(wall);
+    }
+
+    async function loadGames(preferredId) {
+        const request = ++listRevision;
+        library.setAttribute('aria-busy', 'true');
+        try {
+            const loaded = await api.loadGames();
+            if (signal.aborted || request !== listRevision) return;
+            activityCache.clear();
+            games = [...loaded].sort(recentFirst);
+            list.replaceChildren();
+            const initial = preferredId === undefined ? games.find(game => game.last_started)?.id : preferredId;
+            if (games.some(game => game.id === initial)) selectGame(initial, true);
+            else showWall();
+        } catch (error) {
+            if (!signal.aborted) animationMessage(false, '游戏库加载失败，请重新打开游戏库。');
+        } finally {
+            if (request === listRevision) library.removeAttribute('aria-busy');
+        }
+    }
+
+    all.onclick = showWall;
+    search.oninput = sort.onchange = renderWall;
+    list.onkeydown = event => {
+        if (!event.target.matches('.poster-tile')) return;
+        const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+        const shift = { ArrowDown: columns, ArrowUp: -columns, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!shift) return;
+        event.preventDefault();
+        const index = [...list.children].indexOf(event.target) + shift;
+        if (index < 0) all.focus();
+        else list.children[index]?.focus();
+    };
+    byId('library-empty-detect').onclick = openGameDetection;
+    root.querySelector('.recent-rail').onkeydown = event => {
+        if (event.key === 'ArrowDown' && !wall.hidden) {
+            event.preventDefault();
+            list.firstElementChild?.focus();
+            return;
+        }
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const buttons = [...recent.children, all];
+        const next = buttons[buttons.indexOf(event.target) + (event.key === 'ArrowLeft' ? -1 : 1)];
+        if (!next) return;
+        next.click();
+        (selectedId === null ? all : recent.querySelector('[aria-pressed="true"]'))?.focus();
+    };
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || selectedId === null || event.defaultPrevented ||
+            document.querySelector(':popover-open,dialog[open]') ||
+            [...root.querySelectorAll('.modal')].some(modal => modal.offsetWidth)) return;
+        showWall();
+        all.focus();
+    }, { signal });
+
+    function openGameDetection() {
+        if (!window.GameDetect) {
+            animationMessage(false, '自动识别功能未加载，请重试。');
+            return;
+        }
+        window.GameDetect.open({
+            onAdded: () => {
+                loadGames(null);
+            }
+        });
     }
 
     // 初始化函数
-    function libraryInit() {
-        loadGames();
+    function bindLibraryControls() {
+        const initial = root.dataset.initialGame;
+        loadGames(initial ? Number(initial) || null : undefined);
 
-        const addMenu = mountDropdown(root.querySelector('.game-list-header .menu-button'), byId('dropdown-menu'), signal);
+        const addMenu = mountDropdown(root.querySelector('.library-add'), byId('dropdown-menu'), signal);
         // 录入窗口按钮
         byId("add-game").addEventListener("click", () => {
             addMenu.close(true);
-            closeEditGameModal(); // 确保关闭编辑窗口
-            openModal(byId("add-game-modal"));
-            resetForm();
+            editGame();
+        });
+        byId("detect-games").addEventListener("click", () => {
+            addMenu.close(true);
+            openGameDetection();
         });
 
-        // 事件委托：绑定到容器元素（例如 .game-details）上
-
-
-        // 关闭录入窗口
-        byId("close-modal").addEventListener("click", () => {
-            closeModal(byId("add-game-modal"));
-        });
-
-        // 关闭编辑窗口
-        byId("close-edit-modal").addEventListener("click", () => {
-            closeModal(byId("edit-game-modal"));
-        });
-
-        // 录入模态窗口的图片选择
-        byId("icon-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("icon-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("game-icon").dataset.filePath = filePath;
-            }
-        });
-
-
-        byId("poster-vertical-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("poster-vertical-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("game-poster-vertical").dataset.filePath = filePath;
-            }
-        });
-
-        byId("poster-horizontal-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("poster-horizontal-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("game-poster-horizontal").dataset.filePath = filePath;
-            }
-        });
-
-
-        // 录入模态窗口路径选择
-        byId("browse-path").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.openFile();
-            if (filePath) byId("game-path").value = filePath;
-        });
-
-        //编辑功能
-        // 编辑模态窗口的图片选择
-        byId("edit-icon-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("edit-icon-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("edit-game-icon").dataset.filePath = filePath;
-            }
-        });
-
-        byId("edit-poster-vertical-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("edit-poster-vertical-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("edit-game-poster-vertical").dataset.filePath = filePath;
-            }
-        });
-
-        byId("edit-poster-horizontal-preview").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.selectImageFile();
-            if (filePath) {
-                byId("edit-poster-horizontal-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(filePath)})`;
-                byId("edit-game-poster-horizontal").dataset.filePath = filePath;
-            }
-        });
-
-        // 编辑模态窗口路径选择
-        byId("edit-browse-path").addEventListener("click", async () => {
-            const filePath = await window.electronAPI.openFile();
-            if (filePath) byId("edit-game-path").value = filePath;
-        });
     }
 
-    // 重置表单
-    function resetForm() {
-        byId("game-name-input").value = '';
-        byId("game-path").value = '';
-        byId("icon-preview").style.backgroundImage = "url('./assets/icon.png')";
-        byId("poster-vertical-preview").style.backgroundImage = "url('./assets/poster_vertical.webp')";
-        byId("poster-horizontal-preview").style.backgroundImage = "url('./assets/poster_horizontal.webp')";
+    function updateHero(game) {
+        byId('game-name').textContent = game.name;
+        byId('total-time').textContent = (game.total_time / 3600).toFixed(1);
+        byId('game-rank').textContent = Number(game.rank) > 0 ? '#' + game.rank : '—';
+        byId('last-played').textContent = game.last_played?.slice(0, 16) || '尚未游玩';
     }
 
-    // 显示录入成功提示
-    function showSuccessMessage() {
-        const message = byId("success-message");
-        message.style.display = "block";
-        setTimeout(() => {
-            message.style.display = "none";
-        }, 2000);
-    }
-
-    // 绑定游戏列表点击事件
-    function setupGameClickEvents() {
-        const gameItems = root.querySelectorAll(".game-item");
-        gameItems.forEach(item => {
-            item.addEventListener("click", () => {
-                // 移除其他游戏项的选中样式
-                gameItems.forEach(el => el.classList.remove("selected"));
-                item.classList.add("selected"); // 为当前游戏项添加选中样式
-                const gameId = item.getAttribute("data-game-id");
-                selectGame(gameId); // 调用选择游戏的逻辑
-            });
-        });
-    }
-
-
-    // 游戏选中效果
-    function selectGame(gameId) {
-        root.querySelectorAll('.game-item').forEach(item => item.classList.remove('selected'));
-        const selectedItem = root.querySelector(`.game-item[data-game-id="${gameId}"]`);
-        if (selectedItem) selectedItem.classList.add('selected');
-        showGameDetails(gameId);
-    }
-
-
-    // 显示游戏详细信息
-
-    let detailRequest = 0;
-    function showGameDetails(gameId) {
-        const request = ++detailRequest;
-        const detailsContainer = root.querySelector(".game-details");
-        if (!detailsContainer) {
-            console.error("Details container not found");
+    async function selectGame(id, rebuild = false) {
+        if (selectedId === id && !rebuild) {
+            details.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
             return;
         }
-
-        detailsContainer.setAttribute('aria-busy', 'true');
+        const request = ++revision;
+        selectedId = id;
+        const current = games.find(game => game.id === id);
+        refreshRecent();
+        library.classList.remove('reading');
+        wall.hidden = true;
+        details.hidden = false;
+        details.scrollTop = 0;
+        details.setAttribute('aria-busy', 'true');
         detailMenuController?.abort();
-
-        window.electronAPI.getGameDetails(gameId)
-                .then(game => {
-                    if (signal.aborted || request !== detailRequest || !game) return;
-                    NekoCharts.disposeWithin(detailsContainer);
-                    detailsContainer.innerHTML = `
-                        <div class="tab-content">
-                            <div class="game-detail-header">
-                                <h2 id="game-name">${game.name}</h2>
-                                <div class="ellipsis-menu">
-                                    <button type="button" class="menu-button dropdown-trigger" aria-label="所选游戏操作" aria-haspopup="menu">⋮</button>
-                                    <div class="library-menu" role="menu" aria-label="所选游戏操作">
-                                        <button type="button" class="dropdown-choice" id="edit-game" role="menuitem">编辑游戏</button>
-                                        <button type="button" class="dropdown-choice" id="delete-game" role="menuitem">删除游戏</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p id="total-time">总时长 ${(game.total_time / 3600).toFixed(1)} h · 排名 ${game.rank || '—'} · 最后运行 ${game.last_played || '—'}</p>
-                            <div class="library-activity">
-                                <section class="library-overview">
-                                    <div class="library-section-header">
-                                        <h3>游玩统计</h3>
-                                        <label for="library-activity-range">时间范围</label>
-                                        <select id="library-activity-range">
-                                            <option value="7">近 7 天</option>
-                                            <option value="30">近 30 天</option>
-                                            <option value="90">近 90 天</option>
-                                            <option value="180" selected>近 180 天</option>
-                                            <option value="custom">自定义</option>
-                                        </select>
-                                    </div>
-                                    <div class="library-custom-period" hidden>
-                                        <label>开始 <input type="date" id="library-range-start"></label>
-                                        <label>结束 <input type="date" id="library-range-end"></label>
-                                        <button type="button" id="library-range-apply" class="refresh-button">应用</button>
-                                    </div>
-                                    <div class="library-activity-status" role="status"></div>
-                                    <div class="library-stats"></div>
-                                </section>
-                                <div class="library-visuals">
-                                    <section class="chart-container attendance-card">
-                                        <div class="chart-header"><h3>出勤表</h3></div>
-                                        <div id="daily-time-chart" class="attendance"></div>
-                                    </section>
-                                    <section class="game-trend">
-                                        <div class="chart-header"><h3>区间游玩趋势</h3></div>
-                                        <div id="game-trend-chart" class="chart-surface"></div>
-                                    </section>
-                                </div>
-                                <section class="library-sessions">
-                                    <div class="library-section-header">
-                                        <h3>游玩记录</h3>
-                                        <label for="library-session-date">按日期筛选</label>
-                                        <input type="date" id="library-session-date">
-                                        <button type="button" id="library-date-reset" class="refresh-button">清除日期</button>
-                                    </div>
-                                    <p class="library-session-status" aria-live="polite"></p>
-                                    <div class="library-session-rows"></div>
-                                    <button type="button" class="refresh-button" id="library-sessions-more" hidden>查看更多</button>
-                                </section>
-                            </div>
-                        </div>
-                    `;
-
-                    // 渲染游戏记录和趋势图
-                    detailMenuController?.abort();
-                    detailMenuController = new AbortController();
-                    const detailSignal = AbortSignal.any([signal, detailMenuController.signal]);
-                    const menu = mountDropdown(detailsContainer.querySelector('.menu-button'),
-                        detailsContainer.querySelector('.library-menu'), detailSignal);
-                    byId('edit-game').addEventListener('click', () => {
-                        menu.close(true);
-                        closeAddGameModal();
-                        editGame();
-                    });
-                    byId('delete-game').addEventListener('click', () => {
-                        menu.close(true);
-                        deleteGame();
-                    });
-                    mountLibraryActivity(detailsContainer.querySelector('.library-activity'), { ...game, id: Number(gameId) }, detailSignal, async () => {
-                        const updated = await window.electronAPI.getGameDetails(gameId);
-                        if (!detailSignal.aborted && updated) {
-                            byId('total-time').textContent = `总时长 ${(updated.total_time / 3600).toFixed(1)} h · 排名 ${updated.rank || '—'} · 最后运行 ${updated.last_played || '—'}`;
-                        }
-                    });
-
-                    detailsContainer.classList.add('show');
-                    fadePageIn(detailsContainer.querySelector('.tab-content'));
-                })
-                .catch(error => {
-                    console.error("Error loading game details:", error);
-                }).finally(() => {
-                    if (request === detailRequest) detailsContainer.removeAttribute('aria-busy');
-                });
-    }
-
-    function closeAddGameModal() {
-        closeModal(byId("add-game-modal"));
-    }
-
-    function closeEditGameModal() {
-        closeModal(byId("edit-game-modal"));
-    }
-
-
-
-    // 提交添加游戏表单
-    byId("add-game-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const gameData = {
-            name: byId("game-name-input").value,
-            icon: byId("game-icon").dataset.filePath || './assets/icon.png',
-            poster_vertical: byId("game-poster-vertical").dataset.filePath || './assets/poster_vertical.webp',
-            poster_horizontal: byId("game-poster-horizontal").dataset.filePath || './assets/poster_horizontal.webp',
-            path: byId("game-path").value,
-        };
+        NekoCharts.disposeWithin(details);
+        details.replaceChildren();
+        changePoster(current, request);
         try {
-            await window.electronAPI.addGame(gameData);
-            byId("add-game-modal").style.display = "none";
-            animationMessage(true, "成功录入游戏");
-            loadGames();
-        } catch (err) {
-            console.error("Error adding game:", err);
-            animationMessage(false, "无法录入游戏，请重试");
-        }
-    });
-
-    function deleteGame() {
-        const confirmation = confirm("确认删除此游戏及其所有数据吗？");
-        if (!confirmation) return;
-
-        const gameId = root.querySelector(".game-item.selected").dataset.gameId;
-
-        window.electronAPI.deleteGame(gameId)
-            .then(() => {
-                animationMessage(false, "游戏已删除")
-                loadGames(); // 重新加载游戏列表
-                showNoGamesMessage(); // 清空游戏详情
-            })
-            .catch(error => {
-                console.error("Error deleting game:", error);
-                animationMessage(false, "删除游戏时发生错误，请重试")
+            const game = await api.getGameDetails(id);
+            if (signal.aborted || request !== revision) return;
+            if (!game) throw new Error('游戏不存在');
+            details.append(byId('game-detail-template').content.cloneNode(true));
+            reading.disconnect();
+            reading.observe(details.querySelector('.library-hero'));
+            updateHero(game);
+            const tool = analysisTool(game);
+            const toolbar = details.querySelector('.library-tools');
+            toolbar.hidden = !tool;
+            if (tool) byId('library-analysis').onclick = () =>
+                window.dispatchEvent(new CustomEvent('open-analysis', {detail: tool}));
+            detailMenuController = new AbortController();
+            const detailSignal = AbortSignal.any([signal, detailMenuController.signal]);
+            const menu = mountDropdown(byId('game-options'), byId('game-menu'), detailSignal);
+            byId('edit-game').onclick = () => {
+                menu.close(true);
+                editGame(game);
+            };
+            byId('delete-game').onclick = () => {
+                menu.close(true);
+                deleteGame(id);
+            };
+            const play = byId('library-play');
+            renderPlay();
+            play.onclick = async () => {
+                play.disabled = true;
+                play.dataset.state = 'starting';
+                play.querySelector('span').textContent = '启动中…';
+                try {
+                    await api.launchGame(id);
+                } catch {
+                    if (!detailSignal.aborted) {
+                        renderPlay();
+                        animationMessage(false, '启动失败，请检查游戏路径。');
+                    }
+                }
+            };
+            const activity = details.querySelector('.library-activity');
+            byId('library-jump').onclick = () => details.scrollTo({
+                top: activity.offsetTop, behavior: motion.matches ? 'instant' : 'smooth'
             });
-    }
-
-
-
-    // 绑定编辑游戏事件
-    function editGame() {
-        const gameId = root.querySelector(".game-item.selected")?.dataset.gameId;
-        if (!gameId) return alert("请选择一个游戏进行编辑");
-
-        window.electronAPI.getGameDetails(gameId).then(game => {
-            // 填充编辑表单数据
-            byId("edit-game-name-input").value = game.name;
-            byId("edit-game-icon").dataset.filePath = game.icon;
-            byId("edit-icon-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(game.icon)})`;
-            byId("edit-game-poster-vertical").dataset.filePath = game.poster_vertical;
-            byId("edit-poster-vertical-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(game.poster_vertical)})`;
-            byId("edit-game-poster-horizontal").dataset.filePath = game.poster_horizontal;
-            byId("edit-poster-horizontal-preview").style.backgroundImage = `url(${window.electronAPI.filePathToURL(game.poster_horizontal)})`;
-            byId("edit-game-path").value = game.path;
-
-            // 显示编辑模态窗口
-            openModal(byId("edit-game-modal"));
-        }).catch(error => {
-            console.error("Error fetching game details:", error);
-        });
-    }
-
-    // 编辑表单提交
-    byId("edit-game-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const gameId = root.querySelector(".game-item.selected")?.dataset.gameId;
-        const gameData = {
-            id: gameId,
-            name: byId("edit-game-name-input").value,
-            icon: byId("edit-game-icon").dataset.filePath || './assets/icon.png',
-            poster_vertical: byId("edit-game-poster-vertical").dataset.filePath || './assets/poster_vertical.webp',
-            poster_horizontal: byId("edit-game-poster-horizontal").dataset.filePath || './assets/poster_horizontal.webp',
-            path: byId("edit-game-path").value,
-        };
-
-        try {
-            await window.electronAPI.updateGame(gameData);
-            animationMessage(true, "游戏已更新");
-            byId("edit-game-modal").style.display = "none";
-            loadGames();
-        } catch (err) {
-            console.error("Error updating game:", err);
-            animationMessage(false, "更新游戏时发生错误，请重试")
+            let refreshId = 0;
+            async function refreshHero(reorder = true) {
+                const seq = ++refreshId;
+                const updated = await api.getGameDetails(id);
+                if (detailSignal.aborted || seq !== refreshId || !updated) return;
+                updateHero(updated);
+                current.total_time = updated.total_time;
+                current.last_started = updated.last_started;
+                if (reorder) {
+                    games.sort(recentFirst);
+                    list.replaceChildren();
+                    refreshRecent();
+                }
+            }
+            const reloadActivity = mountLibraryActivity(activity, { ...game, id }, detailSignal, refreshHero, activityCache);
+            let lastStats = Date.now();
+            refreshDetails = changed => {
+                refreshHero(changed).catch(console.error);
+                if (changed || Date.now() - lastStats >= 60000) {
+                    lastStats = Date.now();
+                    reloadActivity();
+                }
+            };
+            detailSignal.addEventListener('abort', () => { refreshDetails = null; }, { once: true });
+            if (!motion.matches) {
+                details.querySelectorAll('#game-name, .hero-facts, .hero-actions, .library-overview').forEach((node,i) =>
+                    node.animate([{ opacity:0, transform:'translateY(7px)' }, { opacity:1, transform:'none' }],
+                        { duration:250, delay:i*32, easing:'cubic-bezier(.2,.76,.22,1)', fill:'backwards' }));
+            }
+        } catch (error) {
+            if (!signal.aborted && request === revision) {
+                showWall();
+                animationMessage(false, '无法读取游戏详情，请重试。');
+                console.error(error);
+            }
+        } finally {
+            if (request === revision) details.removeAttribute('aria-busy');
         }
-    });
+    }
 
-    libraryInit();
+    async function deleteGame(gameId) {
+        const name = games.find(game => game.id === gameId)?.name;
+        const confirmed = await confirmAction(
+            '将移除《' + name + '》在 NekoGame 中的游戏库条目、游玩记录与时长统计。\n\n不会卸载游戏',
+            '从游戏库移除？', '移除游戏');
+        if (!confirmed || signal.aborted) return;
+        try {
+            await api.deleteGame(gameId);
+            if (signal.aborted) return;
+            animationMessage(true, '已从游戏库移除');
+            await loadGames(null);
+        } catch (error) {
+            animationMessage(false, '移除游戏失败，请重试');
+        }
+    }
+
+    const editor = byId('game-editor');
+    const nameInput = byId('game-name-input');
+    const pathInput = byId('game-path');
+    const artwork = editor.querySelectorAll('[data-field]');
+    const save = editor.querySelector('[type=submit]');
+
+    function preview(button, path) {
+        button.dataset.path = path;
+        const src = path.startsWith('./assets/') ? path : api.filePathToURL(path);
+        button.style.backgroundImage = 'url("' + src + '")';
+    }
+
+    function editGame(game) {
+        editingId = game ? selectedId : null;
+        byId('game-editor-title').textContent = game ? '编辑游戏' : '添加游戏';
+        save.textContent = game ? '保存更改' : '添加到游戏库';
+        nameInput.value = game?.name || '';
+        pathInput.value = game?.path || '';
+        artwork.forEach(button => {
+            const field = button.dataset.field;
+            preview(button, game?.[field] || './assets/' + field + (field === 'icon' ? '.png' : '.webp'));
+        });
+        editor.showModal();
+    }
+
+    byId('close-editor').onclick = () => dismissDialog(editor);
+    artwork.forEach(button => {
+        button.onclick = async () => {
+            const path = await api.selectImageFile();
+            if (path) preview(button, path);
+        };
+    });
+    byId('browse-path').onclick = async () => {
+        const path = await api.openFile();
+        if (!path) return;
+        pathInput.value = path;
+        if (!nameInput.value.trim()) nameInput.value = path.split(/[\\/]/).pop().replace(/\.exe$/i, '');
+    };
+    byId('game-form').onsubmit = async event => {
+        event.preventDefault();
+        if (save.disabled) return;
+        if (!nameInput.value.trim()) return nameInput.focus();
+        if (!pathInput.value) return byId('browse-path').click();
+        const game = { name: nameInput.value.trim(), path: pathInput.value };
+        artwork.forEach(button => { game[button.dataset.field] = button.dataset.path; });
+        save.disabled = true;
+        try {
+            let id = editingId;
+            if (id != null) await api.updateGame({ ...game, id });
+            else id = await api.addGame(game);
+            if (signal.aborted) return;
+            dismissDialog(editor);
+            animationMessage(true, editingId != null ? '游戏已更新' : '已添加到游戏库');
+            loadGames(id);
+        } catch (error) {
+            save.textContent = '重试保存';
+            pathInput.focus();
+            byId('game-editor-title').textContent = /已存在|UNIQUE/.test(error.message) ? '此游戏已在库中' : '保存失败，请检查游戏路径';
+        } finally {
+            save.disabled = false;
+        }
+    };
+
+    bindLibraryControls();
 };

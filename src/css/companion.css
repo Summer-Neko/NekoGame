@@ -1,0 +1,74 @@
+.neko-dialog, .neko-tip {
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--surface-accent) 7%, #211f28);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary, white);
+    box-shadow: 0 14px 55px #08051166;
+    -webkit-app-region: no-drag;
+}
+.neko-tip {
+    position: fixed; inset: auto; margin: 0; padding: 8px 12px;
+    max-width: min(340px, 90vw); font: 12px/1.55 "Microsoft YaHei UI", sans-serif;
+    white-space: pre-line; overflow-wrap: anywhere; pointer-events: none; border-radius: 9px;
+}
+.neko-dialog { width: min(454px, 92vw); padding: 25px; border-radius: 20px; }
+.neko-dialog::backdrop { background: #0c091487; backdrop-filter: blur(6px); }
+.neko-dialog h2 { font-size: 22px; margin: 10px 0; }
+.neko-dialog form > small { color: var(--surface-accent); font-weight: 700; letter-spacing: .08em; }
+.neko-dialog p, .welcome label small { color: var(--text-secondary); line-height: 1.6; font-size: 13px; }
+.welcome label {
+    display: flex; align-items: flex-start; gap: 10px; padding: 15px; margin-block: 10px; cursor: pointer;
+    border: 1px solid var(--surface-border); border-radius: 13px;
+    background: #ffffff05; transition: background-color .16s, border-color .16s;
+}
+.welcome label:has(:checked) { background: var(--highlight-hover); border-color: var(--highlight-outline); }
+.welcome label span { display: grid; gap: 5px; font-size: 15px; }
+.welcome input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.welcome label:has(:focus-visible) { outline: 2px solid var(--surface-accent); outline-offset: 3px; }
+.neko-dialog footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.neko-dialog button {
+    background: #ffffff0d; border: 1px solid var(--surface-border); color: inherit; padding: 8px 15px;
+    border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.neko-dialog button.primary { background: var(--highlight-fill); color: var(--highlight-ink); font-weight: bold; }
+.neko-dialog button:hover { filter: brightness(1.14); }
+.neko-dialog button:disabled { opacity: .45; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .neko-tip:popover-open { animation: companion-in .14s ease-out; }
+    @keyframes companion-in { from { transform: translateY(3px); opacity: .15; } }
+}
+.share-sheet { width: min(590px, 94vw); padding: 18px; }
+.share-sheet h2 { font-size: 17px; margin: 0; }
+.share-sheet p { margin: 6px 0 12px; }
+.share-sheet .share-preview { max-height: min(59vh, 740px); overflow: auto; border-radius: 12px; background: #ffffff06; }
+.share-loader { display: grid; place-content: center; justify-items: center; gap: 14px; height: min(33vh, 224px); font-size: 13px; color: var(--text-secondary); }
+.share-loader i { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface-border); border-top-color: var(--surface-accent); animation: loading-spin .75s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .share-loader i { animation: none; } }
+.share-sheet canvas { display: block; width: 100%; }
+.share-sheet footer { margin-top: 12px; gap: 6px; }
+.share-sheet output { margin-right: auto; font-size: 12px; }
+.share-sheet button { padding: 7px 11px; }
+
+.welcome em { display:block; margin-top: 6px; color: var(--surface-accent); font-style: normal; font-weight: bold; }
+#art-indicator {
+    -webkit-app-region: no-drag; border: 1px solid var(--surface-border); border-radius: 9px;
+    margin-right: 10px; padding: 5px 12px; cursor: pointer; color: white; font-size: 12px;
+    background: linear-gradient(to right, color-mix(in srgb, var(--surface-accent) 35%, transparent) var(--download), transparent 0), #23202ee0;
+}
+#art-transfers {
+    position: fixed; inset: 39px 12px auto auto; width: min(420px, 87vw); margin: 0; padding: 17px;
+    max-height: calc(100vh - 52px); font-size: 13px; border-radius: 15px;
+}
+#art-transfers header { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700; }
+#art-transfers button { font-size: 12px; padding: 5px 8px; }
+#art-transfers header button { font-size: 18px; border: none; padding: 2px 8px; }
+#art-transfers nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 13px 0; }
+#art-transfers nav [aria-pressed=true] { background: var(--highlight-fill); color: var(--highlight-ink); }
+#art-transfers progress { display: block; width: 100%; height: 9px; accent-color: var(--surface-accent); margin: 9px 0 3px; }
+#art-transfers small { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.transfer-rows { max-height: 39vh; overflow: auto; margin-top: 10px; }
+.transfer-rows div { display: grid; grid-template-columns: 1fr auto 62px; gap: 8px; padding: 8px 6px 8px 0; border-top: 1px solid var(--surface-border); align-items: center; }
+.transfer-rows b { text-align: right; font-weight: 500; color: var(--surface-accent); }
+.transfer-rows [data-status=已完成] b { color: #87d6b7; }
+.transfer-rows [data-status=未完成] b { color: #ff9292; }
+#art-transfers { transform-origin: right top; }

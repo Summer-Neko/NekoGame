@@ -5,7 +5,13 @@ const { getZzzPoolRequests } = require('./zzzPools');
 
 const MAX_RATE_LIMIT_RETRIES = 3;
 const MAX_AUTOMATIC_WAIT = 30000;
-let requestInterval = 400;
+// Keep five records per page and a single in-flight request. Count network time
+// toward the interval. After throttling, recover gradually instead of staying slow
+// until the whole application is restarted.
+const normalInterval = 320;
+const minimumInterval = 280;
+let requestInterval = normalInterval;
+let successes = 0;
 let nextRequestAt = 0;
 let requestQueue = Promise.resolve();
 
@@ -58,13 +64,22 @@ async function readPage(href) {
         const { data } = response;
         const code = Number(data?.retcode);
         if (response.status === 429 || code === -110) {
+            successes = 0;
             requestInterval = 1000;
             const cooldown = Math.max(2000 * (retry + 1), retryAfterMs(response.headers?.['retry-after']));
             nextRequestAt = performance.now() + cooldown;
             if (retry >= MAX_RATE_LIMIT_RETRIES) throw rateLimitError();
             continue;
         }
-        if (data?.retcode === 0 && Array.isArray(data.data?.list)) return data.data;
+        if (data?.retcode === 0 && Array.isArray(data.data?.list)) {
+            if (++successes >= 12) {
+                successes = 0;
+                requestInterval = requestInterval > normalInterval
+                    ? Math.max(normalInterval, requestInterval - 100)
+                    : Math.max(minimumInterval, requestInterval - 20);
+            }
+            return data.data;
+        }
         if ([-101, -100, -109].includes(code)
             || (code === -1 && /auth\s*key.*(?:time\s*out|expir|invalid)|authkey.*(?:过期|失效)/i.test(data?.message || ''))) {
             const error = new Error('调频记录链接已失效，请在游戏内重新打开调频记录页面后重试。');

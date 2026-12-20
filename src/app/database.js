@@ -1,9 +1,8 @@
-const sqlite3 = require('sqlite3').verbose();
+const { Database } = require('./sql');
 const path = require('path');
 const dayjs = require('dayjs');
 const timezone = require('dayjs/plugin/timezone');
 const utc = require('dayjs/plugin/utc');
-const { ipcRenderer } = require('electron');
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -13,220 +12,70 @@ const chinaTimezone = 'Asia/Shanghai';
 // 获取 nekoGameFolderPath
 const nekoGameFolderPath = process.env.NEKO_GAME_FOLDER_PATH;
 
-const db = new sqlite3.Database(path.join(nekoGameFolderPath, "neko_game.db"), (err) => {
-    if (err) {
-        console.error("Database connection failed:", err.message);
-    } else {
-        console.log("Connected to the database.");
-    }
-});
-const db2 = new sqlite3.Database(path.join(nekoGameFolderPath, "gacha_data.db"), (err) => {
-    if (err) {
-        console.error("Database connection failed:", err.message);
-    } else {
-        console.log("Connected to the database.");
-    }
-});
+const db = new Database(path.join(nekoGameFolderPath, 'neko_game.db'));
+const db2 = new Database(path.join(nekoGameFolderPath, 'gacha_data.db'));
 
-
-// 初始化数据库函数
 function initializeDatabase() {
-    db.serialize(() => {
-        // 创建 games 表
-        db.run(`
-            CREATE TABLE IF NOT EXISTS games (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                icon BLOB,
-                poster_vertical BLOB,
-                poster_horizontal BLOB,
-                path TEXT UNIQUE NOT NULL,
-                total_time INTEGER DEFAULT 0
-            )
-        `, (err) => {
-            if (err) {
-                console.error("Error creating games table:", err.message);
-            } else {
-                console.log("Games table created or already exists.");
-            }
-        });
-
-        // 创建 game_sessions 表
-        db.run(`
-            CREATE TABLE IF NOT EXISTS game_sessions (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                game_id INTEGER NOT NULL,
-                start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                end_time TIMESTAMP,
-                duration INTEGER,
-                FOREIGN KEY (game_id) REFERENCES games (id)
-            )
-        `, (err) => {
-            if (err) {
-                console.error("Error creating game_sessions table:", err.message);
-            } else {
-                console.log("Game_sessions table created or already exists.");
-            }
-        });
-
-        // 新增设置表
-        db.run(`
-            CREATE TABLE IF NOT EXISTS settings (
-                key TEXT PRIMARY KEY,
-                value TEXT
-            )
-        `, (err) => {
-            if (err) {
-                console.error("Error creating settings table:", err.message);
-            } else {
-                console.log("Settings table created or already exists.");
-            }
-        });
-
-        // 创建分析数据缓存表
-        db.run(`
-            CREATE TABLE IF NOT EXISTS analysis_cache (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                analysis_type TEXT NOT NULL,
-                date DATE NOT NULL,
-                data TEXT NOT NULL,
-                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                UNIQUE(analysis_type, date)
-            )
-        `, (err) => {
-            if (err) console.error("Error creating analysis_cache table:", err.message);
-            else console.log("Analysis cache table created or already exists.");
-        });
-
-        // 创建索引以优化查询性能
-        db.run(`
-            CREATE INDEX IF NOT EXISTS idx_game_sessions_game_id ON game_sessions (game_id)
-        `, (err) => {
-            if (err) {
-                console.error("Error creating index on game_sessions (game_id):", err.message);
-            } else {
-                console.log("Index on game_sessions (game_id) created or already exists.");
-            }
-        });
-
-        db.run(`
-            CREATE INDEX IF NOT EXISTS idx_game_sessions_start_time ON game_sessions (start_time)
-        `, (err) => {
-            if (err) {
-                console.error("Error creating index on game_sessions (start_time):", err.message);
-            } else {
-                console.log("Index on game_sessions (start_time) created or already exists.");
-            }
-        });
-    });
-    db2.serialize(() => {
-        db2.run(`
-            CREATE TABLE IF NOT EXISTS gacha_logs (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                player_id TEXT NOT NULL,
-                card_pool_type TEXT NOT NULL,
-                resource_id TEXT,
-                quality_level INTEGER,
-                resource_type TEXT,
-                name TEXT,
-                count INTEGER,
-                timestamp TEXT NOT NULL
-            );
-        `, (err) => {
-            if (err) {
-                console.error("Failed to initialize gacha_logs table:", err.message);
-            } else {
-                console.log("gacha_logs table initialized successfully.");
-            }
-        });
-        db2.run(`
-            CREATE TABLE IF NOT EXISTS starRail_gacha (
-                id TEXT PRIMARY KEY,
-                uid TEXT NOT NULL,
-                gacha_id TEXT NOT NULL,
-                gacha_type TEXT NOT NULL,
-                item_id TEXT,
-                count INTEGER,
-                time TEXT NOT NULL,
-                name TEXT,
-                lang TEXT,
-                item_type TEXT,
-                rank_type INTEGER
-            );
-        `, (err) => {
-            if (err) {
-                console.error("Failed to initialize starRail_gacha table:", err.message);
-            } else {
-                console.log("starRail_gacha table initialized successfully.");
-            }
-        });
-        db2.run(`
-            CREATE TABLE IF NOT EXISTS genshin_gacha (
-                id TEXT PRIMARY KEY,
-                uid TEXT NOT NULL,
-                gacha_id TEXT,
-                gacha_type TEXT NOT NULL,
-                item_id TEXT DEFAULT '',
-                count INTEGER,
-                time TEXT NOT NULL,
-                name TEXT,
-                lang TEXT,
-                item_type TEXT,
-                rank_type INTEGER
-            );
-        `, (err) => {
-            if (err) {
-                console.error("Failed to initialize genshin_gacha table:", err.message);
-            } else {
-                console.log("genshin_gacha table initialized successfully.");
-            }
-        });
-        db2.run(`
-            CREATE TABLE IF NOT EXISTS zzz_gacha (
-                id TEXT PRIMARY KEY,
-                uid TEXT NOT NULL,
-                gacha_id TEXT,
-                gacha_type TEXT NOT NULL,
-                item_id TEXT,
-                count INTEGER,
-                time TEXT NOT NULL,
-                name TEXT,
-                lang TEXT,
-                item_type TEXT,
-                rank_type INTEGER
-            );
-        `, (err) => {
-            if (err) {
-                console.error("Failed to initialize zzz_gacha table:", err.message);
-            } else {
-                console.log("zzz_gacha table initialized successfully.");
-            }
-        });
-        db2.run(`
-            CREATE TABLE IF NOT EXISTS miliastra_gacha (
-                id TEXT PRIMARY KEY,
-                uid TEXT NOT NULL,
-                gacha_id TEXT,
-                gacha_type TEXT NOT NULL,
-                item_id TEXT,
-                count INTEGER,
-                time TEXT NOT NULL,
-                name TEXT,
-                lang TEXT,
-                item_type TEXT,
-                rank_type INTEGER
-            );
-        `, (err) => {
-            if (err) {
-                console.error("Failed to initialize miliastra_gacha table:", err.message);
-            } else {
-                console.log("miliastra_gacha table initialized successfully.");
-            }
-        });
-    });
-    return Promise.all([db, db2].map(connection => new Promise(resolve => connection.wait(resolve))));
+    db.transaction(() => db.exec(`
+        CREATE TABLE IF NOT EXISTS games (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            icon BLOB,
+            poster_vertical BLOB,
+            poster_horizontal BLOB,
+            path TEXT UNIQUE NOT NULL,
+            total_time INTEGER DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS game_sessions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id INTEGER NOT NULL,
+            start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            end_time TIMESTAMP,
+            duration INTEGER,
+            FOREIGN KEY (game_id) REFERENCES games (id)
+        );
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT
+        );
+        CREATE TABLE IF NOT EXISTS analysis_cache (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analysis_type TEXT NOT NULL,
+            date DATE NOT NULL,
+            data TEXT NOT NULL,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(analysis_type, date)
+        );
+        CREATE INDEX IF NOT EXISTS idx_game_sessions_game_id ON game_sessions (game_id);
+        CREATE INDEX IF NOT EXISTS idx_game_sessions_start_time ON game_sessions (start_time)
+    `))();
+    db2.transaction(() => {
+        db2.exec(require('../utils/analysisGacha/silverStore').SILVER_SCHEMA_SQL);
+        db2.exec('CREATE INDEX IF NOT EXISTS idx_silver_history ON silver_gacha(uid, time DESC, position ASC)');
+        db2.exec(`
+        CREATE TABLE IF NOT EXISTS gacha_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            player_id TEXT NOT NULL,
+            card_pool_type TEXT NOT NULL,
+            resource_id TEXT,
+            quality_level INTEGER,
+            resource_type TEXT,
+            name TEXT,
+            count INTEGER,
+            timestamp TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_wuwa_snapshot ON gacha_logs(player_id, card_pool_type, timestamp);
+        `);
+        if (!db2.pragma('table_info(gacha_logs)').some(field => field.name === 'draw_order')) {
+            db2.exec('ALTER TABLE gacha_logs ADD COLUMN draw_order INTEGER');
+        }
+        require('../utils/analysisGacha/miHoMo/insertLogs').ensureAccountKeys(db2);
+        db2.exec('CREATE INDEX IF NOT EXISTS idx_wuwa_history ON gacha_logs(player_id, timestamp DESC, draw_order ASC, id DESC)');
+        for (const table of ['genshin_gacha','starRail_gacha','zzz_gacha','miliastra_gacha']) {
+            db2.exec(`CREATE INDEX IF NOT EXISTS idx_${table}_history ON ${table}(uid, time DESC, length(id) DESC, id DESC)`);
+        }
+    })();
 }
-
 
 // 添加游戏信息
 function addGame(gameData, callback) {
@@ -275,19 +124,11 @@ function getGameDetails(gameId, callback) {
     db.get(`
         SELECT g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.path,
                g.total_time, 
+               (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started,
                (SELECT end_time FROM game_sessions WHERE game_id = g.id ORDER BY end_time DESC LIMIT 1) AS last_played,
                (SELECT CASE WHEN g.total_time > 0 THEN 
                    (SELECT COUNT(*) + 1 FROM games AS g2 WHERE g2.total_time > g.total_time)
-                   ELSE '--' END) AS rank,
-               (SELECT AVG(daily.total_time) / 3600  -- 将秒数转换为小时
-                FROM (
-                    SELECT SUM(duration) AS total_time
-                    FROM game_sessions
-                    WHERE game_id = g.id 
-                    AND DATE(start_time) >= DATE('now', '-6 months')
-                    GROUP BY DATE(start_time)
-                ) AS daily
-               ) AS avg_daily_time  -- 平均每日游戏时长
+                   ELSE '--' END) AS rank
         FROM games AS g
         WHERE g.id = ?
     `, [gameId], callback);
@@ -311,38 +152,6 @@ function getGameTrendData(gameId, callback) {
 
 
 
-function startSession(gameId, callback) {
-    const startTime = dayjs().tz(chinaTimezone).format('YYYY-MM-DD HH:mm:ss');
-    const initialDuration = 0;
-    db.run(`
-        INSERT INTO game_sessions (game_id, start_time, end_time, duration)
-        VALUES (?, ?, ?, ?)
-    `, [gameId, startTime, startTime, initialDuration], function (err) {
-        if (err) {
-            console.error("Error starting session:", err);
-            callback(err);
-        } else {
-            callback(null, this.lastID); // 返回新 session 的 ID
-        }
-    });
-}
-
-
-
-function endSession(gameId, callback) {
-    const endTime = new Date().toISOString();
-    db.run(`
-        UPDATE game_sessions 
-        SET end_time = ?, duration = strftime('%s', ?) - strftime('%s', start_time)
-        WHERE game_id = ? AND end_time IS NULL
-    `, [endTime, endTime, gameId], function (err) {
-        if (err) return callback(err);
-        callback(null, this.changes);
-    });
-}
-
-
-// 查询游戏时长数据
 function getGameTimeData(callback) {
     const now = dayjs().tz(chinaTimezone);
     const todayStart = now.startOf('day').format('YYYY-MM-DD HH:mm:ss');
@@ -357,6 +166,7 @@ function getGameTimeData(callback) {
             g.poster_vertical,
             g.total_time,
             g.path,
+            MAX(s.start_time) AS last_started,
             COALESCE(SUM(CASE WHEN s.start_time >= ? THEN s.duration ELSE 0 END), 0) AS today_time,
             COALESCE(SUM(CASE WHEN s.start_time >= ? THEN s.duration ELSE 0 END), 0) AS two_weeks_time
         FROM games g
@@ -374,10 +184,14 @@ function getGameTimeData(callback) {
 }
 
 function deleteGame(gameId, callback) {
-    db.run(`DELETE FROM games WHERE id = ?`, [gameId], function (err) {
-        if (err) return callback(err);
-        db.run(`DELETE FROM game_sessions WHERE game_id = ?`, [gameId], callback);
-    });
+    try {
+        db.transaction(() => {
+            db.prepare('DELETE FROM game_sessions WHERE game_id = ?').run(gameId);
+            db.prepare('DELETE FROM games WHERE id = ?').run(gameId);
+            db.exec('DELETE FROM analysis_cache');
+        })();
+    } catch (error) { return callback(error); }
+    callback(null);
 }
 
 // 检查路径是否已存在
@@ -455,8 +269,6 @@ module.exports = {
     db2,
     initializeDatabase,
     addGame,
-    startSession,
-    endSession,
     getGameTimeData,
     getGameDetails,
     getGameTrendData,

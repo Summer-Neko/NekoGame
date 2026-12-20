@@ -12,9 +12,8 @@
     overflow: hidden;
     -webkit-app-region: no-drag;
 }
-.release-dialog[open] { display: flex; flex-direction: column; animation: update-dialog-in 160ms ease-out; }
+.release-dialog[open] { display: flex; flex-direction: column; }
 .release-dialog::backdrop { background: #15111bc0; }
-@keyframes update-dialog-in { from { transform: translateY(6px); opacity: .4; } }
 
 .update-dialog-header, .update-dialog-actions { display: flex; align-items: center; gap: 8px; padding: 14px 18px; }
 .update-dialog-header { justify-content: space-between; border-bottom: 1px solid var(--surface-border); }

@@ -5,6 +5,7 @@ const fs = require('fs');
 const iconv = require('iconv-lite');
 const { db } = require('../../app/database');
 const { BrowserWindow, session } = require('electron');
+const { extractWuwaGachaUrlFromLog } = require('./wuwaGachaLog');
 
 // 注册表路径列表
 const registryPaths = [
@@ -94,44 +95,65 @@ async function getGamePath() {
     throw new Error(`无法自动定位游戏路径，请在游戏库中手动导入或者更新鸣潮信息（Wuthering Waves.exe）\n失败原因如下:\n- ${errors.join('\n- ')}`);
 }
 
-// 读取日志文件并提取祈愿链接
-function extractGachaUrl(logFilePath) {
-    const tempLogFilePath = path.join(process.env.NEKO_GAME_FOLDER_PATH, 'Client_temp.log'); // 使用全局定义的临时路径
+function getCloudGachaUrl() {
+    return new Promise((resolve, reject) => openCloudGachaFallback(resolve, reject));
+}
 
-    return new Promise((resolve, reject) => {
-        // 尝试将日志文件复制到临时目录
-        fs.copyFile(logFilePath, tempLogFilePath, (copyErr) => {
-            if (copyErr) {
-                console.warn(`[本地日志] 复制失败，自动转向云鸣潮获取...`);
-                return openCloudGachaFallback(resolve, reject);
-            }
-            // 从临时文件读取内容
-            fs.readFile(tempLogFilePath, 'utf8', (readErr, data) => {
-                fs.unlink(tempLogFilePath, (unlinkErr) => {
-                    if (unlinkErr) console.warn('删除临时文件失败:', unlinkErr.message);
-                });
-
-                if (readErr) {
-                    console.warn(`[本地日志] 读取失败，自动转向云鸣潮获取...`);
-                    return openCloudGachaFallback(resolve, reject);
-                }
-
-                // 使用正则提取符合模式的 URL
-                const urlRegex = /https:\/\/aki-gm-resources\.(?:aki-game\.com|oversea\.aki-game\.net)\/aki\/gacha\/index\.html#\/record\?[^ ]+/g;
-                const matches = data.match(urlRegex);
-
-                if (matches && matches.length > 0) {
-                    let gachaUrl = matches[matches.length - 1]; // 获取最后一个匹配的 URL
-
-                    gachaUrl = gachaUrl.split('"')[0];
-                    resolve(gachaUrl); // 成功拿到本地链接，正常返回
-                } else {
-                    console.warn('[本地日志] 未找到祈愿链接，自动转向云鸣潮获取...');
-                    openCloudGachaFallback(resolve, reject);
-                }
+async function readLogBytes(filePath) {
+    try {
+        return await fs.promises.readFile(filePath);
+    } catch (readError) {
+        // 游戏仍占用日志时，先复制到临时文件再读；失败继续交给调用方尝试下一个日志。
+        const tempLogFilePath = path.join(process.env.NEKO_GAME_FOLDER_PATH, 'Client_temp.log');
+        try {
+            await fs.promises.copyFile(filePath, tempLogFilePath);
+            return await fs.promises.readFile(tempLogFilePath);
+        } finally {
+            await fs.promises.unlink(tempLogFilePath).catch(error => {
+                console.warn('删除临时文件失败:', error.message);
             });
-        });
-    });
+        }
+    }
+}
+
+/**
+ * 只从本地日志读取抽卡链接，不打开云游戏窗口。
+ * 3.4+ 的 Client.log 使用社区逆向出的 XOR 混淆，helper 会同时兼容旧明文日志。
+ */
+async function extractLocalWuwaGachaUrl(logFilePath) {
+    const candidates = [logFilePath];
+    if (path.basename(logFilePath).toLowerCase() === 'client.log') {
+        candidates.push(path.join(path.dirname(logFilePath), 'Client-prev.log'));
+        candidates.push(path.resolve(path.dirname(logFilePath), '..', '..', 'Binaries', 'Win64', 'ThirdParty',
+            'KrPcSdk_Global', 'KRSDKRes', 'KRSDKWebView', 'debug.log'));
+    }
+    const errors = [];
+    for (const filePath of candidates) {
+        try {
+            const bytes = await readLogBytes(filePath);
+            const gachaUrl = extractWuwaGachaUrlFromLog(bytes);
+            if (gachaUrl) return gachaUrl;
+            errors.push(path.basename(filePath) + ' 中未找到抽卡链接');
+        } catch (error) {
+            errors.push(path.basename(filePath) + ' 读取失败：' + error.message);
+        }
+    }
+    throw new Error('无法从本地鸣潮日志读取抽卡链接（' + errors.join('；') + '）。请先在游戏内打开一次唤取记录。');
+}
+
+// 读取本地日志失败时保留原来的云鸣潮自动抓取兜底。
+async function extractGachaUrl(logFilePath) {
+    try {
+        return await extractLocalWuwaGachaUrl(logFilePath);
+    } catch (localError) {
+        console.warn('[本地日志] 读取抽卡链接失败，自动转向云鸣潮获取:', localError.message);
+        try {
+            return await getCloudGachaUrl();
+        } catch (cloudError) {
+            const message = cloudError instanceof Error ? cloudError.message : String(cloudError);
+            throw new Error('本地日志读取失败：' + localError.message + '；云鸣潮获取失败：' + message);
+        }
+    }
 }
 
 /**
@@ -144,6 +166,7 @@ function openCloudGachaFallback(resolve, reject) {
     const cloudSession = session.fromPartition('cloud_gacha');
 
     const cloudWin = new BrowserWindow({
+        icon: path.join(__dirname, '../../assets/icon.ico'),
         width: 1150,
         height: 600,
         title: '云鸣潮参数获取',
@@ -262,4 +285,4 @@ ipcMain.handle('clear-wuwa-url-cache', async () => {
 });
 
 
-module.exports = { getGamePath, extractGachaUrl };
+module.exports = { getGamePath, extractGachaUrl, extractLocalWuwaGachaUrl, getCloudGachaUrl };

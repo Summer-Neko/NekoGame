@@ -45,7 +45,7 @@ ipcMain.handle("get-game-daily-time-data", (event, gameId) => {
 ipcMain.handle("select-image", async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog({
         properties: ["openFile"],
-        filters: [{ name: "Images", extensions: ["jpg", "png", "gif", "webp"] }]
+        filters: [{ name: "Images", extensions: ["jpg", "jpeg", "png", "gif", "webp"] }]
     });
     return canceled ? null : filePaths[0];
 });
@@ -53,7 +53,7 @@ ipcMain.handle("select-image", async () => {
 ipcMain.handle("open-file", async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog({
         properties: ["openFile"],
-        filters: [{ name: "Executables", extensions: ["exe", "app"] }]
+        filters: [{ name: "Executables", extensions: ["exe"] }]
     });
     return canceled ? null : filePaths[0];
 });
@@ -87,13 +87,13 @@ ipcMain.handle('delete-game-session', async (event, gameId, sessionId) => {
         buttons: ['取消', '删除'], defaultId: 0, cancelId: 0
     });
     if (response !== 1) return 'cancelled';
-    const result = await changeSessions(async ({ run }) => {
+    const result = await changeSessions(({ run }) => {
         if (isActiveSession(sessionId)) return 'active';
-        const removed = await run('DELETE FROM game_sessions WHERE id = ? AND game_id = ? AND end_time IS NOT NULL',
+        const removed = run('DELETE FROM game_sessions WHERE id = ? AND game_id = ? AND end_time IS NOT NULL',
             [sessionId, gameId]);
         if (!removed) return 'missing';
-        await run(updateTotal + ' WHERE id = ?', [gameId]);
-        await run('DELETE FROM analysis_cache');
+        run(updateTotal + ' WHERE id = ?', [gameId]);
+        run('DELETE FROM analysis_cache');
         return 'deleted';
     });
     if (result === 'deleted') notifySessionsChanged();

@@ -1,230 +1,289 @@
-.game-item:hover {
-    background-color: #444;
-}
-
-.game-info {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    padding: 15px;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.5); /* 叠加半透明黑色背景 */
-}
-
-.game-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: bold;
-}
-
-.game-info p {
-    margin: 5px 0;
-    font-size: 14px;
-}
-
-.games-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.content:has(.library) { padding: 0; }
+.library {
+    --inset: clamp(26px, 4vw, 96px);
+    --tile: clamp(64px, min(6.1vw, 10vh), 108px);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-
-.list-item {
+    height: 100%;
     position: relative;
-    display: flex;
-    align-items: center;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    background-size: cover;
-    background-position: center;
+    isolation: isolate;
     color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s, box-shadow 0.3s;
-    overflow: hidden;
-    cursor: pointer;
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
 }
-
-.list-item.selected {
-    box-shadow: 0 0 10px 2px var(--surface-focus);
-    outline: 2px solid var(--highlight-outline);
-    transform: scale(1.02); /* 微放大效果 */
-}
-
-.list-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* 半透明背景遮罩 */
-.list-item::before {
-    content: "";
+.library-scene {
     position: absolute;
-    top: 0;
-    left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5); /* 控制遮罩透明度 */
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at top right, var(--highlight-hover), #12131b 75%);
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+.library-scene :is(img,canvas) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 40%;
+}
+.poster-progress {
+    position: absolute; top: calc(var(--tile) + 60px); right: var(--inset);
+    z-index: 1; pointer-events: none; display: flex; align-items: center;
+    gap: 8px; padding: 6px 12px; background: #13131c99; color: white; font-size: 12px; border-radius: 18px;
+}
+.poster-progress::before {
+    content: ''; width: 12px; height: 12px; border: 2px solid #ffffff52;
+    border-top-color: var(--surface-accent); border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .poster-progress { animation: fadeIn .15s .12s backwards; }
+    .poster-progress::before { animation: loading-spin .68s linear infinite; }
+}
+.library-scene::before, .library-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     z-index: 1;
 }
-
-.game-icon {
-    position: relative;
-    z-index: 2;
-    width: 50px;
-    height: 50px;
-    border-radius: 8px;
-    margin-right: 15px;
-    object-fit: cover;
+.library-scene::before {
+    background: linear-gradient(90deg, #0a0b12e6 0%, #0c0d1599 42%, transparent 84%),
+        linear-gradient(180deg, #0b0c1466, transparent 37%, #0a0b1255 55%, #0c0d16f5 93%);
 }
-
-.game-info {
-    position: relative;
-    z-index: 2;
-    background: transparent; /* 透明背景 */
-}
-
-.game-info h4 {
-    margin: 0;
-    font-size: 1.2em;
-    color: #fff;
-}
-
-
-
-/* 确保 game-details 显示为 flex 布局 */
-.game-detail-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 15px;
-}
-.game-details {
+.library-scene::after {
+    background: linear-gradient(145deg, #14141fc4, #101119f5);
+    /* Composite a translucent scrim instead of re-blurring a full-screen layer on scroll. */
     opacity: 0;
-    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
-    transform: translateY(20px); /* 初始状态有一个轻微的下移 */
-    border-radius: 5px;
-    flex: 2;
-    padding-left: 20px;
+    transition: opacity .25s;
+}
+.library.browsing .library-scene::after { opacity: 1; }
+.library.reading:not(.browsing) .library-scene::after { opacity: .72; }
+.library svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.library button { cursor: pointer; }
+.library button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.library-top, .recent-rail, #recent-games, .wall-toolbar, .hero-actions, .hero-facts {
+    display: flex;
+    align-items: center;
+}
+.library-top {
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(10px, 2vh, 34px) var(--inset) 8px;
+}
+.recent-rail, #recent-games { gap: clamp(15px, 1.3vw, 25px); }
+.recent-rail { padding-block: 10px; }
+#recent-games:empty { display: none; }
+.rail-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    padding: 0;
+    border: none;
+    color: white;
+    background: #24243296;
+    border-radius: 23%;
+    box-shadow: 0 5px 18px #0003;
+    transition: transform .22s ease, filter .22s;
+    flex: none;
+}
+.rail-tile img { position: absolute; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.rail-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    transition: inset .2s, border-color .2s, box-shadow .2s;
+}
+.rail-tile[aria-pressed="false"] { filter: brightness(.8); }
+.rail-tile[aria-pressed="false"]:hover { filter: none; transform: translateY(-3px); }
+.rail-tile[aria-pressed="true"] { transform: scale(1.09); z-index: 1; }
+.rail-tile[aria-pressed="true"]::after {
+    inset: -5px;
+    border: 2px solid color-mix(in srgb, var(--surface-accent) 48%, white);
+    box-shadow: 0 0 20px var(--surface-focus), inset 0 0 0 3px #12142188;
+    border-radius: 26%;
+}
+#library-all { background: #ffffff21; backdrop-filter: blur(16px); }
+#library-all svg { width: 46%; height: 46%; }
+.library-add.dropdown-trigger, .hero-actions > button, .library-tools button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 32px;
+    background-color: #201e29b8;
+    border: 1px solid #ffffff44;
+    transition: background .18s, transform .18s;
+}
+.library-add.dropdown-trigger { padding: 9px 16px; font-size: 13px; }
+.library-add::after { display: none; }
+.library-wall, .game-details {
+    min-height: 0;
+    flex: 1;
+    position: relative;
     overflow: auto;
+    padding: 0 var(--inset) 28px;
+    scrollbar-gutter: stable;
+    container-type: inline-size;
+    contain: layout paint;
 }
-
-.game-details.show {
-    opacity: 1;
-    padding-left: 20px;
-    overflow: auto;
-    border-radius: 5px;
-    flex: 2;
-    transform: translateY(0);
+.library-hero {
+    min-height: max(285px, calc(74vh - var(--tile) - 90px));
+    box-sizing: border-box;
+    padding: 32px 0 clamp(34px, 6vh, 86px);
+    display: flex;
+    align-items: end;
+    text-shadow: 0 2px 20px #090a1366;
 }
-
-/* 游戏信息部分 */
-
-.game-icon-large {
-    width: 80px;
-    height: 80px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-}
-
+.hero-content { min-width: 0; }
 #game-name {
     margin: 0;
-    font-size: 1.5em;
-    color: #ffffff;
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: .02em;
+    font-size: clamp(44px, 5vw, 90px);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
-
-#total-time, #last-played, #rank, #average-daily-time {
-    color: #b0b0b0;
-    font-size: 0.8em;
-}
-
-/* 成就区域 */
-.game-achievements {
-    background-color: rgba(50, 50, 50, 0.8);
-    padding: 10px;
-    border-radius: 8px;
-    color: #e0e0e0;
-}
-
-.game-achievements h3 {
-    font-size: 1.2em;
-    color: #ffffff;
-    margin-bottom: 8px;
-}
-
-.achievement-list p {
-    font-size: 0.9em;
-    color: #d0d0d0;
-    margin: 4px 0;
-}
-
-.chart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.tab-content {
-    padding: 10px;
-    background-color:rgba(44, 44, 44, 0.4);
-    border-radius: 5px;
-    min-height: 100%;
-}
-
-.game-details .game-trend, .game-details .chart-container {
-    padding: 14px;
-    margin-bottom: 14px;
-}
-
-/* 省略号菜单样式 */
-.ellipsis-menu {
-    position: relative;
-    display: flex;
-    margin-top: 0;
-}
-
-.menu-button {
-    background: none;
-    border: none;
-    color: #e0e0e0;
-    font-size: 1.5em;
-    cursor: pointer;
-}
-
-
-
-
-
-input[type="text"],
-input[type="range"] {
-    width: 95%;
-    padding: 10px;
-    margin-top: 5px;
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    border-radius: 5px;
-    color: white;
+.hero-facts { gap: 0; margin: clamp(20px, 3.8vh, 48px) 0; font-size: 13px; }
+.hero-facts > div { display: block; padding-inline: clamp(20px, 2vw, 42px); border-left: 1px solid #ffffff42; }
+.hero-facts > div:first-child { padding-left: 0; border: 0; }
+.hero-facts span { display: block; font-size: 13px; color: #efeef6dc; margin-bottom: 5px; }
+.hero-facts strong { font-size: clamp(19px, 1.55vw, 30px); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.hero-actions { gap: 12px; flex-wrap: wrap; }
+.library-tools { display: flex; gap: 6px; }
+.library-tools button { padding: 0 18px; height: 46px; background: #ffffff19; }
+.library-tools button:hover { transform: translateY(-2px); background: var(--highlight-fill); color: var(--highlight-ink); }
+.hero-actions > button { height: 46px; padding: 0 24px; background: #ffffff19; }
+.hero-actions > button:hover { background: #ffffff38; transform: translateY(-2px); }
+.hero-actions #library-play {
+    background: white;
+    color: #15151d;
+    min-width: 160px;
     font-size: 16px;
-    transition: background-color 0.3s ease;
+    font-weight: 700;
 }
+.hero-actions #library-play:hover { background: var(--surface-accent); color: var(--accent-ink); }
+.hero-actions #library-play:disabled { opacity: .6; cursor: default; }
+.hero-actions #game-options { width: 46px; padding: 0; }
+.hero-actions > button:active { transform: scale(.97); }
+.wall-toolbar { gap: 12px; margin: 16px 0 22px; }
+.wall-toolbar h2 { margin: 0; font-size: 25px; }
+#game-count { color: var(--text-secondary); font-size: 13px; margin-right: auto; }
+#library-search, .wall-toolbar .dropdown-trigger {
+    background: #ffffff12;
+    color: white;
+    border-radius: 10px;
+    padding: 8px 14px;
+    height: 36px;
+    border: 1px solid #ffffff24;
+    font-size: 13px;
+    color-scheme: dark;
+}
+#library-search { width: clamp(160px, 19vw, 345px); }
+#library-search::placeholder { color: #ffffffad; }
+#library-search:focus { outline: 1px solid var(--highlight-outline); }
+#games-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(142px, 14vw, 245px), 1fr));
+    gap: clamp(15px, 1.6vw, 28px);
+}
+.poster-tile {
+    aspect-ratio: 2/3;
+    border: none;
+    background: #25252e;
+    box-shadow: 0 8px 22px #06050d50;
+    border-radius: 13px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    color: white;
+    transition: transform .2s, box-shadow .2s;
+}
+.poster-tile:hover, .poster-tile:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 2px #191922, 0 0 0 4px var(--highlight-outline), 0 12px 32px #07070c88;
+}
+.poster-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.poster-tile:hover img { transform: scale(1.05); }
+.poster-tile span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 48px 14px 14px;
+    background: linear-gradient(transparent, #0d0c17eb 80%);
+}
+.poster-tile strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; }
+.poster-tile small { display: block; margin-top: 4px; font-size: 12px; color: #ffffffca; }
+@media (prefers-reduced-motion: reduce) {
+    .library *, .library *::after { transition: none !important; }
+}
+.library-activity { content-visibility: auto; contain-intrinsic-size: auto 850px; }
+.library-activity .game-trend { padding: 16px; }
+.library-activity .chart-header { display: flex; align-items: center; justify-content: space-between; }
+#game-menu.dropdown-panel { padding: 6px; width: 140px; }
+#game-menu .dropdown-choice svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.65; fill: none; }
+#game-menu .dropdown-choice { justify-content: flex-start; gap: 10px; font-size: 14px; padding: 10px 14px; border-radius: 7px; font-weight: 500; }
+#game-menu #delete-game { color: #ffafa9; margin-top: 3px; }
+#game-menu #delete-game:hover { background: #b52b414d; }
+.hero-actions #library-play[data-state]:disabled {
+    background: var(--highlight-fill); color: var(--highlight-ink); opacity: 1; transform: none;
+    font: 600 14px 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums;
+}
+#library-play:disabled svg { display: none; }
+#library-play[data-state="starting"]::before {
+    content: ''; width: 14px; height: 14px; border: 2px solid; border-right-color: transparent;
+    border-radius: 50%; animation: start-spin .8s linear infinite;
+}
+@keyframes start-spin { to { transform: rotate(360deg); } }
+#library-play[data-state="playing"]::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.rail-tile:is([data-state="playing"], [data-state="starting"])::before {
+    content: ''; position: absolute; bottom: 1px; right: 1px; z-index: 2;
+    width: 10px; height: 10px; border-radius: 50%; background: #7ce5aa; border: 2px solid #151822;
+}
+.rail-tile[data-state="starting"]::before { background: #ffd27e; }
 
-/* 聚焦时的样式 */
-input[type="text"]:focus {
-    outline: none;  /* 去除默认的蓝色边框 */
-    background-color: rgba(85,85,85,0.5);
+#game-editor {
+    width: min(600px, 88vw); max-height: calc(100vh - 84px);
+    border: 1px solid var(--surface-border); border-radius: 20px; padding: 0;
+    background: var(--surface-dialog); backdrop-filter: blur(28px); color: white;
+    box-shadow: 0 20px 70px #0007;
 }
+#game-editor::backdrop { background: #09081381; backdrop-filter: blur(5px); }
+#game-form { display: grid; gap: 8px; padding: 24px 28px; }
+#game-form h2 { margin: 0 0 5px; font-size: 23px; }
+#game-form :is(label, .editor-label) { margin-top: 6px; font-size: 14px; }
+#game-form small { opacity: .65; margin-left: 6px; }
+#game-form input, #game-form button {
+    font: inherit; font-size: 14px; border: 1px solid var(--surface-border);
+    color: inherit; background: #13141c55; border-radius: 10px; padding: 10px 12px;
+}
+#game-form input { min-width: 0; text-overflow: ellipsis; }
+#game-form button { cursor: pointer; background: var(--surface-raised); padding-inline: 20px; }
+#game-form button:not([data-field]):hover, #game-form input:focus { outline: 1px solid var(--surface-focus); }
+.path-field, .editor-actions { display: flex; gap: 10px; }
+.path-field input { flex: 1; }
+.editor-art { display: grid; grid-template-columns: 1fr .67fr 2fr; gap: 14px; align-items: center; }
+#game-form .editor-art button {
+    border: 0; background: #17151c center / cover no-repeat; height: clamp(100px, 19vh, 144px); padding: 0;
+    overflow: hidden; display: flex; align-items: end;
+}
+#game-form .editor-art button:hover { filter: brightness(1.12); }
+#game-form .editor-art button:focus-visible { outline: 2px solid var(--surface-accent); outline-offset: 3px; }
+.editor-art span { width: 100%; padding: 32px 0 9px; background: linear-gradient(transparent,#080910dc); }
+.editor-actions { justify-content: end; margin-top: 14px; }
+#game-form [type="submit"] { background: var(--surface-accent); color: var(--accent-ink); font-weight: 700; }
 
-.game-details .attendance-card {
-    padding: 20px;
-    border: 0;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    background: rgba(51, 51, 51, .4);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
-}
+.game-details .attendance-card { padding: 20px; }
 
 .attendance-card .chart-header { justify-content: center; }
 .attendance-card .chart-header h3 { font-size: 18px; font-weight: 400; margin-bottom: 10px; }
@@ -280,11 +339,19 @@ input[type="text"]:focus {
     .attendance-cell { transition: none; }
 }
 
-.game-details { min-width: 0; }
-.game-details .tab-content { box-sizing: border-box; container-type: inline-size; }
 
 .library-activity { display: grid; gap: 12px; }
-.library-overview, .library-sessions { padding: 11px 12px; min-width: 0; }
+.library-overview, .library-sessions { padding: 15px clamp(15px, 1.6vw, 26px); min-width: 0; }
+:root body .library .library-overview {
+    background: rgb(27 28 40 / calc(var(--surface-opacity) * .84));
+    border-color: color-mix(in srgb, var(--surface-border), #ffffff15);
+    border-radius: 18px;
+}
+.library-overview .library-section-header { margin-bottom: 16px; }
+.library-overview .library-section-header h3 { font-size: 17px; }
+.library-overview .library-section-header label, .library-overview .library-activity-status { font-size: 12px; }
+.library-overview .library-activity-status { margin: 0 auto 0 4px; }
+.library-overview .library-section-header h3 { margin-right: 0; }
 .library-section-header {
     display: flex;
     gap: 8px;
@@ -295,10 +362,34 @@ input[type="text"]:focus {
 }
 .library-section-header h3 { margin: 0 auto 0 0; color: var(--text-primary); font-size: 15px; }
 .library-activity-status, .library-session-status { min-height: 1.2em; margin: 5px 0 7px; color: var(--text-secondary); font-size: 11px; }
-.library-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); gap: 7px; }
-.library-stat { min-width: 0; padding: 7px; border: 1px solid; display: grid; align-content: start; gap: 4px; }
-.library-stat :is(span,small) { color: var(--text-secondary); font-size: 11px; }
-.library-stat strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+.library-stats:empty {
+    min-height: clamp(65px, 5vw, 80px);
+    border-radius: 8px;
+    background: linear-gradient(100deg, #ffffff04 20%, #ffffff12 45%, #ffffff04 70%) 0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .library-stats:empty { animation: library-loading 1.3s linear infinite; }
+    .page-view .library [aria-busy=true]::after { animation-delay: .15s; animation-name: loading-spin, fadeIn; animation-iteration-count: infinite, 1; animation-fill-mode: backwards; }
+}
+@keyframes library-loading { to { background-position: -200% 0; } }
+.library-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+:root body .library-stats .library-stat {
+    padding: 0 4px 0 clamp(10px, 1.7vw, 30px);
+    border-radius: 0;
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    border-left: 1px solid #ffffff20;
+    background: none;
+}
+:root body .library-stats .library-stat:first-child { padding-left: 0; border: 0; }
+.library-stat :is(span,small) { color: var(--text-secondary); font-size: 12px; }
+.library-stat small { font-size: 11px; }
+.library-stat strong { font-size: clamp(16px, 1.5vw, 24px); font-variant-numeric: tabular-nums; }
+@container (max-width: 795px) {
+    :root body .library-stats .library-stat { padding-left: 10px; }
+    .library-stat strong { font-size: 14px; }
+}
 
 .library-visuals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .game-details .library-visuals :is(.attendance-card, .game-trend) { margin: 0; min-width: 0; }
@@ -337,3 +428,48 @@ input[type="text"]:focus {
 .library-custom-period:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .5rem; }
 .library-custom-period label { display: flex; align-items: center; gap: .25rem; }
 .library-custom-period input { color-scheme: dark; }
+
+/* 游戏库空状态与自动识别入口 */
+.library-empty {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    margin: 12px;
+    padding: 30px 16px;
+    border: 1px dashed var(--surface-border);
+    border-radius: 12px;
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+    text-align: center;
+}
+.library-empty h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 650;
+}
+.library-empty p {
+    margin: 0;
+    max-width: 320px;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.library-empty .refresh-button {
+    margin-top: 3px;
+    padding: 9px 15px;
+    border: 1px solid var(--highlight-outline);
+    border-radius: 9px;
+    color: var(--highlight-ink);
+    background: var(--highlight-fill);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.library-empty .refresh-button:hover {
+    background: color-mix(in srgb, var(--highlight-fill) 86%, white);
+}
+.library-empty .refresh-button:focus-visible {
+    outline: 2px solid var(--highlight-outline);
+    outline-offset: 2px;
+}

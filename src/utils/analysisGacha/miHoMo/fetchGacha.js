@@ -1,86 +1,63 @@
-const { URL, URLSearchParams } = require('url');
 const { get } = require('axios');
+const { setTimeout: sleep } = require('node:timers/promises');
+const { insertLogs } = require('./insertLogs');
 
-async function fetchGachaRecords(allRecords, GACHA_TYPE_MAP, gachaUrl, report) {
-
-    const size = 20;
-    let totalFetched = 0;
-    const parsedUrl = new URL(gachaUrl);
-
-    for (const [gachaType, gachaName] of Object.entries(GACHA_TYPE_MAP)) {
-        console.log(`正在获取 ${gachaName} 的祈愿记录...`);
-        let page = 1;
-        let endId = '0';
-        let retries = 0;
-        const cursors = new Set([endId]);
-
-        while (retries < 3) {
-            try {
-                const queryParams = new URLSearchParams(parsedUrl.search);
-                queryParams.set("gacha_type", gachaType);
-                queryParams.set("page", page.toString());
-                queryParams.set("size", size.toString());
-                queryParams.set("end_id", endId);
-
-                // 动态选择接口路径
-                let endpointPath = parsedUrl.pathname;
-                if (['21', '22'].includes(gachaType)) {
-                    endpointPath = '/common/gacha_record/api/getLdGachaLog';
-                }
-
-                const urlWithParams = `${parsedUrl.origin}${endpointPath}?${queryParams.toString()}`;
-
-                const response = await get(urlWithParams, { timeout: 10000 });
-                const data = response.data;
-
-                console.log(`获取 ${gachaName} 第 ${page} 页数据...`);
-                report(`获取 ${gachaName} 第 ${page} 页数据...`);
-
-                // 1. 处理接口报错
-                if (data.retcode !== 0) {
-                    console.error(`获取 ${gachaName} 第 ${page} 页数据失败: ${data.message || '未知错误'}`);
-                    retries++;
-                    if (retries >= 3) break;
-                    await new Promise(resolve => setTimeout(resolve, 300));
-                    continue;
-                }
-
-                // 遇到空数据才判定为全部获取完毕！
-                if (!data.data || !data.data.list || data.data.list.length === 0) {
-                    console.log(`${gachaName} 数据已全部获取完毕。`);
-                    break; // 数据抽干了，直接跳出 while，开始获取下一个卡池
-                }
-
-                // 3. 正常拼接数据
-                const fetchedRecords = data.data.list;
-                const nextId = fetchedRecords.at(-1).id;
-                if (!nextId || cursors.has(String(nextId))) {
-                    report(`${gachaName} 的分页游标无效，已停止读取此卡池。`);
-                    break;
-                }
-                cursors.add(String(nextId));
-                allRecords[gachaType] = allRecords[gachaType].concat(fetchedRecords);
-                totalFetched += fetchedRecords.length;
-
-                // 更新 end_id，供下一页查询使用
-                endId = nextId;
-
-                // 重置重试次数
-                retries = 0;
-
-                // 准备翻到下一页
-                await new Promise(resolve => setTimeout(resolve, 300));
-                page++;
-
-            } catch (err) {
-                console.error(`请求 ${gachaName} 第 ${page} 页失败:`, err);
-                retries++;
-                if (retries >= 3) break;
-                await new Promise(resolve => setTimeout(resolve, 300));
+async function fetchGachaRecords(pools, link, report, request = get, delay = sleep) {
+    const records = [];
+    const failed = [];
+    for (const [type, name] of Object.entries(pools)) {
+        const url = new URL(link);
+        if (['21','22'].includes(type)) url.pathname = '/common/gacha_record/api/getLdGachaLog';
+        url.searchParams.set('gacha_type', type);
+        url.searchParams.set('size', '20');
+        const cursors = new Set(['0']);
+        const batch = [];
+        let cursor = '0';
+        for (let page = 1; ; page++) {
+            url.searchParams.set('page', String(page));
+            url.searchParams.set('end_id', cursor);
+            report('获取' + name + ' 第 ' + page + ' 页…');
+            let list;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const { data } = await request(url.href, {timeout:10000});
+                    if (data?.retcode === 0 && Array.isArray(data.data?.list)) {
+                        list = data.data.list;
+                        break;
+                    }
+                } catch { /* Never log a request URL containing the player's auth key. */ }
+                if (attempt < 2) await delay(300 * (attempt+1));
             }
+            if (!list || list.some(log => !log?.id || !log.uid || !log.time)) {
+                failed.push(name);
+                break;
+            }
+            if (!list.length) {
+                records.push(...batch);
+                break;
+            }
+            cursor = String(list.at(-1).id);
+            if (cursors.has(cursor)) {
+                failed.push(name);
+                break;
+            }
+            cursors.add(cursor);
+            batch.push(...list);
+            await delay(300);
         }
     }
-    return totalFetched;
+    if (!records.length && failed.length) throw Error('卡池读取未完成，请重新打开游戏记录页后重试');
+    if (new Set(records.map(row => String(row.uid))).size > 1) throw Error('读取期间账号发生变化，请重新刷新');
+    return { records, failed };
 }
 
-module.exports = { fetchGachaRecords };
+async function syncPools(db, table, pools, link, report) {
+    const {records, failed} = await fetchGachaRecords(pools, link, report);
+    const added = insertLogs(db, table, records);
+    const message = '查询到 ' + records.length + ' 条，新增 ' + added + ' 条' +
+        (failed.length ? '。未同步卡池 ' + [...new Set(failed)].join('、') : '');
+    report(message);
+    return {success:true, uid:records[0]?.uid, message, partial:failed.length > 0};
+}
+
+module.exports = { fetchGachaRecords, syncPools };

@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { db2 } = require('../../../app/database');
-const { ipcMain } = require('electron');
+const { ipcMain, app } = require('electron');
 const { fetchItemId, itemCache } = require("./UIGFapi");
 
 // 游戏类型
@@ -64,7 +64,7 @@ async function exportUIGFData({ tableName, type, outputFileName, schema, gameTyp
             info: {
                 export_timestamp: Math.floor(Date.now() / 1000),
                 export_app: "NekoGame",
-                export_app_version: "2.3.17",
+                export_app_version: app.getVersion(),
                 version: "v4.0"
             },
             [type]: []

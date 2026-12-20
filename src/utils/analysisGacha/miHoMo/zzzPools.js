@@ -8,7 +8,7 @@ const basePools = [
 ];
 
 const channelNames = Object.fromEntries(basePools.map(([, type, name]) => [type, name]));
-const slotAliases = { '2012': '2', '3012': '3' };
+const slotAliases = { '2003': '2', '2012': '2', '3012': '3' };
 
 function getZzzPoolRequests(activeUrl, cachedUrls) {
     const active = new URL(activeUrl);
@@ -27,10 +27,18 @@ function getZzzPoolRequests(activeUrl, cachedUrls) {
                 if (url.searchParams.has(key)) params[key] = url.searchParams.get(key);
             }
         }
-        const name = channelNames[realType] ? channelNames[realType] + ' · 子频段 ' + type : '频段 ' + realType;
+        // The slot is a request parameter. Multiple slots may belong to one channel.
+        const name = channelNames[realType] || '其他频段';
         requests.set(type, { type, realType, name, params, optional: true });
     }
-    return [...requests.values()];
+    // Finish a channel before starting the next. Keep the primary request first:
+    // its first page has already been fetched when selecting the endpoint.
+    const channels = new Map();
+    for (const request of requests.values()) {
+        if (!channels.has(request.realType)) channels.set(request.realType, []);
+        channels.get(request.realType).push(request);
+    }
+    return [...channels.values()].flat();
 }
 
 function zzzChannelName(type) {

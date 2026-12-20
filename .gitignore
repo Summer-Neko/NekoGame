@@ -3,3 +3,6 @@ node_modules
 /dist/
 /key/
 *.neko
+
+# Local agent handoff and configuration only. Do not commit or upload.
+/agent/

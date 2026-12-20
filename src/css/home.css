@@ -65,6 +65,8 @@
 
 /* 顶部标签悬浮容器样式 */
 .tabs-container {
+    position: relative;
+    isolation: isolate;
     display: flex;
     gap: 10px;
     padding: 10px;
@@ -81,13 +83,28 @@
     padding: 10px 20px;
     cursor: pointer;
     border-radius:5px;
-    transition: background 0.3s;
+    transition: background-color .15s, color .18s;
+}
+
+.tabs-container::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10px auto 10px 0;
+    transform: translateX(var(--tab-x));
+    width: var(--tab-size);
+    background: var(--highlight-fill);
+    border: 1px solid var(--highlight-outline);
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tabs-container::before { transition: transform .25s cubic-bezier(.2,.76,.22,1), width .25s ease; }
 }
 
 .tab-button:not(.active):hover { background-color: var(--highlight-hover); }
 
 .tab-button.active {
-    background-color: var(--highlight-fill);
     color: var(--highlight-ink);
 }
 
@@ -218,63 +235,6 @@
 }
 
 
-/* 列表项的基础样式 */
-.list-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    overflow: hidden;
-    color: #fff;
-    background-size: cover;
-    background-position: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.list-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* 背景遮罩 */
-.list-item::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 1;
-}
-
-/* 游戏图标样式 */
-.game-icon {
-    position: relative;
-    z-index: 2;
-    width: 80px;
-    height: 80px;
-    border-radius: 8px;
-    margin-right: 15px;
-    object-fit: cover;
-}
-
-
-/* 信息内容样式 */
-.game-info {
-    position: relative;
-    z-index: 2;
-}
-
-.game-info h4 {
-    margin: 0;
-    font-size: 1.2em;
-    color: #fff;
-}
-
 .last-run-time,
 .total-time,
 .log-date {
@@ -334,6 +294,9 @@
 
 /* 启动提示的样式 */
 .launch-hint {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .22s cubic-bezier(.2,.78,.23,1);
     background-color: rgba(66, 66, 66, 0.6); /* 深色半透明背景 */
     color: #f5f5f5;
     padding: 10px 20px;
@@ -345,12 +308,15 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-50% + 5px)) scale(.95);
     width: 80%; /* 控制提示框的大小 */
     max-width: 200px;
     z-index: 10; /* 确保显示在前方 */
 }
 
+
+.launch-hint.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (prefers-reduced-motion: reduce) { .launch-hint { transition: none; } }
 
 @keyframes fadeIn {
     from {
@@ -372,3 +338,63 @@
 #game-list-container .game-info h4 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(.86rem, 1.35vw, 1.14rem); }
 #game-list-container .game-info p { display: flex; justify-content: space-between; gap: .25rem; white-space: nowrap; font-size: clamp(.7rem, .95vw, .85rem); line-height: 1.45; }
 #game-list-container .game-info strong { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* 首页空状态：提示自动识别本机游戏 */
+.home-empty {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    margin: 6px 0;
+    padding: 24px 14px 20px;
+    border: 1px dashed var(--surface-border);
+    border-radius: 12px;
+    background: var(--surface-raised);
+    text-align: center;
+}
+.home-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    color: var(--surface-accent);
+    background: color-mix(in srgb, var(--surface-accent) 16%, transparent);
+    font-size: 24px;
+    line-height: 1;
+}
+.home-empty h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 650;
+}
+.home-empty p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.65;
+}
+.home-empty small {
+    color: var(--text-secondary);
+    font-size: 10px;
+    opacity: .8;
+}
+.home-empty-detect {
+    margin-top: 3px;
+    padding: 9px 15px;
+    border: 1px solid var(--highlight-outline);
+    border-radius: 9px;
+    color: var(--highlight-ink);
+    background: var(--highlight-fill);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+.home-empty-detect:hover { background: color-mix(in srgb, var(--highlight-fill) 86%, white); transform: translateY(-1px); }
+.home-empty-detect:focus-visible { outline: 2px solid var(--highlight-outline); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .home-empty-detect { transition: none; }
+    .home-empty-detect:hover { transform: none; }
+}

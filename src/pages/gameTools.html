@@ -1,56 +1,72 @@
 <div id="tool-container">
-    <!-- 工具列表 -->
+    <header class="tool-nav">
+        <h1>游戏工具</h1>
+        <small>拖动卡片可交换位置</small>
+        <button type="button" id="tool-switch" aria-haspopup="menu" title="切换工具" hidden>
+            <span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="tool-menu" role="menu" aria-label="切换工具"></div>
+    </header>
     <div id="tool-list">
-        <button type="button" class="tool-card" data-tool="gachaWuwa">
-            <h3 class="tool-title">鸣潮唤取分析</h3>
-            <p class="tool-description">进入获取与查看鸣潮抽卡记录</p>
+        <button type="button" class="tool-card" data-tool="gachaWuwa" style="--tone:#419793">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M3 51h11l5-20 9 42 10-61 10 74 10-54 8 34 8-25 6 10h17"/></svg>
+            <span class="tool-title">鸣潮</span>
+            <span class="tool-description">唤取分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
-        <button type="button" class="tool-card" data-tool="gachaStarRail">
-            <h3 class="tool-title">崩铁跃迁分析</h3>
-            <p class="tool-description">进入获取与查看崩铁抽卡记录</p>
+        <button type="button" class="tool-card" data-tool="gachaStarRail" style="--tone:#526abb">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 6 57 42 94 50 57 58 50 94 43 58 6 50 43 42ZM9 82Q10 62 80 24Q112 9 76 49M91 18Q83 40 20 76Q-12 91 24 51"/></svg>
+            <span class="tool-title">崩坏：星穹铁道</span>
+            <span class="tool-description">跃迁分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
-        <button type="button" class="tool-card" data-tool="gachaGenshin">
-            <h3 class="tool-title">原神祈愿分析</h3>
-            <p class="tool-description">进入获取与查看原神抽卡记录</p>
+        <button type="button" class="tool-card" data-tool="gachaGenshin" style="--tone:#bc8845">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 5 64 37 96 50 64 63 50 95 36 63 4 50 36 37ZM50 31 63 50 50 69 37 50Z"/></svg>
+            <span class="tool-title">原神</span>
+            <span class="tool-description">祈愿分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
-        <button type="button" class="tool-card" data-tool="gachaZzz">
-            <h3 class="tool-title">绝区零频段分析</h3>
-            <p class="tool-description">进入获取与查看绝区零抽卡记录</p>
+        <button type="button" class="tool-card" data-tool="gachaZzz" style="--tone:#ae6932">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M24 14H84L34 68H52M78 86H16L66 32H48"/></svg>
+            <span class="tool-title">绝区零</span>
+            <span class="tool-description">频段分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
-        <button type="button" class="tool-card" data-tool="gachaMiliastra">
-            <h3 class="tool-title">千星奇域颂愿分析</h3>
-            <p class="tool-description">进入获取与查看千星奇域抽卡记录</p>
+        <button type="button" class="tool-card" data-tool="gachaMiliastra" style="--tone:#9364c4">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 7 88 28V72L50 93 12 72V28ZM12 28 50 51 88 28M50 51V93M31 17 69 40V61"/></svg>
+            <span class="tool-title">千星奇域</span>
+            <span class="tool-description">颂愿分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
-        <button type="button" class="tool-card" data-tool="gachaPlanning">
-            <h3 class="tool-title">抽卡规划</h3>
-            <p class="tool-description">在这里查看各游戏各版本可获得抽数</p>
-
+        <button type="button" class="tool-card" data-tool="gachaSilver" style="--tone:#6d829d">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 6 82 50 50 94 18 50ZM50 6V94M18 50H82M27 24Q4 65 50 75Q96 65 73 24"/></svg>
+            <span class="tool-title">白银之城</span>
+            <span class="tool-description">破幕分析</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-
+        <button type="button" class="tool-card" data-tool="gachaPlanning" style="--tone:#4f887d">
+            <svg class="tool-symbol" aria-hidden="true" viewBox="0 0 100 100"><path d="M12 28Q12 19 21 19H79Q88 19 88 28V77Q88 86 79 86H21Q12 86 12 77ZM12 39H88M32 10V27M68 10V27M32 62 44 73 68 51"/></svg>
+            <span class="tool-title">抽卡规划</span>
+            <span class="tool-description">版本资源一览</span>
+            <svg class="tool-enter" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
     </div>
-    <!-- 子页面区域 -->
     <div id="subpage-content"></div>
 </div>
-<!--返回按钮-->
-<button type="button" id="global-back-button" aria-label="返回游戏工具" inert>↩</button>
 <!--UID选择窗口-->
-<div id="uidSelectionModal" class="modal">
+<div id="uidSelectionModal" class="modal" role="dialog" aria-labelledby="exportTitle" aria-modal="true">
     <div class="modal-content-game">
         <div class="modal-header-game">
-            <h2>选择 UID</h2>
-            <button id="closeModal" class="close-button">&times;</button>
+            <h2 id="exportTitle">导出抽卡记录</h2>
+            <button id="closeModal" aria-label="取消导出" class="close-button">&times;</button>
         </div>
         <div class="modal-body-game">
+            <div class="uid-caption">选择要导出的账号 <span aria-live="polite" id="uidCount"></span></div>
             <div id="uidListContainer" class="uid-list"></div>
         </div>
         <div class="modal-footer-game">
             <button id="selectAllUIDs" class="modal-button">全选</button>
-            <button id="confirmUIDSelection" class="modal-button primary">确认</button>
+            <button id="confirmUIDSelection" class="modal-button primary">导出记录</button>
         </div>
     </div>
 </div>

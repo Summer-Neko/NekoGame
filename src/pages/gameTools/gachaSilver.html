@@ -1,0 +1,78 @@
+<div class="tool-container">
+    <div class="tool-header">
+        <div id="uid-dropdown" class="custom-dropdown">
+            <button class="selected-display dropdown-trigger" type="button" aria-haspopup="menu" data-value="">请选择 UID</button>
+            <div class="player-options" role="menu" aria-label="玩家 UID"></div>
+        </div>
+        <div id="status-display" class="status-display" role="status">点击「刷新数据」即可同步官方破幕记录；需要本机登录过国服 PC 客户端，新记录可能延迟约一小时。</div>
+        <button id="refresh-data" class="refresh-button">刷新数据</button>
+        <div class="settings-wrapper">
+            <button id="settings-btn" class="settings-button dropdown-trigger" type="button" aria-haspopup="menu">
+                <span class="settings-icon">⚙</span><span class="settings-text">设置</span>
+            </button>
+            <div class="settings-menu" id="settings-menu" role="menu">
+                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="menu-hide-pools">隐藏卡池</button>
+                <div class="settings-section-title">导入 &amp; 导出</div>
+                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="silver-export">导出当前账号 JSON</button>
+                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="silver-import">导入 JSON</button>
+            </div>
+        </div>
+    </div>
+    <div class="record-wrapper">
+        <div id="record-display" class="record-display"></div>
+    </div>
+</div>
+
+<!-- 客户端令牌授权 -->
+<div id="silver-consent-modal" class="modal silver-consent-modal" role="dialog" aria-modal="true"
+     aria-labelledby="silver-consent-title" aria-describedby="silver-consent-desc">
+    <div class="modal-content silver-consent-dialog">
+        <header class="silver-consent-header">
+            <div class="silver-consent-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    <circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"></circle>
+                </svg>
+            </div>
+            <div class="silver-consent-heading">
+                <p class="silver-consent-eyebrow">白银之城 · 破幕分析</p>
+                <h2 id="silver-consent-title">允许使用客户端令牌？</h2>
+            </div>
+            <button type="button" id="silver-consent-close" class="silver-consent-close" aria-label="拒绝并关闭">×</button>
+        </header>
+        <div class="silver-consent-body">
+            <p id="silver-consent-desc">官方可获取的抽卡链接暂不可用，为了读取官方破幕记录，NekoGame会在本次同步中读取并使用本机白银之城国服客户端的登录令牌。目前只支持白银之城国服PC客户端，国际服暂未测试</p>
+            <ul class="silver-consent-points">
+                <li>
+                    <span class="silver-consent-point-icon" aria-hidden="true">1</span>
+                    <div>
+                        <strong>仅用于抽卡分析</strong>
+                        <p>令牌只在主进程内存中使用，仅用于向官方接口换取破幕记录，不会写入数据库和日志，也不会发送到其他服务</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="silver-consent-point-icon" aria-hidden="true">2</span>
+                    <div>
+                        <strong>用完立即清理</strong>
+                        <p>登录令牌和临时访问令牌在使用后会被立刻清零并释放，不会在应用内长期保留</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="silver-consent-point-icon" aria-hidden="true">3</span>
+                    <div>
+                        <strong>存在风险</strong>
+                        <p>使用客户端令牌的行为虽然不涉及游戏内存，内容的修改，但依然有可能导致账户冻结</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="silver-consent-footnote">白银之城破幕分析为非官方功能，与游戏开发商无关。作者不对任何可能的导致的后果负责</p>
+        </div>
+        <footer class="silver-consent-footer">
+            <button type="button" id="silver-consent-reject" class="silver-consent-btn secondary">拒绝</button>
+            <button type="button" id="silver-consent-accept" class="silver-consent-btn primary">同意并继续</button>
+        </footer>
+    </div>
+</div>
+<link rel="stylesheet" href="css/gameTools/gachaWuwa.css">

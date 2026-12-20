@@ -1,165 +1,193 @@
-const { exec,spawn } = require('child_process');
-const { startSession, endSession, db } = require('./database');
-const { updateTotal } = require('./pagesIpc/sessionChanges');
-const { ipcMain } = require('electron');
+const { ipcMain, app, powerMonitor, shell } = require('electron');
+const { db } = require('./database');
+const { changeSessions, updateTotal, notifySessionsChanged } = require('./pagesIpc/sessionChanges');
+const { runningIds, stopReader } = require('./runningGames');
 const dayjs = require('dayjs');
-const timezone = require('dayjs/plugin/timezone');
-const utc = require('dayjs/plugin/utc');
-const ps = require('ps-node');
 
-dayjs.extend(utc);
-dayjs.extend(timezone);
-const trackedGames = {}; // 记录当前正在追踪的游戏状态
-const chinaTimezone = 'Asia/Shanghai';
+const tracked = new Map();
+let timer;
+let paused = false;
+let started = false;
+let busy = Promise.resolve();
+let reload = true;
+const launchTimeout = 60000;
+const saveInterval = 15000;
+const activePoll = 1000;
+const idlePoll = 4000;
+const stamp = ms => dayjs(ms).tz('Asia/Shanghai').format('YYYY-MM-DD HH:mm:ss');
 
-// 初始化游戏列表，将游戏进程名添加到 `trackedGames` 对象中
-function initializeTrackedGames() {
-    db.all("SELECT id, name, path FROM games", (err, rows) => {
-        if (err) {
-            console.error("Error fetching games from database:", err);
-            return;
-        }
-        // 记录本次从数据库读到的所有有效进程名
-        const validProcessNames = new Set();
-
-        rows.forEach(row => {
-            const processName = row.path.split('\\').pop(); // 只保留 `game.exe`
-            validProcessNames.add(processName);
-
-            // 如果该进程已经在追踪列表中，只更新基础信息，不覆盖正在运行的 session
-            if (trackedGames[processName]) {
-                trackedGames[processName].id = row.id;
-
-            } else {
-
-                trackedGames[processName] = {
-                    id: row.id,
-                    isRunning: false,
-                    sessionId: null
-                };
-            }
-        });
-        Object.keys(trackedGames).forEach(oldProcessName => {
-            if (!validProcessNames.has(oldProcessName)) {
-                delete trackedGames[oldProcessName];
-            }
-        });
-    });
+function sendRunningStatus() {
+    const rows = Array.from(tracked.values(), game => ({
+        id: game.id, isRunning: !!game.session, starting: !!game.deadline,
+        since: game.session?.since, saved: game.session?.saved, timedOut: !!game.timedOut
+    }));
+    ipcMain.emit('running-status-updated', null, rows);
+    for (const game of tracked.values()) game.timedOut = false;
 }
 
+async function begin(game, now, since = now) {
+    const time = stamp(now);
+    const id = await changeSessions(({ run, get }) => {
+        const inserted = run(`INSERT INTO game_sessions(game_id, start_time, end_time, duration)
+            SELECT id, ?, ?, 0 FROM games WHERE id = ?`, [time, time, game.id]);
+        if (inserted) return (get('SELECT last_insert_rowid() AS id')).id;
+    });
+    if (id) game.session = { id, since, saved: now };
+    game.deadline = 0;
+}
 
-// 检测后台运行的进程并实时更新时长
-function detectRunningGames() {
+async function checkpoint(game, now, close) {
+    const session = game.session;
+    const end = stamp(Math.max(now, session.saved));
+    const updated = await changeSessions(({ run }) => {
+        const count = run(`UPDATE game_sessions SET end_time = ?,
+            duration = MAX(0, strftime('%s', ?) - strftime('%s', start_time))
+            WHERE id = ? AND game_id = ?`, [end, end, session.id, game.id]);
+        if (count) {
+            run(updateTotal + ' WHERE id = ?', [game.id]);
+            run('DELETE FROM analysis_cache');
+        }
+        return count;
+    });
+    if (close || !updated) game.session = null;
+    else session.saved = now;
+}
+
+async function syncGames() {
+    reload = false;
+    const games = await new Promise((resolve, reject) => {
+        db.all("SELECT id, path FROM games WHERE path <> ''", (err, rows) => err ? reject(err) : resolve(rows));
+    });
+    for (const [id, game] of tracked) {
+        if (games.some(row => row.id === id && row.path === game.path)) continue;
+        if (game.session) await checkpoint(game, Date.now(), true);
+        tracked.delete(id);
+    }
+    for (const row of games) if (!tracked.has(row.id)) tracked.set(row.id, row);
+}
+
+function serialize(work) {
+    const task = busy.then(work);
+    busy = task.catch(error => console.error('游戏状态更新失败', error.message));
+    return task;
+}
+
+function schedule(ms) {
+    clearTimeout(timer);
+    if (!paused && started) timer = setTimeout(() => serialize(scan).catch(() => {}), ms);
+}
+
+async function scan() {
+    if (paused) return;
+    let changed = reload;
+    let ended = false;
     try {
-        const tasklist = spawn('tasklist', ['/FO', 'CSV']); // 输出为 CSV 格式
-        let fullOutput = ''; // 用于存储完整输出
-        tasklist.stdout.on('data', (data) => {
-            fullOutput += data.toString(); // 累积输出数据
-        });
-        tasklist.on('close', (code) => {
-            if (code !== 0) {
-                console.error(`Tasklist exited with code ${code}`);
-                return;
+        if (reload) await syncGames();
+        const running = await runningIds([...tracked.values()]);
+        if (paused) return;
+        const now = Date.now();
+        for (const game of tracked.values()) {
+            const active = running.has(game.id);
+            if (game.session) {
+                const rollover = stamp(game.session.saved).slice(0, 10) !== stamp(now).slice(0, 10);
+                if (rollover) {
+                    const midnight = dayjs(now).tz('Asia/Shanghai').startOf('day').valueOf();
+                    const since = game.session.since;
+                    await checkpoint(game, midnight, true);
+                    if (active) await begin(game, midnight, since);
+                }
+                if (game.session && (!active || now - game.session.saved >= saveInterval)) {
+                    await checkpoint(game, now, !active);
+                } else if (!rollover) continue;
+                ended ||= !active;
+            } else if (active) {
+                await begin(game, now);
+            } else if (game.deadline && now >= game.deadline) {
+                game.deadline = 0;
+                game.timedOut = true;
+            } else continue;
+            changed = true;
+        }
+        if (ended) notifySessionsChanged();
+    } catch (error) {
+        reload = true;
+        for (const game of tracked.values()) {
+            if (game.deadline && game.deadline <= Date.now()) {
+                game.deadline = 0;
+                game.timedOut = true;
+                changed = true;
             }
-            try {
-                // 将输出解析为数组（去掉 CSV 表头）
-                const processList = fullOutput
-                    .split('\n')
-                    .slice(1) // 去掉表头
-                    .map((line) => line.split('","')[0]?.replace(/"/g, '').trim()) // 提取进程名
-                Object.keys(trackedGames).forEach(processName => {
-                    const game = trackedGames[processName];
-                    const isRunning = processList.some((proc) => proc.toLowerCase() === processName.toLowerCase());
-
-                    if (isRunning && !game.isRunning) {
-                        game.isRunning = true;
-                        startSession(game.id, (err, sessionId) => {
-                            if (err) {
-                                console.error("Error starting session:", err);
-                            } else {
-                                console.log(`Started session for ${processName}`);
-                                game.sessionId = sessionId;
-                                sendRunningStatus();
-                            }
-                        });
-                    } else if (isRunning && game.isRunning && game.sessionId) {
-                        const endTime = dayjs().tz(chinaTimezone).format('YYYY-MM-DD HH:mm:ss');
-
-                        db.run(`
-                            UPDATE game_sessions 
-                            SET end_time = ?, duration = strftime('%s', ?) - strftime('%s', start_time)
-                            WHERE id = ? AND datetime(end_time) >= datetime(start_time) 
-                        `, [endTime, endTime, game.sessionId], (err) => {
-                            if (err) console.error("Error updating session duration:", err);
-                        });
-
-                        db.run(updateTotal + ' WHERE id = ?', [game.id], (err) => {
-                            if (err) console.error("Error updating total time:", err);
-                        });
-                        sendRunningStatus();
-                    } else if (!isRunning && game.isRunning && game.sessionId) {
-                        game.isRunning = false;
-                        db.get(`SELECT start_time, end_time FROM game_sessions WHERE id = ?`, [game.sessionId], (err, session) => {
-                            if (err) {
-                                console.error("Error fetching session:", err);
-                                return;
-                            }
-                            if (!session || session.end_time === null) {
-                                db.run(`DELETE FROM game_sessions WHERE id = ?`, [game.sessionId], (err) => {
-                                    if (err) console.error("Error deleting invalid session:", err);
-                                });
-                            } else {
-                                endSession(game.id, (err) => {
-                                    if (err) {
-                                        console.error("Error ending session:", err);
-                                    } else {
-                                        console.log(`Ended session for ${processName}`);
-                                        game.sessionId = null;
-                                        sendRunningStatus();
-                                    }
-                                });
-                            }
-                        });
-                    }
-                });
-            } catch (err) {
-                console.error("Error processing tasklist output:", err);
-            }
-        });
-        tasklist.stderr.on('data', (data) => {
-            console.error(`Error fetching process list: ${data.toString()}`);
-        });
-        tasklist.on('error', (err) => {
-            console.error("Error spawning tasklist:", err);
-        });
-    } catch (err) {
-        global.Notify(false, `发生了权限错误${err}\n如果频繁出现，请重启应用`);
-        console.error("Error in detectRunningGames:", err);
+        }
+        console.error('游戏检测失败', error.message);
+    } finally {
+        if (changed) sendRunningStatus();
+        const games = [...tracked.values()];
+        schedule(games.some(g => g.deadline || g.session) ? activePoll : idlePoll);
     }
 }
 
-// 向前端发送游戏运行状态
-function sendRunningStatus() {
-    //if (!mainWindow || !mainWindow.webContents) return; // 添加保护性判断
-    const runningStatus = Object.keys(trackedGames).map(processName => {
-        const game = trackedGames[processName];
-        return { id: game.id, isRunning: game.isRunning };
+function initializeTrackedGames() {
+    reload = true;
+    schedule(0);
+}
+
+function launch(id) {
+    return serialize(async () => {
+        if (reload || !tracked.has(id)) await syncGames();
+        const game = tracked.get(id);
+        if (!game || !/\.exe$/i.test(game.path)) throw new Error('请选择有效的游戏可执行文件');
+        if (game.session || game.deadline) {
+            sendRunningStatus();
+            return false;
+        }
+        game.deadline = Date.now() + launchTimeout;
+        sendRunningStatus();
+        try {
+            if ((await runningIds([...tracked.values()])).has(id)) return false;
+            const error = await shell.openPath(game.path);
+            if (error) throw new Error('游戏启动失败');
+            return true;
+        } catch (error) {
+            game.deadline = 0;
+            sendRunningStatus();
+            throw error;
+        } finally {
+            schedule(0);
+        }
     });
-    //mainWindow.webContents.send('running-status-updated', runningStatus);
-    ipcMain.emit('running-status-updated', null, runningStatus);  // 发送到主进程
 }
 
+function finishAll() {
+    paused = true;
+    clearTimeout(timer);
+    const now = Date.now();
+    return serialize(async () => {
+        stopReader();
+        for (const game of tracked.values()) {
+            if (game.session) await checkpoint(game, now, true);
+            game.deadline = 0;
+        }
+        sendRunningStatus();
+    });
+}
 
-// 启动检测循环，每15秒检测一次
 function startGameTracking() {
+    if (started) return;
+    started = true;
     initializeTrackedGames();
-    setInterval(() => detectRunningGames(), 15000);
+    powerMonitor.on('suspend', () => finishAll().catch(() => {}));
+    powerMonitor.on('resume', () => {
+        paused = false;
+        initializeTrackedGames();
+    });
+    app.once('before-quit', event => {
+        if (![...tracked.values()].some(g => g.session)) return;
+        event.preventDefault();
+        finishAll().then(() => app.quit(), () => app.quit());
+    });
+    app.once('will-quit', stopReader);
 }
 
-module.exports = {
-    startGameTracking,
-    initializeTrackedGames,
-    sendRunningStatus,
-    activeSessionIds: () => Object.values(trackedGames).filter(game => game.isRunning && game.sessionId).map(game => game.sessionId),
-    isActiveSession: id => Object.values(trackedGames).some(game => game.isRunning && game.sessionId === id)
-};
+const activeSessionIds = () => [...tracked.values()].filter(game => game.session).map(game => game.session.id);
+module.exports = { startGameTracking, initializeTrackedGames, sendRunningStatus, launch,
+    activeSessionIds, isActiveSession: id => activeSessionIds().includes(id) };

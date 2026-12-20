@@ -33,7 +33,24 @@ function mountDropdown(trigger, panel, signal) {
         if (restoreFocus) trigger.focus({ preventScroll: true });
     }
 
-    trigger.addEventListener('click', () => panel.matches(':popover-open') ? close() : open());
+    let pointerClosedPopover = false;
+    // Popover 的 light-dismiss 会在 pointerdown 时先关掉列表；若不记录按下前的状态，
+    // 随后的 click 会看到列表已经关闭而立刻重新打开，导致“再点按钮收不回去”。
+    trigger.addEventListener('pointerdown', () => {
+        pointerClosedPopover = panel.matches(':popover-open');
+    });
+    trigger.addEventListener('pointerup', () => {
+        setTimeout(() => { pointerClosedPopover = false; }, 0);
+    });
+    trigger.addEventListener('pointercancel', () => { pointerClosedPopover = false; });
+    trigger.addEventListener('click', () => {
+        if (pointerClosedPopover) {
+            pointerClosedPopover = false;
+            return;
+        }
+        if (panel.matches(':popover-open')) close();
+        else open();
+    });
     trigger.addEventListener('keydown', event => {
         if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
         event.preventDefault();
@@ -61,7 +78,7 @@ function mountDropdown(trigger, panel, signal) {
         buttons[next]?.focus();
     });
     const move = event => {
-        if (panel.matches(':popover-open') && !panel.contains(event.target)) position();
+        if (panel.matches(':popover-open') && (event.type === 'resize' || !panel.contains(event.target))) position();
     };
     window.addEventListener('resize', move, { signal });
     document.addEventListener('scroll', move, { signal, capture: true, passive: true });

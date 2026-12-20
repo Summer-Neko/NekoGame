@@ -1,0 +1,2547 @@
+{
+  "labels": {
+    "10": "比利",
+    "11": "猫又",
+    "12": "妮可",
+    "13": "雅",
+    "14": "珂蕾妲",
+    "15": "安东",
+    "16": "本",
+    "17": "苍角",
+    "18": "莱卡恩",
+    "20": "格莉丝",
+    "21": "艾莲",
+    "22": "丽娜",
+    "23": "朱鸢",
+    "24": "简",
+    "25": "凯撒",
+    "26": "莱特",
+    "27": "露西",
+    "28": "派派",
+    "29": "青衣",
+    "30": "赛斯",
+    "31": "柳",
+    "32": "柏妮思",
+    "35": "悠真",
+    "36": "耀嘉音",
+    "37": "伊芙琳",
+    "38": "波可娜",
+    "39": "「扳机」",
+    "40": "零号·安比",
+    "41": "薇薇安",
+    "42": "雨果",
+    "43": "橘福福",
+    "44": "仪玄",
+    "45": "潘引壶",
+    "46": "爱丽丝",
+    "47": "柚叶",
+    "48": "「席德」",
+    "49": "奥菲丝&「鬼火」",
+    "50": "卢西娅",
+    "51": "真斗",
+    "52": "伊德海莉",
+    "53": "般岳",
+    "54": "琉音",
+    "55": "叶瞬光",
+    "56": "照",
+    "57": "爱芮",
+    "58": "千夏",
+    "59": "南宫羽",
+    "60": "希希芙",
+    "61": "普罗米娅",
+    "62": "星徽·比利",
+    "63": "佩洛伊斯",
+    "64": "维琳娜",
+    "65": "诺姆",
+    "66": "希格莉德",
+    "67": "蕾米埃尔",
+    "68": "洛克茜",
+    "1601": "挽昼",
+    "1611": "克拉蕾",
+    "1631": "赛维里安",
+    "1641": "菲欧妮",
+    "1651": "卡芙卡",
+    "1661": "知更鸟",
+    "01": "安比",
+    "05": "「11号」",
+    "09": "可琳",
+    "b_01": "纸袋布",
+    "b_02": "泪眼布",
+    "b_03": "果核布",
+    "b_04": "纸壳布",
+    "b_05": "扑击布",
+    "b_06": "寻宝布",
+    "b_07": "鲨牙布",
+    "b_09": "巴特勒",
+    "b_10": "阿全",
+    "b_11": "招财布",
+    "b_12": "企鹅布",
+    "b_13": "艾米莉安",
+    "b_14": "恶魔布",
+    "b_15": "飚速布",
+    "b_16": "电击布",
+    "b_17": "气压布",
+    "b_18": "飞靶布",
+    "b_19": "插头布",
+    "b_20": "共鸣布",
+    "b_21": "磁力布",
+    "b_23": "左轮布",
+    "b_24": "不良布",
+    "b_25": "阿崔巡查",
+    "b_26": "赤红莫库斯",
+    "b_27": "骑士布",
+    "b_28": "格列佛探员",
+    "b_29": "格斗布",
+    "b_30": "咔嚓仔",
+    "b_31": "罗宾",
+    "b_32": "加班布",
+    "b_36": "狮耶",
+    "b_37": "艾丝弥小姐",
+    "b_38": "「墨丘利」",
+    "b_39": "圣剑布",
+    "b_41": "乐玩布",
+    "b_42": "比克布利克",
+    "b_43": "芽芽",
+    "b_45": "幽浮布",
+    "b_46": "阿饭",
+    "b_47": "超极杰克",
+    "b_48": "艾瑞儿",
+    "b_49": "梦游布",
+    "b_50": "「帕姆」",
+    "w_Weapon_A_1011": "德玛拉电池Ⅱ型",
+    "w_Weapon_A_1031": "聚宝箱",
+    "w_Weapon_A_1061": "家政员",
+    "w_Weapon_A_1081": "仿制星徽引擎",
+    "w_Weapon_A_1111": "旋钻机-赤轴",
+    "w_Weapon_A_1121": "比格气缸",
+    "w_Weapon_A_1131": "含羞恶面",
+    "w_Weapon_A_1151": "好斗的阿炮",
+    "w_Weapon_A_1271": "维序者-特化型",
+    "w_Weapon_A_1281": "轰鸣座驾",
+    "w_Weapon_A_1351": "裁纸刀",
+    "w_Weapon_A_1421": "震元奇枢",
+    "w_Weapon_A_1441": "燔火胧夜",
+    "w_Weapon_A_Common_01": "街头巨星",
+    "w_Weapon_A_Common_02": "时光切片",
+    "w_Weapon_A_Common_03": "雨林饕客",
+    "w_Weapon_A_Common_04": "星徽引擎",
+    "w_Weapon_A_Common_05": "人为刀俎",
+    "w_Weapon_A_Common_06": "贵重骨核",
+    "w_Weapon_A_Common_07": "正版变身器",
+    "w_Weapon_A_Common_08": "双生泣星",
+    "w_Weapon_A_Common_09": "触电唇彩",
+    "w_Weapon_A_Common_10": "兔能环",
+    "w_Weapon_A_Common_11": "春日融融",
+    "w_Weapon_A_Common_12": "幻变魔方",
+    "w_Weapon_A_Common_13": "鎏金花信",
+    "w_Weapon_A_Common_14": "电波漫步",
+    "w_Weapon_A_Common_15": "强音热望",
+    "w_Weapon_A_Common_16": "光影刻刀",
+    "w_Weapon_A_Common_17": "喵运当头",
+    "w_Weapon_A_Common_18": "咚哒回声",
+    "w_Weapon_A_Common_19": "青漪灵鼎",
+    "w_Weapon_A_Common_20": "炎炙沸釜",
+    "w_Weapon_A_Common_21": "血髓秘匣",
+    "w_Weapon_A_Common_22": "烛光诡计",
+    "w_Weapon_B_Common_01": "「月相」-望",
+    "w_Weapon_B_Common_02": "「月相」-晦",
+    "w_Weapon_B_Common_03": "「月相」-朔",
+    "w_Weapon_B_Common_04": "「残响」-Ⅰ型",
+    "w_Weapon_B_Common_05": "「残响」-Ⅱ型",
+    "w_Weapon_B_Common_06": "「残响」-Ⅲ型",
+    "w_Weapon_B_Common_07": "「湍流」-铳型",
+    "w_Weapon_B_Common_08": "「湍流」-矢型",
+    "w_Weapon_B_Common_09": "「湍流」-斧型",
+    "w_Weapon_B_Common_10": "「电磁暴」-壹式",
+    "w_Weapon_B_Common_11": "「电磁暴」-贰式",
+    "w_Weapon_B_Common_12": "「电磁暴」-叁式",
+    "w_Weapon_B_Common_13": "「恒等式」-本格",
+    "w_Weapon_B_Common_14": "「恒等式」-变格",
+    "w_Weapon_B_Common_15": "「灰烬」-钴蓝",
+    "w_Weapon_B_Common_16": "「月相」-弦",
+    "w_Weapon_S_1021": "钢铁肉垫",
+    "w_Weapon_S_1041": "硫磺石",
+    "w_Weapon_S_1051": "海妖摇篮",
+    "w_Weapon_S_1071": "奔袭獠牙",
+    "w_Weapon_S_1091": "霰落星殿",
+    "w_Weapon_S_1101": "燃狱齿轮",
+    "w_Weapon_S_1141": "拘缚者",
+    "w_Weapon_S_1161": "焰心桂冠",
+    "w_Weapon_S_1171": "灼心摇壶",
+    "w_Weapon_S_1181": "嵌合编译器",
+    "w_Weapon_S_1191": "深海访客",
+    "w_Weapon_S_1201": "残心青囊",
+    "w_Weapon_S_1211": "啜泣摇篮",
+    "w_Weapon_S_1221": "时流贤者",
+    "w_Weapon_S_1241": "防暴者Ⅵ型",
+    "w_Weapon_S_1251": "玉壶青冰",
+    "w_Weapon_S_1261": "淬锋钳刺",
+    "w_Weapon_S_1291": "千面日陨",
+    "w_Weapon_S_1301": "嚣枪喧焰",
+    "w_Weapon_S_1311": "玲珑妆匣",
+    "w_Weapon_S_1321": "心弦夜响",
+    "w_Weapon_S_1331": "飞鸟星梦",
+    "w_Weapon_S_1341": "半糖雪兔",
+    "w_Weapon_S_1361": "索魂影眸",
+    "w_Weapon_S_1371": "青溟笼舍",
+    "w_Weapon_S_1381": "牺牲洁纯",
+    "w_Weapon_S_1391": "福虓炉炉",
+    "w_Weapon_S_1401": "十方锻星",
+    "w_Weapon_S_1411": "狸法七变化",
+    "w_Weapon_S_1431": "云霓孤光",
+    "w_Weapon_S_1451": "铸梦炉歌",
+    "w_Weapon_S_1461": "机巧心种",
+    "w_Weapon_S_1471": "怒目金刚",
+    "w_Weapon_S_1481": "昨夜来电",
+    "w_Weapon_S_1491": "思络成歌",
+    "w_Weapon_S_1501": "壳中之灵",
+    "w_Weapon_S_1511": "霓虹妄想",
+    "w_Weapon_S_1521": "鳞齿寻踪",
+    "w_Weapon_S_1531": "辉骑面铠",
+    "w_Weapon_S_1541": "朔月裁霜",
+    "w_Weapon_S_1561": "琳琅鎏心",
+    "w_Weapon_S_1571": "首席跟班",
+    "w_Weapon_S_1581": "空羽复归之诗",
+    "w_Weapon_S_1591": "骁骑礼赞",
+    "w_Weapon_S_1601": "蜃炎梦火",
+    "w_Weapon_S_1611": "猩红渴望",
+    "w_Weapon_S_1621": "绯月银棺",
+    "w_Weapon_S_1631": "禁罪囚笼",
+    "w_Weapon_S_1641": "涅槃初翎",
+    "w_Weapon_S_1651": "蛛蜕遗歌",
+    "w_Weapon_S_1661": "星韵流彩",
+    "w_Weapon_S_Common_01": "加农转子",
+    "w_Weapon_S_Common_02": "逍遥游球",
+    "w_Weapon_S_Common_03": "左轮转子",
+    "w_Weapon_S_Common_04": "日冕遗蜕"
+  },
+  "weapons": {
+    "Angel in the Shell": "Weapon_S_1501",
+    "Bashful Demon": "Weapon_A_1131",
+    "Bellicose Blaze": "Weapon_S_1301",
+    "Big Cylinder": "Weapon_A_1121",
+    "Blazing Laurel": "Weapon_S_1161",
+    "Bloodmarrow Coffer": "Weapon_A_Common_21",
+    "Boisterous Echoes": "Weapon_A_Common_18",
+    "Box Cutter": "Weapon_A_1351",
+    "Bunny Band": "Weapon_A_Common_10",
+    "Candlelit Scheme": "Weapon_A_Common_22",
+    "Cannon Rotor": "Weapon_S_Common_01",
+    "Catty Luck": "Weapon_A_Common_17",
+    "Cauldron of Clarity": "Weapon_A_Common_19",
+    "Chief Sidekick": "Weapon_S_1571",
+    "Cloudcleave Radiance": "Weapon_S_1431",
+    "Cordis Germina": "Weapon_S_1461",
+    "Crimson Moon Casket": "Weapon_S_1621",
+    "Crimson Thirst": "Weapon_S_1611",
+    "Deep Sea Visitor": "Weapon_S_1191",
+    "Demara Battery Mark II": "Weapon_A_1011",
+    "Dragonfire Mirage": "Weapon_S_1601",
+    "Dreamlit Hearth": "Weapon_S_1451",
+    "Drill Rig - Red Axis": "Weapon_A_1111",
+    "Electro-Lip Gloss": "Weapon_A_Common_09",
+    "Elegant Vanity": "Weapon_S_1311",
+    "Flamemaker Shaker": "Weapon_S_1171",
+    "Flight of Fancy": "Weapon_S_1331",
+    "Frostfall Sickle": "Weapon_S_1541",
+    "Fusion Compiler": "Weapon_S_1181",
+    "Gilded Blossom": "Weapon_A_Common_13",
+    "Grill O'Wisp": "Weapon_A_1441",
+    "Hailstorm Shrine": "Weapon_S_1091",
+    "Half-Sugar Bunny": "Weapon_S_1341",
+    "Heartstring Nocturne": "Weapon_S_1321",
+    "Hellfire Gears": "Weapon_S_1101",
+    "Housekeeper": "Weapon_A_1061",
+    "Ice-Jade Teapot": "Weapon_S_1251",
+    "Incarcerating Grip": "Weapon_S_1631",
+    "Iridescent Starsong": "Weapon_S_1661",
+    "Joyau Dore": "Weapon_S_1561",
+    "Kaboom the Cannon": "Weapon_A_1151",
+    "Knight's Extolment": "Weapon_S_1591",
+    "Kraken's Cradle": "Weapon_S_1051",
+    "Marcato Desire": "Weapon_A_Common_15",
+    "Metanukimorphosis": "Weapon_S_1411",
+    "Myriad Eclipse": "Weapon_S_1291",
+    "Neon Fantasies": "Weapon_S_1511",
+    "Ode of Resurrected Wings": "Weapon_S_1581",
+    "Original Transmorpher": "Weapon_A_Common_07",
+    "Peacekeeper - Specialized": "Weapon_A_1271",
+    "Plume of Rebirth": "Weapon_S_1641",
+    "Practiced Perfection": "Weapon_S_1401",
+    "Precious Fossilized Core": "Weapon_A_Common_06",
+    "Puzzle Sphere": "Weapon_A_Common_12",
+    "Qingming Birdcage": "Weapon_S_1371",
+    "Radiowave Journey": "Weapon_A_Common_14",
+    "Rainforest Gourmet": "Weapon_A_Common_03",
+    "Reel Projector": "Weapon_A_Common_16",
+    "Requiem Araneae": "Weapon_S_1651",
+    "Riot Suppressor Mark VI": "Weapon_S_1241",
+    "Roaring Fur-nace": "Weapon_S_1391",
+    "Roaring Ride": "Weapon_A_1281",
+    "Serpentine Seeker": "Weapon_S_1521",
+    "Severed Innocence": "Weapon_S_1381",
+    "Sharpened Stinger": "Weapon_S_1261",
+    "Six Shooter": "Weapon_S_Common_03",
+    "Slice of Time": "Weapon_A_Common_02",
+    "Sol Exuvia": "Weapon_S_Common_04",
+    "Spectral Gaze": "Weapon_S_1361",
+    "Spring Embrace": "Weapon_A_Common_11",
+    "Starlight Engine": "Weapon_A_Common_04",
+    "Starlight Engine Replica": "Weapon_A_1081",
+    "Starlight Rider Faceplate": "Weapon_S_1531",
+    "Steam Oven": "Weapon_A_Common_05",
+    "Steel Cushion": "Weapon_S_1021",
+    "Street Superstar": "Weapon_A_Common_01",
+    "The Brimstone": "Weapon_S_1041",
+    "The Restrained": "Weapon_S_1141",
+    "The Simmering Pot": "Weapon_A_Common_20",
+    "The Vault": "Weapon_A_1031",
+    "Thoughtbop": "Weapon_S_1491",
+    "Timeweaver": "Weapon_S_1221",
+    "Tremor Trigram Vessel": "Weapon_A_1421",
+    "Tusks of Fury": "Weapon_S_1071",
+    "Unfettered Game Ball": "Weapon_S_Common_02",
+    "Weeping Cradle": "Weapon_S_1211",
+    "Weeping Gemini": "Weapon_A_Common_08",
+    "Wrathful Vajra": "Weapon_S_1471",
+    "Yesterday Calls": "Weapon_S_1481",
+    "Zanshin Herb Case": "Weapon_S_1201",
+    "[Cinder] Cobalt": "Weapon_B_Common_15",
+    "[Identity] Base": "Weapon_B_Common_13",
+    "[Identity] Inflection": "Weapon_B_Common_14",
+    "[Lunar] Decrescent": "Weapon_B_Common_02",
+    "[Lunar] Noviluna": "Weapon_B_Common_03",
+    "[Lunar] Pleniluna": "Weapon_B_Common_01",
+    "[Lunar] Semiluna": "Weapon_B_Common_16",
+    "[Magnetic Storm] Alpha": "Weapon_B_Common_10",
+    "[Magnetic Storm] Bravo": "Weapon_B_Common_11",
+    "[Magnetic Storm] Charlie": "Weapon_B_Common_12",
+    "[Reverb] Mark I": "Weapon_B_Common_04",
+    "[Reverb] Mark II": "Weapon_B_Common_05",
+    "[Reverb] Mark III": "Weapon_B_Common_06",
+    "[Vortex] Arrow": "Weapon_B_Common_08",
+    "[Vortex] Hatchet": "Weapon_B_Common_09",
+    "[Vortex] Revolver": "Weapon_B_Common_07",
+    "「恆等式」-本格": "Weapon_B_Common_13",
+    "「恆等式」-變格": "Weapon_B_Common_14",
+    "「恒等式」-变格": "Weapon_B_Common_14",
+    "「恒等式」-変格": "Weapon_B_Common_14",
+    "「恒等式」-本格": "Weapon_B_Common_13",
+    "「月相」-弦": "Weapon_B_Common_16",
+    "「月相」-晦": "Weapon_B_Common_02",
+    "「月相」-朔": "Weapon_B_Common_03",
+    "「月相」-望": "Weapon_B_Common_01",
+    "「残响」-Ⅰ型": "Weapon_B_Common_04",
+    "「残响」-Ⅱ型": "Weapon_B_Common_05",
+    "「残响」-Ⅲ型": "Weapon_B_Common_06",
+    "「残響」-Ⅰ型": "Weapon_B_Common_04",
+    "「残響」-Ⅱ型": "Weapon_B_Common_05",
+    "「残響」-Ⅲ型": "Weapon_B_Common_06",
+    "「殘響」-Ⅰ型": "Weapon_B_Common_04",
+    "「殘響」-Ⅱ型": "Weapon_B_Common_05",
+    "「殘響」-Ⅲ型": "Weapon_B_Common_06",
+    "「湍流」-斧型": "Weapon_B_Common_09",
+    "「湍流」-矢型": "Weapon_B_Common_08",
+    "「湍流」-銃型": "Weapon_B_Common_07",
+    "「湍流」-铳型": "Weapon_B_Common_07",
+    "「激流」-斧型": "Weapon_B_Common_09",
+    "「激流」-矢型": "Weapon_B_Common_08",
+    "「激流」-銃型": "Weapon_B_Common_07",
+    "「灰烬」-钴蓝": "Weapon_B_Common_15",
+    "「灰燼」-蒼藍": "Weapon_B_Common_15",
+    "「灰燼」-鈷藍": "Weapon_B_Common_15",
+    "「电磁暴」-叁式": "Weapon_B_Common_12",
+    "「电磁暴」-壹式": "Weapon_B_Common_10",
+    "「电磁暴」-贰式": "Weapon_B_Common_11",
+    "「磁気嵐」-参式": "Weapon_B_Common_12",
+    "「磁気嵐」-壱式": "Weapon_B_Common_10",
+    "「磁気嵐」-弐式": "Weapon_B_Common_11",
+    "「電磁暴」-參式": "Weapon_B_Common_12",
+    "「電磁暴」-壹式": "Weapon_B_Common_10",
+    "「電磁暴」-貳式": "Weapon_B_Common_11",
+    "「급류」-도끼": "Weapon_B_Common_09",
+    "「급류」-총": "Weapon_B_Common_07",
+    "「급류」-화살": "Weapon_B_Common_08",
+    "「루나」-그믐달": "Weapon_B_Common_02",
+    "「루나」-반달": "Weapon_B_Common_16",
+    "「루나」-보름달": "Weapon_B_Common_01",
+    "「루나」-초승달": "Weapon_B_Common_03",
+    "「아이덴티티」-베이스": "Weapon_B_Common_13",
+    "「아이덴티티」-인플렉션": "Weapon_B_Common_14",
+    "「자기 폭풍」-브라보": "Weapon_B_Common_11",
+    "「자기 폭풍」-알파": "Weapon_B_Common_10",
+    "「자기 폭풍」-찰리": "Weapon_B_Common_12",
+    "「잔향」-Ⅰ형": "Weapon_B_Common_04",
+    "「잔향」-Ⅱ형": "Weapon_B_Common_05",
+    "「잔향」-Ⅲ형": "Weapon_B_Common_06",
+    "「잿더미」-코발트블루": "Weapon_B_Common_15",
+    "あられ落つ星殿": "Weapon_S_1091",
+    "なんちゃってスターライトエンジン": "Weapon_A_1081",
+    "まな板の鯉": "Weapon_A_Common_05",
+    "エレクトロウォーク": "Weapon_A_Common_14",
+    "エースのオトモ": "Weapon_S_1571",
+    "キャノンローラー": "Weapon_S_Common_01",
+    "キャンドル・トリック": "Weapon_A_Common_22",
+    "グロウル・マイ・カー": "Weapon_A_1281",
+    "ゲームボール": "Weapon_S_Common_02",
+    "サプレッサーⅥ型": "Weapon_S_1241",
+    "ザ・ボールト": "Weapon_A_1031",
+    "シックスシューター": "Weapon_S_Common_03",
+    "スターライトエンジン": "Weapon_A_Common_04",
+    "スターライトバイザー": "Weapon_S_1531",
+    "ストリートスター": "Weapon_A_Common_01",
+    "セイレーンクレードル": "Weapon_S_1051",
+    "ディープシー・ビジター": "Weapon_S_1191",
+    "デマラ式電池Ⅱ型": "Weapon_A_1011",
+    "ドリルリグ-レッドシャフト": "Weapon_A_1111",
+    "ドンカツエコー": "Weapon_A_Common_18",
+    "ニャン運到来": "Weapon_A_Common_17",
+    "ハウスキーパー": "Weapon_A_1061",
+    "バーニング・シェイカー": "Weapon_S_1171",
+    "ビガー・シリンダー": "Weapon_A_1121",
+    "フロスト・クレセント": "Weapon_S_1541",
+    "ブラッドボックス": "Weapon_A_Common_21",
+    "ブリムストーン": "Weapon_S_1041",
+    "ペーパーカッター": "Weapon_A_1351",
+    "ホットスプリング": "Weapon_A_Common_11",
+    "ラビットチャージャー": "Weapon_A_Common_10",
+    "云霓孤光": "Weapon_S_1431",
+    "人为刀俎": "Weapon_A_Common_05",
+    "人為刀俎": "Weapon_A_Common_05",
+    "仿制星徽引擎": "Weapon_A_1081",
+    "仿製星徽引擎": "Weapon_A_1081",
+    "優美のヴァニティ": "Weapon_S_1311",
+    "光と影のカット": "Weapon_A_Common_16",
+    "光影刻刀": "Weapon_A_Common_16",
+    "兔能环": "Weapon_A_Common_10",
+    "兔能環": "Weapon_A_Common_10",
+    "刻流の賢者": "Weapon_S_1221",
+    "加农转子": "Weapon_S_Common_01",
+    "加農轉子": "Weapon_S_Common_01",
+    "十方鍛星": "Weapon_S_1401",
+    "十方锻星": "Weapon_S_1401",
+    "十面百錬の星": "Weapon_S_1401",
+    "千面の落日": "Weapon_S_1291",
+    "千面日陨": "Weapon_S_1291",
+    "千面日隕": "Weapon_S_1291",
+    "半糖雪兔": "Weapon_S_1341",
+    "双生の涙": "Weapon_A_Common_08",
+    "双生泣星": "Weapon_A_Common_08",
+    "含羞恶面": "Weapon_A_1131",
+    "含羞惡面": "Weapon_A_1131",
+    "咚哒回声": "Weapon_A_Common_18",
+    "咚噠回聲": "Weapon_A_Common_18",
+    "啜り泣くゆりかご": "Weapon_S_1211",
+    "啜泣搖籃": "Weapon_S_1211",
+    "啜泣摇篮": "Weapon_S_1211",
+    "喧嘩腰のボンバルダム": "Weapon_A_1151",
+    "喵运当头": "Weapon_A_Common_17",
+    "喵運當頭": "Weapon_A_Common_17",
+    "嚣枪喧焰": "Weapon_S_1301",
+    "囂槍喧焰": "Weapon_S_1301",
+    "壳中之灵": "Weapon_S_1501",
+    "夢幻の黒炎": "Weapon_S_1601",
+    "太陽の抜け殻": "Weapon_S_Common_04",
+    "奔袭獠牙": "Weapon_S_1071",
+    "奔襲獠牙": "Weapon_S_1071",
+    "奪魂の瞑目": "Weapon_S_1361",
+    "好斗的阿炮": "Weapon_A_1151",
+    "好鬥的阿炮": "Weapon_A_1151",
+    "妄想ディスコテック": "Weapon_S_1511",
+    "孤光彩雲": "Weapon_S_1431",
+    "家政员": "Weapon_A_1061",
+    "密林の食いしん坊": "Weapon_A_Common_03",
+    "居家服務員": "Weapon_A_1061",
+    "嵌合編譯器": "Weapon_S_1181",
+    "嵌合编译器": "Weapon_S_1181",
+    "左輪轉子": "Weapon_S_Common_03",
+    "左轮转子": "Weapon_S_Common_03",
+    "幻变魔方": "Weapon_A_Common_12",
+    "幻變魔方": "Weapon_A_Common_12",
+    "強音デザイア": "Weapon_A_Common_15",
+    "強音熱望": "Weapon_A_Common_15",
+    "强音热望": "Weapon_A_Common_15",
+    "影を追う白き牙": "Weapon_S_1521",
+    "德玛拉电池Ⅱ型": "Weapon_A_1011",
+    "德瑪拉電池Ⅱ型": "Weapon_A_1011",
+    "心弦のノクターン": "Weapon_S_1321",
+    "心弦夜响": "Weapon_S_1321",
+    "心弦夜響": "Weapon_S_1321",
+    "怒目金刚": "Weapon_S_1471",
+    "怒目金剛": "Weapon_S_1471",
+    "思絡成歌": "Weapon_S_1491",
+    "思络成歌": "Weapon_S_1491",
+    "恥じらう悪面": "Weapon_A_1131",
+    "想いが織りなす歌": "Weapon_S_1491",
+    "憤怒の銃騒": "Weapon_S_1301",
+    "拘縛されし者": "Weapon_S_1141",
+    "拘縛者": "Weapon_S_1141",
+    "拘缚者": "Weapon_S_1141",
+    "招福の虎炉": "Weapon_S_1391",
+    "旋鑽機-赤軸": "Weapon_A_1111",
+    "旋钻机-赤轴": "Weapon_A_1111",
+    "日冕遗蜕": "Weapon_S_Common_04",
+    "日冕遺蛻": "Weapon_S_Common_04",
+    "时光切片": "Weapon_A_Common_02",
+    "时流贤者": "Weapon_S_1221",
+    "星徽引擎": "Weapon_A_Common_04",
+    "星韵流彩": "Weapon_S_1661",
+    "星韻流彩": "Weapon_S_1661",
+    "春日融融": "Weapon_A_Common_11",
+    "昨夜からの着信": "Weapon_S_1481",
+    "昨夜來電": "Weapon_S_1481",
+    "昨夜来电": "Weapon_S_1481",
+    "時光切片": "Weapon_A_Common_02",
+    "時流賢者": "Weapon_S_1221",
+    "朔月裁霜": "Weapon_S_1541",
+    "机巧心种": "Weapon_S_1461",
+    "栄光の騎士道": "Weapon_S_1591",
+    "機巧心種": "Weapon_S_1461",
+    "正版变身器": "Weapon_A_Common_07",
+    "正版變身器": "Weapon_A_Common_07",
+    "正規版変身装置": "Weapon_A_Common_07",
+    "歳月の薄片": "Weapon_A_Common_02",
+    "残心の青籠": "Weapon_S_1201",
+    "残心青囊": "Weapon_S_1201",
+    "殘心青囊": "Weapon_S_1201",
+    "殻の中の魂": "Weapon_S_1501",
+    "殼中之靈": "Weapon_S_1501",
+    "比格气缸": "Weapon_A_1121",
+    "比格氣缸": "Weapon_A_1121",
+    "流麗なる星々の歌": "Weapon_S_1661",
+    "海妖搖籃": "Weapon_S_1051",
+    "海妖摇篮": "Weapon_S_1051",
+    "涅槃初翎": "Weapon_S_1641",
+    "淬鋒鉗刺": "Weapon_S_1261",
+    "淬锋钳刺": "Weapon_S_1261",
+    "深海訪客": "Weapon_S_1191",
+    "深海访客": "Weapon_S_1191",
+    "深紅の渇望": "Weapon_S_1611",
+    "灼心搖壺": "Weapon_S_1171",
+    "灼心摇壶": "Weapon_S_1171",
+    "炉で歌い上げられる夢": "Weapon_S_1451",
+    "炎々沸々鍋一丁": "Weapon_A_Common_20",
+    "炎心の桂冠": "Weapon_S_1161",
+    "炎炙沸釜": "Weapon_A_Common_20",
+    "烛光诡计": "Weapon_A_Common_22",
+    "焰心桂冠": "Weapon_S_1161",
+    "燃狱齿轮": "Weapon_S_1101",
+    "燃獄ギア": "Weapon_S_1101",
+    "燃獄齒輪": "Weapon_S_1101",
+    "燔火の朧夜": "Weapon_A_1441",
+    "燔火朧夜": "Weapon_A_1441",
+    "燔火胧夜": "Weapon_A_1441",
+    "燭光詭計": "Weapon_A_Common_22",
+    "牺牲洁纯": "Weapon_S_1381",
+    "犧牲潔純": "Weapon_S_1381",
+    "狸の七変化": "Weapon_S_1411",
+    "狸法七变化": "Weapon_S_1411",
+    "狸法七變化": "Weapon_S_1411",
+    "猛進するキバ": "Weapon_S_1071",
+    "猩紅渴望": "Weapon_S_1611",
+    "猩红渴望": "Weapon_S_1611",
+    "玉壶青冰": "Weapon_S_1251",
+    "玉壺青冰": "Weapon_S_1251",
+    "玉壺青氷": "Weapon_S_1251",
+    "玲珑妆匣": "Weapon_S_1311",
+    "玲瓏妝匣": "Weapon_S_1311",
+    "琳琅鎏心": "Weapon_S_1561",
+    "甘さ控えめ雪うさぎ": "Weapon_S_1341",
+    "电波漫步": "Weapon_A_Common_14",
+    "目覚めし翼の聖歌": "Weapon_S_1581",
+    "硫磺石": "Weapon_S_1041",
+    "磨き抜かれた切っ先": "Weapon_S_1261",
+    "禁罪囚笼": "Weapon_S_1631",
+    "禁罪囚籠": "Weapon_S_1631",
+    "福虓炉炉": "Weapon_S_1391",
+    "福虓爐爐": "Weapon_S_1391",
+    "秩序の守り手・特化型": "Weapon_A_1271",
+    "空羽复归之诗": "Weapon_S_1581",
+    "空羽復歸之詩": "Weapon_S_1581",
+    "純然たる犠牲": "Weapon_S_1381",
+    "索魂影眸": "Weapon_S_1361",
+    "維序者-特化型": "Weapon_A_1271",
+    "緋月の銀棺": "Weapon_S_1621",
+    "緋月銀棺": "Weapon_S_1621",
+    "绯月银棺": "Weapon_S_1621",
+    "维序者-特化型": "Weapon_A_1271",
+    "罪捕らえる牢獄": "Weapon_S_1631",
+    "聚宝箱": "Weapon_A_1031",
+    "聚寶箱": "Weapon_A_1031",
+    "蒼き波の霊器": "Weapon_A_Common_19",
+    "蛛蛻遺歌": "Weapon_S_1651",
+    "蛛蜕遗歌": "Weapon_S_1651",
+    "蜃炎夢火": "Weapon_S_1601",
+    "蜃炎梦火": "Weapon_S_1601",
+    "蜘蛛の遺せる楽章": "Weapon_S_1651",
+    "血髓秘匣": "Weapon_A_Common_21",
+    "街头巨星": "Weapon_A_Common_01",
+    "街頭巨星": "Weapon_A_Common_01",
+    "裁紙刀": "Weapon_A_1351",
+    "裁纸刀": "Weapon_A_1351",
+    "複合コンパイラ": "Weapon_S_1181",
+    "触电唇彩": "Weapon_A_Common_09",
+    "觸電唇彩": "Weapon_A_Common_09",
+    "貴重な石化コア": "Weapon_A_Common_06",
+    "貴重骨核": "Weapon_A_Common_06",
+    "贵重骨核": "Weapon_A_Common_06",
+    "転生の炎翼": "Weapon_S_1641",
+    "輝騎面鎧": "Weapon_S_1531",
+    "轟鳴座駕": "Weapon_A_1281",
+    "轰鸣座驾": "Weapon_A_1281",
+    "辉骑面铠": "Weapon_S_1531",
+    "逍遙遊球": "Weapon_S_Common_02",
+    "逍遥游球": "Weapon_S_Common_02",
+    "金メッキの花信": "Weapon_A_Common_13",
+    "金剛不壊怒髪衝冠": "Weapon_S_1471",
+    "金襴の心": "Weapon_S_1561",
+    "鋼の肉球": "Weapon_S_1021",
+    "鋼鐵肉墊": "Weapon_S_1021",
+    "鎏金花信": "Weapon_A_Common_13",
+    "鑄夢爐歌": "Weapon_S_1451",
+    "钢铁肉垫": "Weapon_S_1021",
+    "铸梦炉歌": "Weapon_S_1451",
+    "防暴者Ⅵ型": "Weapon_S_1241",
+    "雙生泣星": "Weapon_A_Common_08",
+    "雨林饕客": "Weapon_A_Common_03",
+    "雲霓孤光": "Weapon_S_1431",
+    "雷鳴が如き八卦": "Weapon_A_1421",
+    "電撃リップグロス": "Weapon_A_Common_09",
+    "電波漫步": "Weapon_A_Common_14",
+    "震元奇枢": "Weapon_A_1421",
+    "震元奇樞": "Weapon_A_1421",
+    "霓虹妄想": "Weapon_S_1511",
+    "霰落星殿": "Weapon_S_1091",
+    "青溟の鳥籠": "Weapon_S_1371",
+    "青溟笼舍": "Weapon_S_1371",
+    "青溟籠舍": "Weapon_S_1371",
+    "青漪灵鼎": "Weapon_A_Common_19",
+    "青漪靈鼎": "Weapon_A_Common_19",
+    "飛鳥星夢": "Weapon_S_1331",
+    "飞鸟星梦": "Weapon_S_1331",
+    "首席跟班": "Weapon_S_1571",
+    "駆動する種": "Weapon_S_1461",
+    "驍騎禮讚": "Weapon_S_1591",
+    "骁骑礼赞": "Weapon_S_1591",
+    "魔法の立体パズル": "Weapon_A_Common_12",
+    "鱗齒尋蹤": "Weapon_S_1521",
+    "鳞齿寻踪": "Weapon_S_1521",
+    "鳥は夢へと羽ばたいて": "Weapon_S_1331",
+    "감입 컴파일러": "Weapon_S_1181",
+    "감전 립글로스": "Weapon_A_Common_09",
+    "거리의 슈퍼스타": "Weapon_A_Common_01",
+    "거미가 남긴 악장": "Weapon_S_1651",
+    "구름을 헤친 빛": "Weapon_S_1431",
+    "구속된 자": "Weapon_S_1141",
+    "굴착기-붉은 축": "Weapon_A_1111",
+    "귀중한 화석 코어": "Weapon_A_Common_06",
+    "금단의 감옥": "Weapon_S_1631",
+    "기계 심장에 내린 씨앗": "Weapon_S_1461",
+    "기변의 큐브": "Weapon_A_Common_12",
+    "기사 예찬": "Weapon_S_1591",
+    "껍데기 속 영혼": "Weapon_S_1501",
+    "꿈을 빚는 용광로의 노래": "Weapon_S_1451",
+    "내 맘대로 게임 볼": "Weapon_S_Common_02",
+    "너구리의 7단 변신": "Weapon_S_1411",
+    "네온사인 망상": "Weapon_S_1511",
+    "당도 50% 눈토끼": "Weapon_S_1341",
+    "데마라 배터리 Ⅱ형": "Weapon_A_1011",
+    "도금된 화신풍": "Weapon_A_Common_13",
+    "돌아온 날개의 시": "Weapon_S_1581",
+    "둥둥 메아리": "Weapon_A_Common_18",
+    "들끓는 가마솥": "Weapon_A_Common_20",
+    "뛰뛰빵빵": "Weapon_A_1281",
+    "리볼버 로터": "Weapon_S_Common_03",
+    "맑은 옥주전자": "Weapon_S_1251",
+    "몽환의 흑염": "Weapon_S_1601",
+    "묘운이 눈앞에": "Weapon_A_Common_17",
+    "버니 밴드": "Weapon_A_Common_10",
+    "별빛 기사의 가면": "Weapon_S_1531",
+    "별빛 꿈을 누비는 새": "Weapon_S_1331",
+    "별빛 엔진": "Weapon_A_Common_04",
+    "별빛 엔진 레플리카": "Weapon_A_1081",
+    "보물함": "Weapon_A_1031",
+    "복을 뿜는 맹호": "Weapon_S_1391",
+    "봄날의 포옹": "Weapon_A_Common_11",
+    "빅 실린더": "Weapon_A_1121",
+    "사유로 빚은 노래": "Weapon_S_1491",
+    "삭월에 끊어지는 서리": "Weapon_S_1541",
+    "서프레서 Ⅵ형": "Weapon_S_1241",
+    "성난 눈의 금강": "Weapon_S_1471",
+    "소란한 총성과 화염": "Weapon_S_1301",
+    "수석 조수": "Weapon_S_1571",
+    "수줍은 악마": "Weapon_A_1131",
+    "순결한 희생": "Weapon_S_1381",
+    "스틸 쿠션": "Weapon_S_1021",
+    "스팀오븐": "Weapon_A_Common_05",
+    "시간의 파편": "Weapon_A_Common_02",
+    "시류의 현자": "Weapon_S_1221",
+    "심금을 울리는 야상곡": "Weapon_S_1321",
+    "심해 방문객": "Weapon_S_1191",
+    "싸락눈 내린 별각": "Weapon_S_1091",
+    "쌍둥이의 눈물": "Weapon_A_Common_08",
+    "어스름한 밤의 화염": "Weapon_A_1441",
+    "열망의 악센트": "Weapon_A_Common_15",
+    "열반의 첫 깃": "Weapon_S_1641",
+    "영롱한 금빛 마음": "Weapon_S_1561",
+    "예리한 집게칼": "Weapon_S_1261",
+    "오리지널 변신 아이템": "Weapon_A_Common_07",
+    "완벽하게 단조된 별": "Weapon_S_1401",
+    "우림의 식객": "Weapon_A_Common_03",
+    "우아한 베니티백": "Weapon_S_1311",
+    "유황석": "Weapon_S_1041",
+    "은하의 운율": "Weapon_S_1661",
+    "일렉트로 워크": "Weapon_A_Common_14",
+    "잔심의 청낭": "Weapon_S_1201",
+    "저돌적인 송곳니": "Weapon_S_1071",
+    "조명을 새기는 칼": "Weapon_A_Common_16",
+    "지난밤의 전화": "Weapon_S_1481",
+    "진괘를 담은 함": "Weapon_A_1421",
+    "진혈의 비갑": "Weapon_A_Common_21",
+    "진홍달의 은관": "Weapon_S_1621",
+    "천변하는 태양의 몰락": "Weapon_S_1291",
+    "청명의 보금자리": "Weapon_S_1371",
+    "촛불 트릭": "Weapon_A_Common_22",
+    "추적하는 송곳니": "Weapon_S_1521",
+    "캐논 로터": "Weapon_S_Common_01",
+    "커터칼": "Weapon_A_1351",
+    "크라켄의 요람": "Weapon_S_1051",
+    "타오르는 셰이커": "Weapon_S_1171",
+    "탐혼의 눈동자": "Weapon_S_1361",
+    "태양의 유체": "Weapon_S_Common_04",
+    "평화 수호자-특화형": "Weapon_A_1271",
+    "푸른 물결의 솥": "Weapon_A_Common_19",
+    "핏빛 갈망": "Weapon_S_1611",
+    "하우스키퍼": "Weapon_A_1061",
+    "헬파이어 기어": "Weapon_S_1101",
+    "호전적인 꽝꽝이": "Weapon_A_1151",
+    "화염의 월계관": "Weapon_S_1161",
+    "흐느끼는 요람": "Weapon_S_1211"
+  },
+  "items": {
+    "0号・アンビー": "40",
+    "11号": "05",
+    "11號": "05",
+    "Alice": "46",
+    "Anby": "01",
+    "Anton": "15",
+    "Aria": "57",
+    "Asaba Harumasa": "35",
+    "Astra Yao": "36",
+    "Banyue": "53",
+    "Ben": "16",
+    "Billy": "10",
+    "Burnice": "32",
+    "Caesar": "25",
+    "Cissia": "60",
+    "Claret": "1611",
+    "Corin": "09",
+    "Dialyn": "54",
+    "Ellen": "21",
+    "Ellen Joe": "21",
+    "Evelyn": "37",
+    "Grace": "20",
+    "Harumasa": "35",
+    "Hoshimi Miyabi": "13",
+    "Hugo": "42",
+    "Jane": "24",
+    "Jane Doe": "24",
+    "Ju Fufu": "43",
+    "Kafka": "1651",
+    "Koleda": "14",
+    "Lighter": "26",
+    "Lucia": "50",
+    "Lucy": "27",
+    "Lycaon": "18",
+    "Manato": "51",
+    "Miyabi": "13",
+    "Nangong Yu": "59",
+    "Nekomata": "11",
+    "Nicole": "12",
+    "Norma": "65",
+    "Orphie & Magus": "49",
+    "Pan Yinhu": "45",
+    "Phoenix": "1641",
+    "Piper": "28",
+    "Promeia": "61",
+    "Pulchra": "38",
+    "Pyrois": "63",
+    "Qingyi": "29",
+    "Remielle": "67",
+    "Rina": "22",
+    "Robin": "1661",
+    "Roxy": "68",
+    "Seed": "48",
+    "Seth": "30",
+    "Severian": "1631",
+    "Sigrid": "66",
+    "Soldier 0 - Anby": "40",
+    "Soldier 11": "05",
+    "Soukaku": "17",
+    "Starlight - Billy": "62",
+    "Sunbringer": "1601",
+    "Sunna": "58",
+    "Trigger": "39",
+    "Tsukishiro Yanagi": "31",
+    "Velina": "64",
+    "Vivian": "41",
+    "Yanagi": "31",
+    "Ye Shunguang": "55",
+    "Yidhari": "52",
+    "Yixuan": "44",
+    "Yuzuha": "47",
+    "Zhao": "56",
+    "Zhu Yuan": "23",
+    "「11号」": "05",
+    "「11號」": "05",
+    "「シード」": "48",
+    "「トリガー」": "39",
+    "「席德」": "48",
+    "「扳机」": "39",
+    "「扳機」": "39",
+    "アストラ": "36",
+    "アリア": "57",
+    "アリス": "46",
+    "アンドー": "15",
+    "アンビー": "01",
+    "イドリー": "52",
+    "イヴリン": "37",
+    "エレン": "21",
+    "オルペウス&「鬼火」": "49",
+    "カフカ": "1651",
+    "カリン": "09",
+    "クラレッタ": "1611",
+    "クレタ": "14",
+    "グレース": "20",
+    "サンブリンガー": "1601",
+    "シグリッド": "66",
+    "シーザー": "25",
+    "シーシィア": "60",
+    "ジェーン": "24",
+    "スターライト･ビリー": "62",
+    "セス": "30",
+    "セヴェリアン": "1631",
+    "ダイアリン": "54",
+    "ニコ": "12",
+    "ノルムー": "65",
+    "バーニス": "32",
+    "パイパー": "28",
+    "ヒューゴ": "42",
+    "ビビアン": "41",
+    "ビリー": "10",
+    "ピュロイス": "63",
+    "フィオニー": "1641",
+    "プルクラ": "38",
+    "プロメイア": "61",
+    "ベン": "16",
+    "ライカン": "18",
+    "ライト": "26",
+    "リナ": "22",
+    "リュシア": "50",
+    "ルーシー": "27",
+    "レミエール": "67",
+    "ロクシー": "68",
+    "ロビン": "1661",
+    "ヴェリナ": "64",
+    "丽娜": "22",
+    "仪玄": "44",
+    "伊德海莉": "52",
+    "伊芙琳": "37",
+    "佩洛伊斯": "63",
+    "儀玄": "44",
+    "克拉蕾": "1611",
+    "凯撒": "25",
+    "凱撒": "25",
+    "千夏": "58",
+    "南宫羽": "59",
+    "南宮羽": "59",
+    "卡芙卡": "1651",
+    "卢西娅": "50",
+    "可琳": "09",
+    "叶瞬光": "55",
+    "奥菲丝&「鬼火」": "49",
+    "奧菲絲&「鬼火」": "49",
+    "妮可": "12",
+    "安东": "15",
+    "安東": "15",
+    "安比": "01",
+    "希希芙": "60",
+    "希格莉德": "66",
+    "悠真": "35",
+    "愛芮": "57",
+    "愛麗絲": "46",
+    "挽昼": "1601",
+    "挽晝": "1601",
+    "星徽·比利": "62",
+    "星見雅": "13",
+    "星见雅": "13",
+    "普罗米娅": "61",
+    "普羅米婭": "61",
+    "月城柳": "31",
+    "本": "16",
+    "朱鳶": "23",
+    "朱鸢": "23",
+    "柏妮思": "32",
+    "柚叶": "47",
+    "柚葉": "47",
+    "柳": "31",
+    "格莉丝": "20",
+    "格莉絲": "20",
+    "橘福福": "43",
+    "比利": "10",
+    "波可娜": "38",
+    "洛克茜": "68",
+    "派派": "28",
+    "浅羽悠真": "35",
+    "浮波柚葉": "47",
+    "淺羽悠真": "35",
+    "潘引壶": "45",
+    "潘引壺": "45",
+    "照": "56",
+    "爱丽丝": "46",
+    "爱芮": "57",
+    "狛野真斗": "51",
+    "猫又": "11",
+    "珂蕾妲": "14",
+    "琉音": "54",
+    "盤岳": "53",
+    "盧西婭": "50",
+    "真斗": "51",
+    "知更鳥": "1661",
+    "知更鸟": "1661",
+    "简": "24",
+    "简·杜": "24",
+    "簡": "24",
+    "簡·杜": "24",
+    "維琳娜": "64",
+    "维琳娜": "64",
+    "耀嘉音": "36",
+    "般岳": "53",
+    "艾莲": "21",
+    "艾莲·乔": "21",
+    "艾蓮": "21",
+    "艾蓮·喬": "21",
+    "苍角": "17",
+    "莱卡恩": "18",
+    "莱特": "26",
+    "菲欧妮": "1641",
+    "菲歐妮": "1641",
+    "萊卡恩": "18",
+    "萊特": "26",
+    "葉瞬光": "55",
+    "蒼角": "17",
+    "蕾米埃尔": "67",
+    "蕾米埃爾": "67",
+    "薇薇安": "41",
+    "諾姆": "65",
+    "诺姆": "65",
+    "貓又": "11",
+    "賽斯": "30",
+    "賽維里安": "1631",
+    "赛斯": "30",
+    "赛维里安": "1631",
+    "雅": "13",
+    "雨果": "42",
+    "零号·安比": "40",
+    "零號·安比": "40",
+    "露西": "27",
+    "青衣": "29",
+    "麗娜": "22"
+  },
+  "portraits": {},
+  "focus": {
+    "11": [
+      50,
+      48,
+      190
+    ],
+    "13": [
+      50,
+      48,
+      190
+    ],
+    "14": [
+      50,
+      46,
+      190
+    ],
+    "18": [
+      50,
+      43,
+      190
+    ],
+    "20": [
+      50,
+      47,
+      190
+    ],
+    "21": [
+      50,
+      45,
+      194
+    ],
+    "22": [
+      50,
+      45,
+      190
+    ],
+    "23": [
+      50,
+      46,
+      190
+    ],
+    "24": [
+      50,
+      45,
+      190
+    ],
+    "25": [
+      50,
+      47,
+      190
+    ],
+    "26": [
+      50,
+      49,
+      190
+    ],
+    "27": [
+      50,
+      50,
+      190
+    ],
+    "29": [
+      50,
+      48,
+      190
+    ],
+    "31": [
+      50,
+      49,
+      190
+    ],
+    "32": [
+      50,
+      47,
+      190
+    ],
+    "35": [
+      50,
+      48,
+      190
+    ],
+    "36": [
+      50,
+      46,
+      190
+    ],
+    "37": [
+      50,
+      46,
+      190
+    ],
+    "39": [
+      50,
+      47,
+      190
+    ],
+    "40": [
+      50,
+      47,
+      190
+    ],
+    "41": [
+      50,
+      47,
+      190
+    ],
+    "42": [
+      50,
+      50,
+      190
+    ],
+    "43": [
+      50,
+      43,
+      190
+    ],
+    "46": [
+      50,
+      53,
+      190
+    ],
+    "47": [
+      50,
+      45,
+      190
+    ],
+    "48": [
+      50,
+      47,
+      190
+    ],
+    "49": [
+      50,
+      48,
+      190
+    ],
+    "50": [
+      50,
+      49,
+      190
+    ],
+    "52": [
+      50,
+      46,
+      190
+    ],
+    "53": [
+      50,
+      51,
+      190
+    ],
+    "54": [
+      50,
+      49,
+      175
+    ],
+    "55": [
+      50,
+      48,
+      170
+    ],
+    "56": [
+      50,
+      50,
+      190
+    ],
+    "57": [
+      50,
+      48,
+      190
+    ],
+    "58": [
+      50,
+      49,
+      190
+    ],
+    "59": [
+      50,
+      50,
+      190
+    ],
+    "60": [
+      50,
+      48,
+      190
+    ],
+    "62": [
+      50,
+      51,
+      190
+    ],
+    "64": [
+      50,
+      47,
+      190
+    ],
+    "65": [
+      50,
+      47,
+      170
+    ],
+    "66": [
+      50,
+      46,
+      190
+    ],
+    "67": [
+      50,
+      48,
+      245
+    ],
+    "68": [
+      50,
+      48,
+      190
+    ],
+    "1601": [
+      50,
+      50,
+      190
+    ],
+    "1611": [
+      50,
+      45,
+      190
+    ],
+    "1631": [
+      50,
+      48,
+      190
+    ],
+    "1641": [
+      50,
+      50,
+      190
+    ],
+    "1651": [
+      50,
+      48,
+      190
+    ],
+    "1661": [
+      50,
+      47,
+      190
+    ],
+    "05": [
+      50,
+      47,
+      190
+    ],
+    "p_01": [
+      69,
+      12,
+      700
+    ],
+    "p_05": [
+      56,
+      16,
+      700
+    ],
+    "p_09": [
+      61,
+      13,
+      700
+    ],
+    "p_10": [
+      53,
+      16,
+      700
+    ],
+    "p_11": [
+      61,
+      22,
+      610
+    ],
+    "p_12": [
+      76,
+      15,
+      700
+    ],
+    "p_13": [
+      49,
+      19,
+      700
+    ],
+    "p_14": [
+      55,
+      21,
+      620
+    ],
+    "p_15": [
+      50,
+      15,
+      700
+    ],
+    "p_16": [
+      37,
+      16,
+      700
+    ],
+    "p_17": [
+      60,
+      17,
+      700
+    ],
+    "p_18": [
+      54,
+      11,
+      700
+    ],
+    "p_20": [
+      52,
+      9,
+      700
+    ],
+    "p_21": [
+      57,
+      13,
+      700
+    ],
+    "p_22": [
+      40,
+      12,
+      700
+    ],
+    "p_23": [
+      50,
+      12,
+      700
+    ],
+    "p_24": [
+      50,
+      8,
+      700
+    ],
+    "p_25": [
+      58,
+      16,
+      700
+    ],
+    "p_26": [
+      56,
+      10,
+      700
+    ],
+    "p_27": [
+      59,
+      17,
+      700
+    ],
+    "p_28": [
+      39,
+      21,
+      700
+    ],
+    "p_29": [
+      51,
+      17,
+      700
+    ],
+    "p_30": [
+      56,
+      10,
+      700
+    ],
+    "p_31": [
+      36,
+      11,
+      700
+    ],
+    "p_32": [
+      56,
+      16,
+      700
+    ],
+    "p_35": [
+      52,
+      16,
+      700
+    ],
+    "p_36": [
+      44,
+      14,
+      700
+    ],
+    "p_37": [
+      57,
+      9,
+      700
+    ],
+    "p_38": [
+      48,
+      24,
+      700
+    ],
+    "p_39": [
+      41,
+      8,
+      570
+    ],
+    "p_40": [
+      48,
+      12,
+      700
+    ],
+    "p_41": [
+      63,
+      27,
+      600
+    ],
+    "p_42": [
+      63,
+      10,
+      700
+    ],
+    "p_43": [
+      33,
+      24,
+      700
+    ],
+    "p_44": [
+      57,
+      11,
+      700
+    ],
+    "p_45": [
+      45,
+      7,
+      700
+    ],
+    "p_46": [
+      44,
+      12,
+      700
+    ],
+    "p_47": [
+      53,
+      24,
+      700
+    ],
+    "p_48": [
+      58,
+      12,
+      700
+    ],
+    "p_49": [
+      24,
+      19,
+      700
+    ],
+    "p_50": [
+      35,
+      17,
+      700
+    ],
+    "p_51": [
+      47,
+      8,
+      700
+    ],
+    "p_52": [
+      39,
+      12,
+      700
+    ],
+    "p_53": [
+      45,
+      18,
+      700
+    ],
+    "p_54": [
+      50,
+      16,
+      700
+    ],
+    "p_55": [
+      52,
+      14,
+      700
+    ],
+    "p_56": [
+      32,
+      28,
+      580
+    ],
+    "p_57": [
+      52,
+      11,
+      700
+    ],
+    "p_58": [
+      54,
+      16,
+      700
+    ],
+    "p_59": [
+      68,
+      19,
+      615
+    ],
+    "p_60": [
+      61,
+      15,
+      700
+    ],
+    "p_61": [
+      43,
+      8,
+      700
+    ],
+    "p_62": [
+      52,
+      19,
+      700
+    ],
+    "p_63": [
+      56,
+      16,
+      600
+    ],
+    "p_64": [
+      52,
+      13,
+      700
+    ],
+    "p_65": [
+      37,
+      22,
+      700
+    ],
+    "p_66": [
+      30,
+      19,
+      700
+    ],
+    "p_67": [
+      51,
+      9,
+      700
+    ],
+    "p_68": [
+      45,
+      13,
+      700
+    ],
+    "p_1601": [
+      57,
+      20,
+      700
+    ],
+    "p_1611": [
+      66,
+      23,
+      700
+    ],
+    "p_1631": [
+      55,
+      11,
+      700
+    ],
+    "p_1641": [
+      33,
+      16,
+      700
+    ],
+    "p_1651": [
+      51,
+      13,
+      700
+    ],
+    "p_1661": [
+      55,
+      16,
+      700
+    ]
+  },
+  "pack": {
+    "tag": "art-2026.12.19",
+    "bytes": 14232690,
+    "sha256": "4c048e3613745251d23f2f5b8a907df54602389e049a81185dd6a19ffd2b938b",
+    "entries": {
+      "zzz-01-avatar-crop.webp": [
+        133672,
+        "4aa59625482b5744bd210fc90a75ff791ff6aa0d39c7c9fd4cc582f4625be277"
+      ],
+      "zzz-05-avatar-crop.webp": [
+        148322,
+        "d734ec6de2081e0f6eefc531ffb42ebef1804795a8fb8398ec0e077ef6fabd0a"
+      ],
+      "zzz-09-avatar-crop.webp": [
+        173958,
+        "27267ffb66540491217e04903152aa307c44303092c6b58459134ba6a340ce11"
+      ],
+      "zzz-10-avatar-crop.webp": [
+        190266,
+        "777353951743ed1e6640b87e249ddb7f4ab4e69c898e41e416718e6c684c7659"
+      ],
+      "zzz-11-avatar-crop.webp": [
+        165278,
+        "6b65706d7a4cda4bbcb586508efb7fadad564c0fe8ffe37007dcf62675701e6e"
+      ],
+      "zzz-12-avatar-crop.webp": [
+        165766,
+        "c08ad17ffff78cbae087ef87478cfa594b784ad884130d77c7ffcb29f45a64a5"
+      ],
+      "zzz-13-avatar-crop.webp": [
+        132658,
+        "500ebaa217db5d83ce0ae671625c592c82c61fbfd39b5c88f35661b3396834b0"
+      ],
+      "zzz-14-avatar-crop.webp": [
+        168062,
+        "16fbb59fcc4a39855f3ff1c5801e30262119333ed15cdc2b4aa0e100a7192495"
+      ],
+      "zzz-15-avatar-crop.webp": [
+        164302,
+        "54a3207afcf9c35afe9e30f46904e0df0a83186eeb0e2a53942b6e8d695d1ea0"
+      ],
+      "zzz-16-avatar-crop.webp": [
+        145956,
+        "709fb509d44ad622fe10265a713f067b9342182b48181a8c9cb45375e9143d8a"
+      ],
+      "zzz-1601-avatar-crop.webp": [
+        148512,
+        "855e042ece8b2838bf5614fe08fed90170f4a54b3685eb482f33ad5b9066d5d2"
+      ],
+      "zzz-1611-avatar-crop.webp": [
+        164312,
+        "2ef75b07bbe99be13aefea3ac13a812dbd83639de4c39563d0bb637712d4e4b5"
+      ],
+      "zzz-1631-avatar-crop.webp": [
+        155534,
+        "2895b9ae765a2d4ffa760967e7c5c8d7f1b5ed93eae45bbdd3d295273f8d68ef"
+      ],
+      "zzz-1641-avatar-crop.webp": [
+        166534,
+        "a7c30ebc33e146bb5e534f04cf649dd0eb684193d94c6c5aa2726eed41465e73"
+      ],
+      "zzz-1651-avatar-crop.webp": [
+        149386,
+        "d470b3fab1bc3688d0555705aeeb007dfa34e12d571d4e9bfe8a647e7e7af9b8"
+      ],
+      "zzz-1661-avatar-crop.webp": [
+        162332,
+        "4120567f000d16c22f215436554b49dad9d8788e2d0140007040e38a1c487960"
+      ],
+      "zzz-17-avatar-crop.webp": [
+        160164,
+        "df777c4a9c93605ca7d9010f7d8b26c96d6e198fdc7b6c3a109d98b0e9864bfa"
+      ],
+      "zzz-18-avatar-crop.webp": [
+        137608,
+        "d1f283966535e60939d25f177a17edd9982cd84f260e1796fa7939c71e8a1630"
+      ],
+      "zzz-20-avatar-crop.webp": [
+        153660,
+        "a57997ece817ada81932687a7f2fcc2148fac37df8da05c6af9406e560cb5551"
+      ],
+      "zzz-21-avatar-crop.webp": [
+        133592,
+        "578e1696e77d20e5997e8022c435af04413b1fb0f0d14e06a56f258e650fba26"
+      ],
+      "zzz-22-avatar-crop.webp": [
+        141558,
+        "e42fbf4e6be0b2cfd733e52c6c99eba977117f8bce41e5fc803729b2b069c77d"
+      ],
+      "zzz-23-avatar-crop.webp": [
+        172630,
+        "ea35c5777ab6c11df3fd5099f1a8d9d9da9ad38672dd99cf0cf569fe1442114b"
+      ],
+      "zzz-24-avatar-crop.webp": [
+        134476,
+        "02c359522435e5c963107cd8ce6847f0928ae68a744295b8cea4920fa0222f7e"
+      ],
+      "zzz-25-avatar-crop.webp": [
+        145482,
+        "2648c01142931055d1e9b2333cf622b2d723973e9daeb0b447697c40c916d0e6"
+      ],
+      "zzz-26-avatar-crop.webp": [
+        138358,
+        "6c64a22099c492eebd05e2abd53df7881165f57b6057132bd9cb703ba6fbacc0"
+      ],
+      "zzz-27-avatar-crop.webp": [
+        155552,
+        "feafaaba6bb39e294c7b35b11811b7eec12ae0824b2673bb8e1cb73f16758dab"
+      ],
+      "zzz-28-avatar-crop.webp": [
+        140550,
+        "ee514e11eee87a2303d95fd7fedf94d02343c30abc3ed5c6f66f486696d87b6c"
+      ],
+      "zzz-29-avatar-crop.webp": [
+        146398,
+        "6283b047bc1bb231468e1c22079cc8793c676c4c15c9022087db436585bc1404"
+      ],
+      "zzz-30-avatar-crop.webp": [
+        128444,
+        "44dea69ea5a36a2a14553f10e61ac7c7819e437581ffb73a91b2ce4d99fc76ee"
+      ],
+      "zzz-31-avatar-crop.webp": [
+        128950,
+        "2cdeae32a90ec20c59af9534d9a6c4bd33c1b0bbf6d8a2a6eb9c7692bba2feef"
+      ],
+      "zzz-32-avatar-crop.webp": [
+        165418,
+        "1f8b43ee5ed8ee2100fbecac82cc1a45eb48b853786977cfde28d913b4985dc1"
+      ],
+      "zzz-35-avatar-crop.webp": [
+        111922,
+        "657e77fec720126296a82691f352843746a07c000299cc52993fad9cee4b4a37"
+      ],
+      "zzz-36-avatar-crop.webp": [
+        136286,
+        "cb3eac22a092810fcb02efcf31886a0cf5f4f8bbe3b0684a73089fc8b0d9ab50"
+      ],
+      "zzz-37-avatar-crop.webp": [
+        137070,
+        "84ae391674f0d90e559baddebe8831b26a855e369ef0e87b68436970a989b9f8"
+      ],
+      "zzz-38-avatar-crop.webp": [
+        145984,
+        "5ab19873544628588e0f1fc936b7a10ee7cc734f410e9e73bde01a865b964977"
+      ],
+      "zzz-39-avatar-crop.webp": [
+        149172,
+        "d5f50c119447f6343254b035fef1e90d651b513b086865f71116ce28870328ab"
+      ],
+      "zzz-40-avatar-crop.webp": [
+        154120,
+        "8e00061c1cddbe72674774e4ba596ff0e6cde655e900ac8c3d64119a9e825a07"
+      ],
+      "zzz-41-avatar-crop.webp": [
+        158192,
+        "7bbc0edd99d78cc095803c441e013e12fb8f50e44bf3a034d35caae7a433679b"
+      ],
+      "zzz-42-avatar-crop.webp": [
+        147580,
+        "0060814a911b0326e26667cad82104603a1c6d9199dee2c014d50b1b39222662"
+      ],
+      "zzz-43-avatar-crop.webp": [
+        178720,
+        "7dbd956a823b66eab8434964230a19e989ced4a64ca0ec9383a15e55dab9052f"
+      ],
+      "zzz-44-avatar-crop.webp": [
+        176132,
+        "18eefbfcd3f20f51e8a777bd1dafd2208d91cbc85cc53f9b1c3b1d09f5cb6da4"
+      ],
+      "zzz-45-avatar-crop.webp": [
+        136312,
+        "82af57aaad31ead701fa78f4a7248e6aaa66a935311ceeac24e7ad36c96bfa87"
+      ],
+      "zzz-46-avatar-crop.webp": [
+        124992,
+        "6d2361319ae29d644da1295be0c152075053d5d5f157856c9859e3b475573fdd"
+      ],
+      "zzz-47-avatar-crop.webp": [
+        176106,
+        "2d0af4cad0520de308ff7585f294bd467bb04a10a40119b3c3beb1c6abac28db"
+      ],
+      "zzz-48-avatar-crop.webp": [
+        130862,
+        "ed61a5f931dee29eab420c526f737dc38f4e11970ae23f313e8ed3aa3f0bb8fd"
+      ],
+      "zzz-49-avatar-crop.webp": [
+        174666,
+        "640e70ed426fcdea4fa54888929d6fbc88d9d25cd4f23d4974061a99bdb74482"
+      ],
+      "zzz-50-avatar-crop.webp": [
+        160318,
+        "665eefa7fed516fa12bb491f7a997401ca4b602aa7288dcaff6f00cd9aa12767"
+      ],
+      "zzz-51-avatar-crop.webp": [
+        150328,
+        "c49403e024f727122423f6ce6af318807dddabbda7431518806f4458100411a8"
+      ],
+      "zzz-52-avatar-crop.webp": [
+        138734,
+        "0f84b7ad2d8f75d3c8c3bd8d7857954fee5591701bc43240b1dd8f31a7723bbd"
+      ],
+      "zzz-53-avatar-crop.webp": [
+        148554,
+        "8142ea1eeb6408d4fdc38a7915bbeb236153a21cfdbbf9c6019234249fdb4d49"
+      ],
+      "zzz-54-avatar-crop.webp": [
+        148120,
+        "d5254a8a8cb7e8820bd1ae0103a3ca51c294c6393824a6b0443b8564435f756b"
+      ],
+      "zzz-55-avatar-crop.webp": [
+        165780,
+        "8de4fa900103c18db067693173a3eb06d862114714609ad7aef9dcc19f4a6b50"
+      ],
+      "zzz-56-avatar-crop.webp": [
+        145588,
+        "e11805eed81d80111df4c03ad715a53d87ef6a9d284bbf3e6dc639c2a7559586"
+      ],
+      "zzz-57-avatar-crop.webp": [
+        172880,
+        "79e82ead7140c9eed72c820020a1dbf31c888922427657357c55e5cac6c6b136"
+      ],
+      "zzz-58-avatar-crop.webp": [
+        172038,
+        "3e5406f03b82d1758e16a8182bc90c50ac22f5b629634585b9f3501c9a1ac2dc"
+      ],
+      "zzz-59-avatar-crop.webp": [
+        164018,
+        "f91b3dd903f6c840d41378b273ff1bf797d6844c66b100fe0ccb4f7d0433d7de"
+      ],
+      "zzz-60-avatar-crop.webp": [
+        187698,
+        "471768b319398bc331d16855060fa6efc95c68ad05ca441e6c71af1c54c087c1"
+      ],
+      "zzz-61-avatar-crop.webp": [
+        151020,
+        "ee7de82d756ff25989cae5d4de5a5e7e507496a41f60cb51354bb889c835d6ec"
+      ],
+      "zzz-62-avatar-crop.webp": [
+        143638,
+        "a2c60b316e757d8374de813e2652eca2033c9b339a17c15a6007cc4fd1e20a4b"
+      ],
+      "zzz-63-avatar-crop.webp": [
+        119564,
+        "b1208623be84f86577a2dee474d71279b70e763a4371fef0bfe677131b0bac4c"
+      ],
+      "zzz-64-avatar-crop.webp": [
+        163866,
+        "26c1b5ec35ab6026b8ae59edd17e480464aeb0f2e01b9a4dcbf9c0ea04234509"
+      ],
+      "zzz-65-avatar-crop.webp": [
+        189802,
+        "1bb9454afde5cec15ab62ecb252d1e8ff2204825b1acfbe9741f912f7c2fb223"
+      ],
+      "zzz-66-avatar-crop.webp": [
+        178452,
+        "b4ac377cf9880b19f229444d3872d0ef8186bdec38fe1ff48421f3a191a287ac"
+      ],
+      "zzz-67-avatar-crop.webp": [
+        133054,
+        "9efb0543214bcb0a86162b514333428058dc53fc87187631265b43247431ecc7"
+      ],
+      "zzz-68-avatar-crop.webp": [
+        151682,
+        "f3812aa936ba9421d89cb191cd9811971dbffc0994faef4fb756111bb76c5912"
+      ],
+      "zzz-w_Weapon_A_1011-avatar.webp": [
+        45210,
+        "8acbf02c8624629296752d6a034a70cea548567a8838a1a990388de248c52d55"
+      ],
+      "zzz-w_Weapon_A_1031-avatar.webp": [
+        47054,
+        "3d314910a553f447a86671982eee02ecb75b5df2b60ebabaa8276ac8a6f22167"
+      ],
+      "zzz-w_Weapon_A_1061-avatar.webp": [
+        45294,
+        "2e7a6822e2b93c271da84ceff7a4598873a50d544c971d1fb8d0f52f3fa4f34f"
+      ],
+      "zzz-w_Weapon_A_1081-avatar.webp": [
+        40960,
+        "0167506ad8d3bac1d01fa83879c574c292f43537e5b338cea35e527e6d961666"
+      ],
+      "zzz-w_Weapon_A_1111-avatar.webp": [
+        46620,
+        "418426cc8882d45287398405cb551c72100d61e520e218c2ed6356abcd593422"
+      ],
+      "zzz-w_Weapon_A_1121-avatar.webp": [
+        38626,
+        "55279068f35292edfc790bbd0d03bf4e2c095d6e41608246a14f28080b549d1a"
+      ],
+      "zzz-w_Weapon_A_1131-avatar.webp": [
+        40216,
+        "cbf3b602caddf22978a39105da864a588df6479fcd5850253dd82c77bf88a10f"
+      ],
+      "zzz-w_Weapon_A_1151-avatar.webp": [
+        43798,
+        "421bb99f3f92d5c9497a3f2910bf3fb34f6ba590cae5b7d87e1fc83cf0da4d95"
+      ],
+      "zzz-w_Weapon_A_1271-avatar.webp": [
+        42046,
+        "9e8708a97a1ec1e137151d39c11781014a3f65f8743386bb4b7199c6b8100d85"
+      ],
+      "zzz-w_Weapon_A_1281-avatar.webp": [
+        46970,
+        "1d4b98c24ffcaf316e9cbc34632676baa639b712f4c67d25dd4bb7aba173a551"
+      ],
+      "zzz-w_Weapon_A_1351-avatar.webp": [
+        43702,
+        "13e4293dc8bf76d1caa52bb226245e4e949c6b299fe14144cb1b0fc27f2a7e99"
+      ],
+      "zzz-w_Weapon_A_1421-avatar.webp": [
+        52048,
+        "0e0c9598eac672ef6b46950880ca3aa06079d04acc163cc1616c6ede337fcca5"
+      ],
+      "zzz-w_Weapon_A_1441-avatar.webp": [
+        38910,
+        "44f30cbe74346f109e89ba4adb9b7ab4e9ffad7d1008fed61ec32724f4f0ed5f"
+      ],
+      "zzz-w_Weapon_A_Common_01-avatar.webp": [
+        35806,
+        "bca21d87755c674f833de335e25c6caab85f426d69f8bf1537f6aad9adb4fbd8"
+      ],
+      "zzz-w_Weapon_A_Common_02-avatar.webp": [
+        43398,
+        "f9df212165802ad7618ff0e34bcbc3097cd911d731a52e256ee2b1e87ad4d0fa"
+      ],
+      "zzz-w_Weapon_A_Common_03-avatar.webp": [
+        37094,
+        "e6f43117011ec6f344868aadf301d38e60707ebb7e8d4a8d9c3452d4ba8b8389"
+      ],
+      "zzz-w_Weapon_A_Common_04-avatar.webp": [
+        31902,
+        "216908c611039d379e93ddc9ab43468ae0693482e4a94b0f779746bd6174c3a0"
+      ],
+      "zzz-w_Weapon_A_Common_05-avatar.webp": [
+        40824,
+        "faa2e0477e5c19f190043f2b43d89963fd1cd1eb8850fabe15dd077aa0bf162f"
+      ],
+      "zzz-w_Weapon_A_Common_06-avatar.webp": [
+        29006,
+        "d963810505d7d7433c929e8825b290a8d7405f91f04947cd63f7bc85ade7cd07"
+      ],
+      "zzz-w_Weapon_A_Common_07-avatar.webp": [
+        33656,
+        "d04e0a51ca9fefd49ff39e6dd332d633e1915f8aa47f069f79f1a7edeb537e34"
+      ],
+      "zzz-w_Weapon_A_Common_08-avatar.webp": [
+        39006,
+        "0cfa06e9e8360c01f15b2dde69c78be13b3e87fef97108ddd0f33a17c4b9e828"
+      ],
+      "zzz-w_Weapon_A_Common_09-avatar.webp": [
+        29066,
+        "c169cebe3852fee62f0cb9b7fbb02f7d30ed3c0c7cb69f0bc57e7f54f7d75fa8"
+      ],
+      "zzz-w_Weapon_A_Common_10-avatar.webp": [
+        40340,
+        "706376719f2c428d5433df9f737ae836847ba7a3b9069d94e5fcfdc57aa64010"
+      ],
+      "zzz-w_Weapon_A_Common_11-avatar.webp": [
+        41244,
+        "36ba828343243d58a310de5ee420716a73deaf41643e03774a8926bf864f5fc8"
+      ],
+      "zzz-w_Weapon_A_Common_12-avatar.webp": [
+        34450,
+        "53066d235a535da29e04cdef79fd98144f9162f745612913cc6a67bd45cb125f"
+      ],
+      "zzz-w_Weapon_A_Common_13-avatar.webp": [
+        55290,
+        "6d20910881b24e9fc65028cf2d3279c8b001f16717805a987a69ec9d10e8ca85"
+      ],
+      "zzz-w_Weapon_A_Common_14-avatar.webp": [
+        44668,
+        "4c0aa14ab828aa838ffd0af0f4b3bb763f8837fd0a12eca3cbbc244c164de867"
+      ],
+      "zzz-w_Weapon_A_Common_15-avatar.webp": [
+        50336,
+        "546b4f9f2e10f2c96c1a045184cdfc3f1a2e7a45dc3c5750021dd9cb610c97dd"
+      ],
+      "zzz-w_Weapon_A_Common_16-avatar.webp": [
+        46468,
+        "93053bae9d0a94fe54c0545cae12028aa5d3d1da3bbe025f93e676228ba96547"
+      ],
+      "zzz-w_Weapon_A_Common_17-avatar.webp": [
+        45622,
+        "efa9af528b1bf97a6d4f53e26b4caaa07881513355c5eb82b139aca2e25a853d"
+      ],
+      "zzz-w_Weapon_A_Common_18-avatar.webp": [
+        47368,
+        "27ad57132a1563ed9cb48f2bf21b647d1258ee332c7d3de89d210ee3dad823b3"
+      ],
+      "zzz-w_Weapon_A_Common_19-avatar.webp": [
+        45002,
+        "904a0da172b3e9953e7483a02d3569316de7d9ae5299b61c1258d4a29dbabd74"
+      ],
+      "zzz-w_Weapon_A_Common_20-avatar.webp": [
+        49374,
+        "0bec7d224e3fde6e3dd184657bacfbd186a8b4b0276635f7cfd96e2d6bdcf12b"
+      ],
+      "zzz-w_Weapon_A_Common_21-avatar.webp": [
+        38488,
+        "c1f6d8935db3b7e02cab2b065b96429034e86e693b3762312d5b6db11252c33f"
+      ],
+      "zzz-w_Weapon_A_Common_22-avatar.webp": [
+        35900,
+        "e4e1df21f4671ad65451ef97daaeaa9449462a45ddce7a2b35f170cbf6699360"
+      ],
+      "zzz-w_Weapon_B_Common_01-avatar.webp": [
+        31686,
+        "74be41f3e06c1d2f8dca5aa106e2b872255981a3067b3d836c293540ddb11955"
+      ],
+      "zzz-w_Weapon_B_Common_02-avatar.webp": [
+        27654,
+        "7acf65bd5154bb6ced4397baea40106548b1d5f5b816e45dc2c86f8df41047cb"
+      ],
+      "zzz-w_Weapon_B_Common_03-avatar.webp": [
+        32578,
+        "3397a526a7fee5b338cc407d83e185d6d8be96161aaa52ef494f2f65a1261d94"
+      ],
+      "zzz-w_Weapon_B_Common_04-avatar.webp": [
+        32218,
+        "9b5d6f647d0701e5c0f7f6802acca6f003ae227d0e70ea3b4f46b77d70681f8c"
+      ],
+      "zzz-w_Weapon_B_Common_05-avatar.webp": [
+        34108,
+        "87630756cd1bc17f65e5e0929156bc518c254a32ec24a5c8342dc2d42b86c5a2"
+      ],
+      "zzz-w_Weapon_B_Common_06-avatar.webp": [
+        33782,
+        "46b4a48232b0d26f5b4e1fa413fd556bdf0b4a3ce5070a00d4f2479e73787a29"
+      ],
+      "zzz-w_Weapon_B_Common_07-avatar.webp": [
+        30206,
+        "b0861746e3237ffb6d70eedef1778451fa501a1bdd2951f9cdf434c073e65e56"
+      ],
+      "zzz-w_Weapon_B_Common_08-avatar.webp": [
+        32910,
+        "16d911f9eb8c38a7d6c6658a66f7d56683c9daec1059d1c89f9e3d1279b0a004"
+      ],
+      "zzz-w_Weapon_B_Common_09-avatar.webp": [
+        33636,
+        "453ebc46e131658334fa4fa4830c866a71e1a6d9619500e69e38ea15c16c5e48"
+      ],
+      "zzz-w_Weapon_B_Common_10-avatar.webp": [
+        29742,
+        "a4c35f9841132cfcc437b71fdf299838e74322bee61392ffa44a3a08d2f648e6"
+      ],
+      "zzz-w_Weapon_B_Common_11-avatar.webp": [
+        35534,
+        "8f7f7fab7637d0dbf2f8850deadcc727761efa31d98fa2af55772aef7337c1c9"
+      ],
+      "zzz-w_Weapon_B_Common_12-avatar.webp": [
+        32036,
+        "8a2e566064e214a4df1d73ce58aab5fd04fd907c3cf81612d1c4762f61b13f90"
+      ],
+      "zzz-w_Weapon_B_Common_13-avatar.webp": [
+        34470,
+        "8f5a710644bc67b27bed4eee499a818f83e0dc09f828d99937fe87726bd6d224"
+      ],
+      "zzz-w_Weapon_B_Common_14-avatar.webp": [
+        34092,
+        "0a9b1a03e249a40aaab871aac39776bd3d479290cdd7771fe014084e0472e03e"
+      ],
+      "zzz-w_Weapon_B_Common_15-avatar.webp": [
+        33892,
+        "690899b187fea8fefd22a3051946b1cad7dde2734feaed7b33985e4f796f84bb"
+      ],
+      "zzz-w_Weapon_B_Common_16-avatar.webp": [
+        34126,
+        "2fc2032a4d1f5c470fcedb16b87302b921a128766f6d64fa76fd5a5413abe8c5"
+      ],
+      "zzz-w_Weapon_S_1021-avatar.webp": [
+        39286,
+        "e0eded2dec7ff36f55a67067c27bd67694113e0d1b1fe9b162ba772c2e6611ae"
+      ],
+      "zzz-w_Weapon_S_1041-avatar.webp": [
+        40734,
+        "ccd64897392a576bf3035bbd0720cf58f79dd52a227fc8c4d02a94dd15fd0886"
+      ],
+      "zzz-w_Weapon_S_1051-avatar.webp": [
+        42670,
+        "626b5ee74bf498899a67972fb1ab4ce43f96da5384c6c445dff4280014f46e8d"
+      ],
+      "zzz-w_Weapon_S_1071-avatar.webp": [
+        44966,
+        "dcaa7dfaec40a2a69599900f65a5273a89fbe9ed9006a3bb16c5131143ab3731"
+      ],
+      "zzz-w_Weapon_S_1091-avatar.webp": [
+        49858,
+        "80057c748bc84182dc69021cf16c5a7db5ca5041d852e70d07059ae15aa477a5"
+      ],
+      "zzz-w_Weapon_S_1101-avatar.webp": [
+        44052,
+        "c6e08460300628b32443253612e3c90c5873809c7c8fc68a42a4f91ae9bf58fa"
+      ],
+      "zzz-w_Weapon_S_1141-avatar.webp": [
+        45668,
+        "435f2880a04e8cdd00ab35b3e3cda442971ef91b89c5ea769ab09503e7edc6f0"
+      ],
+      "zzz-w_Weapon_S_1161-avatar.webp": [
+        45070,
+        "d6d72a2babe6352d13944953e855ab547b157c812f80b2880480f5ef9003035d"
+      ],
+      "zzz-w_Weapon_S_1171-avatar.webp": [
+        41902,
+        "c12b831f810fb2cdb31f03b46ce1a11c86d2c906bf6b1d31d7c90ce9842b576a"
+      ],
+      "zzz-w_Weapon_S_1181-avatar.webp": [
+        45044,
+        "bb9f386d4cc76273e9de6c7f3266b829cd3173035aa9b9ca215a63fb3db98b80"
+      ],
+      "zzz-w_Weapon_S_1191-avatar.webp": [
+        30380,
+        "2057e57b427a7c1fc64b25dc0ac4b2d979c3bca31ca198ebf20c92b1158db586"
+      ],
+      "zzz-w_Weapon_S_1201-avatar.webp": [
+        38546,
+        "83fa99f5240f1567a2c533b674a66ae4a3a93098251157b063afdcac156c6e3f"
+      ],
+      "zzz-w_Weapon_S_1211-avatar.webp": [
+        42438,
+        "dcbc65d034e70d582438e0abfc4c20bbb06f66623a5ab6010077bbd5cc48b80e"
+      ],
+      "zzz-w_Weapon_S_1221-avatar.webp": [
+        39342,
+        "b96c8b1a8f7de7683057467cc9a718d4f543e5790b5ca4c5490f9c686492483a"
+      ],
+      "zzz-w_Weapon_S_1241-avatar.webp": [
+        42974,
+        "2ce41b70dac9d59ed4c68f31d72d8fc045827e80183cec424252d04204198226"
+      ],
+      "zzz-w_Weapon_S_1251-avatar.webp": [
+        40090,
+        "21f0e1bf75af28b7ddda9756e58424751e5ede9d363238eda831a320301af5c9"
+      ],
+      "zzz-w_Weapon_S_1261-avatar.webp": [
+        39594,
+        "226af5b3b9c77ebdcbff303add25a42e704663cf84c7cfe266bfe19220c090fe"
+      ],
+      "zzz-w_Weapon_S_1291-avatar.webp": [
+        44684,
+        "29191ab3c11ca15c1110d78251ec5f8261a37280fcfec1e94096388ea818f8f0"
+      ],
+      "zzz-w_Weapon_S_1301-avatar.webp": [
+        41836,
+        "71a1c52e9ef21bbd3ea8de333ea92a1e4820e8e3d878aac3d287f177a895874f"
+      ],
+      "zzz-w_Weapon_S_1311-avatar.webp": [
+        46462,
+        "e7c4f662764cfe7c7f1abad0fc3b4a9f9f8b5952251f27a63e25ff86d846d754"
+      ],
+      "zzz-w_Weapon_S_1321-avatar.webp": [
+        42706,
+        "a23e782d38a46357b7955e3ddd44631da9786056ab11a2287d26862e3af459c0"
+      ],
+      "zzz-w_Weapon_S_1331-avatar.webp": [
+        40600,
+        "cb42eac92b40589de8417fbb678b86022f32ac277f8196f89a37c213d7f7f5e3"
+      ],
+      "zzz-w_Weapon_S_1341-avatar.webp": [
+        48878,
+        "17962bebacd336c8cfa43bbb786601e2af6c54fe5c24dc1671b93e634703f382"
+      ],
+      "zzz-w_Weapon_S_1361-avatar.webp": [
+        34066,
+        "1267d9dcebb78254aaf167ea057743f56986cf0063568b5c8bbbaa652d94c177"
+      ],
+      "zzz-w_Weapon_S_1371-avatar.webp": [
+        60208,
+        "79a0a5f04f5880ef96d25fd0b3d2c34da5fe9e8950a84fd8bbb540e1fbeeec24"
+      ],
+      "zzz-w_Weapon_S_1381-avatar.webp": [
+        42086,
+        "4abf0f49cd2f1e5032bc7b8d5365709d418ce99e65687cf5d01293c6b78f0a7d"
+      ],
+      "zzz-w_Weapon_S_1391-avatar.webp": [
+        50414,
+        "b692adb6b31bb282b09b742343e4a3fa88b3019768e68e50c121e26a018e4b23"
+      ],
+      "zzz-w_Weapon_S_1401-avatar.webp": [
+        40532,
+        "e22ebcc0f8da10250dc15f5a69741c202ed490ecbe6f419156be5ebf5c882493"
+      ],
+      "zzz-w_Weapon_S_1411-avatar.webp": [
+        35098,
+        "c87a318a4d7f0aabd306c780b2228929b801f64feddeb0e4c953b1f6ee60c375"
+      ],
+      "zzz-w_Weapon_S_1431-avatar.webp": [
+        42386,
+        "1ae514d6256efd35d3033fb13aea50d96bf59b439c70846d44dee612636b0620"
+      ],
+      "zzz-w_Weapon_S_1451-avatar.webp": [
+        57672,
+        "f5a73e49eea62e4fa98a2a59fcb1037ab6ed58c777c0d18afcf8863c36738b9e"
+      ],
+      "zzz-w_Weapon_S_1461-avatar.webp": [
+        41572,
+        "6f5cb13fbcb515ba4b1e1b18d123b31dcfd2964cef537f4be70c8cbe9eeb6f7f"
+      ],
+      "zzz-w_Weapon_S_1471-avatar.webp": [
+        47268,
+        "6eaff3ddd6620838ca27f4ce1e56a411d8a01d6c461f61e0bebbe3acfffebe52"
+      ],
+      "zzz-w_Weapon_S_1481-avatar.webp": [
+        45854,
+        "bb7a27e09132f97e451db1ad33d5b0aacbfa21dfe4ab1a788359003985f76c52"
+      ],
+      "zzz-w_Weapon_S_1491-avatar.webp": [
+        53254,
+        "620bf79de22daf6491275186dc54950ebcd2d1a6273b1d6c855349d601897afe"
+      ],
+      "zzz-w_Weapon_S_1501-avatar.webp": [
+        37786,
+        "1afd7f9028092813626307e64eaff499dcbc5cb5ce4cda02b030d48744f8c9db"
+      ],
+      "zzz-w_Weapon_S_1511-avatar.webp": [
+        47730,
+        "b36cc263bc4b2ca4c8797092d597fd26d6b3d49259feb3c84c0bc70a24853997"
+      ],
+      "zzz-w_Weapon_S_1521-avatar.webp": [
+        45620,
+        "bc4f96acc5be9a6ea97f83aa32619d7dfccce955d6b850b9e7f0c942e80fc672"
+      ],
+      "zzz-w_Weapon_S_1531-avatar.webp": [
+        35106,
+        "12f41a602b52dfd88795af412fd9f11f76b78bf7b4d8948c141ece7ace28a7a7"
+      ],
+      "zzz-w_Weapon_S_1541-avatar.webp": [
+        39986,
+        "47ec6dd4615a5a6659f6b9c0920e6c8934b5109e30b1a462d269427d331dc362"
+      ],
+      "zzz-w_Weapon_S_1561-avatar.webp": [
+        23156,
+        "5c413c7e41d59d6f266aedaaa81b08788c4a6cb9a465e4dcf19d59d961e2a0a8"
+      ],
+      "zzz-w_Weapon_S_1571-avatar.webp": [
+        39734,
+        "67be79e0f9f85b75a4d64b28e59560256946801333fc31eac114a0545c0b657b"
+      ],
+      "zzz-w_Weapon_S_1581-avatar.webp": [
+        8334,
+        "7387e373d077bb15edb8d1a48ff52327030ca6832e6e8e295eeebdbe75287687"
+      ],
+      "zzz-w_Weapon_S_1591-avatar.webp": [
+        9984,
+        "113e428652e3292cc7dfe2eb449a1c6e10588b074c84b4ae022adc43aa778ae1"
+      ],
+      "zzz-w_Weapon_S_1601-avatar.webp": [
+        48000,
+        "e680d3dea692b30227c1c2cb97a3a217c2f3ee02088ce7167cea33deafdb715c"
+      ],
+      "zzz-w_Weapon_S_1611-avatar.webp": [
+        33422,
+        "e26af0ed84bfb21987882e3c0a01cabd6ff92917aa936a0af8082c8e7b332644"
+      ],
+      "zzz-w_Weapon_S_1621-avatar.webp": [
+        51536,
+        "01601b1403c6aee5a2b6e420e473a46647d872c393b35d682cfaee1645b29a0b"
+      ],
+      "zzz-w_Weapon_S_1631-avatar.webp": [
+        36626,
+        "73f100e1d04607557556177829c321919f65c8cffb83567c5d4c9ead2e7211a5"
+      ],
+      "zzz-w_Weapon_S_1641-avatar.webp": [
+        35566,
+        "764e54887caea07085cfcbd8469b379753d4dfb68eb516542cbc8fcb29f1ed13"
+      ],
+      "zzz-w_Weapon_S_1651-avatar.webp": [
+        48660,
+        "42e8fbdec4378571733e6e708e2773fa78de7cd452f53fa167032fa5c468dbb4"
+      ],
+      "zzz-w_Weapon_S_1661-avatar.webp": [
+        52488,
+        "1f076641fa3110c939e4143995403741531ebc2ae5a5ca7211832ea25b5a1df0"
+      ],
+      "zzz-w_Weapon_S_Common_01-avatar.webp": [
+        39322,
+        "a2893b83dadb1858a404cfdf26a820b6caa8cc77a6c45a18d0c7eb7147b0ca65"
+      ],
+      "zzz-w_Weapon_S_Common_02-avatar.webp": [
+        38584,
+        "eb3a71be796fddcbe1a0f6897ec88722dce4360fca902165e4593a71e51bfa10"
+      ],
+      "zzz-w_Weapon_S_Common_03-avatar.webp": [
+        38330,
+        "f3761ad0f4f518b320fffda8f70f193d4bcd0c9e15408ff8abc82a1ae31af857"
+      ],
+      "zzz-w_Weapon_S_Common_04-avatar.webp": [
+        42134,
+        "e83de3dc0d2305b05716901b845b098bd21e4075033eaf63844ed08b40583769"
+      ]
+    }
+  },
+  "bangboos": {
+    "53001": "12",
+    "53002": "11",
+    "53003": "06",
+    "53004": "05",
+    "53005": "04",
+    "53006": "01",
+    "53007": "02",
+    "53008": "03",
+    "53009": "18",
+    "53010": "16",
+    "53011": "21",
+    "53012": "17",
+    "53013": "24",
+    "53014": "32",
+    "53015": "29",
+    "53016": "39",
+    "53017": "27",
+    "53019": "41",
+    "53021": "45",
+    "54001": "07",
+    "54002": "10",
+    "54003": "14",
+    "54004": "09",
+    "54005": "13",
+    "54006": "15",
+    "54008": "19",
+    "54009": "20",
+    "54010": "46",
+    "54011": "26",
+    "54012": "25",
+    "54013": "23",
+    "54014": "28",
+    "54015": "30",
+    "54016": "31",
+    "54017": "36",
+    "54018": "37",
+    "54019": "38",
+    "54020": "42",
+    "54021": "43",
+    "54022": "47",
+    "54023": "48",
+    "54024": "49",
+    "54025": "50",
+    "Agent Gulliver": "28",
+    "Amillion": "13",
+    "Ariel": "48",
+    "Avocaboo": "03",
+    "Baddieboo": "24",
+    "Bagboo": "01",
+    "Bangvolver": "23",
+    "Belion": "36",
+    "Biggest Fan": "46",
+    "Bild N. Boolok": "41",
+    "Birkblick": "42",
+    "Boollseye": "18",
+    "Booltergeist": "45",
+    "Booressure": "17",
+    "Brawlerboo": "29",
+    "Butler": "09",
+    "Cryboo": "02",
+    "Devilboo": "14",
+    "Electroboo": "16",
+    "Excaliboo": "39",
+    "Exploreboo": "06",
+    "Knightboo": "27",
+    "Luckyboo": "11",
+    "Magnetiboo": "21",
+    "Mercury": "38",
+    "Miss Esme": "37",
+    "Officer Cui": "25",
+    "Overtimeboo": "32",
+    "Paperboo": "04",
+    "Penguinboo": "12",
+    "Plugboo": "19",
+    "Pom-Pom": "50",
+    "Red Moccus": "26",
+    "Resonaboo": "20",
+    "Robin": "31",
+    "Rocketboo": "15",
+    "Safety": "10",
+    "Sharkboo": "07",
+    "Sleepwalkerboo": "49",
+    "Snap": "30",
+    "Sprout": "43",
+    "Sumoboo": "05",
+    "Ultra Jake": "47",
+    "「パム」": "50",
+    "「マーキュリー」": "38",
+    "「墨丘利」": "38",
+    "「帕姆」": "50",
+    "「머큐리」": "38",
+    "「폼폼」": "50",
+    "アクマデボンプ": "14",
+    "アボカドボンプ": "03",
+    "アミリオン": "13",
+    "アリエル": "48",
+    "ウルトラネイヴ": "47",
+    "ウルリンボンプ": "02",
+    "オシシ": "36",
+    "オスモウボンプ": "05",
+    "オマネキボンプ": "11",
+    "カクトウボンプ": "29",
+    "カチコミボンプ": "24",
+    "カチャコ": "30",
+    "ガブットボンプ": "07",
+    "ガリバー隊員": "28",
+    "キアツデボンプ": "17",
+    "キシドウボンプ": "27",
+    "クッツキボンプ": "21",
+    "コサン": "46",
+    "ゴアンゼン": "10",
+    "サビザンボンプ": "32",
+    "ズバットボンプ": "18",
+    "セイケンボンプ": "39",
+    "タンケンボンプ": "06",
+    "ツェイ巡査": "25",
+    "ハコイリボンプ": "04",
+    "ハヤスギボンプ": "15",
+    "バトラー": "09",
+    "ビャークブリック": "42",
+    "ビリビリボンプ": "16",
+    "フクロノボンプ": "01",
+    "ブロックボンプ": "41",
+    "プラグノボンプ": "19",
+    "ペンギンボンプ": "12",
+    "ミス・エスメ": "37",
+    "ムユウノボンプ": "49",
+    "メメ": "43",
+    "ユウレイボンプ": "45",
+    "リボルバボンプ": "23",
+    "レゾナンボンプ": "20",
+    "ロビン": "31",
+    "不良布": "24",
+    "乐玩布": "41",
+    "企鹅布": "12",
+    "共鸣布": "20",
+    "加班布": "32",
+    "咔嚓仔": "30",
+    "圣剑布": "39",
+    "寻宝布": "06",
+    "左轮布": "23",
+    "巴特勒": "09",
+    "幽浮布": "45",
+    "恶魔布": "14",
+    "扑击布": "05",
+    "招财布": "11",
+    "插头布": "19",
+    "果核布": "03",
+    "格列佛探员": "28",
+    "格斗布": "29",
+    "梦游布": "49",
+    "比克布利克": "42",
+    "气压布": "17",
+    "泪眼布": "02",
+    "狮耶": "36",
+    "电击布": "16",
+    "真紅のモックス": "26",
+    "磁力布": "21",
+    "纸壳布": "04",
+    "纸袋布": "01",
+    "罗宾": "31",
+    "艾丝弥小姐": "37",
+    "艾瑞儿": "48",
+    "艾米莉安": "13",
+    "芽芽": "43",
+    "赤红莫库斯": "26",
+    "超极杰克": "47",
+    "阿全": "10",
+    "阿崔巡查": "25",
+    "阿饭": "46",
+    "飚速布": "15",
+    "飞靶布": "18",
+    "骑士布": "27",
+    "鲨牙布": "07",
+    "걸리버 요원": "28",
+    "격투부": "29",
+    "공명부": "20",
+    "과녁부": "18",
+    "기사부": "27",
+    "날쌘부": "15",
+    "데빌부": "14",
+    "럭키부": "11",
+    "레드모쿠스": "26",
+    "로빈": "31",
+    "리볼버부": "23",
+    "몽유부": "49",
+    "버틀러": "09",
+    "봉투부": "01",
+    "불량부": "24",
+    "블록부": "41",
+    "비르크블리크": "42",
+    "사야": "36",
+    "샤크부": "07",
+    "세이프티": "10",
+    "스모부": "05",
+    "싹싹": "43",
+    "아리엘": "48",
+    "아보카부": "03",
+    "압력부": "17",
+    "야근부": "32",
+    "에밀리온": "13",
+    "에스메 양": "37",
+    "엑스칼리부": "39",
+    "울보부": "02",
+    "울트라 제이크": "47",
+    "유령부": "45",
+    "자석부": "21",
+    "종이부": "04",
+    "찌릿부": "16",
+    "찰칵이": "30",
+    "최 순찰대원": "25",
+    "탐험부": "06",
+    "팬팬": "46",
+    "펭귄부": "12",
+    "플러그부": "19"
+  },
+  "directSizes": {
+    "zzz-b_01-avatar.webp": 26280,
+    "zzz-b_02-avatar.webp": 34760,
+    "zzz-b_03-avatar.webp": 26264,
+    "zzz-b_04-avatar.webp": 36512,
+    "zzz-b_05-avatar.webp": 34668,
+    "zzz-b_06-avatar.webp": 34908,
+    "zzz-b_07-avatar.webp": 33536,
+    "zzz-b_09-avatar.webp": 27510,
+    "zzz-b_10-avatar.webp": 30520,
+    "zzz-b_11-avatar.webp": 30434,
+    "zzz-b_12-avatar.webp": 27596,
+    "zzz-b_13-avatar.webp": 28844,
+    "zzz-b_14-avatar.webp": 32324,
+    "zzz-b_15-avatar.webp": 38946,
+    "zzz-b_16-avatar.webp": 36762,
+    "zzz-b_17-avatar.webp": 36548,
+    "zzz-b_18-avatar.webp": 40778,
+    "zzz-b_19-avatar.webp": 37278,
+    "zzz-b_20-avatar.webp": 33454,
+    "zzz-b_21-avatar.webp": 33404,
+    "zzz-b_23-avatar.webp": 41398,
+    "zzz-b_24-avatar.webp": 37458,
+    "zzz-b_25-avatar.webp": 32058,
+    "zzz-b_26-avatar.webp": 29224,
+    "zzz-b_27-avatar.webp": 34808,
+    "zzz-b_28-avatar.webp": 36388,
+    "zzz-b_29-avatar.webp": 31946,
+    "zzz-b_30-avatar.webp": 35690,
+    "zzz-b_31-avatar.webp": 32942,
+    "zzz-b_32-avatar.webp": 34490,
+    "zzz-b_36-avatar.webp": 36156,
+    "zzz-b_37-avatar.webp": 33900,
+    "zzz-b_38-avatar.webp": 27276,
+    "zzz-b_39-avatar.webp": 38910,
+    "zzz-b_41-avatar.webp": 38398,
+    "zzz-b_42-avatar.webp": 33538,
+    "zzz-b_43-avatar.webp": 43662,
+    "zzz-b_45-avatar.webp": 30648,
+    "zzz-b_46-avatar.webp": 38284,
+    "zzz-b_47-avatar.webp": 36212,
+    "zzz-b_48-avatar.webp": 31376,
+    "zzz-b_49-avatar.webp": 56912,
+    "zzz-b_50-avatar.webp": 87658,
+    "zzz-40-portrait-v3.webp": 314032,
+    "zzz-05-portrait-v3.webp": 253086,
+    "zzz-46-portrait-v3.webp": 294780,
+    "zzz-01-portrait-v3.webp": 207604,
+    "zzz-15-portrait-v3.webp": 543536,
+    "zzz-57-portrait-v3.webp": 325104,
+    "zzz-35-portrait-v3.webp": 335704,
+    "zzz-36-portrait-v3.webp": 359036,
+    "zzz-53-portrait-v3.webp": 550506,
+    "zzz-16-portrait-v3.webp": 707304,
+    "zzz-10-portrait-v3.webp": 518266,
+    "zzz-32-portrait-v3.webp": 295660,
+    "zzz-25-portrait-v3.webp": 305298,
+    "zzz-60-portrait-v3.webp": 478812,
+    "zzz-1611-portrait-v3.webp": 692226,
+    "zzz-09-portrait-v3.webp": 432096,
+    "zzz-54-portrait-v3.webp": 445464,
+    "zzz-21-portrait-v3.webp": 357462,
+    "zzz-37-portrait-v3.webp": 228728,
+    "zzz-20-portrait-v3.webp": 378374,
+    "zzz-13-portrait-v3.webp": 261982,
+    "zzz-42-portrait-v3.webp": 563866,
+    "zzz-24-portrait-v3.webp": 333898,
+    "zzz-43-portrait-v3.webp": 289174,
+    "zzz-1651-portrait-v3.webp": 623178,
+    "zzz-14-portrait-v3.webp": 466712,
+    "zzz-26-portrait-v3.webp": 329326,
+    "zzz-50-portrait-v3.webp": 330438,
+    "zzz-27-portrait-v3.webp": 399838,
+    "zzz-18-portrait-v3.webp": 436464,
+    "zzz-51-portrait-v3.webp": 488454,
+    "zzz-59-portrait-v3.webp": 413820,
+    "zzz-11-portrait-v3.webp": 213582,
+    "zzz-12-portrait-v3.webp": 355620,
+    "zzz-65-portrait-v3.webp": 571860,
+    "zzz-49-portrait-v3.webp": 347666,
+    "zzz-45-portrait-v3.webp": 476410,
+    "zzz-1641-portrait-v3.webp": 534032,
+    "zzz-28-portrait-v3.webp": 286804,
+    "zzz-61-portrait-v3.webp": 493180,
+    "zzz-38-portrait-v3.webp": 333382,
+    "zzz-63-portrait-v3.webp": 356840,
+    "zzz-29-portrait-v3.webp": 224520,
+    "zzz-67-portrait-v3.webp": 336054,
+    "zzz-22-portrait-v3.webp": 429954,
+    "zzz-1661-portrait-v3.webp": 430514,
+    "zzz-68-portrait-v3.webp": 346864,
+    "zzz-48-portrait-v3.webp": 304010,
+    "zzz-30-portrait-v3.webp": 509504,
+    "zzz-1631-portrait-v3.webp": 613566,
+    "zzz-66-portrait-v3.webp": 490458,
+    "zzz-17-portrait-v3.webp": 286948,
+    "zzz-62-portrait-v3.webp": 481802,
+    "zzz-1601-portrait-v3.webp": 569716,
+    "zzz-58-portrait-v3.webp": 259006,
+    "zzz-39-portrait-v3.webp": 367356,
+    "zzz-31-portrait-v3.webp": 302926,
+    "zzz-64-portrait-v3.webp": 513322,
+    "zzz-41-portrait-v3.webp": 456434,
+    "zzz-55-portrait-v3.webp": 644640,
+    "zzz-52-portrait-v3.webp": 455012,
+    "zzz-44-portrait-v3.webp": 381432,
+    "zzz-47-portrait-v3.webp": 446360,
+    "zzz-56-portrait-v3.webp": 332926,
+    "zzz-23-portrait-v3.webp": 366958
+  }
+}

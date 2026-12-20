@@ -38,6 +38,7 @@ const AppUpdate = (() => {
             showInstalledRelease();
             return;
         }
+        if (byId('installed-release-dialog').open || Companion.onboard(presentAutomaticDialogs)) return;
         if (state?.phase === 'available' && state.target !== offeredNotice && !byId('installed-release-dialog').open) {
             offeredNotice = state.target;
             showDialog();
@@ -138,7 +139,7 @@ const AppUpdate = (() => {
         const dialog = byId('app-update-dialog');
         const status = byId('update-dialog-status');
         byId('app-update-indicator').addEventListener('click', showDialog);
-        byId('update-dialog-close').addEventListener('click', () => dialog.close());
+        byId('update-dialog-close').addEventListener('click', () => dismissDialog(dialog));
         byId('update-dialog-log').addEventListener('click', showInstalledRelease);
         byId('update-dialog-check').addEventListener('click', () => request('check', status));
         byId('update-dialog-apply').addEventListener('click', () => request(state?.phase === 'ready' ? 'install' : 'download', status));
@@ -159,7 +160,7 @@ const AppUpdate = (() => {
                 target.focus();
             });
         }
-        byId('installed-release-close').addEventListener('click', () => installedDialog.close());
+        byId('installed-release-close').addEventListener('click', () => dismissDialog(installedDialog));
         document.addEventListener('visibilitychange', presentAutomaticDialogs);
         api.invoke('app-installed-release').then(current => {
             installedRelease = current;

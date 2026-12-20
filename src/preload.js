@@ -1,24 +1,19 @@
 const { contextBridge, ipcRenderer } = require('electron');
-let appPath = ''; // 初始化应用路径
-let dbPath = ''; // 初始化 dbPath
-ipcRenderer.on('set-db-path', (_, path) => {
-    dbPath = path;
-});
-
-
-ipcRenderer.on('set-app-path', (_, path) => {
-    appPath = path;
-});
+const pathToFileURL = require('node:url').pathToFileURL;
+const pathModule = require('node:path');
 
 function filePathToURL(filePath) {
     if (!filePath) return '';
-    if (filePath.startsWith('./assets')) {
-        filePath = `${appPath}/${filePath.replace('./', '')}`;
+    if (/^\.\/cache\/detected-game-(?:icons|art)\/[\w-]+\.(?:jpg|png)$/.test(filePath)) {
+        return pathToFileURL(pathModule.resolve(process.env.NEKO_GAME_FOLDER_PATH, filePath)).href.replaceAll("'", '%27');
     }
-    return `file://${filePath.replace(/\\/g, '/').replace(/ /g, '%20')}`;
+    // Resolve old database entries against the renderer's assets in both dev and app.asar.
+    if (filePath.startsWith('./assets/')) return new URL(filePath, window.location.href).href;
+    const path = filePath.replaceAll('\\', '/');
+    const url = new URL('file:' + (path.startsWith('//') ? '' : '///') +
+        path.replaceAll('%', '%25').replaceAll('#', '%23').replaceAll('?', '%3F'));
+    return url.href.replaceAll("'", '%27');
 }
-
-
 
 contextBridge.exposeInMainWorld('electronAPI', {
     loadGames: () => ipcRenderer.invoke("load-games"),
@@ -59,11 +54,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getGameDailyTimeData: (gameId) => ipcRenderer.invoke('get-game-daily-time-data', gameId),
     openDataPath: (path) => ipcRenderer.send('open-data-path', path),
     openExternal: (url) => ipcRenderer.send('open-external', url),
-    launchGame: (gamePath) => ipcRenderer.invoke('launch-game', gamePath),
+    launchGame: gameId => ipcRenderer.invoke('launch-game', gameId),
     invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args), // 通用的 invoke 方法
     refreshGachaRecords: () => ipcRenderer.invoke('refresh-gacha-records'),
     // 获取已保存的记录
-    getGachaRecords: () => ipcRenderer.invoke('get-gacha-records'),
+    getGachaRecords: uid => ipcRenderer.invoke('get-gacha-records', uid),
     getLastQueryUid: () => ipcRenderer.invoke('get-last-query-uid'),
     getPlayerUIDs: () => ipcRenderer.invoke('get-player-uids'),
     saveBackgroundSettings: (key, value) => {ipcRenderer.invoke('saveBackgroundSettings', key, value); }, // 发送保存设置到主进程

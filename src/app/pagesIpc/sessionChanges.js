@@ -1,4 +1,3 @@
-const sqlite3 = require('sqlite3');
 const { BrowserWindow } = require('electron');
 const { db } = require('../database');
 
@@ -8,32 +7,9 @@ const updateTotal = `UPDATE games SET total_time = COALESCE((
 ), 0)`;
 
 async function changeSessions(work) {
-    // A separate connection keeps tracking queries out of this transaction.
-    const connection = new sqlite3.Database(db.filename);
-    connection.configure('busyTimeout', 5000);
-    const run = (sql, params = []) => new Promise((resolve, reject) => {
-        connection.run(sql, params, function (error) {
-            if (error) reject(error);
-            else resolve(this.changes);
-        });
-    });
-    const get = (sql, params = []) => new Promise((resolve, reject) => {
-        connection.get(sql, params, (error, row) => error ? reject(error) : resolve(row));
-    });
-
-    try {
-        await run('BEGIN IMMEDIATE');
-        try {
-            const value = await work({ run, get });
-            await run('COMMIT');
-            return value;
-        } catch (error) {
-            await run('ROLLBACK');
-            throw error;
-        }
-    } finally {
-        connection.close();
-    }
+    const run = (sql, params = []) => db.prepare(sql).run(params).changes;
+    const get = (sql, params = []) => db.prepare(sql).get(params);
+    return db.transaction(() => work({ run, get })).immediate();
 }
 
 function notifySessionsChanged() {

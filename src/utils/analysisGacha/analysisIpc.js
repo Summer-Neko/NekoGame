@@ -2,13 +2,14 @@ const { ipcMain, clipboard } = require('electron');
 const { registerGachaRefresh } = require('./gachaRefreshIpc');
 const { db2 } = require('../../app/database'); // 引入数据库实例
 const { parseGachaUrl, fetchAllGachaLogs } = require('./gachaUtils'); // 工具方法
-const { getGamePath, extractGachaUrl } = require("./getWutheringWavesPath"); // 获取游戏路径和祈愿链接
+const { getGamePath, extractGachaUrl, extractLocalWuwaGachaUrl, getCloudGachaUrl } = require("./getWutheringWavesPath"); // 获取游戏路径和祈愿链接
 const db = db2; // 数据库实例
 
 // 导入其他抽卡分析IPC
 require('./miHoMo/genShinIpc');
 require('./miHoMo/starRailIpc');
 require('./miHoMo/zzzIpc');
+require('./silverIpc');
 require('./miHoMo/miliastraIpc');
 require('./deleteUID');
 require('./commonitems');
@@ -61,11 +62,11 @@ ipcMain.handle('get-player-uids', async () => {
  * 获取所有祈愿记录
  */
 // 获取祈愿记录
-ipcMain.handle('get-gacha-records', async () => {
+ipcMain.handle('get-gacha-records', async (event, uid) => {
     try {
         const rows = await new Promise((resolve, reject) => {
             db.all(
-                'SELECT * FROM gacha_logs ORDER BY id DESC', // 按插入顺序倒序获取
+                'SELECT * FROM gacha_logs WHERE player_id = ? ORDER BY timestamp DESC, draw_order ASC, id DESC', [String(uid ?? '')],
                 (err, rows) => {
                     if (err) return reject(err);
                     resolve(rows);
@@ -87,22 +88,37 @@ registerGachaRefresh('refresh-gacha-records', 'gachaWuwa', async report => {
     try {
         report('正在获取抽卡记录...');
 
-        const gamePath = await getGamePath();
-        const gachaUrl = await extractGachaUrl(gamePath);
+        let gachaUrl;
+        try {
+            const gamePath = await getGamePath();
+            report('正在读取本地鸣潮日志并提取抽卡链接...');
+            gachaUrl = await extractLocalWuwaGachaUrl(gamePath);
+        } catch (localError) {
+            const localMessage = localError instanceof Error ? localError.message : String(localError);
+            console.warn('[本地日志] 获取抽卡链接失败，尝试云鸣潮兜底:', localMessage);
+            report('本地日志读取失败，正在打开云鸣潮获取抽卡链接...');
+            try {
+                gachaUrl = await getCloudGachaUrl();
+            } catch (cloudError) {
+                const cloudMessage = cloudError instanceof Error ? cloudError.message : String(cloudError);
+                throw new Error('本地日志读取失败：' + localMessage + '；云鸣潮获取失败：' + cloudMessage);
+            }
+        }
 
         if (!gachaUrl) throw new Error('未找到祈愿链接');
         clipboard.writeText(gachaUrl);
         report('获取到抽卡链接，已复制到剪贴板');
 
         const params = parseGachaUrl(gachaUrl);
-        const { totalRecords, newRecords } = await fetchAllGachaLogs(params, report);
+        const { totalRecords, newRecords, failed } = await fetchAllGachaLogs(params, report);
 
         report(`本次共查询到 ${totalRecords} 条记录，新增 ${newRecords} 条记录。抽卡链接已复制到剪贴板`);
         if (totalRecords === 0){
             global.Notify(false, `链接可能已经过期，请尝试重新打开抽卡界面`);
             return { success: false, totalRecords, newRecords };
         }else {
-            return { success: true, totalRecords, newRecords };
+            return { success: true, uid: params.playerId, partial: failed.length > 0, totalRecords, newRecords,
+                message: '新增 ' + newRecords + ' 条唤取记录' + (failed.length ? '，未同步卡池 ' + failed.join('、') : '') };
         }
     } catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : String(err);

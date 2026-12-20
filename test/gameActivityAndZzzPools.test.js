@@ -30,7 +30,14 @@ test('cached signal search slots supplement the shared base channels without imp
     const current = endpoint + '?game_biz=nap_cn&timestamp=200100&gacha_type=3012&real_gacha_type=3&gacha_id=sample&authkey=ignored';
     const stale = endpoint + '?game_biz=nap_cn&timestamp=100000&gacha_type=2012&real_gacha_type=2&gacha_id=stale';
     const foreign = endpoint + '?game_biz=nap_global&timestamp=200100&gacha_type=2055&real_gacha_type=2';
-    const requests = getZzzPoolRequests(active, [current, current, stale, foreign]);
+    const slot = active.replace('2001', '2003');
+    const requests = getZzzPoolRequests(active, [current, current, stale, foreign, slot]);
+    assert.equal(requests[0].type, '2001');
+    assert.deepEqual(requests.slice(0,5).map(row => row.realType), ['2','2','2','3','3']);
+    assert.equal(requests.find(row => row.type === '2003').name, '独家频段');
+    assert.equal(zzzChannelName('2003'), '独家频段');
+    assert.equal(requests.find(row => row.type === '3012').name, '音擎频段');
+    assert.ok(requests.every(row => !/子频段|\d/.test(row.name)));
     assert.equal(requests.filter(row => row.type === '3012').length, 1);
     assert.deepEqual(requests.find(row => row.type === '3012').params, { gacha_id: 'sample' });
     assert.deepEqual(requests.find(row => row.type === '2012').params, {});

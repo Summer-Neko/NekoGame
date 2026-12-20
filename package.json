@@ -1,40 +1,33 @@
 {
   "name": "nekogame",
-  "version": "2.3.20",
+  "version": "2.4.0",
   "main": "src/main.js",
   "description": "summerneko",
   "author": "",
   "license": "ISC",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win nsis --publish never -c.directories.output=dist/test-build -c.win.signAndEditExecutable=false",
+    "build": "electron-builder --win nsis --publish never -c.directories.output=dist/test-build",
     "postinstall": "electron-builder install-app-deps",
-    "test": "node --test",
+    "test": "node scripts/run-tests.cjs",
     "build:release": "electron-builder --win nsis --publish never -c.directories.output=dist/release"
   },
   "keywords": [],
   "devDependencies": {
     "electron": "^33.0.2",
-    "electron-builder": "^25.1.8",
-    "electron-packager": "^17.1.2"
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "axios": "^1.7.7",
     "better-sqlite3": "^12.10.0",
-    "cheerio": "^1.0.0",
     "dayjs": "^1.11.13",
-    "echarts": "^5.6.0",
     "electron-store": "^10.0.0",
     "electron-updater": "^6.3.9",
     "exceljs": "^4.4.0",
     "fs-extra": "^11.2.0",
     "iconv-lite": "^0.6.3",
+    "jszip": "^3.10.1",
     "markdown-it": "^15.0.3",
-    "node-fetch": "^3.3.2",
-    "ps-node": "^0.1.6",
-    "qs": "^6.13.0",
-    "sqlite3": "^5.1.7",
-    "swiper": "^11.1.15",
     "winreg": "^1.2.5"
   },
   "build": {
@@ -42,8 +35,9 @@
     "productName": "NekoGame",
     "copyright": "Copyright 漏 2023",
     "files": [
-      "assets/**/*",
-      "src/**/*"
+      "src/**/*",
+      "!src/assets/background.png",
+      "!src/assets/zzz/**"
     ],
     "directories": {
       "output": "dist"
@@ -54,6 +48,9 @@
       "icon": "assets/icon.ico"
     },
     "nsis": {
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "${productName}-Setup-${version}.${ext}"

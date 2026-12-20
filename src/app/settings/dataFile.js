@@ -1,185 +1,122 @@
-const fs = require('fs');
+const fs = require('node:fs');
 const { app, ipcMain, dialog } = require('electron');
-const path = require('path');
-const fse = require('fs-extra');
+const path = require('node:path');
+const { files, validate, clean, checkPaths, transfer, moveMarker } = require('./dataTransfer');
+const profile = app.getPath('userData');
+const customPathFile = path.join(profile, 'customDataPath.json');
+const defaultDataPath = path.join(profile, 'NekoGame');
 
-// 获取用户数据文件夹路径
-const userDataPath = app.getPath('userData');
-const customPathFile = path.join(userDataPath, 'customDataPath.json');
-
-// 默认路径
-const defaultDataPath = path.join(userDataPath, 'NekoGame');
-
-// 确保默认路径存在
-if (!fs.existsSync(defaultDataPath)) {
-    fs.mkdirSync(defaultDataPath, { recursive: true });
-}
-
-// 获取当前数据路径函数
-function getDataPath() {
-    if (fs.existsSync(customPathFile)) {
-        try {
-            const { currentPath } = JSON.parse(fs.readFileSync(customPathFile, 'utf-8'));
-            if (fs.existsSync(currentPath)) {
-                return currentPath;
-            }
-        } catch (error) {
-            console.error('读取自定义路径失败，使用默认路径:', error.message);
-        }
+// A development profile can otherwise point at the installed app or its live databases.
+function checkDevTarget(folder) {
+    if (app.isPackaged || process.env.NEKOGAME_DEV !== '1') return;
+    const release = path.join(app.getPath('appData'), 'nekogame');
+    const blocked = [release, path.join(release, 'NekoGame')];
+    const config = path.join(release, 'customDataPath.json');
+    if (fs.existsSync(config)) {
+        const { currentPath, pending } = JSON.parse(fs.readFileSync(config, 'utf8'));
+        blocked.push(currentPath, pending?.target);
     }
-    return defaultDataPath;
+    const resolvePath = dir => fs.existsSync(dir) ? fs.realpathSync.native(dir) : path.resolve(dir);
+    const target = resolvePath(folder);
+    if (fs.existsSync(path.join(target, 'NekoGame.exe')) ||
+        blocked.some(dir => dir && !path.relative(resolvePath(dir), target))) {
+        throw Error('测试版不能使用正式版安装目录或数据目录，请选择独立的文件夹。');
+    }
 }
 
-// 初始化数据路径
-process.env.NEKO_GAME_FOLDER_PATH = getDataPath();
-
-// 保存配置文件函数
-function savePathConfig({ currentPath, toDeletePath }) {
-    const config = { currentPath, toDeletePath };
-    fs.writeFileSync(customPathFile, JSON.stringify(config), 'utf-8');
+function save(config) {
+    const tmp = customPathFile + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(config));
+    fs.renameSync(tmp,customPathFile);
 }
-
-// 复制文件夹函数
-async function copyNekoGameFolder(source, destination) {
+function notify(message) {
+    app.whenReady().then(() => dialog.showMessageBox({type:'warning', title:'数据目录', message}));
+}
+let currentPath = defaultDataPath;
+let cleanup;
+if (fs.existsSync(customPathFile)) {
     try {
-        await fse.copy(source, destination, { overwrite: true });
-        console.log(`成功将文件夹从 ${source} 复制到 ${destination}`);
-    } catch (error) {
-        console.error(`文件夹复制失败: ${error.message}`);
-        // 如果复制失败，删除目标文件夹
-        try {
-            await fse.remove(destination);
-            console.log(`复制失败后清理目标文件夹: ${destination}`);
-        } catch (cleanupError) {
-            console.error(`清理目标文件夹失败: ${cleanupError.message}`);
+        const config = JSON.parse(fs.readFileSync(customPathFile, 'utf8'));
+        if (config.currentPath && fs.statSync(config.currentPath).isDirectory()) {
+            checkDevTarget(config.currentPath);
+            currentPath = config.currentPath;
         }
-        throw new Error(`文件夹复制失败\n${error.message}`);
-    }
+        if (config.pending && currentPath === config.currentPath) {
+            const source = currentPath;
+            const { target, useExisting, snapshot } = config.pending;
+            // Never overwrite a newly arrived database after confirmation.
+            save({ currentPath });
+            checkDevTarget(target);
+            if (snapshot !== fingerprint(target)) throw Error('目标数据已变化，请重新选择');
+            const names = transfer(source, target, useExisting, () => save({ currentPath: target }));
+            if (names) {
+                currentPath = target;
+                cleanup = () => clean(source,names);
+            }
+        }
+    } catch (error) { notify('未切换数据目录。原文件已保留。\n' + error.message); }
 }
+fs.mkdirSync(currentPath,{recursive:true});
+process.env.NEKO_GAME_FOLDER_PATH = currentPath;
+try { moveMarker(currentPath); } catch (error) { console.warn('无法整理白银之城旧标记',error.message); }
 
-// 删除文件夹函数
-async function deleteNekoGameFolder(folderPath) {
+exports.finishTransfer = () => {
+    if (!cleanup) return;
+    try { cleanup(); } catch (error) { notify('已切换数据目录，部分旧数据无法清理。\n' + error.message); }
+    cleanup = null;
+};
+
+function fingerprint(folder) {
+    const hash = require('node:crypto').createHash('sha256');
+    for (const name of files(folder).sort()) {
+        const stat = fs.statSync(path.join(folder,name));
+        hash.update(JSON.stringify([name,stat.size,stat.mtimeMs]));
+    }
+    return hash.digest('hex');
+}
+const cancel = { success:false, canceled:true, message:'已取消' };
+let switching = false;
+async function choose(reset) {
+    if (switching) return cancel;
+    switching = true;
     try {
-        await fse.remove(folderPath);
-        console.log(`成功删除文件夹: ${folderPath}`);
+        let target = defaultDataPath;
+        if (!reset) {
+            const choice = await dialog.showOpenDialog({ properties:['openDirectory'], defaultPath:path.dirname(currentPath) });
+            if (choice.canceled || !choice.filePaths.length) return cancel;
+            const folder = choice.filePaths[0];
+            target = path.basename(folder).toLowerCase() === 'nekogame' &&
+                (files(folder).length || !fs.existsSync(path.join(folder,'NekoGame'))) ? folder : path.join(folder,'NekoGame');
+            if (!path.relative(folder,profile)) target = defaultDataPath;
+        }
+        checkDevTarget(target);
+        if (!checkPaths(currentPath,target)) return {success:true,path:currentPath};
+        const existing = files(target).length > 0;
+        let usable = false;
+        if (existing) {
+            try { validate(target); usable = true; } catch { /* only allow explicit replacement */ }
+        }
+        const snapshot = fingerprint(target);
+        const actions = usable ? ['使用已有数据','迁移并覆盖','取消'] : [existing ? '迁移并覆盖' : '迁移数据','取消'];
+        const cancelId = actions.length - 1;
+        const { response } = await dialog.showMessageBox({
+            type: existing ? 'warning' : 'question', title:existing ? '检测到已有数据' : '更改数据目录',
+            message: usable ? '使用目标目录的数据，还是用当前数据覆盖它？' :
+                existing ? '目标目录中的应用数据不完整或无法验证，仍要覆盖吗？' : '迁移数据并重新启动 NekoGame？',
+            detail:'当前位置　' + currentPath + '\n目标位置　' + target + '\n\n' +
+                (usable ? '使用已有数据会丢弃当前数据，不会合并。迁移并覆盖会替换目标中的应用数据。\n' : '') +
+                '切换成功后会清理原目录中的应用数据，包括数据库、备份、导出、同步配置与缓存。其他文件将保留。',
+            buttons:actions, cancelId, defaultId:existing ? cancelId : 0, noLink:true
+        });
+        if (response < 0 || response >= cancelId || !Number.isInteger(response)) return cancel;
+        save({currentPath,pending:{target,useExisting:usable && response === 0,snapshot}});
+        app.relaunch();
+        app.exit();
+        return {success:true,path:target};
     } catch (error) {
-        console.error(`删除文件夹失败: ${error.message}`);
-    }
+        return {success:false,message:'路径切换失败\n' + error.message};
+    } finally { switching = false; }
 }
-
-// 启动时检查并删除上一次路径
-function deletePreviousPathOnStartup() {
-    if (fs.existsSync(customPathFile)) {
-        try {
-            const { toDeletePath, currentPath } = JSON.parse(fs.readFileSync(customPathFile, 'utf-8'));
-            if (toDeletePath && toDeletePath !== currentPath && fs.existsSync(toDeletePath)) {
-                console.log(`正在删除上一次路径: ${toDeletePath}`);
-                deleteNekoGameFolder(toDeletePath);
-                // 清除 `toDeletePath`
-                savePathConfig({ currentPath, toDeletePath: null });
-            }
-        } catch (error) {
-            console.error('删除上一次路径失败:', error.message);
-        }
-    }
-}
-
-// 在应用启动时调用
-deletePreviousPathOnStartup();
-
-// IPC 事件处理
-// 选择自定义路径
-ipcMain.handle('browse-dataFile', async () => {
-    let currentPath = process.env.NEKO_GAME_FOLDER_PATH; // 获取当前路径
-    // 检查路径是否存在，不存在则设置为默认路径
-    if (!fs.existsSync(currentPath)) {
-        currentPath = app.getPath('userData');
-    }
-    const { canceled, filePaths } = await dialog.showOpenDialog({
-        properties: ['openDirectory'],
-        defaultPath: currentPath
-    });
-    if (canceled || filePaths.length === 0) {
-        return { success: false, message: '路径选择取消' };
-    }
-
-    const selectedBasePath = filePaths[0];
-    const newNekoGamePath = path.join(selectedBasePath, 'NekoGame');
-
-    if (currentPath !== newNekoGamePath) {
-        // 检查目标路径是否已存在 NekoGame 文件夹
-        if (fs.existsSync(newNekoGamePath)) {
-            const choice = dialog.showMessageBoxSync({
-                type: 'question',
-                title: '检测到已有数据',
-                message: `目标路径已存在 NekoGame 文件夹，是否直接使用此数据文件夹？\n选择“否”将覆盖目标路径数据。`,
-                buttons: ['是', '否'],
-                defaultId: 0,
-            });
-
-            if (choice === 0) {
-                // 用户选择直接使用
-                savePathConfig({ currentPath: newNekoGamePath, toDeletePath: null });
-                app.relaunch();
-                app.exit();
-                return { success: true, path: newNekoGamePath, message: '路径已切换，正在重启应用...' };
-            }
-        }
-
-        // 用户选择覆盖或目标路径不存在
-        try {
-            // 确保目标路径存在
-            fs.mkdirSync(newNekoGamePath, { recursive: true });
-
-            // 复制文件夹到新路径
-            await copyNekoGameFolder(currentPath, newNekoGamePath);
-
-            // 保存路径配置
-            savePathConfig({ currentPath: newNekoGamePath, toDeletePath: currentPath });
-
-            // 重新启动应用
-            app.relaunch();
-            app.exit();
-
-            return { success: true, path: newNekoGamePath, message: '路径已更新，正在重启应用...' };
-        } catch (error) {
-            console.error(`路径切换失败: ${error.message}`);
-            return { success: false, message: `路径切换失败: ${error.message}` };
-        }
-    }
-
-    return { success: true, path: newNekoGamePath };
-});
-
-// 恢复默认路径
-ipcMain.handle('reset-dataFile', async () => {
-    const currentPath = process.env.NEKO_GAME_FOLDER_PATH;
-    if (currentPath !== defaultDataPath) {
-        try {
-            // 确保默认路径存在
-            fs.mkdirSync(defaultDataPath, { recursive: true });
-
-            // 复制文件夹到默认路径
-            await copyNekoGameFolder(currentPath, defaultDataPath);
-
-            // 保存路径配置
-            savePathConfig({ currentPath: defaultDataPath, toDeletePath: currentPath });
-
-            // 重新启动应用
-            app.relaunch();
-            app.exit();
-
-            return { success: true, path: defaultDataPath, message: '已恢复默认路径，正在重启应用...' };
-        } catch (error) {
-            console.error('恢复默认路径失败:', error.message);
-            return { success: false, message: `恢复默认路径失败: ${error.message}` };
-        }
-    }
-
-    return { success: true, path: defaultDataPath };
-});
-
-// 获取当前路径
-ipcMain.handle('get-dataFile-path', async () => {
-    return { path: getDataPath() };
-});
+ipcMain.handle('browse-dataFile', () => choose(false));
+ipcMain.handle('reset-dataFile', () => choose(true));
+ipcMain.handle('get-dataFile-path', () => ({path:currentPath}));

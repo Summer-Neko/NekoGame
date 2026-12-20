@@ -18,6 +18,7 @@
 
 :root body :is(.game-list, .chart-container, .game-trend, .setting-card, .game-card, .tool-card, .analysis-pool, .analysis-filters, .library-overview, .library-sessions) {
     background-color: var(--surface-chart);
+    background-clip: padding-box;
     border: 1px solid var(--surface-border);
     border-radius: var(--surface-radius);
     box-shadow: var(--surface-shadow);
@@ -38,6 +39,7 @@
 
 :root body :is(.modal-content, .modal-content-game, .dropdown-panel[popover], .window, .guide-container) {
     background-color: var(--surface-dialog);
+    background-clip: padding-box;
     border: 1px solid var(--surface-border);
     border-radius: var(--surface-radius);
 }
@@ -139,4 +141,43 @@
 :is(.sidebar .tab button, .tab-button, .pool-analysis-tabs button, .pool-history-tabs button, .tool-card):focus-visible {
     outline: 2px solid var(--highlight-outline);
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body > :is(.window, .guide-container),
+    :root body dialog[open],
+    .modal:not(.fade-out) > :is(.modal-content, .modal-content-game),
+    :root body #art-transfers:popover-open {
+        animation: panel-arrive .22s cubic-bezier(.19,.76,.27,1.08);
+    }
+    :root body dialog[open]::backdrop { animation: shade-arrive .18s ease-out; }
+    @keyframes panel-arrive {
+        from { opacity: 0; scale: .945; translate: 0 10px; }
+        to { opacity: 1; scale: 1; translate: 0; }
+    }
+    @keyframes shade-arrive { from { opacity: 0; } }
+}
+
+.confirm-action p { white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; }
+.confirm-action button[value=confirm] { color: #ffd9dc; background: #ad44534d; border-color: #fb90964d; }
+.confirm-action button[value=confirm]:hover { color: white; background: #bd4353; }
+dialog[data-closing], .modal.fade-out { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    :root body dialog[open][data-closing],
+    :root body .modal.fade-out > :is(.modal-content,.modal-content-game) {
+        animation: panel-depart .15s ease-in forwards;
+    }
+    :root body dialog[open][data-closing]::backdrop, :root body .modal.fade-out {
+        animation: shade-arrive .15s reverse both;
+    }
+    @keyframes panel-depart {
+        to { opacity: 0; scale: .967; translate: 0 6px; }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #art-transfers:not(:popover-open) {
+        opacity: 0; scale: .97;
+        transition: opacity .14s, scale .14s, display .14s allow-discrete, overlay .14s allow-discrete;
+    }
 }

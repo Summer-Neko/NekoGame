@@ -18,9 +18,8 @@ window.gachaStarRailInit = function (root, signal) {
         const display = byId('record-display');
         display.setAttribute('aria-busy', 'true');
         try {
-            const records = uid ? await window.electronAPI.invoke('get-starRail-gacha-records') : [];
+            const filtered = uid ? await window.electronAPI.invoke('get-starRail-gacha-records', uid) : [];
             if (signal.aborted || request !== recordsRequest) return;
-            const filtered = records.filter(record => String(record.uid) === String(uid));
             const language = filtered[0]?.lang || 'zh-cn';
             const commonItems = filtered.length
                 ? await window.electronAPI.invoke('get-common-items', 'starRail', language)
@@ -35,8 +34,8 @@ window.gachaStarRailInit = function (root, signal) {
 
     function gachaStarRailInit() {
         initSettingsMenu();
-        mountGachaRefresh(root, signal, 'fetchStarRailGachaData', async () => {
-            const preferredUid = await window.electronAPI.invoke('get-last-starRail-uid');
+        mountGachaRefresh(root, signal, 'fetchStarRailGachaData', async result => {
+            const preferredUid = result?.uid || await window.electronAPI.invoke('get-last-starRail-uid');
             if (signal.aborted) return;
             const selected = await loadPlayerUIDs(preferredUid);
             if (!signal.aborted) await loadGachaRecords(selected);
@@ -85,7 +84,7 @@ window.gachaStarRailInit = function (root, signal) {
               animationMessage(result.success, result.message);
           } catch (error) {
               console.error('导入数据时发生错误:', error);
-              animationMessage(result.success, `导入失败\n${result.message}`);
+              animationMessage(false, '导入失败\n' + error.message);
           } finally {
               refreshButton.disabled = false;
               refreshButton.removeAttribute('aria-busy');
@@ -118,7 +117,7 @@ window.gachaStarRailInit = function (root, signal) {
       }
 
       // 拉取记录并过滤当前 uid
-      const all = await window.electronAPI.invoke('get-starRail-gacha-records');
+      const all = await window.electronAPI.invoke('get-starRail-gacha-records', uid);
       const records = all.filter(r => r.uid === uid);
 
       // UI 填充
@@ -149,9 +148,9 @@ window.gachaStarRailInit = function (root, signal) {
       }
 
       // 打开 modal
-      modal.style.display = 'flex';
+      openModal(modal);
 
-      const close = () => (modal.style.display = 'none');
+      const close = () => closeModal(modal);
       closeBtn.onclick = close;
       cancelBtn.onclick = close;
 
@@ -184,13 +183,13 @@ window.gachaStarRailInit = function (root, signal) {
           table: 'starRail_gacha',
         });
 
-        const first = confirm(
+        const first = await confirmAction(
           `确定要删除 UID:${uid} 在该时间范围内的抽卡记录吗？\n` +
           `${start.toLocaleString()} ~ ${end.toLocaleString()}\n` +
           `预计删除：${preview.count} 条`
         );
         if (!first) return;
-        const second = confirm('再次确认：此操作不可撤销，仍要继续删除吗？');
+        const second = await confirmAction('再次确认：此操作不可撤销，仍要继续删除吗？');
         if (!second) return;
 
         try {

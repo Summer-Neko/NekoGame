@@ -1,3 +1,23 @@
+// https://silverpalace.elementagames.com/zh-tw/newsDetail?id=375
+// The official endpoints do not determine the intermediate hazards. Fit a monotone
+// power curve so that E[first target] = 1 / the published consolidated rate.
+function silverCurve(base, hard, peak, consolidated) {
+    const soft = 66;
+    const rate = (pull, exponent) => base + (peak - base) * ((pull - soft + 1) / (hard - soft)) ** exponent;
+    let low = 0, high = 16;
+    for (let step = 0; step < 40; step++) {
+        const power = (low + high) / 2;
+        let expected = 0, survival = 1;
+        for (let pull = 1; pull <= hard; pull++) {
+            expected += survival;
+            if (pull < hard) survival *= 1 - (pull < soft ? base : rate(pull, power));
+        }
+        if (expected < 1 / consolidated) low = power;
+        else high = power;
+    }
+    return { base, hard, soft, peak, consolidated, estimate: pull => rate(pull, high) };
+}
+
 const gachaPityRules = (() => {
     const character = { base: .006, hard: 90, soft: 74, increase: .06 };
     const genshinWeapon = { base: .007, hard: 80, soft: 63, increase: .07 };
@@ -26,7 +46,14 @@ const gachaPityRules = (() => {
             '独家频段': character, '独家重映': character, '常驻频段': character,
             '音擎频段': frequency, '音擎回响': frequency, '邦布频段': frequency
         },
-        miliastra: { '常驻颂愿': ode, '活动颂愿': ode }
+        miliastra: { '常驻颂愿': ode, '活动颂愿': ode },
+        silver: {
+            '限时剧目': silverCurve(.004, 100, .30, .014),
+            '限时独白': silverCurve(.004, 80, .144, .015),
+            '固定剧目': silverCurve(.008, 80, .358, .018),
+            '固定独白': silverCurve(.008, 80, .358, .018),
+            '首演剧目': { base: .008, hard: 50 }
+        }
     };
 })();
 
@@ -55,21 +82,23 @@ const gachaFeaturedRules = {
 const personalOddsThreshold = 600;
 const softPityCeiling = .99;
 
-function personalTopDropRates(rule, draws, topRank) {
+function personalTopDropRates(rule, draws, topRank, featuredOnly = false) {
     if (draws.length <= personalOddsThreshold) return null;
     const risk = Array(rule.hard + 1).fill(0);
     const drops = Array(rule.hard + 1).fill(0);
+    const isTarget = draw => draw.rank === topRank && (!featuredOnly || draw.isStandard === false);
     let cycles = 0;
     for (const draw of draws) {
         // The first logged drop has an unknown starting count. Use complete intervals only.
-        if (draw.rank !== topRank || !Number.isInteger(draw.interval) || draw.interval < 1 || draw.interval > rule.hard) continue;
+        const interval = featuredOnly ? draw.featuredInterval : draw.interval;
+        if (!isTarget(draw) || !Number.isInteger(interval) || interval < 1 || interval > rule.hard) continue;
         risk[1]++;
-        if (draw.interval < rule.hard) risk[draw.interval + 1]--;
-        drops[draw.interval]++;
+        if (interval < rule.hard) risk[interval + 1]--;
+        drops[interval]++;
         cycles++;
     }
     if (!cycles) return null;
-    const ongoing = draws.findIndex(draw => draw.rank === topRank);
+    const ongoing = draws.findIndex(isTarget);
     if (ongoing > 0 && ongoing < rule.hard) {
         risk[1]++;
         risk[ongoing + 1]--;
@@ -88,47 +117,39 @@ function personalTopDropRates(rule, draws, topRank) {
 
 function nextDropRate(rule, pull) {
     if (pull === rule.hard) return 1;
+    if (rule.estimate) return pull < rule.soft ? rule.base : rule.estimate(pull);
     const increase = rule.soft ? Math.max(0, pull - rule.soft + 1) * rule.increase : 0;
     // Only the published hard guarantee is treated as certain.
     return Math.min(softPityCeiling, rule.base + increase);
 }
 
-function nextTopDrop(rule, pity, personalRates, featuredChance = 1) {
-    if (!Number.isInteger(pity) || pity < 0 || pity >= rule.hard) return null;
-    const remaining = rule.hard - pity;
-    function rarityDrops(pity) {
-        let survival = 1;
-        return Array.from({ length: rule.hard - pity }, (_, index) => {
-            const pull = pity + index + 1;
-            const chance = pull === rule.hard ? 1 : personalRates?.[pull] ?? nextDropRate(rule, pull);
-            const firstDrop = survival * chance;
-            survival *= 1 - chance;
-            return { chance, firstDrop, cumulative: 1 - survival };
-        });
-    }
+function rarityDrops(rule, pity, personalRates) {
+    let survival = 1;
+    return Array.from({ length: rule.hard - pity }, (_, index) => {
+        const pull = pity + index + 1;
+        const chance = pull === rule.hard ? 1 : personalRates?.[pull] ?? nextDropRate(rule, pull);
+        const firstDrop = survival * chance;
+        survival *= 1 - chance;
+        return { chance, firstDrop, cumulative: 1 - survival };
+    });
+}
 
-    let curve = rarityDrops(pity);
-    if (featuredChance < 1) {
-        // A loss resets rarity pity; the next top-rarity drop is guaranteed featured.
-        const guaranteed = rarityDrops(0);
-        const distribution = Array(remaining + rule.hard).fill(0);
-        curve.forEach((point, index) => {
-            distribution[index] += point.firstDrop * featuredChance;
-            guaranteed.forEach((second, secondIndex) => {
-                distribution[index + secondIndex + 1] += point.firstDrop * (1 - featuredChance) * second.firstDrop;
-            });
-        });
-        // Sum from the tail so small remaining probabilities do not vanish through subtraction.
-        let tail = 0;
-        curve = distribution.map(() => null);
-        for (let index = distribution.length - 1; index >= 0; index--) {
-            const firstDrop = distribution[index];
-            const cumulative = tail ? Math.min(1 - Number.EPSILON, Math.max(0, 1 - tail)) : 1;
-            tail += firstDrop;
-            curve[index] = { chance: tail ? firstDrop / tail : 0, firstDrop, cumulative };
-        }
-    }
+function curveFromDistribution(distribution) {
+    // Sum from the tail so small remaining probabilities do not vanish through subtraction.
+    let tail = 0;
+    return distribution.map(() => null).map((_, index) => {
+        const key = distribution.length - 1 - index;
+        const firstDrop = distribution[key];
+        tail += firstDrop;
+        return { key, firstDrop, tail };
+    }).sort((a, b) => a.key - b.key).map(({ key, firstDrop, tail: after }) => {
+        const before = after - firstDrop;
+        const cumulative = before > 0 ? Math.min(1 - Number.EPSILON, Math.max(0, 1 - before)) : 1;
+        return { chance: after ? firstDrop / after : 0, firstDrop, cumulative };
+    });
+}
 
+function buildForecast(rule, curve, remaining) {
     const horizon = curve.length;
     const cutoffs = remaining <= 30 ? [5, 10, remaining, remaining + 20, remaining + 50]
         : [10, 30, 50, 70, rule.hard, rule.hard + 40];
@@ -150,4 +171,56 @@ function nextTopDrop(rule, pity, personalRates, featuredChance = 1) {
     };
 }
 
-if (typeof module !== 'undefined') module.exports = { nextTopDrop, personalTopDropRates, gachaPityRules, gachaFeaturedRules };
+function nextTopDrop(rule, pity, personalRates, featuredChance = 1) {
+    if (!Number.isInteger(pity) || pity < 0 || pity >= rule.hard) return null;
+    const remaining = rule.hard - pity;
+    let curve = rarityDrops(rule, pity, personalRates);
+    if (featuredChance < 1) {
+        // A loss resets rarity pity; the next top-rarity drop is guaranteed featured.
+        const guaranteed = rarityDrops(rule, 0, personalRates);
+        const distribution = Array(remaining + rule.hard).fill(0);
+        curve.forEach((point, index) => {
+            distribution[index] += point.firstDrop * featuredChance;
+            guaranteed.forEach((second, secondIndex) => {
+                distribution[index + secondIndex + 1] += point.firstDrop * (1 - featuredChance) * second.firstDrop;
+            });
+        });
+        curve = curveFromDistribution(distribution);
+    }
+    return buildForecast(rule, curve, remaining);
+}
+
+/**
+ * 以限定 UP 为目标：输入“距上次 UP 的抽数”（0 ~ 2*hard-1）。
+ * 在已经连续 sinceUp 抽没有 UP 的条件下，对“还没出过金”和“此前歪过一次、当前大保底”两种状态做条件概率混合。
+ * 这样即使距上次 UP 已超过一个硬保底（例如歪了之后又垫了抽），也不会被错误地判为无效。
+ */
+function nextFeaturedDrop(rule, sinceUp, personalRates, featuredChance = 1) {
+    if (!Number.isInteger(sinceUp) || sinceUp < 0 || sinceUp >= rule.hard * 2) return null;
+    if (!(featuredChance > 0 && featuredChance < 1)) return nextTopDrop(rule, sinceUp, personalRates, 1);
+    const firstCurve = rarityDrops(rule, 0, personalRates);
+    const survival = pulls => pulls <= 0 ? 1 : pulls >= rule.hard ? 0 : 1 - firstCurve[pulls - 1].cumulative;
+    const horizon = rule.hard * 2 - sinceUp;
+    const distribution = Array(horizon).fill(0);
+    let total = 0;
+    const addState = (weight, state) => {
+        if (!(weight > 0) || !state) return;
+        total += weight;
+        state.curve.forEach((point, index) => { distribution[index] += weight * point.firstDrop; });
+    };
+    // 状态一：到当前为止还没有出过金，下一金仍可能是 UP 或歪。
+    if (sinceUp < rule.hard) addState(survival(sinceUp), nextTopDrop(rule, sinceUp, personalRates, featuredChance));
+    // 状态二：此前出过金但歪了，并且之后还没有再出金；此时下一金必为 UP。
+    for (let lostAt = 1; lostAt <= Math.min(sinceUp, rule.hard); lostAt++) {
+        const pity = sinceUp - lostAt;
+        if (pity < 0 || pity >= rule.hard) continue;
+        const weight = firstCurve[lostAt - 1].firstDrop * (1 - featuredChance) * survival(pity);
+        addState(weight, nextTopDrop(rule, pity, personalRates, 1));
+    }
+    if (!(total > 0)) return null;
+    return buildForecast(rule, curveFromDistribution(distribution.map(value => value / total)), rule.hard);
+}
+
+if (typeof module !== 'undefined') module.exports = {
+    nextTopDrop, nextFeaturedDrop, personalTopDropRates, gachaPityRules, gachaFeaturedRules, nextDropRate, rarityDrops
+};

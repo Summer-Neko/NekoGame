@@ -14,7 +14,7 @@ ipcMain.handle('get-last-genshin-uid', async () => {
     try {
         const row = await new Promise((resolve, reject) => {
             db.get(
-                'SELECT uid FROM genshin_gacha ORDER BY id DESC LIMIT 1',
+                'SELECT uid FROM genshin_gacha ORDER BY time DESC, length(id) DESC, id DESC LIMIT 1',
                 (err, row) => {
                     if (err) return reject(err);
                     resolve(row);
@@ -48,11 +48,11 @@ ipcMain.handle('get-genshin-player-uids', async () => {
 });
 
 
-ipcMain.handle('get-genshin-gacha-records', async () => {
+ipcMain.handle('get-genshin-gacha-records', async (event, uid) => {
     try {
         const rows = await new Promise((resolve, reject) => {
             db.all(
-                'SELECT * FROM genshin_gacha ORDER BY id DESC', // 按插入顺序倒序获取
+                'SELECT * FROM genshin_gacha WHERE uid = ? ORDER BY time DESC, length(id) DESC, id DESC', [String(uid ?? '')],
                 (err, rows) => {
                     if (err) return reject(err);
                     resolve(rows);

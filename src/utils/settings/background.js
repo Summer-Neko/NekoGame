@@ -20,7 +20,7 @@ ipcMain.handle('saveBackgroundSettings', async (event, key, value) => {
 async function loadBackgroundSettings() {
     try {
         const rows = await new Promise((resolve, reject) => {
-            db.all('SELECT key, value FROM settings WHERE key IN ("backgroundImage", "backgroundOpacity")', [], (err, rows) => {
+            db.all("SELECT key, value FROM settings WHERE key IN ('backgroundImage', 'backgroundOpacity')", [], (err, rows) => {
                 if (err) {
                     reject('加载背景设置失败:' + err);
                 } else {

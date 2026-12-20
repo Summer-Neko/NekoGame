@@ -1,4 +1,4 @@
-function mountLibraryActivity(root, game, signal, refreshSummary) {
+function mountLibraryActivity(root, game, signal, refreshSummary, cache = new Map()) {
     const byId = id => root.querySelector('#' + id);
     const select = byId('library-activity-range');
     const custom = root.querySelector('.library-custom-period');
@@ -9,7 +9,6 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
     start.max = end.max = today;
     start.value = NekoCharts.dates(30)[0];
     end.value = today;
-    let selectedRange = 180;
     const dateInput = byId('library-session-date');
     const status = root.querySelector('.library-activity-status');
     const list = root.querySelector('.library-session-rows');
@@ -20,10 +19,25 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
     let revision = 0;
     let activity;
     let shown;
+    let pendingVisuals;
+    let pendingSessions;
+    const visuals = root.querySelector('.library-visuals');
+    const sessionsPanel = root.querySelector('.library-sessions');
+    // Only create the chart, calendar and session rows when they approach the viewport.
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            if (signal.aborted) return;
+            if (entry.target === visuals) pendingVisuals?.();
+            else pendingSessions?.();
+        }
+    }, {root:root.closest('.game-details'), rootMargin:'64px 0px'});
+    signal.addEventListener('abort', () => observer.disconnect(), {once:true});
 
-    const saved = localStorage.getItem(preference);
-    if ([...select.options].some(option => option.value === saved && saved !== 'custom')) select.value = saved;
-    selectedRange = Number(select.value);
+    const saveRange = rangePreference(preference, select, start, end, 3660);
+    custom.hidden = select.value !== 'custom';
+    let selectedRange = custom.hidden ? Number(select.value) : { start: start.value, end: end.value };
     mountSelects(root, signal);
 
     function duration(seconds) {
@@ -97,24 +111,47 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
         dateInput.max = dates.at(-1);
         if (!keepFilter) dateInput.value = '';
         dateInput.disabled = !sessions.length;
-        const hours = values.map(seconds => seconds / 3600);
-        root.querySelector('.attendance-card h3').textContent = dates.length > 180 ? '出勤表（区间末 180 天）' : '出勤表';
-        renderAttendance(byId('daily-time-chart'), dates.slice(-180), hours.slice(-180), day => {
-            dateInput.value = day;
-            updateSessions();
-        });
-        NekoCharts.line(byId('game-trend-chart'), dates, [{ name: '游玩时长', values: hours }],
-            { average: true, zoom: dates.length > 45 });
-        updateSessions(keepFilter ? shown : 20);
+        if (!keepFilter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            [...metrics.children].forEach((block,i) => block.animate(
+                [{ opacity:0, transform:'translateY(5px)' }, { opacity:1, transform:'none' }],
+                {duration:225, delay:30+i*22, easing:'ease-out', fill:'backwards'}));
+        }
+        pendingVisuals = () => {
+            const hours = values.map(seconds => seconds / 3600);
+            root.querySelector('.attendance-card h3').textContent = dates.length > 180 ? '出勤表（区间末 180 天）' : '出勤表';
+            renderAttendance(byId('daily-time-chart'), dates.slice(-180), hours.slice(-180), day => {
+                dateInput.value = day;
+                updateSessions();
+            });
+            NekoCharts.line(byId('game-trend-chart'), dates, [{ name: '游玩时长', values: hours }],
+                { average: true, zoom: dates.length > 45 });
+            if (!keepFilter) fadePageIn(visuals);
+        };
+        pendingSessions = () => {
+            updateSessions(keepFilter ? shown : 20);
+            if (!keepFilter) fadePageIn(sessionsPanel);
+        };
+        observer.observe(visuals);
+        observer.observe(sessionsPanel);
     }
 
-    async function load({ keepFilter = false } = {}) {
+    async function load({ keepFilter = false, silent = false } = {}) {
         const current = ++revision;
-        root.setAttribute('aria-busy', 'true');
-        status.textContent = '正在读取游玩记录…';
+        if (!silent) {
+            root.setAttribute('aria-busy', 'true');
+            status.textContent = '正在读取游玩记录…';
+        }
         try {
-            const data = await window.electronAPI.invoke('get-game-activity', game.id, selectedRange);
+            const key = JSON.stringify([today,selectedRange,game.total_time,game.last_started,game.last_played]);
+            const saved = cache.get(game.id);
+            const hit = !keepFilter && !silent && saved?.key === key && Date.now()-saved.time < 30000;
+            const data = hit ? saved.data : await window.electronAPI.invoke('get-game-activity', game.id, selectedRange);
             if (signal.aborted || current !== revision) return;
+            if (keepFilter || silent) cache.delete(game.id);
+            else if (!hit) {
+                cache.set(game.id, { key, data, time:Date.now() });
+                if (cache.size > 6) cache.delete(cache.keys().next().value);
+            }
             render(data, keepFilter);
             status.textContent = data.dates[0] + ' – ' + data.dates.at(-1);
         } catch (error) {
@@ -129,7 +166,7 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
     select.addEventListener('change', () => {
         custom.hidden = select.value !== 'custom';
         if (custom.hidden) {
-            localStorage.setItem(preference, select.value);
+            saveRange();
             selectedRange = Number(select.value);
             load();
         }
@@ -140,6 +177,7 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
             status.textContent = '请选择有效的时间范围（最长 3660 天）。';
             return;
         }
+        saveRange();
         selectedRange = { start: start.value, end: end.value };
         load();
     }, { signal });
@@ -150,4 +188,5 @@ function mountLibraryActivity(root, game, signal, refreshSummary) {
     }, { signal });
     more.addEventListener('click', () => updateSessions(shown + 20), { signal });
     load();
+    return () => load({ keepFilter: true, silent: true });
 }

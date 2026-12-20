@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>数据同步设置</title>
     <!-- 引入 Swiper 样式 -->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../../css/swiper-bundle.min.css">
     <style>
         * {
             margin: 0;
@@ -376,7 +376,7 @@
 
     // 关闭窗口
     document.getElementById('closeWindow').addEventListener('click', () => {
-        window.electronAPI.send('closeDataSyncWindow');
+        closePanelWindow(() => window.electronAPI.send('closeDataSyncWindow'));
     });
 
     // 手动上传和下载数据

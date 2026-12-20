@@ -1,4 +1,5 @@
 const gachaPoolOrder = {
+    silver: ['限时剧目', '限时独白', '固定剧目', '固定独白', '首演剧目'],
     wuWa: ['角色活动唤取', '武器活动唤取', '角色联动唤取', '武器联动唤取', '角色新旅唤取', '武器新旅唤取', '角色常驻唤取', '武器常驻唤取', '新手唤取', '新手自选唤取', '感恩定向唤取'],
     genshin: ['角色活动祈愿', '武器活动祈愿', '常驻祈愿', '集录祈愿', '新手祈愿'],
     starRail: ['角色活动跃迁', '光锥活动跃迁', '角色联动跃迁', '光锥联动跃迁', '常驻跃迁', '新手跃迁'],
@@ -6,7 +7,25 @@ const gachaPoolOrder = {
     miliastra: ['常驻颂愿', '活动颂愿']
 };
 
+function dropBuckets(intervals, hard) {
+    // Pools without a documented pity rule only show observed intervals.
+    const limit = hard || Math.min(100, intervals.reduce((max, n) => Math.max(max, n), 20));
+    const counts = Array(Math.ceil(limit / 20)).fill(0);
+    const captions = counts.map((_, i) => (i * 20 + 1) + '–' + Math.min((i + 1) * 20, limit) + ' 抽');
+    let overflow = 0;
+    for (const pulls of intervals) {
+        if (pulls > limit) overflow++;
+        else if (pulls > 0) counts[Math.floor((pulls - 1) / 20)]++;
+    }
+    if (overflow) {
+        counts.push(overflow);
+        captions.push('>' + limit + ' 抽');
+    }
+    return { counts, captions };
+}
+
 function poolRankLevels(game, name) {
+    if (game === 'silver') return [[5, '五星'], [4, '四星'], [3, '三星']];
     if (game === 'zzz') return [[4, 'S'], [3, 'A'], [2, 'B']];
     if (game === 'miliastra' && name === '常驻颂愿') return [[4, '四星'], [3, '三星'], [2, '二星']];
     return [[5, '五星'], [4, '四星'], [3, '三星']];
@@ -44,19 +63,142 @@ function intervalMean(values) {
     return values.length ? values.reduce((total, value) => total + value, 0) / values.length : null;
 }
 
-function getPoolRating({ average, averageFeatured: featured }, game) {
-    if (average == null) return '';
-    const ranks = ['万里挑一至尊欧皇', '万里挑一欧皇', '尊贵欧皇', '薛定谔的欧皇',
-        '欧非守恒', '薛定谔的非酋', '绝世非酋', '万里挑一非酋', '万里挑一绝世非酋'];
-    if (featured != null) {
-        const thresholds = [20, 35, 45, 55, 75, 85, 95, 115, 125, 135, Infinity];
-        const words = ['万里挑一至臻欧皇', ranks[0], ranks[1], '至臻欧皇', '至尊欧皇', ...ranks.slice(3)];
-        return words[thresholds.findIndex(value => featured <= value)];
+const endRating = values => [...values, Infinity];
+const ratingRanks = ['万里挑一至尊欧皇', '万里挑一欧皇', '尊贵欧皇', '薛定谔的欧皇',
+    '欧非守恒', '薛定谔的非酋', '绝世非酋', '万里挑一非酋', '万里挑一绝世非酋'];
+const featuredRatingRanks = ['万里挑一至臻欧皇', ratingRanks[0], ratingRanks[1], '至臻欧皇', '至尊欧皇',
+    ...ratingRanks.slice(3)];
+
+// 按各池的平均抽卡期望等比缩放原阈值，取整到 5；白银限时池再按 100 / 80
+// 抽硬保底封顶，避免 100 抽内永远拿不到后段“非酋”称号。
+const ratingThresholds = {
+    featured: {
+        genshin: {
+            '角色活动祈愿': endRating([20, 35, 45, 55, 75, 85, 95, 115, 125, 135]),
+            '武器活动祈愿': endRating([15, 25, 35, 40, 55, 65, 70, 85, 90, 100]),
+            '集录祈愿': endRating([20, 35, 45, 55, 80, 90, 100, 120, 130, 140])
+        },
+        starRail: {
+            '角色活动跃迁': endRating([20, 35, 45, 55, 80, 90, 100, 120, 130, 140]),
+            '角色联动跃迁': endRating([20, 35, 45, 55, 80, 90, 100, 120, 130, 140]),
+            '光锥活动跃迁': endRating([15, 25, 35, 40, 55, 65, 70, 85, 90, 100]),
+            '光锥联动跃迁': endRating([15, 25, 35, 40, 55, 65, 70, 85, 90, 100])
+        },
+        wuWa: {
+            '角色活动唤取': endRating([20, 30, 40, 50, 70, 75, 85, 105, 115, 120]),
+            '角色联动唤取': endRating([20, 30, 40, 50, 70, 75, 85, 105, 115, 120]),
+            '角色新旅唤取': endRating([20, 30, 40, 50, 70, 75, 85, 105, 115, 120])
+        },
+        zzz: {
+            '独家频段': endRating([20, 35, 45, 55, 80, 90, 100, 120, 130, 140]),
+            '独家重映': endRating([20, 35, 45, 55, 80, 90, 100, 120, 130, 140]),
+            '音擎频段': endRating([15, 25, 30, 40, 50, 60, 65, 80, 85, 95]),
+            '音擎回响': endRating([15, 25, 30, 40, 50, 60, 65, 80, 85, 95])
+        },
+        silver: {
+            '限时剧目': endRating([15, 30, 35, 45, 60, 65, 75, 85, 90, 95]),
+            '限时独白': endRating([15, 25, 35, 40, 50, 55, 60, 65, 70, 75])
+        }
+    },
+    top: {
+        genshin: {
+            '角色活动祈愿': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '武器活动祈愿': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '常驻祈愿': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '集录祈愿': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '新手祈愿': endRating([15, 30, 55, 60, 65, 70, 75, 80])
+        },
+        starRail: {
+            '角色活动跃迁': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '光锥活动跃迁': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '角色联动跃迁': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '光锥联动跃迁': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '常驻跃迁': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '新手跃迁': endRating([10, 20, 30, 35, 40, 45, 50, 55])
+        },
+        wuWa: {
+            '角色活动唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '武器活动唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '角色联动唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '武器联动唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '角色新旅唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '武器新旅唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '角色常驻唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '武器常驻唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '新手唤取': endRating([10, 20, 30, 35, 40, 45, 50, 55]),
+            '新手自选唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '感恩定向唤取': endRating([15, 25, 45, 50, 55, 60, 65, 70])
+        },
+        zzz: {
+            '独家频段': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '音擎频段': endRating([10, 25, 40, 45, 50, 55, 60, 65]),
+            '独家重映': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '音擎回响': endRating([10, 25, 40, 45, 50, 55, 60, 65]),
+            '常驻频段': endRating([15, 30, 55, 60, 65, 70, 75, 80]),
+            '邦布频段': endRating([10, 25, 40, 45, 50, 55, 60, 65])
+        },
+        miliastra: {
+            '常驻颂愿': endRating([15, 30, 50, 55, 60, 65, 70, 75]),
+            '活动颂愿': endRating([15, 30, 50, 55, 60, 65, 70, 75])
+        },
+        silver: {
+            '限时剧目': endRating([15, 35, 65, 70, 75, 80, 85, 90]),
+            '限时独白': endRating([15, 30, 60, 65, 70, 75, 80, 85]),
+            '固定剧目': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '固定独白': endRating([15, 25, 45, 50, 55, 60, 65, 70]),
+            '首演剧目': endRating([10, 20, 30, 35, 40, 45, 50, 55])
+        }
     }
-    const thresholds = game === 'miliastra'
-        ? [15, 30, 45, 53, 60, 63, 66, 68, Infinity]
-        : [15, 30, 55, 60, 68, 71, 73, 75, Infinity];
-    return ranks[thresholds.findIndex(value => average <= value)];
+};
+
+function getPoolRating({ average, averageFeatured: featured }, game, pool) {
+    if (average == null) return '';
+    if (featured != null) {
+        const thresholds = ratingThresholds.featured[game]?.[pool]
+            || ratingThresholds.featured.genshin['角色活动祈愿'];
+        return featuredRatingRanks[thresholds.findIndex(value => featured <= value)];
+    }
+    const thresholds = ratingThresholds.top[game]?.[pool]
+        || (game === 'miliastra' ? ratingThresholds.top.miliastra['常驻颂愿'] : ratingThresholds.top.genshin['角色活动祈愿']);
+    return ratingRanks[thresholds.findIndex(value => average <= value)];
+}
+
+// Each title owns its own emblem and foil colour. All artwork is local SVG.
+const ratingArt = {
+    '万里挑一至臻欧皇': ['#ffcf58', 'M4 11l6 5 6-12 6 12 6-5-4 13H8z M9 28h14 M16 13l2 4-2 4-2-4z'],
+    '万里挑一至尊欧皇': ['#ffc181', 'M5 9l6 7 5-10 5 10 6-7-3 14H8z M9 27h14 M4 5h2m20 0h2'],
+    '万里挑一欧皇': ['#ffdf84', 'M16 3l3 9 10 1-8 6 3 10-8-6-8 6 3-10-8-6 10-1z'],
+    '至臻欧皇': ['#ffeaa0', 'M3 11l6-6h14l6 6-13 16z M3 11h26 M9 5l7 22 7-22'],
+    '至尊欧皇': ['#ffb59c', 'M16 4l9 12-9 12-9-12z M3 8l3 8m23-8-3 8 M16 12v8m-3-4h6'],
+    '尊贵欧皇': ['#8de6c7', 'M16 15C0 7 15-4 16 9 23-3 32 12 19 15 34 20 20 32 16 20 7 32-2 17 13 16 0 17 3 4 16 15z M17 20l-5 9'],
+    '薛定谔的欧皇': ['#87e7ed', 'M6 14V6l7 4h6l7-4v8a10 11 0 1 1-20 0z M10 16h4m4 0h4m-8 4 2 1 2-1'],
+    '欧非守恒': ['#d3b9ff', 'M16 4v23M9 27h14M4 10l12-3 12 3M7 10l-5 9h10zM25 10l-5 9h10zM2 19q5 6 10 0m8 0q5 6 10 0'],
+    '薛定谔的非酋': ['#a3caff', 'M6 14V6l7 4h6l7-4v8a10 11 0 1 1-20 0z M10 15l4 2m4 0 4-2m-8 7 2-2 2 2'],
+    '绝世非酋': ['#9baeff', 'M18 3L6 18h9l-1 11 12-16h-9z'],
+    '万里挑一非酋': ['#ec9cdb', 'M27 14A11 11 0 1 1 18 5 8 8 0 0 0 27 14zM24 3v7m-3-4h6'],
+    '万里挑一绝世非酋': ['#ff92ad', 'M6 16a10 10 0 1 1 20 0 10 10 0 1 1-20 0M3 25L29 7M11 5l10 22'],
+};
+
+function decorateRating(title, rating) {
+    const art = ratingArt[rating];
+    if (!art) return;
+    const head = title.parentElement;
+    head.style.setProperty('--foil', art[0]);
+    head.classList.add('rated');
+    head.insertAdjacentHTML('afterbegin', `<svg class="rating-emblem" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="facet" d="M24 1 44 13v22L24 47 4 35V13Z"/>
+        <path d="M18 3 3 12v8m0 8v8l15 9m12 0 15-9v-8m0-8v-8L30 3" opacity=".6"/>
+        <path transform="translate(8 8)" stroke-width="1.9" d="${art[1]}"/>
+    </svg>`);
+}
+
+function outcomeLabel(card, draw) {
+    if (card.silverDef?.hasUp) {
+        if (draw.record.is_up == null) return '';
+        return Number(draw.record.is_up) === 0 ? '歪' : '';
+    }
+    if (!card.featured || typeof draw.isStandard !== 'boolean') return '';
+    return draw.isStandard ? '歪' : '';
 }
 
 function gachaDateRange(preset, start, end) {
@@ -98,6 +240,31 @@ function gachaFormatAverage(value) {
     return value == null ? '—' : value.toFixed(2);
 }
 
+function silverStatsApi() {
+    return typeof window !== 'undefined' && window.SilverStats ? window.SilverStats : null;
+}
+
+function silverOddsExplanation(rule, up) {
+    if (rule.estimate) {
+        const target = up ? 'UP' : '五星';
+        const pct = value => (value * 100).toFixed(1) + '%';
+        return '12 月 19 日公告中，' + target + '基础概率为 ' + pct(rule.base) +
+            '，从第 66 抽开始提升，第 ' + (rule.hard - 1) + ' 抽达到 ' + pct(rule.peak) +
+            '，第 ' + rule.hard + ' 抽必出' + target + '。' + (up ? '歪出常驻五星不会重置 UP 计数。' : '') +
+            '中间每抽的概率未公布，曲线按综合概率 ' + pct(rule.consolidated) + ' 拟合，仅供参考。';
+    }
+    return `社区估算（非官方）：基础五星概率 ${(rule.base * 100).toFixed(1)}%，第 ${rule.hard} 抽硬保底；达到 ${rule.hard} 抽后不再预测后续。`;
+}
+
+const gachaResourceNames = {
+    genshin: '原石',
+    starRail: '星琼',
+    wuWa: '星声',
+    zzz: '菲林',
+    miliastra: '抽卡资源',
+    silver: '反应釜晶体'
+};
+
 function summarizeGachaDraws(draws, topRank) {
     const top = draws.filter(draw => draw.rank === topRank);
     const intervals = top.map(draw => draw.interval).filter(value => value != null);
@@ -113,92 +280,42 @@ function summarizeGachaDraws(draws, topRank) {
     };
 }
 
-function createGachaHistory(panel, card) {
-    const history = panel.querySelector('.pool-history');
-    const rows = history.querySelector('.pool-history-rows');
-    const status = history.querySelector('.pool-history-status');
-    const options = [...history.querySelectorAll('[data-history]')];
-    const batchSize = 24;
-    let records = [];
-    let rendered = 0;
-
-    function makeRow(draw) {
-        const row = document.createElement('details');
-        row.className = 'pool-history-row';
-        const header = document.createElement('summary');
-        const rank = document.createElement('span');
-        rank.className = 'pool-history-rank';
-        const index = card.levels.findIndex(([level]) => draw.rank === level);
-        rank.textContent = card.levels[index]?.[1] || (draw.rank ? draw.rank + ' 星' : '—');
-        rank.style.color = NekoCharts.ranks[index] || 'inherit';
-        const name = document.createElement('strong');
-        name.className = 'pool-history-name';
+function showLatestDraws(card) {
+    const { element, game, stats, levels } = card;
+    const latest = element.querySelector('.pool-latest');
+    latest.replaceChildren();
+    const label = document.createElement('span');
+    label.textContent = '最近' + levels[0][1];
+    latest.append(label);
+    if (!stats.top.length) {
+        latest.append('暂无记录');
+        return;
+    }
+    for (const draw of stats.top.slice(0, 3)) {
+        const avatar = drawArt.avatar(game, draw);
+        const chip = document.createElement('span');
+        chip.className = 'draw-chip';
+        if (avatar) chip.append(avatar);
+        const name = document.createElement('b');
         name.textContent = draw.record.name || '未知物品';
-        if (index === 0) name.style.color = NekoCharts.ranks[0];
-
-        const result = document.createElement('span');
-        result.className = 'pool-history-result';
-        if (draw.isStandard) {
-            const badge = document.createElement('span');
-            badge.className = 'pool-off-banner';
-            badge.textContent = '歪';
-            badge.title = '按常驻名单判断';
-            result.append(badge);
-        }
-        if (index <= 1 && index >= 0 && draw.interval != null) {
-            const count = document.createElement('strong');
-            count.className = 'pool-gap';
-            count.dataset.luck = draw.interval <= (index === 0 ? 35 : 4) ? 'early' : draw.interval >= (index === 0 ? 66 : 8) ? 'late' : 'normal';
-            count.textContent = draw.interval + ' 抽';
-            result.append(count);
-        }
-        header.append(rank, name, result);
-        const details = document.createElement('div');
-        details.className = 'pool-record-detail';
-        const date = draw.record.timestamp || draw.record.time || '—';
-        const type = draw.record.item_type || '';
-        details.textContent = [date, type, draw.interval != null && index <= 1 ? '距上次同稀有度 ' + draw.interval + ' 抽' : ''].filter(Boolean).join(' · ');
-        row.append(header, details);
-        return row;
+        chip.append(name);
+        chip.title = [name.textContent, draw.day, draw.interval && draw.interval + ' 抽'].filter(Boolean).join(' · ');
+        latest.append(chip);
     }
-
-    function loadNext() {
-        const batch = records.slice(rendered, rendered + batchSize);
-        if (!batch.length) return;
-        rows.append(...batch.map(makeRow));
-        rendered += batch.length;
-        status.textContent = rendered < records.length ? '向下滚动查看更多' : '已显示全部 ' + records.length.toLocaleString('zh-CN') + ' 条';
-    }
-
-    function selectMode() {
-        records = card.mode === 'top' ? card.stats.top : card.filtered;
-        rendered = 0;
-        rows.replaceChildren();
-        rows.scrollTop = 0;
-        options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.history === card.mode)));
-        status.textContent = records.length ? '' : '这段时间没有抽卡记录';
-        loadNext();
-    }
-    rows.addEventListener('scroll', () => {
-        if (rows.scrollTop + rows.clientHeight >= rows.scrollHeight - 72) loadNext();
-    }, { passive: true });
-    options.forEach(option => option.onclick = () => {
-        card.mode = option.dataset.history;
-        selectMode();
-    });
-    selectMode();
 }
 
 function createGachaAnalysis(root, signal, game) {
+    Companion.attach(root, game);
+    const nav = root.closest('#tool-container')?.querySelector('.tool-nav');
+    const toolbar = root.querySelector('.tool-header');
+    if (nav && toolbar) {
+        const home = nav.parentElement;
+        toolbar.prepend(nav);
+        signal.addEventListener('abort', () => home.prepend(nav), { once: true });
+    }
     const container = root.querySelector('#record-display');
     const wrapper = container.parentElement;
-    const titles = {
-        wuWa: '鸣潮', genshin: '原神', starRail: '崩坏：星穹铁道', zzz: '绝区零', miliastra: '千星奇域'
-    };
-    const heading = document.createElement('h1');
-    heading.className = 'gacha-game-title';
-    heading.textContent = titles[game];
-    root.querySelector('.tool-header').prepend(heading);
+    const silver = game === 'silver' ? silverStatsApi() : null;
     const controls = document.createElement('div');
     controls.className = 'analysis-filters';
     controls.innerHTML = `
@@ -216,13 +333,51 @@ function createGachaAnalysis(root, signal, game) {
             </div>
             <p class="analysis-range-error" role="alert" hidden>结束日期须晚于或等于开始日期。</p>
         </div>
-        <output class="analysis-draw-total" aria-live="polite"></output>
+        <div class="analysis-filters-actions">
+            <output class="analysis-draw-total" aria-live="polite"></output>
+            <button type="button" class="analysis-overview-toggle" aria-expanded="false" aria-controls="analysis-overview-panel" hidden>
+                <span class="analysis-overview-toggle-label">统计详情</span><span class="overview-chevron" aria-hidden="true"></span>
+            </button>
+        </div>
     `;
     wrapper.before(controls);
-    mountSelects(controls, signal);
+    let overview = null;
+    let overviewExpanded = false;
+    const overviewToggle = controls.querySelector('.analysis-overview-toggle');
+    overview = document.createElement('section');
+    overview.id = 'analysis-overview-panel';
+    overview.className = 'silver-overview';
+    overview.hidden = true;
+    if (silver) {
+        overview.setAttribute('aria-label', '白银之城抽卡总览');
+        overview.innerHTML = `
+            <div class="silver-overview-clip"><div class="silver-overview-grid silver-overview--silver">
+                <div class="silver-overview-item" title="当前时间范围内的全部破幕记录"><span>总抽数</span><strong data-silver-metric="total">0</strong></div>
+                <div class="silver-overview-item" title="按破幕记录统计的五星数量"><span>五星</span><strong data-silver-metric="gold">0</strong></div>
+                <div class="silver-overview-item silver-overview-item--purple" title="按破幕记录统计的四星数量"><span>四星</span><strong data-silver-metric="purple">0</strong></div>
+                <div class="silver-overview-item" title="总抽数 ÷ 五星数量（包含当前尚未出五星的尾段）"><span>平均五星</span><strong data-silver-metric="avg">—</strong></div>
+                <div class="silver-overview-item silver-overview-item--purple" title="限时剧目与限时独白的 UP 五星数 ÷ 两个卡池的五星总数（含保底，不是单次随机胜率）"><span>限时 UP 占比</span><strong data-silver-metric="upRate">—</strong></div>
+                <div class="silver-overview-item" title="按 160 反应釜晶体 / 抽折算（1.0 口径，不计抽卡券等实际支付方式）"><span>折算反应釜晶体</span><strong data-silver-metric="crystals">0</strong></div>
+            </div></div>
+        `;
+    } else {
+        overview.setAttribute('aria-label', '抽卡总览');
+        overview.innerHTML = `
+            <div class="silver-overview-clip"><div class="silver-overview-grid silver-overview--generic">
+                <div class="silver-overview-item" title="当前时间范围内的全部记录"><span>总抽数</span><strong data-overview-metric="total">0</strong></div>
+                <div class="silver-overview-item" title="按最高稀有度统计的数量"><span data-overview-label="top">最高稀有度</span><strong data-overview-metric="top">0</strong></div>
+                <div class="silver-overview-item" title="总抽数 ÷ 最高稀有度数量（包含当前尚未出货的尾段）"><span data-overview-label="avg">平均最高稀有度</span><strong data-overview-metric="avg">—</strong></div>
+                <div class="silver-overview-item silver-overview-item--purple" title="按 160 抽卡资源 / 抽折算（仅作参考）"><span data-overview-label="currency">折算抽卡资源</span><strong data-overview-metric="currency">0</strong></div>
+            </div></div>
+        `;
+    }
+    controls.append(overview);
     const rangeSelect = controls.querySelector('select');
     const dates = controls.querySelector('.analysis-dates');
     const [startDate, endDate] = dates.querySelectorAll('input');
+    const saveRange = rangePreference('gacha-range-' + game, rangeSelect, startDate, endDate);
+    dates.hidden = rangeSelect.value !== 'custom';
+    mountSelects(controls, signal);
     const summary = controls.querySelector('output');
     const rangeError = controls.querySelector('.analysis-range-error');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -249,12 +404,58 @@ function createGachaAnalysis(root, signal, game) {
             updateSummary(card);
         });
         summary.textContent = cards.length ? sum.toLocaleString('zh-CN') + ' 抽' : '';
+        overviewToggle.hidden = !cards.length;
+        overviewToggle.setAttribute('aria-expanded', String(overviewExpanded && cards.length > 0));
+        overviewToggle.querySelector('.analysis-overview-toggle-label').textContent = overviewExpanded ? '收起统计' : '统计详情';
+        overview.hidden = !cards.length;
+        overview.dataset.expanded = String(overviewExpanded && cards.length > 0);
+        overview.setAttribute('aria-hidden', String(!(overviewExpanded && cards.length > 0)));
+        if (cards.length && overviewExpanded) {
+            const draws = cards.flatMap(card => card.filtered);
+            if (silver) {
+                const stats = silver.computeAll(draws.map(draw => draw.record));
+                const metric = name => overview.querySelector('[data-silver-metric="' + name + '"]');
+                metric('total').textContent = stats.overall.total.toLocaleString('zh-CN');
+                metric('gold').textContent = String(stats.overall.counts[5]);
+                metric('purple').textContent = String(stats.overall.counts[4]);
+                metric('avg').textContent = gachaFormatAverage(stats.overall.avg5);
+                metric('upRate').textContent = stats.overall.limitedUpRate == null
+                    ? '—' : stats.overall.limitedUpRate.toFixed(1) + '%';
+                metric('crystals').textContent = stats.overall.spentCrystals.toLocaleString('zh-CN');
+            } else {
+                const topLabels = [...new Set(cards.map(card => card.levels[0][1]))];
+                const topLabel = topLabels.length === 1 ? topLabels[0] : '最高稀有度';
+                let currency = gachaResourceNames[game] || '抽卡资源';
+                if (game === 'miliastra') {
+                    const poolNames = new Set(cards.map(card => card.name));
+                    if (poolNames.size === 1 && poolNames.has('常驻颂愿')) currency = '重现晶簇';
+                    else if (poolNames.size === 1 && poolNames.has('活动颂愿')) currency = '事象凝核';
+                    else currency = '抽卡资源';
+                }
+                const total = draws.length;
+                const topCount = cards.reduce((count, card) => count + card.stats.top.length, 0);
+                const metric = name => overview.querySelector('[data-overview-metric="' + name + '"]');
+                metric('total').textContent = total.toLocaleString('zh-CN');
+                metric('top').textContent = String(topCount);
+                metric('avg').textContent = total && topCount ? gachaFormatAverage(total / topCount) : '—';
+                metric('currency').textContent = (total * 160).toLocaleString('zh-CN');
+                overview.querySelector('[data-overview-label="top"]').textContent = topLabel;
+                overview.querySelector('[data-overview-label="avg"]').textContent = '平均' + topLabel;
+                overview.querySelector('[data-overview-label="currency"]').textContent = '折算' + currency;
+                metric('currency').parentElement.title = `按 160 ${currency} / 抽折算（仅作参考，不计抽卡券等实际支付方式）`;
+            }
+        }
         if (expanded) renderExpanded(expanded);
     }
-    controls.addEventListener('change', updateRange);
+    controls.addEventListener('change', () => { saveRange(); updateRange(); }, { signal });
+    overviewToggle.addEventListener('click', () => {
+        overviewExpanded = !overviewExpanded;
+        updateRange();
+    }, { signal });
 
     function setRecords(records, commonItems) {
         const restore = expanded && { name: expanded.name, insight: expanded.insight, mode: expanded.mode };
+        overviewExpanded = false;
         expanded = null;
         activeAnimations.forEach(animation => animation.cancel());
         activeAnimations.clear();
@@ -273,7 +474,9 @@ function createGachaAnalysis(root, signal, game) {
         } else {
             const empty = document.createElement('p');
             empty.className = 'analysis-empty';
-            empty.textContent = '暂无抽卡记录。打开游戏内的记录页面后，点击刷新数据。';
+            empty.textContent = game === 'silver'
+                ? '暂无破幕记录。请先启动白银之城国服 PC 客户端并登录，再点击刷新数据。'
+                : '暂无抽卡记录。打开游戏内的记录页面后，点击刷新数据。';
             container.append(empty);
         }
         updateRange();
@@ -291,7 +494,8 @@ function createGachaAnalysis(root, signal, game) {
         const levels = poolRankLevels(game, name);
         const topRank = levels[0][0];
         const featured = gachaFeaturedRules[game]?.[name];
-        const classify = featured?.chance === 1 ? () => false
+        const classify = game === 'silver' ? record => silver.recordFlag(record.is_up ?? record.isUp) ? false : undefined
+            : featured?.chance === 1 ? () => false
             : featured && name !== '集录祈愿' && commonItems.length
                 ? record => isCommonItem(record.name, record.timestamp || record.time, commonItems) : null;
         const draws = preparePoolDraws(records, topRank, classify, featured?.chance !== 1);
@@ -301,7 +505,7 @@ function createGachaAnalysis(root, signal, game) {
         element.innerHTML = `
             <div class="pool-header">
                 <button class="pool-open" type="button" aria-expanded="false" aria-controls="${panelId}">
-                    <span class="card-title"></span><span class="pool-total"></span><span class="pool-chevron" aria-hidden="true"></span>
+                    <span class="card-title"></span><span class="pool-total"><b></b> 抽</span><span class="pool-chevron" aria-hidden="true"></span>
                 </button>
             </div>
             <div class="pool-summary">
@@ -312,12 +516,22 @@ function createGachaAnalysis(root, signal, game) {
                     <span>平均 UP</span><strong></strong>
                 </div>
             </div>
+            <div class="pool-latest"></div>
             <p class="pool-progress-text"></p>
             <div class="pool-expansion" id="${panelId}" hidden></div>
         `;
         element.querySelector('.card-title').textContent = name;
+        const silverAll = silver ? silver.computePool(name, silver.toChronological(records)) : null;
+        if (silver) {
+            element.querySelector('.pool-avg--top').title = '该卡池抽数 ÷ 五星数量（包含当前尚未出五星的尾段）';
+            element.querySelector('.pool-avg--featured').title = '按破幕记录中的五星 UP 标记计算';
+        }
         const button = element.querySelector('.pool-open');
-        const card = { name, element, button, levels, topRank, draws, featured, panel: element.querySelector('.pool-expansion'), mode: 'top', insight: 'score' };
+        const card = {
+            game, name, element, button, levels, topRank, draws, featured,
+            panel: element.querySelector('.pool-expansion'), mode: 'top', insight: 'score',
+            silverAll, silverDef: silver?.POOL_BY_NAME?.[name] || null
+        };
         element.addEventListener('click', event => {
             if (event.target.closest('.pool-open') || !event.target.closest('button, .pool-expansion, a, input, select')) toggle(card);
         });
@@ -326,10 +540,50 @@ function createGachaAnalysis(root, signal, game) {
 
     function updateSummary(card) {
         const { draws, element, levels, filtered, stats } = card;
-        element.querySelector('.pool-total').textContent = filtered.length.toLocaleString('zh-CN') + ' 抽';
+        showLatestDraws(card);
+        element.querySelector('.pool-total b').textContent = filtered.length.toLocaleString('zh-CN');
         element.querySelector('.pool-avg-label').textContent = '平均' + levels[0][1];
+        const secondary = element.querySelector('.pool-avg--featured');
+        const secondaryLabel = secondary.querySelector('span');
+        const secondaryValue = secondary.querySelector('strong');
+        if (silver) {
+            const rangeStats = silver.computePool(card.name, silver.toChronological(filtered.map(draw => draw.record)));
+            card.silverRange = rangeStats;
+            element.querySelector('.pool-avg--top strong').textContent = gachaFormatAverage(rangeStats.avg5);
+            if (rangeStats.hasUp) {
+                secondary.title = '限时五星 UP 占比 = UP 五星数量 ÷ 五星总数（含保底，不是单次随机胜率）';
+                secondaryLabel.textContent = 'UP 占比';
+                secondaryValue.textContent = rangeStats.upRate == null ? '—' : rangeStats.upRate.toFixed(1) + '%';
+            } else {
+                secondary.title = '当前时间范围内获得的五星物品数量';
+                secondaryLabel.textContent = '五星次数';
+                secondaryValue.textContent = String(rangeStats.counts[5]);
+            }
+            const all = card.silverAll;
+            let text;
+            if (!all || all.pityStatus === 'empty') text = '暂无破幕记录';
+            else if (all.pityStatus === 'invalid') text = '已垫 ' + all.currentPity + ' 抽，已超过 ' + all.hardPity + ' 抽保底，请核对记录';
+            else if (all.pityStatus === 'debut_limit') text = '已记录 ' + all.total + ' 抽，首演 ' + all.hardPity + ' 抽保底已达成';
+            else {
+                const parts = ['已垫 ' + all.currentPity + ' 抽'];
+                if (all.remaining !== null) parts.push((all.hasUp ? '距 UP 保底 ' : '距保底 ') + all.remaining + ' 抽');
+                if (all.hasUp) parts.push('距上次五星 ' + all.sinceAny + ' 抽');
+                if (all.historyError) parts.push('历史记录异常');
+                text = parts.join(' · ');
+            }
+            element.querySelector('.pool-progress-text').textContent = text;
+            return;
+        }
         element.querySelector('.pool-avg--top strong').textContent = gachaFormatAverage(stats.average);
-        element.querySelector('.pool-avg--featured strong').textContent = gachaFormatAverage(stats.averageFeatured);
+        if (card.featured) {
+            secondary.title = '按当前时间范围内的完整 UP 出货间隔计算';
+            secondaryLabel.textContent = '平均 UP';
+            secondaryValue.textContent = gachaFormatAverage(stats.averageFeatured);
+        } else {
+            secondary.title = '当前时间范围内获得的最高稀有度物品数量';
+            secondaryLabel.textContent = levels[0][1] + ' 次数';
+            secondaryValue.textContent = String(stats.top.length);
+        }
         const waits = levels.slice(0, 2).map(([rank, label]) => {
             const index = draws.findIndex(draw => draw.rank === rank);
             return index >= 0 ? '距上次' + label + ' ' + index + ' 抽' : label + '尚未出现';
@@ -349,6 +603,8 @@ function createGachaAnalysis(root, signal, game) {
         activeAnimations.forEach(animation => animation.cancel());
         activeAnimations.clear();
         const wasExpanded = expanded === card;
+        const viewport = wrapper.getBoundingClientRect();
+        if (!wasExpanded) card.returnOffset = card.element.getBoundingClientRect().top - viewport.top;
         if (expanded) {
             expanded.element.classList.remove('is-expanded');
             expanded.button.setAttribute('aria-expanded', 'false');
@@ -363,6 +619,10 @@ function createGachaAnalysis(root, signal, game) {
             card.panel.hidden = false;
             renderExpanded(card);
         }
+        // An expanded card spans both columns. Anchor its own header after the grid reflows.
+        const placed = card.element.getBoundingClientRect();
+        const offset = expanded ? 1 : Math.max(0, Math.min(card.returnOffset ?? 0, wrapper.clientHeight - placed.height));
+        wrapper.scrollTop += placed.top - viewport.top - offset;
         if (!animate) return;
         cards.forEach(({ element }) => {
             const first = before.get(element);
@@ -385,7 +645,13 @@ function createGachaAnalysis(root, signal, game) {
 
     function renderExpanded(card) {
         const { panel, filtered, levels, stats } = card;
-        const rating = getPoolRating(card.featured?.chance === 1 ? { ...stats, averageFeatured: null } : stats, game);
+        const rule = gachaPityRules[game]?.[card.silverDef?.name || card.name];
+        const fixed = silver ? !card.silverRange?.hasUp : !card.featured;
+        const estimate = stats.average ?? (stats.top.length ? filtered.length / stats.top.length : null);
+        const rating = getPoolRating({
+            average: estimate,
+            averageFeatured: fixed || card.featured?.chance === 1 ? null : stats.averageFeatured
+        }, game, card.silverDef?.name || card.name);
         NekoCharts.disposeWithin(panel);
         panel.innerHTML = `
             <section class="pool-analytics" aria-label="卡池分析">
@@ -402,6 +668,10 @@ function createGachaAnalysis(root, signal, game) {
                     <div class="pool-history-tabs">
                         <button type="button" data-history="top">${levels[0][1]}记录</button>
                         <button type="button" data-history="all">全部记录</button>
+                        <button type="button" class="history-share" title="按当前范围和记录类型生成分享图">分享</button>
+                        <button type="button" class="history-zoom" aria-label="放大记录" title="放大记录" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                        </button>
                     </div>
                 </div>
                 <div class="pool-history-rows" tabindex="0" aria-label="滚动查看更多抽卡记录"></div>
@@ -430,18 +700,84 @@ function createGachaAnalysis(root, signal, game) {
                 <div class="pool-ring"><div class="chart-surface chart-surface--rating"></div></div>
             `;
             insight.querySelector('.pool-rating-period').textContent = range.start || range.end ? '区间评级' : '生涯评级';
-            insight.querySelector('.pool-career').textContent = rating || '手气待揭晓';
+            const title = insight.querySelector('.pool-career');
+            title.textContent = rating || '手气待揭晓';
+            decorateRating(title, rating);
+            title.title = !rating ? '出货后解锁娱乐评级' : stats.average == null ? '样本不足，按区间总抽数与出货数暂估' :
+                    !fixed && card.featured?.chance !== 1 && stats.averageFeatured != null ? '按平均 UP 间隔评级' : '按最高稀有度出货间隔评级';
             insight.querySelector('.pool-win-rate').textContent = stats.chances ? (stats.wins / stats.chances * 100).toFixed(1) + '%' : '—';
             insight.querySelector('.pool-win-sample').textContent = stats.chances ? stats.wins + ' / ' + stats.chances + ' 次' : '';
+            if (silver) {
+                const metric = insight.querySelector('.pool-win-rate').parentElement;
+                const rangeSilver = card.silverRange;
+                if (rangeSilver?.hasUp) {
+                    metric.title = '限时五星 UP 占比 = UP 五星数量 ÷ 五星总数（含保底，不是单次随机胜率）';
+                    metric.querySelector('span').textContent = 'UP 占比';
+                    metric.querySelector('strong').textContent = rangeSilver.upRate == null ? '—' : rangeSilver.upRate.toFixed(1) + '%';
+                    metric.querySelector('.pool-win-sample').textContent = rangeSilver.upCount + rangeSilver.offCount
+                        ? rangeSilver.upCount + ' / ' + (rangeSilver.upCount + rangeSilver.offCount) + ' 金' : '';
+                } else {
+                    metric.title = '按破幕记录的颜色统计';
+                    metric.querySelector('span').textContent = '五星 / 四星';
+                    metric.querySelector('strong').textContent = [5, 4].map(rank => filtered.filter(draw => draw.rank === rank).length).join(' / ');
+                    metric.querySelector('.pool-win-sample').textContent = '';
+                }
+            }
+            if (!silver && (fixed || card.featured?.chance === 1)) {
+                const metric = insight.querySelector('.pool-win-rate').parentElement;
+                metric.title = '最高稀有度数量 ÷ 当前区间抽数';
+                metric.querySelector('span').textContent = levels[0][1] + '出货率';
+                metric.querySelector('strong').textContent = filtered.length ? (stats.top.length * 100 / filtered.length).toFixed(2) + '%' : '—';
+                metric.querySelector('small').textContent = stats.top.length + ' / ' + filtered.length + ' 抽';
+            }
             const sorted = [...stats.intervals].sort((a, b) => a - b);
             insight.querySelector('.pool-best-worst').textContent = sorted.length ? sorted[0] + ' / ' + sorted.at(-1) + ' 抽' : '—';
 
+            const rhythm = document.createElement('div');
+            rhythm.className = 'rating-rhythm';
+            const recent = stats.top.filter(draw => draw.interval != null).slice(0, 12).reverse();
+            const hard = rule?.hard || 90;
+            const early = sorted.filter(n => n <= Math.floor(hard * .39)).length;
+            const caption = document.createElement('span');
+            caption.textContent = '提前出货  ·  ' + early + ' / ' + sorted.length + ' 次';
+            caption.title = '以完整间隔中 ' + Math.floor(hard * .39) + ' 抽内出货为准，仅供娱乐';
+            rhythm.append(caption);
+            if (recent.length) {
+                const bars = document.createElement('div');
+                bars.className = 'rating-bars';
+                for (const draw of recent) {
+                    const bar = document.createElement('i');
+                    bar.style.height = Math.max(10, Math.min(100, draw.interval / hard * 100)) + '%';
+                    bar.style.background = draw.interval <= hard * .39 ? '#71dfc3' : draw.interval >= hard * .73 ? '#f595b1' : '#f6d385';
+                    const outcome = outcomeLabel(card, draw);
+                    if (outcome) {
+                        bar.dataset.outcome = outcome;
+                        bars.classList.add('with-outcomes');
+                    }
+                    bar.title = [draw.record.name, draw.interval + ' 抽', outcome].filter(Boolean).join(' · ');
+                    bars.append(bar);
+                }
+                rhythm.append(bars);
+                const key = document.createElement('small');
+                key.textContent = '最近 ' + recent.length + ' 次出货  ·  从左到右';
+                rhythm.append(key);
+            }
+            insight.querySelector('.pool-rating-stats').append(rhythm);
             const entries = levels.map(([rank, label]) => [label, filtered.filter(draw => draw.rank === rank).length]);
             const namedCount = entries.reduce((total, [, value]) => total + value, 0);
             if (namedCount !== filtered.length) entries.push(['其他', filtered.length - namedCount]);
             NekoCharts.donut(insight.querySelector('.chart-surface--rating'), entries, {
-                label: '区间抽数', format: count => count.toLocaleString('zh-CN') + ' 抽', colors: NekoCharts.ranks
+                legendVisible: false, label: '区间抽数', format: count => count.toLocaleString('zh-CN') + ' 抽', colors: NekoCharts.ranks
             });
+            const legend = document.createElement('div');
+            legend.className = 'pool-rank-counts';
+            entries.forEach(([label, count], i) => {
+                const item = document.createElement('span');
+                item.style.setProperty('--rank-color', NekoCharts.ranks[i] || 'currentColor');
+                item.textContent = label + ' ' + count.toLocaleString('zh-CN');
+                legend.append(item);
+            });
+            insight.querySelector('.pool-ring').append(legend);
         }
 
         function renderTrend() {
@@ -464,10 +800,7 @@ function createGachaAnalysis(root, signal, game) {
                 buckets.textContent = '再抽到一次同稀有度，就能统计本区间的出货间隔。';
                 return;
             }
-            const cutoffs = [20, 40, 60, 80, Infinity];
-            const captions = ['1–20 抽', '21–40 抽', '41–60 抽', '61–80 抽', '81+ 抽'];
-            const counts = cutoffs.map(() => 0);
-            stats.intervals.forEach(interval => counts[cutoffs.findIndex(limit => interval <= limit)]++);
+            const { counts, captions } = dropBuckets(stats.intervals, rule?.hard);
             const peak = Math.max(...counts);
             buckets.replaceChildren(...counts.map((count, index) => {
                 const bucket = document.createElement('div');
@@ -484,8 +817,8 @@ function createGachaAnalysis(root, signal, game) {
         }
 
         function renderOdds() {
-            const rule = gachaPityRules[game]?.[card.name];
             const featured = card.featured;
+            const silverUp = Boolean(silver && card.silverDef?.hasUp);
             const recordedPity = card.draws.findIndex(draw => draw.rank === card.topRank);
             const featuredCompleted = featured?.once && card.draws.some(draw => draw.rank === card.topRank && draw.isStandard === false);
             if (!rule || (rule.once && recordedPity >= 0) || featuredCompleted) {
@@ -493,6 +826,13 @@ function createGachaAnalysis(root, signal, game) {
                 insight.firstElementChild.textContent = rule
                     ? (featuredCompleted ? '这张卡池在取得 UP 后已结束。' : '这张卡池的首个保底已达成，后续不再使用这套保底规则。')
                     : '暂未确认这个卡池适用的保底规则。';
+                return;
+            }
+            if (silver && (card.silverAll?.pityStatus === 'debut_limit' || card.silverAll?.pityStatus === 'invalid')) {
+                insight.innerHTML = '<div class="pool-streaks pool-odds-notice"></div>';
+                insight.firstElementChild.textContent = card.silverAll.pityStatus === 'debut_limit'
+                    ? '首演已记录 ' + card.silverAll.total + ' 抽，保底已达成，不再预测后续。'
+                    : '已导入记录超过保底抽数，请先核对记录。';
                 return;
             }
 
@@ -507,7 +847,10 @@ function createGachaAnalysis(root, signal, game) {
                 </div>`;
             const known = recordedPity >= 0 && recordedPity < rule.hard;
             const inferred = recordedPity === -1 && rule.once && card.draws.length < rule.hard;
-            const personal = personalTopDropRates(rule, card.draws, card.topRank);
+            const personal = personalTopDropRates(rule, card.draws, card.topRank, silverUp);
+            const autoSilverPity = silver ? (card.silverAll?.currentPity ?? 0) : null;
+            const lastUpIndex = card.draws.findIndex(draw => draw.rank === card.topRank && draw.isStandard === false);
+            const autoSinceUp = lastUpIndex >= 0 ? lastUpIndex : Math.min(card.draws.length, rule.hard * 2 - 1);
             const helpId = panel.id + '-odds-help';
             insight.innerHTML = `
                 <div class="pool-odds">
@@ -553,41 +896,110 @@ function createGachaAnalysis(root, signal, game) {
             const expected = insight.querySelector('.pool-odds-expected');
             const expectedLabel = insight.querySelector('.pool-odds-expected-label');
             const remaining = insight.querySelector('.pool-odds-remaining');
+            const pityLabel = insight.querySelector('.pool-odds-progress label');
             const donut = insight.querySelector('.chart-surface--rating');
             const chart = insight.querySelector('.chart-surface--draws');
             const segments = insight.querySelector('.pool-odds-ranges');
             const percent = value => value === 1 ? '100%' : value >= .9995 ? '≈100%' : (value * 100).toFixed(1) + '%';
             const color = [...NekoCharts.ranks, ...NekoCharts.palette.slice(4)];
-            pityInput.value = card.oddsPity ?? (known ? recordedPity : inferred ? card.draws.length : '');
             togglePersonal.checked = Boolean(personal && card.personalOdds);
             toggleFeatured.checked = Boolean(featured && card.featuredOdds !== false);
-            const source = known ? '默认按最后一次出货后的已导入记录计数。'
-                : inferred ? '按新手池已导入记录估算，可手动修正。' : '垫抽记录不完整，请填游戏内抽数。';
-            const soft = rule.soft ? `第 ${rule.soft} 抽起采用社区软保底估算。` : '硬保底前按基础概率估算。';
+
+            function isUpTargetMode() {
+                return Boolean(!silver && toggleFeatured.checked && featured && !featured.unknown
+                    && featured.chance > 0 && featured.chance < 1);
+            }
+
+            function syncInput() {
+                const upMode = isUpTargetMode();
+                const max = upMode ? rule.hard * 2 - 1 : rule.hard - 1;
+                pityInput.max = String(max);
+                if (silver) pityLabel.textContent = silverUp ? '已垫抽数（距上次 UP）' : '已垫抽数（距上次五星）';
+                else pityLabel.textContent = upMode ? '已垫抽数（距上次 UP）' : '已垫抽数';
+                if (card.oddsPity !== undefined && card.oddsPity !== null) {
+                    if (card.oddsPity === '') {
+                        pityInput.value = '';
+                    } else {
+                        let value = Number(card.oddsPity);
+                        if (!Number.isFinite(value)) {
+                            card.oddsPity = undefined;
+                            pityInput.value = '';
+                        } else {
+                            value = Math.max(0, Math.min(max, Math.floor(value)));
+                            pityInput.value = String(value);
+                            if (String(value) !== String(card.oddsPity)) card.oddsPity = String(value);
+                        }
+                    }
+                } else if (silver) {
+                    pityInput.value = String(autoSilverPity);
+                } else if (upMode) {
+                    pityInput.value = String(autoSinceUp);
+                } else {
+                    pityInput.value = known ? String(recordedPity) : inferred ? String(card.draws.length) : '';
+                }
+            }
+
+            function computeForecast(rates) {
+                const value = pityInput.valueAsNumber;
+                if (silver) return nextTopDrop(rule, value, rates, 1);
+                const useFeatured = toggleFeatured.checked && featured;
+                if (isUpTargetMode()) {
+                    const exact = known && value === autoSinceUp;
+                    if (exact) return nextTopDrop(rule, recordedPity, rates, guaranteed ? 1 : featured.chance);
+                    return nextFeaturedDrop(rule, value, rates, featured.chance);
+                }
+                return nextTopDrop(rule, value, rates, useFeatured ? (guaranteed ? 1 : featured.chance) : 1);
+            }
 
             function updateOdds() {
-                const useFeatured = toggleFeatured.checked && featured;
-                const personalized = togglePersonal.checked && personal;
-                const featuredChance = useFeatured ? (guaranteed ? 1 : featured.chance) : 1;
-                const pity = pityInput.valueAsNumber;
-                const result = nextTopDrop(rule, pity, personalized?.rates, featuredChance);
-                const label = useFeatured ? 'UP' : rank;
+                const useFeatured = Boolean(!silver && toggleFeatured.checked && featured);
+                const upMode = isUpTargetMode();
+                const value = pityInput.valueAsNumber;
+                const personalized = Boolean(togglePersonal.checked && personal);
+                const targetIsUp = silverUp || useFeatured;
+                const label = targetIsUp ? 'UP' : rank;
+                const exactUpState = upMode && known && value === autoSinceUp;
+                const effectiveFeaturedChance = useFeatured
+                    ? (upMode ? (exactUpState && guaranteed ? 1 : featured.chance) : (guaranteed ? 1 : featured.chance)) : 1;
+                const result = computeForecast(personalized ? personal.rates : undefined);
                 insight.querySelector('.pool-odds-next-label').textContent = '下一抽 ' + label;
                 insight.querySelector('.pool-odds-ring-title').textContent = '下一次 ' + label + ' 落点';
-                const upNote = useFeatured
-                    ? `本次${rank}命中 UP 概率 ${percent(featuredChance)}。${guaranteed ? '按最近一次歪卡计入大保底。' : featured.note || ''}${!guaranteed && !featured.unknown && featuredChance < 1 && lastRarity?.isStandard === undefined ? '缺少可判定的上一条记录，按未触发大保底估算。' : ''}`
-                    : '';
-                insight.querySelector('[role="tooltip"]').textContent =
-                    `${source}基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}${upNote}单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。圆环中心显示累计达到 50% 的抽数；期望是按首次出货分布计算的平均抽数。超过 ${personalOddsThreshold} 抽后可按历史间隔微调；虚线为原模型。`;
-                sample.hidden = !personalized;
-                sample.textContent = personalized ? `${personal.cycles} 个完整出货间隔 · 保留游戏硬保底` : '';
+                if (silver) {
+                    const state = card.oddsPity === undefined || card.oddsPity === null || card.oddsPity === ''
+                        ? `默认按已导入记录推算，距上次${silverUp ? ' UP ' : '五星 '}${autoSilverPity} 抽。`
+                        : '按手动输入的已垫抽数计算。';
+                    insight.querySelector('[role="tooltip"]').textContent =
+                        `${state}${silverOddsExplanation(rule, silverUp)}单池超过 ${personalOddsThreshold} 抽且有完整${silverUp ? " UP " : "五星"}间隔时可按记录微调，虚线为原模型。单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。圆环中心显示累计达到 50% 的抽数；期望是按首次出货分布计算的平均抽数。`;
+                } else {
+                    const source = upMode
+                        ? (exactUpState
+                            ? `默认按已导入记录推算（距上次 UP ${autoSinceUp} 抽）。`
+                            : `按距上次 UP 抽数估算：已连续 ${Number.isFinite(value) ? value : 0} 抽没有 UP，其中可能已经歪过一次并进入大保底。`)
+                        : (known ? '默认按最后一次出货后的已导入记录计数。'
+                            : inferred ? '按新手池已导入记录估算，可手动修正。' : '垫抽记录不完整，请填游戏内抽数。');
+                    const soft = rule.soft ? `第 ${rule.soft} 抽起采用社区软保底估算。` : '硬保底前按基础概率估算。';
+                    let upNote = '';
+                    if (useFeatured) {
+                        if (upMode && !exactUpState) {
+                            upNote = `按 50/50 与大保底规则作条件估算：已连续 ${Number.isFinite(value) ? value : 0} 抽没有 UP，其中可能已经歪过一次。${featured.note || ''}`;
+                        } else {
+                            upNote = `本次${rank}命中 UP 概率 ${percent(effectiveFeaturedChance)}。${guaranteed ? '按最近一次歪卡计入大保底。' : featured.note || ''}${!guaranteed && !featured.unknown && effectiveFeaturedChance < 1 && lastRarity?.isStandard === undefined ? '缺少可判定的上一条记录，按未触发大保底估算。' : ''}`;
+                        }
+                    }
+                    insight.querySelector('[role="tooltip"]').textContent =
+                        `${source}基础概率 ${percent(rule.base)}，第 ${rule.hard} 抽硬保底。${soft}${upNote}单抽曲线假定此前还未取得目标，累计曲线表示截至该抽至少取得一次。圆环中心显示累计达到 50% 的抽数；期望是按首次出货分布计算的平均抽数。超过 ${personalOddsThreshold} 抽后可按历史间隔微调；虚线为原模型。`;
+                }
+                sample.hidden = !personalized && !silver;
+                sample.textContent = personalized ? `${personal.cycles} 个完整${silverUp ? ' UP ' : '出货'}间隔 · 保留游戏硬保底`
+                    : silver ? (rule.estimate ? '第 66 抽起递增 · 逐抽概率为拟合值' : '首演剧目 · 基础概率估算') : '';
                 segments.replaceChildren();
-                next.textContent = result ? percent(result.nextPull) : '—';
+                const rising = rule.estimate && value >= rule.soft - 1 && value < rule.hard - 2;
+                next.textContent = !result ? '—' : rising ? '≈' + (result.nextPull * 100).toFixed(2) + '%' : percent(result.nextPull);
                 forecast.textContent = result ? percent(result.nextTen) : '—';
                 expectedLabel.textContent = label + '期望';
                 expected.textContent = result ? `还需 ${result.expected.toFixed(1)} 抽` : '—';
                 remaining.textContent = result
-                    ? (useFeatured ? `最迟 ${result.remaining} 抽出 UP` : `距硬保底 ${result.remaining} 抽`) : '';
+                    ? (targetIsUp ? `最迟 ${result.remaining} 抽出 UP` : `距硬保底 ${result.remaining} 抽`) : '';
                 NekoCharts.donut(donut, result?.entries || [], {
                     centerText: result ? `${result.median} 抽内` : '',
                     label: '累计达到 50%', format: percent, share: true, colors: color, legendVisible: false
@@ -605,7 +1017,7 @@ function createGachaAnalysis(root, signal, game) {
                     { name: '累计至少一个 ' + label, values: points.map(point => point.cumulative * 100), color: color[2] }
                 ];
                 if (personalized && result) {
-                    const base = nextTopDrop(rule, pity, undefined, featuredChance).curve;
+                    const base = computeForecast(undefined).curve;
                     series.push(
                         { name: '原模型 · 当抽', values: base.map(point => point.chance * 100), color: color[0], dashed: true },
                         { name: '原模型 · 累计', values: base.map(point => point.cumulative * 100), color: color[2], dashed: true }
@@ -620,26 +1032,39 @@ function createGachaAnalysis(root, signal, game) {
             });
             toggleFeatured.addEventListener('change', () => {
                 card.featuredOdds = toggleFeatured.checked;
-                updateOdds();
+                resizePanel(() => { syncInput(); updateOdds(); });
             });
             togglePersonal.addEventListener('change', () => {
                 card.personalOdds = togglePersonal.checked;
-                updateOdds();
+                resizePanel(updateOdds);
             });
+            syncInput();
             updateOdds();
         }
 
         function showInsight() {
             NekoCharts.disposeWithin(insight);
             tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.insight === card.insight)));
+            moveTab(tabs.find(tab => tab.dataset.insight === card.insight));
             if (card.insight === 'trend') renderTrend();
             else if (card.insight === 'odds') renderOdds();
             else renderScore();
         }
+        let resizing;
+        function resizePanel(change) {
+            const from = panel.getBoundingClientRect().height;
+            resizing?.cancel();
+            change();
+            if (!reducedMotion.matches && panel.offsetHeight !== from) {
+                const to = panel.offsetHeight;
+                resizing = panel.animate([{ height: from + 'px' }, { height: to + 'px' }],
+                    { duration: 260, easing: 'cubic-bezier(.22,.75,.25,1)' });
+            }
+        }
         tabs.forEach(tab => tab.onclick = () => {
             if (tab.dataset.insight === card.insight) return;
             card.insight = tab.dataset.insight;
-            showInsight();
+            resizePanel(showInsight);
             fadePageIn(insight);
         });
         showInsight();
@@ -694,12 +1119,12 @@ function createGachaPlayerMenu(root, signal, { uids, lastUid, table, onSelect })
             remove.setAttribute('role', 'menuitem');
             remove.setAttribute('aria-label', '删除 UID ' + uid + ' 的记录');
             remove.onclick = async () => {
-                if (!window.confirm('确定删除 UID ' + uid + ' 的所有记录吗？')) return;
+                if (!await confirmAction('确定删除 UID ' + uid + ' 的所有记录吗？')) return;
                 dropdown.close(true);
                 try {
                     await window.electronAPI.invoke('delete-gacha-records', uid, table);
                     if (signal.aborted) return;
-                    const preferred = trigger.dataset.value === uid ? await window.electronAPI.invoke(lastUid) : trigger.dataset.value;
+                    const preferred = trigger.dataset.value === uid && lastUid ? await window.electronAPI.invoke(lastUid) : trigger.dataset.value;
                     await onSelect(await load(preferred));
                     if (!signal.aborted) animationMessage(true, '已删除该 UID 的记录。');
                 } catch (error) {

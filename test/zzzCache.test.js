@@ -131,3 +131,31 @@ test('retries a distinct credential after expiry but stops on a network error', 
     }), network);
     assert.equal(calls, 1);
 });
+
+test('ZZZ speeds up gradually and counts time on the wire towards the interval', async () => {
+    let now = 0, running = 0;
+    const times = [];
+    const module = { exports:{} };
+    const deps = {
+        axios:{get:async()=>{
+            assert.equal(running++, 0);
+            times.push(now);
+            now += times.length === 30 ? 510 : 65;
+            await Promise.resolve();
+            running--;
+            return {data:{retcode:0,data:{list:[]}}};
+        }},
+        'node:perf_hooks':{performance:{now:()=>now}},
+        'node:timers/promises':{setTimeout:async ms=>{now+=ms;}},
+        './zzzPools':{}
+    };
+    const source = fsSync.readFileSync(require.resolve('../src/utils/analysisGacha/miHoMo/zzzRequests'), 'utf8');
+    vm.runInNewContext(source,{module,require:name=>deps[name]});
+    await Promise.all(Array.from({length:45},()=>module.exports.requestPage(new URL(v3))));
+    const gaps = times.slice(1).map((time,i)=>time-times[i]);
+    assert.equal(gaps[0],320);
+    assert.equal(gaps[12],300);
+    assert.equal(gaps[24],280);
+    assert.equal(gaps[29],510);
+    assert.equal(Math.min(...gaps),280);
+});

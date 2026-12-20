@@ -63,3 +63,46 @@ test('only non-guaranteed attempts contribute to the featured win rate', () => {
     assert.equal(recent.chances, 1);
     assert.equal(recent.wins, 1);
 });
+
+test('silver and other pool ratings only use the shared twelve titles', () => {
+    const { getPoolRating, ratingArt } = vm.runInNewContext(script + '\n({getPoolRating,ratingArt})');
+    const ratings = new Set();
+    for (let n = 1; n <= 180; n++) {
+        ratings.add(getPoolRating({ average:n }, 'silver'));
+        ratings.add(getPoolRating({ average:n, averageFeatured:n }, 'silver'));
+    }
+    assert.equal(ratings.size, 12);
+    assert.deepEqual(ratings, new Set(Object.keys(ratingArt)));
+    assert.equal(getPoolRating({average:null}, 'silver'), '');
+    for (const old of ['欧','正常','非']) assert.ok(!ratings.has(old));
+});
+
+test('pool ratings follow each banner expected pulls and Silver pity caps', () => {
+    const { getPoolRating } = vm.runInNewContext(script + '\n({getPoolRating})');
+    assert.equal(getPoolRating({ average: 60, averageFeatured: 90 }, 'silver', '限时剧目'), '绝世非酋');
+    assert.equal(getPoolRating({ average: 80, averageFeatured: 95 }, 'silver', '限时剧目'), '万里挑一非酋');
+    assert.equal(getPoolRating({ average: 80, averageFeatured: 96 }, 'silver', '限时剧目'), '万里挑一绝世非酋');
+    assert.equal(getPoolRating({ average: 70, averageFeatured: 75 }, 'silver', '限时独白'), '万里挑一非酋');
+    assert.equal(getPoolRating({ average: 80, averageFeatured: 76 }, 'silver', '限时独白'), '万里挑一绝世非酋');
+    // 同为原神卡池，武器池的期望比角色池低，阈值也跟着降低。
+    assert.equal(getPoolRating({ average: 100, averageFeatured: 100 }, 'genshin', '角色活动祈愿'), '薛定谔的非酋');
+    assert.equal(getPoolRating({ average: 100, averageFeatured: 100 }, 'genshin', '武器活动祈愿'), '万里挑一非酋');
+    assert.equal(getPoolRating({ average: 50 }, 'miliastra', '常驻颂愿'), '尊贵欧皇');
+});
+
+test('silver personalization uses complete target intervals, preserves 100/80 pity and ignores non-UP resets', () => {
+    const { personalTopDropRates, gachaPityRules, nextTopDrop } = require('../src/js/gameTools/gachaOdds');
+    for (const [pool, limit, limited] of [['限时剧目',100,true],['限时独白',80,true],['固定剧目',80,false],['固定独白',80,false]]) {
+        const rule = gachaPityRules.silver[pool];
+        const records = Array.from({ length:601 }, (_,i)=>({
+            timestamp:String(1000-i), quality_level:i%30===0 ? 5 : 3, is_up:i%60===0
+        }));
+        const draws = preparePoolDraws(records, 5, row => row.is_up ? false : undefined);
+        assert.equal(personalTopDropRates(rule,draws.slice(0,600),5,limited),null);
+        const personal = personalTopDropRates(rule,draws,5,limited);
+        assert.equal(personal.cycles,limited ? 10 : 20);
+        assert.ok(personal.rates[limited ? 60 : 30] > rule.base);
+        if (limited) assert.ok(personal.rates[30] < rule.base);
+        assert.equal(nextTopDrop(rule,limit-1,personal.rates).nextPull,1);
+    }
+});

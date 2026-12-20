@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { nextTopDrop, personalTopDropRates, gachaPityRules } = require('../src/js/gameTools/gachaOdds');
+const { nextTopDrop, nextFeaturedDrop, personalTopDropRates, gachaPityRules } = require('../src/js/gameTools/gachaOdds');
 const { resolveActivityRange } = require('../src/app/pagesIpc/gameActivity');
 
 test('pity forecasts are conditional on existing pulls and exhaust the hard guarantee', () => {
@@ -73,4 +73,70 @@ test('featured forecast accounts for losing once and starting a new guaranteed c
     const event = nextTopDrop(gachaPityRules.genshin['角色活动祈愿'], 70, undefined, .55);
     assert.equal(event.entries[0][0], '1–5 抽');
     assert.ok(Math.abs(event.entries.reduce((sum, [, probability]) => sum + probability, 0) - 1) < 1e-12);
+});
+
+test('UP-target pity may exceed one hard pity and still resolves the guaranteed cycle', () => {
+    const rule = gachaPityRules.genshin['角色活动祈愿'];
+    assert.equal(nextTopDrop(rule, 90), null);
+    assert.equal(nextFeaturedDrop(rule, 180), null);
+    const baseline = nextFeaturedDrop(rule, 0, undefined, .5);
+    const topOnly = nextTopDrop(rule, 0, undefined, .5);
+    assert.ok(Math.abs(baseline.nextPull - topOnly.nextPull) < 1e-12);
+    assert.ok(Math.abs(baseline.expected - topOnly.expected) < 1e-9);
+    for (const sinceUp of [90, 120, 179]) {
+        const forecast = nextFeaturedDrop(rule, sinceUp, undefined, .5);
+        assert.ok(forecast);
+        assert.equal(forecast.remaining, 180 - sinceUp);
+        assert.equal(forecast.curve.length, 180 - sinceUp);
+        assert.ok(Math.abs(forecast.entries.reduce((sum, [, probability]) => sum + probability, 0) - 1) < 1e-12);
+        assert.equal(forecast.curve.at(-1).cumulative, 1);
+    }
+    // 已经连续 179 抽没有 UP：此前必定歪过一次，最后一抽是第 180 抽大保底。
+    assert.equal(nextFeaturedDrop(rule, 179, undefined, .5).nextPull, 1);
+    assert.equal(nextFeaturedDrop(rule, 179, undefined, .5).expected, 1);
+    // 与只按“距上次五星”计数的模型相比，超过硬保底后仍然给出合理的非零分布。
+    const pastHard = nextFeaturedDrop(rule, 120, undefined, .5);
+    assert.ok(pastHard.nextPull > 0 && pastHard.nextPull < 1);
+    assert.ok(pastHard.expected > 0 && pastHard.expected < 60);
+});
+
+test('conditional UP forecast matches enumeration on a small rule', () => {
+    const rule = { base: .1, hard: 2 };
+    const zero = nextFeaturedDrop(rule, 0, undefined, .5);
+    const direct = nextTopDrop(rule, 0, undefined, .5);
+    assert.ok(Math.abs(zero.nextPull - direct.nextPull) < 1e-12);
+    assert.ok(Math.abs(zero.expected - direct.expected) < 1e-12);
+    const one = nextFeaturedDrop(rule, 1, undefined, .5);
+    assert.ok(Math.abs(one.nextPull - 91 / 190) < 1e-12);
+    assert.ok(Math.abs(one.expected - 37 / 19) < 1e-12);
+    const two = nextFeaturedDrop(rule, 2, undefined, .5);
+    assert.ok(Math.abs(two.nextPull - 2 / 11) < 1e-12);
+    assert.ok(Math.abs(two.expected - 20 / 11) < 1e-12);
+    const three = nextFeaturedDrop(rule, 3, undefined, .5);
+    assert.equal(three.nextPull, 1);
+    assert.equal(three.expected, 1);
+    // 命中率 100% 时 UP 就是任意五星，不允许超过一个硬保底。
+    assert.equal(nextFeaturedDrop(rule, 2, undefined, 1), null);
+});
+
+test('silver forecasts follow the Dec 19 anchors and published consolidated rates', () => {
+    for (const [name, base, hard, peak, rate] of [
+        ['限时剧目', .004, 100, .3, .014], ['限时独白', .004, 80, .144, .015],
+        ['固定剧目', .008, 80, .358, .018], ['固定独白', .008, 80, .358, .018]
+    ]) {
+        const rule = gachaPityRules.silver[name];
+        const forecast = pity => nextTopDrop(rule, pity, undefined, 1);
+        assert.ok(Math.abs(forecast(0).expected - 1 / rate) < 1e-7);
+        assert.equal(forecast(64).nextPull, base);
+        let previous = base;
+        for (let pity = 65; pity < hard - 1; pity++) {
+            const next = forecast(pity).nextPull;
+            assert.ok(next > previous);
+            previous = next;
+        }
+        assert.ok(Math.abs(previous - peak) < 1e-10);
+        assert.equal(forecast(hard - 1).nextPull, 1);
+        assert.equal(forecast(hard), null);
+    }
+    assert.equal(gachaPityRules.silver['首演剧目'].hard, 50);
 });

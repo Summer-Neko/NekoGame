@@ -4,12 +4,51 @@ window.electronAPI.on('gacha-records-status', (_event, status, source) => {
     const statusElement = tool?.querySelector('#status-display');
     if (statusElement) {
         statusElement.textContent = status;
+        statusElement.title = status;
     }
 });
 
-function mountGachaRefresh(root, signal, channel, reloadRecords) {
+function mountGachaRefresh(root, signal, channel, reloadRecords, { beforeRefresh } = {}) {
     const button = root.querySelector('#refresh-data');
     const idleText = button.textContent;
+
+    function reserveButtonSize() {
+        if (typeof document === 'undefined' || !button || typeof button.cloneNode !== 'function'
+            || typeof button.getBoundingClientRect !== 'function' || !button.parentElement) return;
+        const probe = button.cloneNode(false);
+        probe.removeAttribute('aria-busy');
+        probe.disabled = false;
+        probe.style.cssText += ';position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;'
+            + 'margin:0;box-sizing:border-box;width:auto;min-width:0;max-width:none;';
+        button.parentElement.appendChild(probe);
+        let maxWidth = 0;
+        let maxHeight = 0;
+        try {
+            for (const text of [idleText, '正在刷新…', '读取记录中…']) {
+                for (const busy of [false, true]) {
+                    probe.textContent = text;
+                    if (busy) probe.setAttribute('aria-busy', 'true');
+                    else probe.removeAttribute('aria-busy');
+                    const rect = probe.getBoundingClientRect();
+                    maxWidth = Math.max(maxWidth, rect.width);
+                    maxHeight = Math.max(maxHeight, rect.height);
+                }
+            }
+        } finally {
+            probe.remove();
+        }
+        if (!button.isConnected || !maxWidth) return;
+        button.style.boxSizing = 'border-box';
+        button.style.whiteSpace = 'nowrap';
+        button.style.minWidth = Math.ceil(maxWidth) + 'px';
+        button.style.minHeight = Math.ceil(maxHeight) + 'px';
+    }
+
+    reserveButtonSize();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(reserveButtonSize);
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+        document.fonts.ready.then(reserveButtonSize).catch(() => {});
+    }
 
     function setBusy(busy, label) {
         button.disabled = busy;
@@ -30,6 +69,20 @@ function mountGachaRefresh(root, signal, channel, reloadRecords) {
     }
 
     async function update(startRefresh) {
+        if (startRefresh && beforeRefresh) {
+            const wasDisabled = button.disabled;
+            button.disabled = true;
+            let allowed = false;
+            try {
+                allowed = await beforeRefresh();
+            } catch (error) {
+                console.error('刷新前确认失败:', error);
+                if (!signal.aborted) animationMessage(false, '操作失败，请重试。');
+            } finally {
+                if (!signal.aborted) button.disabled = wasDisabled;
+            }
+            if (!allowed || signal.aborted) return;
+        }
         setBusy(true, startRefresh ? '正在刷新…' : '读取记录中…');
         const loadedRecords = startRefresh ? undefined : readRecords();
         try {
@@ -44,7 +97,7 @@ function mountGachaRefresh(root, signal, channel, reloadRecords) {
             }
             await loadedRecords;
             if (signal.aborted || (result?.success && !await readRecords(result))) return;
-            if (!signal.aborted && result?.message) animationMessage(result.success, result.message);
+            if (!signal.aborted && result?.message) animationMessage(result.success && !result.partial, result.message);
         } finally {
             if (!signal.aborted) setBusy(false);
         }
@@ -115,7 +168,7 @@ function createPoolVisibility(root, modal, key) {
     const nameOf = card => card.querySelector('.card-title').textContent.trim();
     let hidden;
     try {
-        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        const saved = JSON.parse(uiPreferences.getItem(key) || '[]');
         hidden = new Set(Array.isArray(saved) ? saved : []);
     } catch {
         hidden = new Set();
@@ -169,7 +222,7 @@ function createPoolVisibility(root, modal, key) {
         submit.onclick = () => {
             try {
                 const next = choices.filter(button => button.classList.contains('selected')).map(button => button.textContent);
-                localStorage.setItem(key, JSON.stringify(next));
+                uiPreferences.setItem(key, JSON.stringify(next));
                 hidden = new Set(next);
                 apply();
                 close();
