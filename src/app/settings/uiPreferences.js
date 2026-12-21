@@ -1,5 +1,5 @@
 // Store display preferences with the user's databases, separate from native app settings.
-const keyPattern = /^(?:game-tools-order|home-(?:weekly|monthly|half-year)-range|library-activity-period|gacha-range-\w+|\w+_hidden_pools|art\.(?:keepUpdated|lastComplete)|nekogame\.welcome\.art\.v1)$/;
+const keyPattern = /^(?:game-tools-order|home-(?:weekly|monthly|half-year)-range|library-activity-period|gacha-range-\w+|\w+_hidden_pools|art\.(?:keepUpdated|lastComplete|games)|art\.prompt\.\w+|nekogame\.welcome\.art\.v1)$/;
 function createPreferences(db) {
     const write = db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)');
     const add = db.prepare('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)');

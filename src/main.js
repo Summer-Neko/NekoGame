@@ -27,6 +27,7 @@ require('./utils/syncMessage'); //导入消息通知
 
 const { initializeDatabase, getSetting, setSetting} = require('./app/database');
 const { startGameTracking, sendRunningStatus } = require('./app/gameTracker');
+const { syncBackgroundMute, updateBackgroundMuteRunning, stopBackgroundMute } = require('./app/backgroundMute');
 const { initializeUpdater } = require('./app/update');
 
 
@@ -37,7 +38,7 @@ global.mainWindow = mainWindow; // 将 mainWindow 保存在全局对象中
 // let isWindowVisible = true;
 let minimizeToTraySetting = false;
 let quitting = false;
-app.on('before-quit', () => { quitting = true; });
+app.on('before-quit', () => { quitting = true; stopBackgroundMute(); });
 
 
 function createTray() {
@@ -201,6 +202,7 @@ app.whenReady().then(async () => {
     const startUpdater = initializeUpdater({ getWindow: () => mainWindow, getTray: () => tray });
     await initializeSettings();
     startGameTracking();
+    syncBackgroundMute();
     await startUpdater();
 }).catch(error => console.error('应用启动失败:', error));
 
@@ -214,6 +216,7 @@ app.on('second-instance', () => {
 
 // 触发运行状态更新通知
 ipcMain.on('running-status-updated', (event, runningStatus) => {
+    updateBackgroundMuteRunning(runningStatus);
     if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isDestroyed()) {
         mainWindow.webContents.send('running-status-updated', runningStatus);
     }

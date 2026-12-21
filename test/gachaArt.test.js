@@ -85,7 +85,8 @@ test('invalid images and untrusted parameters fail closed without repeated netwo
     assert.equal(await cache('starRail', '黄泉', 'avatar'), null);
     await cache('starRail', '未知', 'avatar');
     assert.equal(count, 2);
-    assert.deepEqual(fs.readdirSync(dir), ['starRail.json']);
+    assert.deepEqual(fs.readdirSync(dir), ['starRail']);
+    assert.deepEqual(fs.readdirSync(path.join(dir, 'starRail')), ['starRail.json']);
 });
 
 test('month summaries count low ranks and keep featured artwork separate from the most recent drop', () => {
@@ -212,7 +213,7 @@ test('bulk sync shares work and only re-downloads missing files, even after a ye
     const restarted = createArtCache(dir, request, () => clock);
     await restarted.update('zzz');
     assert.equal(pictures, first.total);
-    const file = path.join(dir, 'zzz-13-avatar-crop.webp');
+    const file = path.join(dir, 'zzz', 'zzz-13-avatar-crop.webp');
     fs.unlinkSync(file);
     await restarted.update('zzz');
     assert.equal(pictures, first.total + 1);
@@ -317,10 +318,10 @@ test('first download verifies the archive, skips extras and later repairs only t
     assert.equal(fs.existsSync(path.join(dir,'unexpected.txt')), false);
     assert.ok((await cache('zzz','深海访客','avatar')).endsWith(name));
     assert.equal((await cache.estimate('zzz')).count, 0);
-    fs.writeFileSync(path.join(dir,name),Buffer.from('RIFF9999WEBP'));
+    fs.writeFileSync(path.join(dir,'zzz',name),Buffer.from('RIFF9999WEBP'));
     assert.equal((await cache.estimate('zzz')).totalBytes, image.length);
     assert.equal((await cache.update('zzz')).total, 1);
-    assert.deepEqual(fs.readFileSync(path.join(dir,name)), image);
+    assert.deepEqual(fs.readFileSync(path.join(dir,'zzz',name)), image);
     assert.equal(archives, 1);
     assert.equal(singles, 1);
 });
@@ -382,10 +383,12 @@ test('Silver Palace motive banners use ArtworkPath separately from icons, includ
     assert.equal(imageURL('silver', 'w_../bad', 'portrait'), null);
     const icon = 'silver-w_12051001-avatar.webp';
     const bytes = Buffer.from('RIFF0000WEBP');
-    fs.writeFileSync(path.join(dir, icon), bytes);
+    const silverDir = path.join(dir, 'silver');
+    fs.mkdirSync(silverDir, { recursive: true });
+    fs.writeFileSync(path.join(silverDir, icon), bytes);
     const old = { ...seed, pack: null, focus: { [id]: [50, 54, 170] }, schema: 3, time: Date.now() };
-    fs.writeFileSync(path.join(dir, 'silver.json'), json(old));
-    const { tasks } = await plan(dir, 'silver', old);
+    fs.writeFileSync(path.join(silverDir, 'silver.json'), json(old));
+    const { tasks } = await plan(silverDir, 'silver', old);
     assert.deepEqual(tasks.filter(t => t.id === id).map(t => t.kind), ['portrait']);
     let now = Date.now();
     const urls = [];
@@ -443,6 +446,24 @@ test('Bangboo names and item IDs share one cached avatar with a legacy ZZZ manif
     assert.equal(imageURL('zzz','b_../../49','avatar'), null);
     assert.equal(imageURL('genshin','b_49','avatar')?.includes('BangbooGarageRole'), false);
     assert.equal((await cache('zzz','艾瑞儿','avatar')).endsWith('zzz-b_48-avatar.webp'),true);
-    const {tasks} = await require('../src/app/gameTools/artPacks').plan(dir,'zzz',seed);
+    const {tasks} = await require('../src/app/gameTools/artPacks').plan(path.join(dir,'zzz'),'zzz',seed);
     assert.equal(tasks.filter(t=>t.id.startsWith('b_')).length,new Set(Object.values(seed.bangboos)).size - 2);
+});
+
+test('legacy flat artwork cache migrates into per-game folders without re-downloading', async t => {
+    const dir = temp(t);
+    const seed = require('../src/app/gameTools/catalog/zzz.json');
+    const image = Buffer.from('RIFF0000WEBP');
+    fs.writeFileSync(path.join(dir, 'zzz.json'), json({ ...seed, pack: null, schema: 3, time: Date.now() }));
+    fs.writeFileSync(path.join(dir, 'zzz-13-avatar-crop.webp'), image);
+    let requests = 0;
+    const cache = createArtCache(dir, async () => { requests++; throw Error('offline'); });
+    const avatar = await cache('zzz', '星见雅', 'avatar');
+    assert.match(avatar, /[\\/]zzz[\\/]zzz-13-avatar-crop\.webp$/);
+    assert.equal(requests, 0);
+    assert.equal(fs.existsSync(path.join(dir, 'zzz.json')), false);
+    assert.equal(fs.existsSync(path.join(dir, 'zzz-13-avatar-crop.webp')), false);
+    assert.equal(fs.existsSync(path.join(dir, 'zzz', 'zzz.json')), true);
+    assert.equal(fs.existsSync(path.join(dir, 'zzz', 'zzz-13-avatar-crop.webp')), true);
+    assert.equal(cache.directory('zzz'), path.join(dir, 'zzz'));
 });

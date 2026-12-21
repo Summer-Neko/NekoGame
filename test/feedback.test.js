@@ -45,10 +45,15 @@ test('legacy preferences never overwrite the selected profile and reject unrelat
     t.after(()=>db.close());
     db.exec('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT)');
     const prefs = createPreferences(db);
-    const old = {'game-tools-order':'[]','library-activity-period':'90','art.keepUpdated':'1','starRail_hidden_pools':'[]'};
+    const old = {'game-tools-order':'[]','library-activity-period':'90','art.keepUpdated':'1',
+        'art.games':'["genshin","silver"]','art.prompt.genshin':'1','starRail_hidden_pools':'[]'};
     assert.deepEqual(prefs.open(old),old);
     prefs.set('library-activity-period','180');
     assert.equal(prefs.open(old)['library-activity-period'],'180');
+    prefs.set('art.games','["genshin"]');
+    assert.equal(prefs.open(old)['art.games'],'["genshin"]');
+    prefs.set('art.prompt.genshin','1');
+    assert.equal(prefs.open(old)['art.prompt.genshin'],'1');
     assert.throws(()=>prefs.set('autoLaunch','true'));
 });
 

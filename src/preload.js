@@ -22,6 +22,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     selectImageFile: () => ipcRenderer.invoke("select-image"),
     getGameTrendData: (gameId) => ipcRenderer.invoke('get-game-trend-data', gameId),
     getGameDetails: (gameId) => ipcRenderer.invoke('get-game-details', gameId),
+    setGameBackgroundMute: (gameId, enabled) => ipcRenderer.invoke('set-game-background-mute', gameId, enabled),
     minimizeWindow: () => ipcRenderer.send('window-minimize'),
     maximizeWindow: () => ipcRenderer.send('window-maximize'),
     closeWindow: () => ipcRenderer.send('window-close'),

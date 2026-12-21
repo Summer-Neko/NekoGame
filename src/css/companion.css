@@ -25,6 +25,33 @@
 .welcome label span { display: grid; gap: 5px; font-size: 15px; }
 .welcome input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .welcome label:has(:focus-visible) { outline: 2px solid var(--surface-accent); outline-offset: 3px; }
+.welcome { max-height: calc(100vh - 36px); overflow-y: auto; }
+.welcome.is-resizing { overflow-y: hidden; }
+.welcome-art-games {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: -2px 0 10px;
+}
+.welcome-art-games[hidden] { display: none; }
+.welcome label.welcome-art-game {
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+}
+.welcome label.welcome-art-game > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    font-size: 13px;
+}
+.welcome label.welcome-art-game b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.welcome label.welcome-art-game small { font-size: 11px; white-space: nowrap; }
+.art-prompt p b { color: var(--surface-accent); }
 .neko-dialog footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .neko-dialog button {
     background: #ffffff0d; border: 1px solid var(--surface-border); color: inherit; padding: 8px 15px;

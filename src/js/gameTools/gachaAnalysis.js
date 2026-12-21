@@ -306,6 +306,7 @@ function showLatestDraws(card) {
 
 function createGachaAnalysis(root, signal, game) {
     Companion.attach(root, game);
+    void Companion.promptDownload(game, signal);
     const nav = root.closest('#tool-container')?.querySelector('.tool-nav');
     const toolbar = root.querySelector('.tool-header');
     if (nav && toolbar) {

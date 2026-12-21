@@ -24,7 +24,8 @@ function initializeDatabase() {
             poster_vertical BLOB,
             poster_horizontal BLOB,
             path TEXT UNIQUE NOT NULL,
-            total_time INTEGER DEFAULT 0
+            total_time INTEGER DEFAULT 0,
+            background_mute INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS game_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,6 +50,9 @@ function initializeDatabase() {
         CREATE INDEX IF NOT EXISTS idx_game_sessions_game_id ON game_sessions (game_id);
         CREATE INDEX IF NOT EXISTS idx_game_sessions_start_time ON game_sessions (start_time)
     `))();
+    if (!db.pragma('table_info(games)').some(field => field.name === 'background_mute')) {
+        db.exec('ALTER TABLE games ADD COLUMN background_mute INTEGER NOT NULL DEFAULT 0');
+    }
     db2.transaction(() => {
         db2.exec(require('../utils/analysisGacha/silverStore').SILVER_SCHEMA_SQL);
         db2.exec('CREATE INDEX IF NOT EXISTS idx_silver_history ON silver_gacha(uid, time DESC, position ASC)');
@@ -123,7 +127,7 @@ function setSetting(key, value, callback) {
 function getGameDetails(gameId, callback) {
     db.get(`
         SELECT g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.path,
-               g.total_time, 
+               g.total_time, g.background_mute,
                (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started,
                (SELECT end_time FROM game_sessions WHERE game_id = g.id ORDER BY end_time DESC LIMIT 1) AS last_played,
                (SELECT CASE WHEN g.total_time > 0 THEN 

@@ -6,6 +6,7 @@ const { db } = require('./database');
 const {cacheDirectory, cacheRef} = require('./settings/gameArtwork');
 const { detectedArtwork, detectInstalledGames, classifyDetectedGames, normalizePathKey } = require('./gameDetect');
 const { initializeTrackedGames } = require('./gameTracker');
+const { syncBackgroundMute } = require('./backgroundMute');
 
 const STEAM_HOSTS = [
     'https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/',
@@ -144,5 +145,6 @@ ipcMain.handle('update-detected-game-path', async ({ sender }, { id, path: targe
     }
     suggestions.delete(target);
     initializeTrackedGames();
+    syncBackgroundMute();
     return true;
 });

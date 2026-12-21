@@ -525,12 +525,26 @@ function randomHex(bytes) {
     return crypto.randomBytes(bytes).toString('hex');
 }
 
+// gacha/get_list 翻页较快时容易触发服务端限流。每个请求之间留出 200–350ms 的随机间隔。
+const PAGE_MIN_INTERVAL_MS = 200;
+const PAGE_INTERVAL_JITTER_MS = 150;
+const PAGE_RETRY_BASE_MS = 1500;
+const PAGE_RETRY_MAX_DELAY_MS = 30000;
 let lastGachaListRequest = 0;
 async function throttleGachaRequest() {
-    // 控制 gacha/get_list 的请求密度，避免短时间翻页触发服务端限流。
-    const wait = lastGachaListRequest + 130 - Date.now();
+    const interval = PAGE_MIN_INTERVAL_MS + Math.floor(Math.random() * (PAGE_INTERVAL_JITTER_MS + 1));
+    const wait = lastGachaListRequest + interval - Date.now();
     if (wait > 0) await delay(wait);
     lastGachaListRequest = Date.now();
+}
+
+function retryAfterMs(response) {
+    const value = response?.headers?.get?.('retry-after');
+    if (!value) return 0;
+    const seconds = Number(value);
+    if (Number.isFinite(seconds)) return Math.min(Math.max(0, seconds * 1000), PAGE_RETRY_MAX_DELAY_MS);
+    const timestamp = Date.parse(value);
+    return Number.isFinite(timestamp) ? Math.min(Math.max(0, timestamp - Date.now()), PAGE_RETRY_MAX_DELAY_MS) : 0;
 }
 
 function sessionExpired(error) {
@@ -694,8 +708,12 @@ async function fetchPage(token, page, cursor = '', { fetchImpl = fetch } = {}) {
             || String(json?.desc || json?.message || '').toLowerCase() === 'network_busy';
         if (busy) {
             if (attempt < 4) {
-                // 读取 5 个卡池可能较密集，服务端限流时退避后重试同一页。
-                await delay(1200 * Math.pow(2, attempt) + Math.floor(Math.random() * 250));
+                // 服务端限流时先退避再重试同一页；有 Retry-After 时以它为准。
+                const waitMs = Math.min(Math.max(
+                    PAGE_RETRY_BASE_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 350),
+                    retryAfterMs(response)
+                ), PAGE_RETRY_MAX_DELAY_MS);
+                await delay(waitMs);
                 continue;
             }
             throw new SilverApiError('破幕记录服务繁忙，请稍后再试。', { code: 'busy' });

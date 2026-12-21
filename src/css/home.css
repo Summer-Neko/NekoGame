@@ -102,7 +102,7 @@
     .tabs-container::before { transition: transform .25s cubic-bezier(.2,.76,.22,1), width .25s ease; }
 }
 
-.tab-button:not(.active):hover { background-color: var(--highlight-hover); }
+.tab-button:not(.active):hover { background-color: color-mix(in srgb, var(--highlight-hover) 55%, transparent); }
 
 .tab-button.active {
     color: var(--highlight-ink);

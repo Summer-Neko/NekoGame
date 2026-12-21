@@ -1,6 +1,7 @@
 function renderHomeCharts(root, { weekly, monthly, byGame, total }) {
     const byId = id => root.querySelector('#' + id);
     const charts = NekoCharts;
+    const TOP_GAMES = 7;
     const weeklyDates = byId('weekly-range').value === 'week' ? new Set(charts.dates(7)) : null;
     const weeklyTotals = new Map();
     for (const row of weekly) {
@@ -29,13 +30,31 @@ function renderHomeCharts(root, { weekly, monthly, byGame, total }) {
         game.rows.push(row);
         game.seconds += Number(row.total_time) || 0;
     }
-    const datasets = [...games].sort((a, b) => b[1].seconds - a[1].seconds)
+    const rankedGames = [...games].filter(([, game]) => game.seconds > 0)
+        .sort((a, b) => b[1].seconds - a[1].seconds);
+    const datasets = rankedGames.slice(0, TOP_GAMES)
         .map(([name, { rows }]) => ({ name, values: hoursByPeriod(rows, periods) }));
+    const remaining = rankedGames.slice(TOP_GAMES);
+    if (remaining.length) {
+        const otherValues = periods.map(() => 0);
+        for (const [, { rows }] of remaining) {
+            const values = hoursByPeriod(rows, periods);
+            for (let index = 0; index < otherValues.length; index++) otherValues[index] += values[index];
+        }
+        datasets.push({ name: '其他', values: otherValues, color: charts.palette[TOP_GAMES] });
+    }
     charts.line(byId('half-year-distribution-chart'), periods, datasets);
 
     const entries = total.map(row => [row.game_name, Number(row.total_time) / 3600])
         .filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1]);
-    charts.donut(byId('total-time-distribution-chart'), entries, { label: '记录总时长' });
+    const donutEntries = entries.length > TOP_GAMES
+        ? [...entries.slice(0, TOP_GAMES),
+            ['其他', entries.slice(TOP_GAMES).reduce((sum, [, value]) => sum + value, 0)]]
+        : entries;
+    charts.donut(byId('total-time-distribution-chart'), donutEntries, {
+        label: '记录总时长',
+        colors: charts.palette
+    });
 }
 
 function hoursByPeriod(rows, periods) {

@@ -30,6 +30,38 @@ async function save(file, bytes) {
 }
 
 function createArtCache(directory, request = download, now = Date.now) {
+    const gameDirectory = game => path.join(directory, game);
+    let layoutReady = null;
+    async function migrateLegacy() {
+        await fs.mkdir(directory, { recursive: true });
+        const entries = await fs.readdir(directory, { withFileTypes: true }).catch(() => []);
+        for (const entry of entries) {
+            if (!entry.isFile()) continue;
+            const lower = entry.name.toLowerCase();
+            const owner = games.find(game => lower === (game + '.json').toLowerCase()
+                || lower.startsWith(game.toLowerCase() + '-'));
+            if (!owner) continue;
+            const targetDirectory = gameDirectory(owner);
+            const source = path.join(directory, entry.name);
+            const target = path.join(targetDirectory, entry.name);
+            try {
+                await fs.mkdir(targetDirectory, { recursive: true });
+                const exists = await fs.stat(target).then(() => true, () => false);
+                if (!exists) await fs.rename(source, target);
+                else await fs.unlink(source);
+            } catch (error) {
+                console.warn('迁移旧美术缓存失败:', entry.name, error.message);
+            }
+        }
+    }
+    function ensureLayout() {
+        if (!layoutReady) layoutReady = migrateLegacy().catch(error => {
+            layoutReady = null;
+            throw error;
+        });
+        return layoutReady;
+    }
+
     const jobs = new Map();
     const indices = new Map();
     const pending = new Map();
@@ -54,9 +86,11 @@ function createArtCache(directory, request = download, now = Date.now) {
     }
 
     async function localIndex(game) {
-        const file = path.join(directory, game + '.json');
+        await ensureLayout();
+        const directoryForGame = gameDirectory(game);
+        const file = path.join(directoryForGame, game + '.json');
         if (!indices.has(game)) await shared(file, async () => {
-            await fs.mkdir(directory, { recursive: true });
+            await fs.mkdir(directoryForGame, { recursive: true });
             const data = await fs.readFile(file, 'utf8').then(JSON.parse).catch(() => null);
             const seed = require('./catalog/' + game + '.json');
             indices.set(game, data?.schema === 3 && data.items ? { ...seed, ...data,
@@ -69,7 +103,7 @@ function createArtCache(directory, request = download, now = Date.now) {
 
     async function lookup(game, name, force = false) {
         const { time, items } = await localIndex(game);
-        const file = path.join(directory, game + '.json');
+        const file = path.join(gameDirectory(game), game + '.json');
         const resolve = data => {
             const character = findCharacter(data, name);
             if (character) return character;
@@ -107,8 +141,9 @@ function createArtCache(directory, request = download, now = Date.now) {
     async function localImage(game, id, kind, pile, repair = false, progress) {
         const item = resource(game,id,kind,pile);
         if (!item) return null;
+        await ensureLayout();
         const {url, name} = item;
-        const file = path.join(directory, name);
+        const file = path.join(gameDirectory(game), name);
         const local = pathToFileURL(file).href;
         return shared(url, async () => {
             if (!repair && (await fs.stat(file).catch(() => null))?.size) {
@@ -155,8 +190,9 @@ function createArtCache(directory, request = download, now = Date.now) {
 
     async function prepare(game, force) {
         if (!games.includes(game)) throw Error('未知游戏');
+        await ensureLayout();
         if (force) await lookup(game, '', true);
-        return plan(directory, game, await localIndex(game));
+        return plan(gameDirectory(game), game, await localIndex(game));
     }
     resolveArt.estimate = async game => {
         const { totalBytes, unknown, tasks } = await prepare(game, false);
@@ -184,7 +220,7 @@ function createArtCache(directory, request = download, now = Date.now) {
                     }, async (task, bytes) => {
                         state.phase = '校验并解压';
                         state.loaded = archive.bytes;
-                        const file = path.join(directory, task.name);
+                        const file = path.join(gameDirectory(game), task.name);
                         if (!validImage(bytes, task.url)) throw Error('图片格式错误');
                         await save(file, bytes);
                         retry.delete(task.url);
@@ -232,6 +268,11 @@ function createArtCache(directory, request = download, now = Date.now) {
         return job;
     };
 
+    resolveArt.directory = game => {
+        if (!games.includes(game)) throw Error('未知游戏');
+        return gameDirectory(game);
+    };
+    resolveArt.ensureLayout = ensureLayout;
     return resolveArt;
 }
 

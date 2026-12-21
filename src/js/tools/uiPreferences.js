@@ -6,7 +6,7 @@ const uiPreferences = (() => {
         const legacy = {};
         try {
             for (const key of Object.keys(localStorage)) {
-                if (/^(?:game-tools-order|home-(?:weekly|monthly|half-year)-range|library-activity-period|gacha-range-\w+|\w+_hidden_pools|art\.(?:keepUpdated|lastComplete)|nekogame\.welcome\.art\.v1)$/.test(key)) {
+                if (/^(?:game-tools-order|home-(?:weekly|monthly|half-year)-range|library-activity-period|gacha-range-\w+|\w+_hidden_pools|art\.(?:keepUpdated|lastComplete|games)|art\.prompt\.\w+|nekogame\.welcome\.art\.v1)$/.test(key)) {
                     legacy[key] = localStorage.getItem(key);
                 }
             }

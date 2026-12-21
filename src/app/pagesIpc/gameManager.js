@@ -1,6 +1,7 @@
 const { ipcMain, BrowserWindow, shell,app, dialog} = require('electron');
 const { db, addGame, deleteGame, updateGame} = require('../database');
 const {initializeTrackedGames} = require("../gameTracker");
+const { syncBackgroundMute } = require('../backgroundMute');
 
 
 // 选择路径对话框
@@ -36,7 +37,7 @@ ipcMain.handle("dialog:openFile", async () => {
 
 // Library and tool covers do not use the home page's daily or fortnight totals.
 ipcMain.handle("load-games", () => db.all(`
-    SELECT g.id, g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.total_time, g.path,
+    SELECT g.id, g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.total_time, g.path, g.background_mute,
            (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started
     FROM games g
     ORDER BY last_started DESC, g.id DESC
@@ -49,6 +50,7 @@ ipcMain.handle("add-game", async (event, gameData) => {
             else {
                 resolve(gameId);
                 initializeTrackedGames(); // 在添加新游戏后重新初始化游戏追踪
+                syncBackgroundMute();
             }
         });
     });
@@ -62,6 +64,7 @@ ipcMain.handle("delete-game", async (event, gameId) => {
             if (err) reject(err);
             else {
                 initializeTrackedGames();
+                syncBackgroundMute();
                 resolve();
             }
         });
@@ -75,8 +78,24 @@ ipcMain.handle("update-game", async (event, gameData) => {
             if (err) reject(err);
             else {
                 initializeTrackedGames();
+                syncBackgroundMute();
                 resolve();
             }
         });
     });
+});
+
+ipcMain.handle("set-game-background-mute", (event, gameId, enabled) => {
+    const id = Number(gameId);
+    if (!Number.isSafeInteger(id) || id <= 0) return { success: false, message: '游戏不存在。' };
+    const value = enabled ? 1 : 0;
+    try {
+        const result = db.prepare('UPDATE games SET background_mute = ? WHERE id = ?').run(value, id);
+        if (!result.changes) return { success: false, message: '游戏不存在。' };
+        syncBackgroundMute();
+        return { success: true, enabled: Boolean(value) };
+    } catch (error) {
+        console.error('保存后台静音设置失败:', error.message);
+        return { success: false, message: '保存后台静音设置失败。' };
+    }
 });

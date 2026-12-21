@@ -337,6 +337,34 @@ window.libraryInit = function (root, signal) {
                 window.dispatchEvent(new CustomEvent('open-analysis', {detail: tool}));
             detailMenuController = new AbortController();
             const detailSignal = AbortSignal.any([signal, detailMenuController.signal]);
+            const muteButton = byId('background-mute');
+            const applyMuteState = enabled => {
+                muteButton.setAttribute('aria-checked', String(enabled));
+                muteButton.classList.toggle('is-on', enabled);
+            };
+            applyMuteState(Boolean(game.background_mute));
+            muteButton.onclick = async () => {
+                if (muteButton.disabled) return;
+                const enabled = muteButton.getAttribute('aria-checked') !== 'true';
+                muteButton.disabled = true;
+                try {
+                    const result = await api.setGameBackgroundMute(id, enabled);
+                    if (!result?.success) throw new Error(result?.message || '保存后台静音设置失败。');
+                    if (detailSignal.aborted) return;
+                    applyMuteState(enabled);
+                    const item = games.find(gameItem => gameItem.id === id) || current;
+                    if (item) item.background_mute = enabled ? 1 : 0;
+                    const status = statuses.get(id);
+                    const running = Boolean(status?.isRunning || status?.starting);
+                    if (enabled) animationMessage(true, '已开启' + game.name + '后台静音');
+                    else if (!running) animationMessage(false, '已关闭' + game.name + '后台静音\n游戏当前未启动，未更改声音设置');
+                    else animationMessage(true, '已关闭「' + game.name + '」后台静音');
+                } catch (error) {
+                    if (!detailSignal.aborted) animationMessage(false, error?.message || '保存后台静音设置失败。');
+                } finally {
+                    if (!detailSignal.aborted) muteButton.disabled = false;
+                }
+            };
             const menu = mountDropdown(byId('game-options'), byId('game-menu'), detailSignal);
             byId('edit-game').onclick = () => {
                 menu.close(true);

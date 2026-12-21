@@ -38,6 +38,8 @@ test('both schemas can reopen without losing games or duplicating imported pulls
     });
     initializeDatabase();
     db.run("INSERT INTO games (name, path) VALUES ('Test', 'Test.exe')");
+    assert.equal(db.get('SELECT background_mute FROM games').background_mute, 0);
+    db.run('UPDATE games SET background_mute = 1 WHERE id = 1');
     db.run('INSERT INTO game_sessions (game_id) VALUES (1)');
     const logs = [{ id: '99999999999999999999', uid: '100', gacha_type: '301', name: 'Test', time: '2026-01-01 00:00:00' }];
     assert.equal(insertLogs(db2, 'genshin_gacha', logs), 1);
@@ -45,6 +47,7 @@ test('both schemas can reopen without losing games or duplicating imported pulls
     assert.equal(insertLogs(db2, 'genshin_gacha', logs), 0);
     assert.equal(db2.get('SELECT id FROM genshin_gacha').id, logs[0].id);
     assert.equal(db.get('SELECT name FROM games').name, 'Test');
+    assert.equal(db.get('SELECT background_mute FROM games').background_mute, 1);
     await promisify(deleteGame)(1);
     assert.deepEqual(db.all('SELECT * FROM game_sessions'), []);
     assert.deepEqual(db.pragma('foreign_key_check'), []);
