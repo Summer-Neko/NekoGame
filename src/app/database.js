@@ -25,7 +25,8 @@ function initializeDatabase() {
             poster_horizontal BLOB,
             path TEXT UNIQUE NOT NULL,
             total_time INTEGER DEFAULT 0,
-            background_mute INTEGER NOT NULL DEFAULT 0
+            background_mute INTEGER NOT NULL DEFAULT 0,
+            artwork_crops TEXT
         );
         CREATE TABLE IF NOT EXISTS game_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,6 +53,9 @@ function initializeDatabase() {
     `))();
     if (!db.pragma('table_info(games)').some(field => field.name === 'background_mute')) {
         db.exec('ALTER TABLE games ADD COLUMN background_mute INTEGER NOT NULL DEFAULT 0');
+    }
+    if (!db.pragma('table_info(games)').some(field => field.name === 'artwork_crops')) {
+        db.exec('ALTER TABLE games ADD COLUMN artwork_crops TEXT');
     }
     db2.transaction(() => {
         db2.exec(require('../utils/analysisGacha/silverStore').SILVER_SCHEMA_SQL);
@@ -83,10 +87,10 @@ function initializeDatabase() {
 
 // 添加游戏信息
 function addGame(gameData, callback) {
-    const { name, icon, poster_vertical, poster_horizontal, path } = gameData;
+    const { name, icon, poster_vertical, poster_horizontal, path, artwork_crops } = gameData;
     db.run(
-        `INSERT INTO games (name, icon, poster_vertical, poster_horizontal, path) VALUES (?, ?, ?, ?, ?)`,
-        [name, icon, poster_vertical, poster_horizontal, path],
+        `INSERT INTO games (name, icon, poster_vertical, poster_horizontal, path, artwork_crops) VALUES (?, ?, ?, ?, ?, ?)`,
+        [name, icon, poster_vertical, poster_horizontal, path, artwork_crops || ''],
         function (err) {
             if (err) return callback(err);
             callback(null, this.lastID);
@@ -127,7 +131,7 @@ function setSetting(key, value, callback) {
 function getGameDetails(gameId, callback) {
     db.get(`
         SELECT g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.path,
-               g.total_time, g.background_mute,
+               g.total_time, g.background_mute, g.artwork_crops,
                (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started,
                (SELECT end_time FROM game_sessions WHERE game_id = g.id ORDER BY end_time DESC LIMIT 1) AS last_played,
                (SELECT CASE WHEN g.total_time > 0 THEN 
@@ -168,6 +172,7 @@ function getGameTimeData(callback) {
             g.icon,
             g.poster_horizontal,
             g.poster_vertical,
+            g.artwork_crops,
             g.total_time,
             g.path,
             MAX(s.start_time) AS last_started,
@@ -200,16 +205,16 @@ function deleteGame(gameId, callback) {
 
 // 检查路径是否已存在
 function updateGame(gameData, callback) {
-    const { id, name, icon, poster_vertical, poster_horizontal, path } = gameData;
+    const { id, name, icon, poster_vertical, poster_horizontal, path, artwork_crops } = gameData;
 
     db.get(`SELECT id FROM games WHERE path = ? AND id != ?`, [path, id], (err, row) => {
         if (row) {
             return callback(new Error("游戏路径已存在"));
         }
         db.run(`
-            UPDATE games SET name = ?, icon = ?, poster_vertical = ?, poster_horizontal = ?, path = ?
+            UPDATE games SET name = ?, icon = ?, poster_vertical = ?, poster_horizontal = ?, path = ?, artwork_crops = ?
             WHERE id = ?
-        `, [name, icon, poster_vertical, poster_horizontal, path, id], callback);
+        `, [name, icon, poster_vertical, poster_horizontal, path, artwork_crops || '', id], callback);
     });
 }
 

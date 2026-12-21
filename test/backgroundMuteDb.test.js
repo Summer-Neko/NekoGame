@@ -35,5 +35,9 @@ test('existing game databases gain the background mute setting without losing ga
     const details = await promisify(database.getGameDetails)(1);
     assert.equal(details.name, 'Legacy');
     assert.equal(details.background_mute, 1);
+    assert.equal(details.artwork_crops, null);
     assert.equal(details.total_time, 123);
+    const crops = JSON.stringify({ icon: { x: 0.1, y: 0.2, w: 0.5, h: 0.5 } });
+    database.db.run('UPDATE games SET artwork_crops = ? WHERE id = 1', [crops]);
+    assert.equal((await promisify(database.getGameDetails)(1)).artwork_crops, crops);
 });

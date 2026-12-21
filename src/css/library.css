@@ -519,3 +519,147 @@
     outline: 2px solid var(--surface-accent);
     outline-offset: 2px;
 }
+
+/* 游戏库：手动添加游戏时的图片裁剪 */
+#image-cropper {
+    width: min(820px, 94vw);
+    max-height: calc(100vh - 40px);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    padding: 0;
+    background: var(--surface-dialog);
+    backdrop-filter: blur(28px);
+    color: white;
+    box-shadow: 0 20px 70px #0007;
+}
+#image-cropper::backdrop {
+    background: #09081381;
+    backdrop-filter: blur(5px);
+}
+.cropper-panel {
+    display: grid;
+    gap: 12px;
+    padding: 20px 22px 16px;
+}
+.cropper-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cropper-heading small {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--surface-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+.cropper-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+.cropper-ratio {
+    padding: 5px 10px;
+    border: 1px solid var(--surface-border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.cropper-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+}
+.cropper-stage img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(58vh, 520px);
+    user-select: none;
+    pointer-events: none;
+}
+.cropper-box {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 9999px #0807119e;
+    background-image:
+        linear-gradient(to right, transparent 33.1%, #ffffff3d 33.1%, #ffffff3d 33.4%, transparent 33.4%, transparent 66.6%, #ffffff3d 66.6%, #ffffff3d 66.9%, transparent 66.9%),
+        linear-gradient(to bottom, transparent 33.1%, #ffffff3d 33.1%, #ffffff3d 33.4%, transparent 33.4%, transparent 66.6%, #ffffff3d 66.6%, #ffffff3d 66.9%, transparent 66.9%);
+    cursor: move;
+    touch-action: none;
+}
+.cropper-box[hidden] { display: none; }
+.cropper-handle {
+    position: absolute;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #16151d;
+    border-radius: 3px;
+    background: #fff;
+    transform: translate(-50%, -50%);
+}
+.cropper-handle[data-crop-handle="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+.cropper-handle[data-crop-handle="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+.cropper-handle[data-crop-handle="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+.cropper-handle[data-crop-handle="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+.cropper-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cropper-meta p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.cropper-meta output {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.cropper-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.cropper-actions > div {
+    display: flex;
+    gap: 8px;
+}
+.cropper-actions button {
+    padding: 8px 14px;
+    border: 1px solid var(--surface-border);
+    border-radius: 9px;
+    background: var(--surface-raised);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.cropper-actions button:hover { filter: brightness(1.14); }
+.cropper-actions button.primary {
+    border-color: transparent;
+    background: var(--highlight-fill);
+    color: var(--highlight-ink);
+    font-weight: 700;
+}
+.cropper-actions button:disabled { opacity: .45; cursor: default; filter: none; }

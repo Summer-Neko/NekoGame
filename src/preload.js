@@ -4,7 +4,7 @@ const pathModule = require('node:path');
 
 function filePathToURL(filePath) {
     if (!filePath) return '';
-    if (/^\.\/cache\/detected-game-(?:icons|art)\/[\w-]+\.(?:jpg|png)$/.test(filePath)) {
+    if (/^\.\/cache\/(?:detected-game-(?:icons|art)\/[\w-]+\.(?:jpg|png)|game-art\/[a-z0-9_-]+\.(?:png|webp))$/.test(filePath)) {
         return pathToFileURL(pathModule.resolve(process.env.NEKO_GAME_FOLDER_PATH, filePath)).href.replaceAll("'", '%27');
     }
     // Resolve old database entries against the renderer's assets in both dev and app.asar.

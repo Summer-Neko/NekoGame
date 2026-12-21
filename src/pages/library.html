@@ -124,7 +124,7 @@
             <input type="text" id="game-path" placeholder="选择游戏主程序 (.exe)" readonly>
             <button type="button" id="browse-path">浏览…</button>
         </div>
-        <div class="editor-label">游戏素材 <small>点击图片替换，可稍后设置</small></div>
+        <div class="editor-label">游戏素材 <small>点击图片选择并裁剪，可稍后设置</small></div>
         <div class="editor-art">
             <button type="button" data-field="icon"><span>图标</span></button>
             <button type="button" data-field="poster_vertical"><span>竖版海报</span></button>
@@ -135,5 +135,33 @@
             <button type="submit">保存</button>
         </div>
     </form>
+</dialog>
+<dialog id="image-cropper" aria-labelledby="image-cropper-title">
+    <div class="cropper-panel">
+        <div class="cropper-heading">
+            <div><small>游戏素材</small><h2 id="image-cropper-title">裁剪图片</h2></div>
+            <span id="image-cropper-ratio" class="cropper-ratio">1 : 1</span>
+        </div>
+        <div class="cropper-stage">
+            <img id="image-cropper-image" alt="" draggable="false">
+            <div id="image-cropper-box" class="cropper-box" hidden>
+                <span class="cropper-handle" data-crop-handle="nw"></span>
+                <span class="cropper-handle" data-crop-handle="ne"></span>
+                <span class="cropper-handle" data-crop-handle="sw"></span>
+                <span class="cropper-handle" data-crop-handle="se"></span>
+            </div>
+        </div>
+        <div class="cropper-meta">
+            <p>拖动选区移动位置，拖动四个角调整裁剪范围。</p>
+            <output id="image-cropper-output"></output>
+        </div>
+        <div class="cropper-actions">
+            <button type="button" id="image-cropper-reset">重置</button>
+            <div>
+                <button type="button" id="image-cropper-cancel">取消</button>
+                <button type="button" id="image-cropper-apply" class="primary">应用裁剪</button>
+            </div>
+        </div>
+    </div>
 </dialog>
 <link rel="stylesheet" href="./css/library.css">

@@ -1,3 +1,42 @@
+window.NekoGameImageCrop = (() => {
+    const ratios = Object.freeze({ icon: 1, poster_vertical: 2 / 3, poster_horizontal: 16 / 9 });
+    const ratioFor = field => ratios[field] || 1;
+    function fit(width, height, field) {
+        if (!(width > 0) || !(height > 0)) return { x: 0, y: 0, w: 0, h: 0 };
+        const ratio = ratioFor(field);
+        let w = width, h = width / ratio;
+        if (h > height) {
+            h = height;
+            w = height * ratio;
+        }
+        return { x: (width - w) / 2, y: (height - h) / 2, w, h };
+    }
+    function move(crop, dx, dy, width, height) {
+        return {
+            ...crop,
+            x: Math.min(Math.max(0, crop.x + dx), Math.max(0, width - crop.w)),
+            y: Math.min(Math.max(0, crop.y + dy), Math.max(0, height - crop.h))
+        };
+    }
+    function resize(crop, handle, dx, dy, width, height, field, minWidth = 1) {
+        const ratio = ratioFor(field);
+        const east = handle.includes('e');
+        const south = handle.includes('s');
+        const anchorX = east ? crop.x : crop.x + crop.w;
+        const anchorY = south ? crop.y : crop.y + crop.h;
+        const availableW = Math.min(east ? width - anchorX : anchorX,
+            (south ? height - anchorY : anchorY) * ratio);
+        const horizontal = east ? dx : -dx;
+        const vertical = south ? dy : -dy;
+        const change = Math.abs(horizontal) >= Math.abs(vertical * ratio) ? horizontal : vertical * ratio;
+        const minimum = Math.min(Math.max(1, minWidth), availableW);
+        const w = Math.max(minimum, Math.min(availableW, crop.w + change));
+        const h = w / ratio;
+        return { x: east ? anchorX : anchorX - w, y: south ? anchorY : anchorY - h, w, h };
+    }
+    return { ratios, ratioFor, fit, move, resize };
+})();
+
 window.libraryInit = function (root, signal) {
     const byId = id => root.querySelector("#" + id);
     const api = window.electronAPI;
@@ -77,10 +116,12 @@ window.libraryInit = function (root, signal) {
         img.decoding = 'async';
         img.onerror = () => {
             img.onerror = null;
+            img.style.objectViewBox = '';
             img.src = fallback;
         };
         const file = game[field];
         img.src = api.filePathToURL(file || fallback);
+        if (file) NekoArtworkCrop.apply(img, game.artwork_crops, field);
         return img;
     }
 
@@ -100,6 +141,9 @@ window.libraryInit = function (root, signal) {
         if (request !== revision || posterSignal.aborted) return;
         progress.hidden = true;
         if (!img) return;
+        if (game.poster_horizontal && img.dataset.fallback !== 'true') {
+            NekoArtworkCrop.apply(img, game.artwork_crops, 'poster_horizontal');
+        }
         const previous = scene.lastElementChild;
         scene.append(img);
         while (scene.childElementCount > 2) scene.firstElementChild.remove();
@@ -186,9 +230,12 @@ window.libraryInit = function (root, signal) {
         const existing = new Map([...recent.children].map(item => [item.dataset.id, item]));
         const buttons = items.map(game => {
             const cached = existing.get(String(game.id));
-            if (cached?.title === game.name && cached.dataset.icon === game.icon) return cached;
+            const iconCrop = JSON.stringify(NekoArtworkCrop.get(game.artwork_crops, 'icon'));
+            if (cached?.title === game.name && cached.dataset.icon === game.icon &&
+                cached.dataset.iconCrop === iconCrop) return cached;
             const button = tile(game, false);
             button.dataset.icon = game.icon;
+            button.dataset.iconCrop = iconCrop;
             return button;
         });
         if (buttons.length !== recent.childElementCount || buttons.some((button, i) => button !== recent.children[i])) {
@@ -454,12 +501,138 @@ window.libraryInit = function (root, signal) {
     const pathInput = byId('game-path');
     const artwork = editor.querySelectorAll('[data-field]');
     const save = editor.querySelector('[type=submit]');
+    const cropper = byId('image-cropper');
+    const cropImage = byId('image-cropper-image');
+    const cropBox = byId('image-cropper-box');
+    const cropApply = byId('image-cropper-apply');
+    const cropOutput = byId('image-cropper-output');
+    const fieldLabels = { icon: '图标', poster_vertical: '竖版海报', poster_horizontal: '横版背景' };
+    let cropState = null;
+    let cropDrag = null;
 
-    function preview(button, path) {
+    function preview(button, path, crop) {
         button.dataset.path = path;
+        if (crop) button.dataset.crop = JSON.stringify(crop);
+        else delete button.dataset.crop;
         const src = path.startsWith('./assets/') ? path : api.filePathToURL(path);
         button.style.backgroundImage = 'url("' + src + '")';
+        NekoArtworkCrop.background(button, crop || null);
     }
+
+    function placeCropBox() {
+        const state = cropState;
+        if (!state?.crop || !cropImage.naturalWidth || !cropImage.naturalHeight) return;
+        const imageRect = cropImage.getBoundingClientRect();
+        const stageRect = cropper.querySelector('.cropper-stage').getBoundingClientRect();
+        const scaleX = imageRect.width / cropImage.naturalWidth;
+        const scaleY = imageRect.height / cropImage.naturalHeight;
+        cropBox.style.left = (imageRect.left - stageRect.left + state.crop.x * scaleX) + 'px';
+        cropBox.style.top = (imageRect.top - stageRect.top + state.crop.y * scaleY) + 'px';
+        cropBox.style.width = (state.crop.w * scaleX) + 'px';
+        cropBox.style.height = (state.crop.h * scaleY) + 'px';
+        cropOutput.textContent = Math.round(state.crop.w) + ' × ' + Math.round(state.crop.h);
+    }
+
+    function openCropper(field, path, initialCrop) {
+        return new Promise(resolve => {
+            const state = { field, path, resolve, crop: null, savedCrop: null };
+            cropState = state;
+            cropDrag = null;
+            byId('image-cropper-title').textContent = '裁剪 · ' + (fieldLabels[field] || '图片');
+            byId('image-cropper-ratio').textContent = field === 'icon' ? '1 : 1' :
+                field === 'poster_vertical' ? '2 : 3' : '16 : 9';
+            cropApply.disabled = true;
+            cropApply.textContent = '应用裁剪';
+            cropBox.hidden = true;
+            cropOutput.textContent = '';
+            cropImage.removeAttribute('src');
+            cropImage.onload = () => {
+                if (cropState !== state) return;
+                const width = cropImage.naturalWidth, height = cropImage.naturalHeight;
+                state.crop = initialCrop
+                    ? { x: initialCrop.x * width, y: initialCrop.y * height, w: initialCrop.w * width, h: initialCrop.h * height }
+                    : window.NekoGameImageCrop.fit(width, height, field);
+                cropBox.hidden = false;
+                cropApply.disabled = false;
+                placeCropBox();
+                // The auto-sized stage can settle one frame after the image loads.
+                requestAnimationFrame(() => { if (cropState === state) placeCropBox(); });
+            };
+            cropImage.onerror = () => {
+                if (cropState !== state) return;
+                dismissDialog(cropper, 'cancel');
+                animationMessage(false, '无法读取这张图片，请选择其他图片');
+            };
+            cropImage.src = api.filePathToURL(path);
+            cropper.returnValue = 'cancel';
+            cropper.showModal();
+        });
+    }
+
+    cropper.addEventListener('close', () => {
+        const state = cropState;
+        cropState = null;
+        cropDrag = null;
+        cropImage.onload = null;
+        cropImage.onerror = null;
+        cropImage.removeAttribute('src');
+        cropBox.hidden = true;
+        const result = state && cropper.returnValue === 'apply' ? state.savedCrop : null;
+        state?.resolve(result || null);
+    });
+    byId('image-cropper-cancel').onclick = () => dismissDialog(cropper, 'cancel');
+    byId('image-cropper-reset').onclick = () => {
+        if (!cropState?.crop) return;
+        cropState.crop = window.NekoGameImageCrop.fit(cropImage.naturalWidth, cropImage.naturalHeight, cropState.field);
+        placeCropBox();
+    };
+    cropBox.addEventListener('pointerdown', event => {
+        if (!cropState?.crop || event.button !== 0) return;
+        const rect = cropImage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        cropDrag = {
+            pointerId: event.pointerId,
+            handle: event.target.closest?.('[data-crop-handle]')?.dataset.cropHandle || null,
+            startX: event.clientX,
+            startY: event.clientY,
+            crop: { ...cropState.crop },
+            scaleX: cropImage.naturalWidth / rect.width,
+            scaleY: cropImage.naturalHeight / rect.height
+        };
+        cropBox.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+    cropBox.addEventListener('pointermove', event => {
+        if (!cropDrag || !cropState?.crop || event.pointerId !== cropDrag.pointerId) return;
+        const dx = (event.clientX - cropDrag.startX) * cropDrag.scaleX;
+        const dy = (event.clientY - cropDrag.startY) * cropDrag.scaleY;
+        cropState.crop = cropDrag.handle
+            ? window.NekoGameImageCrop.resize(cropDrag.crop, cropDrag.handle, dx, dy,
+                cropImage.naturalWidth, cropImage.naturalHeight, cropState.field, 18 * cropDrag.scaleX)
+            : window.NekoGameImageCrop.move(cropDrag.crop, dx, dy, cropImage.naturalWidth, cropImage.naturalHeight);
+        placeCropBox();
+    });
+    const stopCropDrag = event => {
+        if (!cropDrag || event.pointerId !== cropDrag.pointerId) return;
+        cropDrag = null;
+        try { cropBox.releasePointerCapture(event.pointerId); } catch { /* 指针已经释放 */ }
+    };
+    cropBox.addEventListener('pointerup', stopCropDrag);
+    cropBox.addEventListener('pointercancel', stopCropDrag);
+    cropApply.onclick = () => {
+        const state = cropState;
+        if (!state?.crop) return;
+        const { naturalWidth: width, naturalHeight: height } = cropImage;
+        const round = number => Math.round(number * 1e6) / 1e6;
+        state.savedCrop = {
+            x: round(state.crop.x / width), y: round(state.crop.y / height),
+            w: round(state.crop.w / width), h: round(state.crop.h / height)
+        };
+        cropper.close('apply');
+    };
+    const cropObserver = new ResizeObserver(placeCropBox);
+    cropObserver.observe(cropper.querySelector('.cropper-stage'));
+    signal.addEventListener('abort', () => cropObserver.disconnect(), { once: true });
 
     function editGame(game) {
         editingId = game ? selectedId : null;
@@ -469,7 +642,8 @@ window.libraryInit = function (root, signal) {
         pathInput.value = game?.path || '';
         artwork.forEach(button => {
             const field = button.dataset.field;
-            preview(button, game?.[field] || './assets/' + field + (field === 'icon' ? '.png' : '.webp'));
+            preview(button, game?.[field] || './assets/' + field + (field === 'icon' ? '.png' : '.webp'),
+                NekoArtworkCrop.get(game?.artwork_crops, field));
         });
         editor.showModal();
     }
@@ -477,8 +651,14 @@ window.libraryInit = function (root, signal) {
     byId('close-editor').onclick = () => dismissDialog(editor);
     artwork.forEach(button => {
         button.onclick = async () => {
+            const previous = button.dataset.path;
+            let previousCrop = null;
+            try { previousCrop = NekoArtworkCrop.normalize(JSON.parse(button.dataset.crop || 'null')); } catch { /* 无裁剪 */ }
             const path = await api.selectImageFile();
-            if (path) preview(button, path);
+            if (!path) return;
+            const crop = await openCropper(button.dataset.field, path,
+                previous && path.toLowerCase() === previous.toLowerCase() ? previousCrop : null);
+            if (crop) preview(button, path, crop);
         };
     });
     byId('browse-path').onclick = async () => {
@@ -493,7 +673,16 @@ window.libraryInit = function (root, signal) {
         if (!nameInput.value.trim()) return nameInput.focus();
         if (!pathInput.value) return byId('browse-path').click();
         const game = { name: nameInput.value.trim(), path: pathInput.value };
-        artwork.forEach(button => { game[button.dataset.field] = button.dataset.path; });
+        const crops = {};
+        artwork.forEach(button => {
+            const field = button.dataset.field;
+            game[field] = button.dataset.path;
+            try {
+                const crop = NekoArtworkCrop.normalize(JSON.parse(button.dataset.crop || 'null'));
+                if (crop) crops[field] = crop;
+            } catch { /* 无裁剪 */ }
+        });
+        game.artwork_crops = Object.keys(crops).length ? JSON.stringify(crops) : '';
         save.disabled = true;
         try {
             let id = editingId;

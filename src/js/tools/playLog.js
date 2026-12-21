@@ -1,13 +1,17 @@
 function createPlayLog(log, action) {
     const item = document.createElement('div');
     item.className = 'list-item play-log';
-    const poster = window.electronAPI.filePathToURL(log.poster_horizontal) || './assets/poster_horizontal.webp';
-    item.style.backgroundImage = `url("${poster.replaceAll('"', '%22')}")`;
+    const background = document.createElement('img');
+    background.className = 'list-item-bg';
+    background.alt = '';
+    background.src = window.electronAPI.filePathToURL(log.poster_horizontal || './assets/poster_horizontal.webp');
+    if (log.poster_horizontal) NekoArtworkCrop.apply(background, log.artwork_crops, 'poster_horizontal');
 
     const icon = document.createElement('img');
     icon.className = 'game-icon';
     icon.alt = '';
     icon.src = window.electronAPI.filePathToURL(log.icon) || './assets/icon.png';
+    if (log.icon) NekoArtworkCrop.apply(icon, log.artwork_crops, 'icon');
 
     const details = document.createElement('div');
     details.className = 'game-info';
@@ -31,7 +35,7 @@ function createPlayLog(log, action) {
         details.append(line);
     }
 
-    item.append(icon, details);
+    item.append(background, icon, details);
     if (action) item.append(action);
     return item;
 }

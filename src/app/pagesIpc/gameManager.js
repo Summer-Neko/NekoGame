@@ -37,7 +37,7 @@ ipcMain.handle("dialog:openFile", async () => {
 
 // Library and tool covers do not use the home page's daily or fortnight totals.
 ipcMain.handle("load-games", () => db.all(`
-    SELECT g.id, g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.total_time, g.path, g.background_mute,
+    SELECT g.id, g.name, g.icon, g.poster_horizontal, g.poster_vertical, g.artwork_crops, g.total_time, g.path, g.background_mute,
            (SELECT MAX(start_time) FROM game_sessions WHERE game_id = g.id) AS last_started
     FROM games g
     ORDER BY last_started DESC, g.id DESC

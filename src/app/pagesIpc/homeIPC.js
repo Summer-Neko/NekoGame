@@ -32,7 +32,7 @@ ipcMain.handle('refresh-analysis-data', async (event, type) => {
 // 获取排行榜数据
 ipcMain.handle('getLeaderboardData', async () => {
     return new Promise((resolve, reject) => {
-        db.all(`SELECT games.name, games.icon, games.poster_horizontal, MAX(game_sessions.end_time) AS end_time, SUM(game_sessions.duration) AS total_time
+        db.all(`SELECT games.name, games.icon, games.poster_horizontal, games.artwork_crops, MAX(game_sessions.end_time) AS end_time, SUM(game_sessions.duration) AS total_time
                 FROM games
                 LEFT JOIN game_sessions ON games.id = game_sessions.game_id
                 GROUP BY games.id
@@ -48,7 +48,7 @@ ipcMain.handle('getLeaderboardData', async () => {
 ipcMain.handle('getLogData', async (event, page) => {
     const pageSize = 20;
     return new Promise((resolve, reject) => {
-        db.all(`SELECT games.name AS game_name, games.icon, games.poster_horizontal, game_sessions.start_time, game_sessions.end_time, game_sessions.duration
+        db.all(`SELECT games.name AS game_name, games.icon, games.poster_horizontal, games.artwork_crops, game_sessions.start_time, game_sessions.end_time, game_sessions.duration
                 FROM game_sessions
                 LEFT JOIN games ON games.id = game_sessions.game_id
                 ORDER BY game_sessions.start_time DESC
@@ -68,7 +68,7 @@ ipcMain.handle('get-log-data', async (event, page) => {
 
     return new Promise((resolve, reject) => {
         db.all(`
-            SELECT game_sessions.*, games.name AS game_name, games.icon, games.poster_horizontal
+            SELECT game_sessions.*, games.name AS game_name, games.icon, games.poster_horizontal, games.artwork_crops
             FROM game_sessions 
             JOIN games ON games.id = game_sessions.game_id
             ORDER BY game_sessions.start_time DESC

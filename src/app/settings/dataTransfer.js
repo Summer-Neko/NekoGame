@@ -15,6 +15,7 @@ const managed = [
     /^export\/(itemCache\.json|gacha_logs_\w+\.xlsx|UIGF\d+_\w+_NekoGame\.json)$/,
     /^cache\/detected-game-icons\/[a-f0-9]{40}\.png$/,
     /^cache\/detected-game-art\/steam-\d+-(vertical|horizontal)\.jpg$/,
+    /^cache\/game-art\/[a-z0-9_-]+\.(?:webp|png)$/,
     /^cache\/gacha-art\/.+$/
 ];
 function files(folder) {
@@ -26,7 +27,7 @@ function files(folder) {
         for (const item of fs.readdirSync(dir, {withFileTypes:true})) {
             const name = prefix + item.name;
             const owned = managed.some(pattern => pattern.test(name));
-            const descend = ['cache','cache/gacha-art','cache/detected-game-art','cache/detected-game-icons','key','logs','backup','export'].includes(name)
+            const descend = ['cache','cache/gacha-art','cache/detected-game-art','cache/detected-game-icons','cache/game-art','key','logs','backup','export'].includes(name)
                 || name.startsWith('cache/gacha-art/');
             if ((owned || descend) && item.isSymbolicLink()) throw Error('数据中包含链接，请先检查 ' + name);
             if (item.isDirectory() && descend) scan(name + '/');

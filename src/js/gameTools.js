@@ -15,10 +15,15 @@ async function prepareCovers(toolList, signal) {
         try {
             const games = await library;
             if (signal.aborted) return;
-            const file = games.find(game => game.poster_horizontal && analysisTool(game) === tool)?.poster_horizontal;
+            const game = games.find(game => game.poster_horizontal && analysisTool(game) === tool);
+            const file = game?.poster_horizontal;
             const art = await loadPoster(file && window.electronAPI.filePathToURL(file), covers[tool], signal);
             if (!art || signal.aborted) return;
-            art.classList.toggle('panorama', (art.naturalWidth || art.width) / (art.naturalHeight || art.height) > 2.25);
+            const crop = game && art.dataset.fallback !== 'true'
+                ? NekoArtworkCrop.get(game.artwork_crops, 'poster_horizontal') : null;
+            if (crop) NekoArtworkCrop.applyCrop(art, crop);
+            const ratio = (art.naturalWidth || art.width) / (art.naturalHeight || art.height);
+            art.classList.toggle('panorama', (crop ? ratio * crop.w / crop.h : ratio) > 2.25);
             card.prepend(art);
         } finally {
             card.removeAttribute('aria-busy');

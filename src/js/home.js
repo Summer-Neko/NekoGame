@@ -61,6 +61,7 @@ window.homeInit = function (root, signal) {
             title.title = title.textContent = game.name;
             const poster = gameItem.querySelector('img');
             poster.src = window.electronAPI.filePathToURL(game.poster_vertical || './assets/poster_vertical.webp');
+            if (game.poster_vertical) NekoArtworkCrop.apply(poster, game.artwork_crops, 'poster_vertical');
             const hint = gameItem.querySelector('.launch-hint');
             let confirmTimer;
             gameItem.addEventListener('click', async () => {
@@ -144,19 +145,27 @@ window.homeInit = function (root, signal) {
                 data.forEach(game => {
                     const item = document.createElement('div');
                     item.classList.add('list-item');
-                    const backgroundImage = game.poster_horizontal
-                        ? `url('${window.electronAPI.filePathToURL(game.poster_horizontal)}')`
-                        : `url('./assets/poster_horizontal.webp')`;
-                    item.style.backgroundImage = backgroundImage;
+                    const background = document.createElement('img');
+                    background.alt = '';
+                    background.className = 'list-item-bg';
+                    background.src = window.electronAPI.filePathToURL(
+                        game.poster_horizontal || './assets/poster_horizontal.webp');
+                    if (game.poster_horizontal) {
+                        NekoArtworkCrop.apply(background, game.artwork_crops, 'poster_horizontal');
+                    }
 
                     item.innerHTML = `
-                        <img src="${game.icon || './assets/icon.png'}" alt="${game.name}" class="game-icon">
+                        <img alt="${game.name}" class="game-icon">
                         <div class="game-info">
                             <h4>${game.name}</h4>
                             <p class="last-run-time">最后一次运行时间：${game.end_time ? new Date(game.end_time).toLocaleString() : '—'}</p>
                             <p class="total-time">总时长：${(game.total_time / 3600).toFixed(1)} 小时</p>
                         </div>
                     `;
+                    const icon = item.querySelector('.game-icon');
+                    icon.src = window.electronAPI.filePathToURL(game.icon || './assets/icon.png');
+                    if (game.icon) NekoArtworkCrop.apply(icon, game.artwork_crops, 'icon');
+                    item.prepend(background);
                     leaderboardContainer.appendChild(item);
                 });
             })

@@ -194,6 +194,17 @@ body:has(.sidebar.expanded) { --rail-width: 184px; }
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
+.list-item-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
 /* 背景遮罩 */
 .list-item::before {
     content: "";

@@ -73,7 +73,8 @@ function mountLibraryActivity(root, game, signal, refreshSummary, cache = new Ma
                     remove.removeAttribute('aria-busy');
                 }
             };
-            return createPlayLog({ ...row, game_name: game.name, icon: game.icon, poster_horizontal: game.poster_horizontal }, remove);
+            return createPlayLog({ ...row, game_name: game.name, icon: game.icon, poster_horizontal: game.poster_horizontal,
+                artwork_crops: game.artwork_crops }, remove);
         }));
         sessionStatus.textContent = rows.length ? '共 ' + rows.length + ' 次' : '这段时间暂无游玩记录。';
         more.hidden = shown >= rows.length;

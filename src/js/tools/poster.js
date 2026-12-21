@@ -84,6 +84,7 @@ async function loadPoster(src, fallback, signal) {
         image.alt = '';
         image.draggable = false;
         image.decoding = 'async';
+        image.dataset.fallback = String(file === fallback);
         image.src = file;
         try {
             await image.decode();

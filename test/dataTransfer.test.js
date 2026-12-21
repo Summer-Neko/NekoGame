@@ -29,6 +29,8 @@ test('profile migration preserves the installation and only cleans managed data 
     const [a,b]=setup(t);
     fs.mkdirSync(path.join(a,'cache/gacha-art'),{recursive:true});
     fs.writeFileSync(path.join(a,'cache/gacha-art/a.webp'),'art');
+    fs.mkdirSync(path.join(a,'cache/game-art'),{recursive:true});
+    fs.writeFileSync(path.join(a,'cache/game-art/icon-test.webp'),'crop');
     fs.writeFileSync(path.join(a,'silver-history-consent-v1'),'yes');
     moveMarker(a);
     const names=transfer(a,b,false,()=>{});
@@ -38,6 +40,7 @@ test('profile migration preserves the installation and only cleans managed data 
     clean(a,names);
     assert.deepEqual(fs.readdirSync(a),['NekoGame.exe']);
     assert.equal(fs.readFileSync(path.join(b,'cache/gacha-art/a.webp'),'utf8'),'art');
+    assert.equal(fs.readFileSync(path.join(b,'cache/game-art/icon-test.webp'),'utf8'),'crop');
 });
 test('use existing never mixes profiles and removes old managed data',t=>{
     const [a,b]=setup(t);
