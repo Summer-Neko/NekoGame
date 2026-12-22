@@ -22,6 +22,7 @@ function createDataSyncWindow() {
         backgroundColor: 'rgba(60,60,60,0.64)',
         frame: false,
         webPreferences: {
+            sandbox: false,
             nodeIntegration: false,
             contextIsolation: true, // 开启上下文隔离
             preload: path.join(__dirname, '../../preload.js')
