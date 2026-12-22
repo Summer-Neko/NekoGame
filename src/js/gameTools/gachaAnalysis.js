@@ -269,12 +269,17 @@ function summarizeGachaDraws(draws, topRank) {
     const top = draws.filter(draw => draw.rank === topRank);
     const intervals = top.map(draw => draw.interval).filter(value => value != null);
     const featuredIntervals = top.map(draw => draw.featuredInterval).filter(value => value != null);
+    const lastTopIndex = draws.findIndex(draw => draw.rank === topRank);
+    const counted = lastTopIndex >= 0 ? draws.length - lastTopIndex : 0;
+    const firstFeaturedIndex = draws.findIndex(draw => draw.rank === topRank && draw.isStandard === false);
+    const featuredCount = top.filter(draw => draw.isStandard === false).length;
+    const featuredCounted = firstFeaturedIndex >= 0 ? draws.length - firstFeaturedIndex : 0;
     const chanceDraws = top.filter(draw => draw.isChance);
     const wins = chanceDraws.filter(draw => draw.isStandard === false).length;
     return {
-        top, intervals,
-        average: intervalMean(intervals),
-        averageFeatured: intervalMean(featuredIntervals),
+        top, intervals, featuredIntervals, counted, featuredCount, featuredCounted,
+        average: top.length ? counted / top.length : null,
+        averageFeatured: featuredCount ? featuredCounted / featuredCount : null,
         wins,
         chances: chanceDraws.length
     };
@@ -356,8 +361,8 @@ function createGachaAnalysis(root, signal, game) {
                 <div class="silver-overview-item" title="当前时间范围内的全部破幕记录"><span>总抽数</span><strong data-silver-metric="total">0</strong></div>
                 <div class="silver-overview-item" title="按破幕记录统计的五星数量"><span>五星</span><strong data-silver-metric="gold">0</strong></div>
                 <div class="silver-overview-item silver-overview-item--purple" title="按破幕记录统计的四星数量"><span>四星</span><strong data-silver-metric="purple">0</strong></div>
-                <div class="silver-overview-item" title="总抽数 ÷ 五星数量（包含当前尚未出五星的尾段）"><span>平均五星</span><strong data-silver-metric="avg">—</strong></div>
-                <div class="silver-overview-item silver-overview-item--purple" title="限时剧目与限时独白的 UP 五星数 ÷ 两个卡池的五星总数（含保底，不是单次随机胜率）"><span>限时 UP 占比</span><strong data-silver-metric="upRate">—</strong></div>
+                <div class="silver-overview-item"><span>平均五星</span><strong data-silver-metric="avg">—</strong></div>
+                <div class="silver-overview-item silver-overview-item--purple"><span>平均UP</span><strong data-silver-metric="avgUp">—</strong></div>
                 <div class="silver-overview-item" title="按 160 反应釜晶体 / 抽折算（1.0 口径，不计抽卡券等实际支付方式）"><span>折算反应釜晶体</span><strong data-silver-metric="crystals">0</strong></div>
             </div></div>
         `;
@@ -367,7 +372,7 @@ function createGachaAnalysis(root, signal, game) {
             <div class="silver-overview-clip"><div class="silver-overview-grid silver-overview--generic">
                 <div class="silver-overview-item" title="当前时间范围内的全部记录"><span>总抽数</span><strong data-overview-metric="total">0</strong></div>
                 <div class="silver-overview-item" title="按最高稀有度统计的数量"><span data-overview-label="top">最高稀有度</span><strong data-overview-metric="top">0</strong></div>
-                <div class="silver-overview-item" title="总抽数 ÷ 最高稀有度数量（包含当前尚未出货的尾段）"><span data-overview-label="avg">平均最高稀有度</span><strong data-overview-metric="avg">—</strong></div>
+                <div class="silver-overview-item"><span data-overview-label="avg">平均最高稀有度</span><strong data-overview-metric="avg">—</strong></div>
                 <div class="silver-overview-item silver-overview-item--purple" title="按 160 抽卡资源 / 抽折算（仅作参考）"><span data-overview-label="currency">折算抽卡资源</span><strong data-overview-metric="currency">0</strong></div>
             </div></div>
         `;
@@ -420,8 +425,9 @@ function createGachaAnalysis(root, signal, game) {
                 metric('gold').textContent = String(stats.overall.counts[5]);
                 metric('purple').textContent = String(stats.overall.counts[4]);
                 metric('avg').textContent = gachaFormatAverage(stats.overall.avg5);
-                metric('upRate').textContent = stats.overall.limitedUpRate == null
-                    ? '—' : stats.overall.limitedUpRate.toFixed(1) + '%';
+                const upCount = cards.reduce((count, card) => count + card.stats.featuredCount, 0);
+                const upCounted = cards.reduce((count, card) => count + card.stats.featuredCounted, 0);
+                metric('avgUp').textContent = upCount ? gachaFormatAverage(upCounted / upCount) : '—';
                 metric('crystals').textContent = stats.overall.spentCrystals.toLocaleString('zh-CN');
             } else {
                 const topLabels = [...new Set(cards.map(card => card.levels[0][1]))];
@@ -435,10 +441,11 @@ function createGachaAnalysis(root, signal, game) {
                 }
                 const total = draws.length;
                 const topCount = cards.reduce((count, card) => count + card.stats.top.length, 0);
+                const counted = cards.reduce((count, card) => count + card.stats.counted, 0);
                 const metric = name => overview.querySelector('[data-overview-metric="' + name + '"]');
                 metric('total').textContent = total.toLocaleString('zh-CN');
                 metric('top').textContent = String(topCount);
-                metric('avg').textContent = total && topCount ? gachaFormatAverage(total / topCount) : '—';
+                metric('avg').textContent = counted && topCount ? gachaFormatAverage(counted / topCount) : '—';
                 metric('currency').textContent = (total * 160).toLocaleString('zh-CN');
                 overview.querySelector('[data-overview-label="top"]').textContent = topLabel;
                 overview.querySelector('[data-overview-label="avg"]').textContent = '平均' + topLabel;
@@ -510,10 +517,10 @@ function createGachaAnalysis(root, signal, game) {
                 </button>
             </div>
             <div class="pool-summary">
-                <div class="pool-avg pool-avg--top" title="按当前时间范围内的完整出货间隔计算">
+                <div class="pool-avg pool-avg--top">
                     <span class="pool-avg-label"></span><strong></strong>
                 </div>
-                <div class="pool-avg pool-avg--featured" title="按常驻名单推算，使用完整的 UP 出货间隔">
+                <div class="pool-avg pool-avg--featured">
                     <span>平均 UP</span><strong></strong>
                 </div>
             </div>
@@ -523,10 +530,6 @@ function createGachaAnalysis(root, signal, game) {
         `;
         element.querySelector('.card-title').textContent = name;
         const silverAll = silver ? silver.computePool(name, silver.toChronological(records)) : null;
-        if (silver) {
-            element.querySelector('.pool-avg--top').title = '该卡池抽数 ÷ 五星数量（包含当前尚未出五星的尾段）';
-            element.querySelector('.pool-avg--featured').title = '按破幕记录中的五星 UP 标记计算';
-        }
         const button = element.querySelector('.pool-open');
         const card = {
             game, name, element, button, levels, topRank, draws, featured,
@@ -552,9 +555,9 @@ function createGachaAnalysis(root, signal, game) {
             card.silverRange = rangeStats;
             element.querySelector('.pool-avg--top strong').textContent = gachaFormatAverage(rangeStats.avg5);
             if (rangeStats.hasUp) {
-                secondary.title = '限时五星 UP 占比 = UP 五星数量 ÷ 五星总数（含保底，不是单次随机胜率）';
-                secondaryLabel.textContent = 'UP 占比';
-                secondaryValue.textContent = rangeStats.upRate == null ? '—' : rangeStats.upRate.toFixed(1) + '%';
+                secondary.removeAttribute('title');
+                secondaryLabel.textContent = '平均UP';
+                secondaryValue.textContent = gachaFormatAverage(stats.averageFeatured);
             } else {
                 secondary.title = '当前时间范围内获得的五星物品数量';
                 secondaryLabel.textContent = '五星次数';
@@ -577,7 +580,7 @@ function createGachaAnalysis(root, signal, game) {
         }
         element.querySelector('.pool-avg--top strong').textContent = gachaFormatAverage(stats.average);
         if (card.featured) {
-            secondary.title = '按当前时间范围内的完整 UP 出货间隔计算';
+            secondary.removeAttribute('title');
             secondaryLabel.textContent = '平均 UP';
             secondaryValue.textContent = gachaFormatAverage(stats.averageFeatured);
         } else {
@@ -648,7 +651,7 @@ function createGachaAnalysis(root, signal, game) {
         const { panel, filtered, levels, stats } = card;
         const rule = gachaPityRules[game]?.[card.silverDef?.name || card.name];
         const fixed = silver ? !card.silverRange?.hasUp : !card.featured;
-        const estimate = stats.average ?? (stats.top.length ? filtered.length / stats.top.length : null);
+        const estimate = stats.average;
         const rating = getPoolRating({
             average: estimate,
             averageFeatured: fixed || card.featured?.chance === 1 ? null : stats.averageFeatured
@@ -704,19 +707,19 @@ function createGachaAnalysis(root, signal, game) {
             const title = insight.querySelector('.pool-career');
             title.textContent = rating || '手气待揭晓';
             decorateRating(title, rating);
-            title.title = !rating ? '出货后解锁娱乐评级' : stats.average == null ? '样本不足，按区间总抽数与出货数暂估' :
-                    !fixed && card.featured?.chance !== 1 && stats.averageFeatured != null ? '按平均 UP 间隔评级' : '按最高稀有度出货间隔评级';
+            title.title = !rating ? '出货后解锁娱乐评级' :
+                    !fixed && card.featured?.chance !== 1 && stats.averageFeatured != null ? '按平均 UP 间隔评级' : '按截止最后一个最高稀有度的抽数评级';
             insight.querySelector('.pool-win-rate').textContent = stats.chances ? (stats.wins / stats.chances * 100).toFixed(1) + '%' : '—';
             insight.querySelector('.pool-win-sample').textContent = stats.chances ? stats.wins + ' / ' + stats.chances + ' 次' : '';
             if (silver) {
                 const metric = insight.querySelector('.pool-win-rate').parentElement;
                 const rangeSilver = card.silverRange;
                 if (rangeSilver?.hasUp) {
-                    metric.title = '限时五星 UP 占比 = UP 五星数量 ÷ 五星总数（含保底，不是单次随机胜率）';
-                    metric.querySelector('span').textContent = 'UP 占比';
-                    metric.querySelector('strong').textContent = rangeSilver.upRate == null ? '—' : rangeSilver.upRate.toFixed(1) + '%';
-                    metric.querySelector('.pool-win-sample').textContent = rangeSilver.upCount + rangeSilver.offCount
-                        ? rangeSilver.upCount + ' / ' + (rangeSilver.upCount + rangeSilver.offCount) + ' 金' : '';
+                    metric.removeAttribute('title');
+                    metric.querySelector('span').textContent = '平均UP';
+                    metric.querySelector('strong').textContent = gachaFormatAverage(stats.averageFeatured);
+                    metric.querySelector('.pool-win-sample').textContent = stats.featuredCount
+                        ? stats.featuredCount + ' 次 UP' : '';
                 } else {
                     metric.title = '按破幕记录的颜色统计';
                     metric.querySelector('span').textContent = '五星 / 四星';

@@ -58,10 +58,56 @@ test('only non-guaranteed attempts contribute to the featured win rate', () => {
     assert.equal(stats.chances, 2);
     assert.equal(stats.wins, 1);
     assert.equal(stats.average, 1);
-    assert.equal(stats.averageFeatured, 1.5);
+    assert.equal(stats.averageFeatured, 4 / 3);
+    assert.equal(stats.featuredIntervals.length, 2);
+    assert.equal(stats.featuredCount, 3);
     const recent = summarizeGachaDraws(draws.slice(0, 2), 5);
     assert.equal(recent.chances, 1);
     assert.equal(recent.wins, 1);
+});
+
+test('average top-rarity pulls stop at the newest top-rarity result and ignore the trailing pulls', () => {
+    const records = [
+        pull('2026-12-09', 3), pull('2026-12-08', 3),
+        pull('2026-12-07', 5), pull('2026-12-06', 3),
+        pull('2026-12-05', 3), pull('2026-12-04', 5),
+        pull('2026-12-03', 3)
+    ];
+    const draws = preparePoolDraws(records, 5);
+    const stats = summarizeGachaDraws(draws, 5);
+    assert.equal(stats.top.length, 2);
+    assert.equal(stats.counted, 5);
+    assert.equal(stats.average, 2.5);
+    const onlyTrailing = summarizeGachaDraws(draws.slice(0, 2), 5);
+    assert.equal(onlyTrailing.top.length, 0);
+    assert.equal(onlyTrailing.average, null);
+});
+
+test('Silver UP records use the same complete interval average as other featured pools', () => {
+    const records = [
+        { timestamp: '2026-12-08 10:00:00', quality_level: 5, is_up: 1, name: 'UP' },
+        { timestamp: '2026-12-07 10:00:00', quality_level: 5, is_up: 0, name: 'off' },
+        { timestamp: '2026-12-06 10:00:00', quality_level: 5, is_up: 1, name: 'UP' },
+        { timestamp: '2026-12-05 10:00:00', quality_level: 3, is_up: 0 }
+    ];
+    const draws = preparePoolDraws(records, 5, record => record.is_up ? false : undefined);
+    const stats = summarizeGachaDraws(draws, 5);
+    assert.equal(stats.averageFeatured, 2);
+    assert.equal(stats.average, 4 / 3);
+    const firstUpRecords = [
+        { timestamp: '2026-12-08 10:00:00', quality_level: 5, is_up: 1, name: 'UP' },
+        { timestamp: '2026-12-07 10:00:00', quality_level: 3, is_up: 0 },
+        { timestamp: '2026-12-06 10:00:00', quality_level: 3, is_up: 0 }
+    ];
+    const firstUp = summarizeGachaDraws(
+        preparePoolDraws(firstUpRecords, 5, record => record.is_up ? false : undefined), 5);
+    assert.equal(firstUp.featuredCount, 1);
+    assert.equal(firstUp.averageFeatured, 3);
+    const trailingAfterUp = firstUpRecords.concat([
+        { timestamp: '2026-12-09 10:00:00', quality_level: 3, is_up: 0 }
+    ]);
+    assert.equal(summarizeGachaDraws(
+        preparePoolDraws(trailingAfterUp, 5, record => record.is_up ? false : undefined), 5).averageFeatured, 3);
 });
 
 test('silver and other pool ratings only use the shared twelve titles', () => {

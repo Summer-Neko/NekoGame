@@ -146,7 +146,8 @@
         else status = anchored ? 'known' : 'lower_bound';
         const remaining = hard && (status === 'known' || status === 'lower_bound') ? hard - current : null;
         const fiveCount = counts[5];
-        const avg5 = fiveCount ? round(pulls.length / fiveCount, 2) : null;
+        const lastFivePull = fiveStars.length ? fiveStars[fiveStars.length - 1].pullNo : 0;
+        const avg5 = fiveCount ? round(lastFivePull / fiveCount, 2) : null;
         const expectedAvg = definition.rate ? round(1 / definition.rate, 1) : null;
         return {
             poolId: pid,
@@ -167,6 +168,7 @@
             spentCrystals: pulls.length * CRYSTALS_PER_PULL,
             remainingCrystals: remaining === null ? null : remaining * CRYSTALS_PER_PULL,
             avg5,
+            countedPulls: lastFivePull,
             expectedAvg,
             upCount,
             offCount,
@@ -214,6 +216,7 @@
         }
         fiveStars.sort((a, b) => String(b.date).localeCompare(String(a.date)));
         const total = pulls.length;
+        const countedPulls = pools.reduce((sum, pool) => sum + pool.countedPulls, 0);
         return {
             pools,
             fiveStars,
@@ -221,7 +224,7 @@
                 total,
                 counts,
                 spentCrystals: total * CRYSTALS_PER_PULL,
-                avg5: counts[5] ? round(total / counts[5], 2) : null,
+                avg5: counts[5] ? round(countedPulls / counts[5], 2) : null,
                 limitedUp,
                 limitedOff,
                 limitedUpRate: limitedUp + limitedOff ? safePct(limitedUp, limitedUp + limitedOff) : null

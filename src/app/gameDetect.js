@@ -66,6 +66,14 @@ const CATALOG = [
             'Silver Palace/SilverPalace/Binaries/Win64/SilverPalaceClient.exe', 'SilverPalace/Binaries/Win64/SilverPalaceClient.exe']
     },
     {
+        id: 'neverness', name: '异环', category: '二游',
+        aliases: ['异环', '異環', 'Neverness to Everness', 'Neverness To Everness', 'NevernessToEverness'],
+        exeNames: ['HTGame.exe'],
+        exePaths: ['Client/WindowsNoEditor/HT/Binaries/Win64/HTGame.exe',
+            'WindowsNoEditor/HT/Binaries/Win64/HTGame.exe',
+            'HT/Binaries/Win64/HTGame.exe', 'HTGame.exe']
+    },
+    {
         id: 'honkai3', name: '崩坏3', category: '二游',
         aliases: ['崩坏3', '崩壞3', '崩坏3rd', '崩壞3rd', 'Honkai Impact 3rd'],
         exeNames: ['BH3.exe'], exePaths: ['BH3.exe', 'Game/BH3.exe']
@@ -252,10 +260,10 @@ function matchCatalogByName(value) {
     return best;
 }
 
-/** 目录本身或上两级目录名称命中目录时返回游戏定义与真正的游戏根目录。 */
+/** 目录本身或上层目录名称命中时返回游戏定义与真正的游戏根目录。 */
 function matchCatalogForDirectory(directory) {
     let current = path.resolve(directory);
-    for (let depth = 0; depth < 3; depth++) {
+    for (let depth = 0; depth < 6; depth++) {
         const definition = matchCatalogByName(path.basename(current));
         if (definition) return { definition, root: current };
         const parent = path.dirname(current);

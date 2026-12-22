@@ -89,6 +89,10 @@ test('catalog matches popular gacha, online and single-player games', () => {
     assert.equal(matchCatalogByName('絕區零')?.id, 'zzz');
     assert.equal(matchCatalogByName('鳴潮')?.id, 'wuthering');
     assert.equal(matchCatalogByName('白銀之城')?.id, 'silverpalace');
+    assert.equal(matchCatalogByName('异环')?.id, 'neverness');
+    assert.equal(matchCatalogByName('異環')?.id, 'neverness');
+    assert.equal(matchCatalogByName('Neverness to Everness')?.id, 'neverness');
+    assert.equal(matchCatalogByName('Neverness To Everness')?.id, 'neverness');
     assert.equal(matchCatalogByName('三角洲行動')?.id, 'deltaforce');
     assert.equal(matchCatalogByName('英雄聯盟')?.id, 'lol');
     assert.equal(matchCatalogByName('艾爾登法環')?.id, 'eldenring');
@@ -111,6 +115,14 @@ test('catalog directory matching also checks parents for launcher/anticheat path
     assert.equal(delta.root, path.resolve('C:', 'Neko', 'Games', 'Delta Force'));
 
     assert.equal(matchCatalogForDirectory(path.join('D:', 'Games', 'SilverPalaceLauncherCN'))?.definition.id, 'silverpalace');
+
+    const neverness = matchCatalogForDirectory(path.join('D:', 'Games', '异环', 'Client'));
+    assert.equal(neverness?.definition.id, 'neverness');
+    assert.equal(neverness.root, path.resolve('D:', 'Games', '异环'));
+    const deepNeverness = matchCatalogForDirectory(path.join('D:', 'Games', '异环', 'Client',
+        'WindowsNoEditor', 'HT', 'Binaries', 'Win64'));
+    assert.equal(deepNeverness?.definition.id, 'neverness');
+    assert.equal(deepNeverness.root, path.resolve('D:', 'Games', '异环'));
 });
 
 test('parses Steam manifests and library folder files', () => {
@@ -158,4 +170,10 @@ test('finds expected executables and skips installers/launchers for generic Stea
     await fs.rm(path.join(gameDir, 'SomeGame.exe'));
     // 只有启动器 / 安装器 / 辅助程序时不应误选。
     assert.equal(await findGenericExecutable(gameDir), null);
+
+    const nevernessRoot = path.join(root, 'Neverness To Everness');
+    const nevernessExe = path.join(nevernessRoot, 'Client', 'WindowsNoEditor', 'HT', 'Binaries', 'Win64', 'HTGame.exe');
+    await fs.mkdir(path.dirname(nevernessExe), { recursive: true });
+    await fs.writeFile(nevernessExe, Buffer.alloc(2048));
+    assert.equal(await findExecutable(nevernessRoot, matchCatalogByName('异环')), nevernessExe);
 });

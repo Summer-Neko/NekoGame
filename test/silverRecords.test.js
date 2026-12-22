@@ -208,7 +208,7 @@ test('silver stats follow limited-character UP pity rules', () => {
     assert.equal(st.upCount, 1);
     assert.equal(st.offCount, 1);
     assert.equal(st.upRate, 50);
-    assert.equal(st.avg5, 10);
+    assert.equal(st.avg5, 8.5);
     assert.equal(st.expectedAvg, 71.4);
     assert.equal(st.hasUp, true);
     assert.equal(st.spentCrystals, 20 * 160);
@@ -250,6 +250,7 @@ test('debut and overall statistics match the reference calculations', () => {
     const summary = SilverStats.computeAll(rows);
     assert.equal(summary.overall.total, 12);
     assert.equal(summary.overall.counts[5], 1);
+    assert.equal(summary.overall.avg5, 11);
     assert.equal(summary.pools.length, 5);
     assert.equal(summary.fiveStars.length, 1);
     assert.equal(summary.fiveStars[0].poolId, '2001');
