@@ -115,6 +115,7 @@ test('catalog directory matching also checks parents for launcher/anticheat path
     assert.equal(delta.root, path.resolve('C:', 'Neko', 'Games', 'Delta Force'));
 
     assert.equal(matchCatalogForDirectory(path.join('D:', 'Games', 'SilverPalaceLauncherCN'))?.definition.id, 'silverpalace');
+    assert.equal(matchCatalogForDirectory(path.join('D:', 'Games', 'SilverPalaceLauncherGlobal'))?.definition.id, 'silverpalace');
 
     const neverness = matchCatalogForDirectory(path.join('D:', 'Games', '异环', 'Client'));
     assert.equal(neverness?.definition.id, 'neverness');
