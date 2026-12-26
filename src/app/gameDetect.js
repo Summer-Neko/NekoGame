@@ -60,7 +60,7 @@ const CATALOG = [
     },
     {
         id: 'silverpalace', name: '白银之城', category: '二游',
-        aliases: ['白银之城', '白銀之城', 'Silver Palace', 'SilverPalace', 'SilverPalaceLauncherCN'],
+        aliases: ['白银之城', '白銀之城', 'Silver Palace', 'SilverPalace', 'SilverPalaceLauncherCN', 'SilverPalaceLauncherGlobal'],
         exeNames: ['SilverPalaceClient.exe'],
         exePaths: ['SilverPalaceClient.exe', 'Silver Palace/SilverPalaceClient.exe',
             'Silver Palace/SilverPalace/Binaries/Win64/SilverPalaceClient.exe', 'SilverPalace/Binaries/Win64/SilverPalaceClient.exe']

@@ -483,7 +483,7 @@ function createGachaAnalysis(root, signal, game) {
             const empty = document.createElement('p');
             empty.className = 'analysis-empty';
             empty.textContent = game === 'silver'
-                ? '暂无破幕记录。请先启动白银之城国服 PC 客户端并登录，再点击刷新数据。'
+                ? '暂无破幕记录。请先启动白银之城 PC 客户端（国服或国际服）并登录，再点击刷新数据。'
                 : '暂无抽卡记录。打开游戏内的记录页面后，点击刷新数据。';
             container.append(empty);
         }
