@@ -1,6 +1,8 @@
 // silver_gacha 表结构与持久化（接收 better-sqlite3 的 Database 实例，便于独立测试）。
 'use strict';
 
+const { isValidStoredUid } = require('./silverIdentity');
+
 const SILVER_SCHEMA_SQL = 'CREATE TABLE IF NOT EXISTS silver_gacha (' +
     'uid TEXT NOT NULL, id TEXT NOT NULL, time TEXT NOT NULL, position INTEGER NOT NULL, ' +
     'record TEXT NOT NULL, PRIMARY KEY (uid, id))';
@@ -12,7 +14,7 @@ function all(database, sql, args = []) {
 }
 
 function assertUid(uid) {
-    if (!/^\d{1,24}$/.test(String(uid))) throw new Error('请检查角色 UID。');
+    if (!isValidStoredUid(uid)) throw new Error('请检查角色 UID。');
 }
 
 /**

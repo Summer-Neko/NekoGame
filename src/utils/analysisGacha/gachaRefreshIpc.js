@@ -10,9 +10,12 @@ ipcMain.handle('wait-for-gacha-refresh', (event, channel) => {
 });
 
 function registerGachaRefresh(channel, route, refresh) {
-    ipcMain.handle(channel, event => {
+    ipcMain.handle(channel, (event, selected = 'auto') => {
         const current = activeRefreshes.get(channel);
         if (current) {
+            if (current.selected !== selected) {
+                return { success: false, message: '其他区服正在同步，请完成后再刷新。' };
+            }
             current.attach(event.sender);
             return current.pending;
         }
@@ -26,10 +29,10 @@ function registerGachaRefresh(channel, route, refresh) {
             latestStatus = message;
             for (const sender of senders) sendStatus(sender, message);
         };
-        const pending = Promise.resolve().then(() => refresh(report))
+        const pending = Promise.resolve().then(() => refresh(report, selected))
             .finally(() => activeRefreshes.delete(channel));
         activeRefreshes.set(channel, {
-            pending,
+            pending, selected,
             attach(sender) {
                 senders.add(sender);
                 if (latestStatus) sendStatus(sender, latestStatus);

@@ -29,6 +29,9 @@ const { initializeDatabase, getSetting, setSetting} = require('./app/database');
 const { startGameTracking, sendRunningStatus } = require('./app/gameTracker');
 const { syncBackgroundMute, updateBackgroundMuteRunning, stopBackgroundMute } = require('./app/backgroundMute');
 const { initializeUpdater } = require('./app/update');
+const {
+    recoverSilverBiliCapture, hasActiveSilverBiliCapture, shutdownSilverBiliCapture
+} = require('./utils/analysisGacha/silverBiliProxy');
 
 
 let tray = null;
@@ -38,7 +41,18 @@ global.mainWindow = mainWindow; // 将 mainWindow 保存在全局对象中
 // let isWindowVisible = true;
 let minimizeToTraySetting = false;
 let quitting = false;
-app.on('before-quit', () => { quitting = true; stopBackgroundMute(); });
+let silverBiliCleaning = false;
+app.on('before-quit', (event) => {
+    quitting = true;
+    stopBackgroundMute();
+    if (!hasActiveSilverBiliCapture()) return;
+    event.preventDefault();
+    if (silverBiliCleaning) return;
+    silverBiliCleaning = true;
+    shutdownSilverBiliCapture()
+        .catch(error => console.error('清理白银之城临时网络设置失败:', error?.message || error))
+        .finally(() => { silverBiliCleaning = false; app.quit(); });
+});
 
 
 function createTray() {
@@ -192,6 +206,11 @@ const { loadBackground } = require('./utils/settings/background');
 require('./app/appIPC');
 app.whenReady().then(async () => {
     await initializeDatabase();
+    try {
+        await recoverSilverBiliCapture();
+    } catch (error) {
+        console.error('恢复白银之城临时网络设置失败:', error?.message || error);
+    }
     try {
         require('./app/settings/gameArtwork').migrateGameArtwork(require('./app/database').db,
             app.getPath('userData'), process.env.NEKO_GAME_FOLDER_PATH);

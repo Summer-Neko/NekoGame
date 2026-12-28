@@ -4,12 +4,14 @@ const { randomUUID } = require('node:crypto');
 const { db, db2 } = require('../../app/database');
 const { registerGachaRefresh } = require('./gachaRefreshIpc');
 const {
-    discoverGameRoots, loadSession, syncAll, wipeSession, SilverSessionError, SilverApiError
+    discoverSilverClients, loadSession, resolveGachaProfile, syncAll, wipeSession, SilverSessionError, SilverApiError
 } = require('./silverHeSdk');
 const { hasSilverTokenConsent, grantSilverTokenConsent, revokeSilverTokenConsent } = require('./silverConsent');
-const { normalizeOfficialRows, parseSilverImport, buildExportPayload } = require('./silverRecords');
+const { normalizeOfficialRows, parseSilverImport, parseBiliImport, buildExportPayload } = require('./silverRecords');
 const { saveRecords, loadRecords, getUids, assertUid } = require('./silverStore');
+const { storedUidFor } = require('./silverIdentity');
 const { POOL_DEFS } = require('./silverPools');
+const { startSilverBiliCapture, SilverBiliCaptureError } = require('./silverBiliProxy');
 
 function libraryGamePaths() {
     return new Promise(resolve => {
@@ -31,21 +33,33 @@ function publicError(error, fallback) {
     return /^(请|找不到|未找到|读不到|本地|登录态|破幕记录|官方记录|文件|读取|第|未能识别|缺少|无效|UP)/.test(message) ? message : fallback;
 }
 
+async function clients() {
+    return discoverSilverClients(await libraryGamePaths());
+}
+
+ipcMain.handle('silver-channels', async () => [...new Set((await clients()).map(item => item.channel))]);
+
 // 每次刷新都会重新读取本机 HeSDK 登录态并换取一次性 ticket，不依赖浏览器缓存里的短期链接。
-registerGachaRefresh('fetchSilverRecords', 'gachaSilver', async report => {
+registerGachaRefresh('fetchSilverRecords', 'gachaSilver', async (report, selected) => {
     let uid;
     let session;
     try {
+        if (!['auto', 'cn', 'global', 'asia', 'hmt', 'eu', 'na'].includes(selected)) {
+            return { success: false, message: 'B 服请在「刷新数据」的指引中打开游戏内破幕记录进行同步。' };
+        }
         if (!await hasSilverTokenConsent(db)) {
             const message = '需要先同意使用白银之城客户端令牌，才能读取破幕记录。';
             report(message);
             return { success: false, consentRequired: true, uid, message };
         }
         report('正在查找白银之城登录状态…');
-        const roots = await discoverGameRoots(await libraryGamePaths());
-        session = await loadSession(roots);
-        uid = session.roleId;
-        report('正在验证登录状态并读取破幕记录，请稍候…');
+        const available = await clients();
+        const roots = available.filter(({channel}) => channel !== 'bili' &&
+            (selected === 'auto' || channel === (selected === 'cn' ? 'cn' : 'global'))).map(item => item.root);
+        session = await loadSession(roots, selected);
+        const profile = resolveGachaProfile(session, selected);
+        uid = storedUidFor(profile, session.roleId);
+        report('正在读取' + profile.label + '破幕记录，请稍候…');
         const { pools, errors } = await syncAll(session, { report });
         const poolIds = Object.keys(pools);
         if (!poolIds.length) {
@@ -60,7 +74,7 @@ registerGachaRefresh('fetchSilverRecords', 'gachaSilver', async report => {
         for (const poolId of poolIds) {
             let records;
             try {
-                records = normalizeOfficialRows(poolId, pools[poolId]);
+                records = normalizeOfficialRows(poolId, pools[poolId], profile.timeoffset / 3600);
             } catch (error) {
                 allErrors.push({ poolId, poolName: POOL_DEFS[poolId]?.name || poolId, message: error.message });
                 continue;
@@ -86,8 +100,9 @@ registerGachaRefresh('fetchSilverRecords', 'gachaSilver', async report => {
             + failedNames.join('、') + '读取失败，旧数据已保留。';
         else if (!read) message = '当前账号还没有破幕记录。';
         else message = '已读取 ' + read + ' 条破幕记录，新增 ' + inserted + ' 条。';
+        message = profile.label + ' · ' + message;
         report(message);
-        return { success: true, uid, message, inserted, total: read, errors: allErrors };
+        return { success: true, partial: failedNames.length > 0, uid, message, inserted, total: read, errors: allErrors };
     } catch (error) {
         const message = publicError(error, '读取失败，请重新启动游戏并登录后再试。');
         console.error('读取白银之城破幕记录失败:', error?.message || error);
@@ -102,10 +117,69 @@ ipcMain.handle('get-silver-token-consent', () => hasSilverTokenConsent(db));
 ipcMain.handle('accept-silver-token-consent', () => grantSilverTokenConsent(db));
 ipcMain.handle('revoke-silver-token-consent', () => revokeSilverTokenConsent(db));
 
+let silverBiliSession = null;
+let silverBiliStarting = false;
+let silverBiliStopRequested = false;
+
+ipcMain.handle('start-silver-bili-capture', async event => {
+    const sender = event.sender;
+    if (silverBiliStarting || silverBiliSession) {
+        return { success: false, message: 'B 服同步已在进行中，请先结束当前同步。' };
+    }
+    silverBiliStarting = true;
+    silverBiliStopRequested = false;
+    let gone = false;
+    let session = null;
+    const onDestroyed = () => {
+        gone = true;
+        if (session) void session.stop();
+    };
+    sender.once('destroyed', onDestroyed);
+    try {
+        const onPool = async ({ poolId, uid, rows }) => {
+            if (!/^\d{1,24}$/.test(String(uid))) throw new SilverBiliCaptureError('B 服角色 UID 无效。');
+            const records = normalizeOfficialRows(poolId, rows, 8);
+            return await saveRecords(db2, uid, records);
+        };
+        session = await startSilverBiliCapture({
+            onProgress: state => {
+                if (!sender.isDestroyed()) sender.send('silver-bili-progress', state);
+            },
+            onPool
+        });
+        silverBiliSession = session;
+        if (gone || silverBiliStopRequested) void session.stop();
+        return await session.finished;
+    } catch (error) {
+        return {
+            success: false,
+            message: error instanceof SilverBiliCaptureError
+                ? error.message : '无法启动 B 服同步，请关闭其他代理类应用后重试。'
+        };
+    } finally {
+        silverBiliStarting = false;
+        silverBiliStopRequested = false;
+        silverBiliSession = null;
+        try { sender.removeListener('destroyed', onDestroyed); } catch { /* 窗口已销毁 */ }
+    }
+});
+
+ipcMain.handle('stop-silver-bili-capture', () => {
+    if (silverBiliSession) {
+        void silverBiliSession.stop();
+        return { success: true };
+    }
+    if (silverBiliStarting) {
+        silverBiliStopRequested = true;
+        return { success: true };
+    }
+    return { success: false, message: '当前没有正在进行的 B 服同步。' };
+});
+
 ipcMain.handle('get-silver-uids', async () => getUids(db2));
 
 ipcMain.handle('get-silver-records', async (_event, uid) => {
-    if (!/^\d{1,24}$/.test(String(uid))) return [];
+    try { assertUid(uid); } catch { return []; }
     return loadRecords(db2, uid);
 });
 
@@ -134,7 +208,7 @@ ipcMain.handle('export-silver-records', async (_event, uid) => {
     }
 });
 
-ipcMain.handle('import-silver-records', async (_event, fallbackUid) => {
+ipcMain.handle('import-silver-records', async (_event, fallbackUid, channel) => {
     const selected = await dialog.showOpenDialog({
         properties: ['openFile'], filters: [{ name: '破幕记录', extensions: ['json'] }]
     });
@@ -148,7 +222,8 @@ ipcMain.handle('import-silver-records', async (_event, fallbackUid) => {
         } catch {
             throw new Error('文件不是有效的 JSON。');
         }
-        const { uid, records } = parseSilverImport(data, fallbackUid);
+        const { uid, records } = channel === 'bili'
+            ? parseBiliImport(data, fallbackUid) : parseSilverImport(data, fallbackUid);
         if (!records.length) return { success: false, message: '文件中没有可导入的破幕记录。' };
         const result = await saveRecords(db2, uid, records);
         return {

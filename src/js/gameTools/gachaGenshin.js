@@ -33,74 +33,13 @@ window.gachaGenshinInit = function (root, signal) {
     }
 
     function gachaGenshinInit() {
-        initSettingsMenu();
+        mountGachaSettings(root, signal, 'genshin', { poolVisibility, loadGachaRecords, openDeleteByTimeModal });
         mountGachaRefresh(root, signal, 'fetchGenshinGachaData', async result => {
             const preferredUid = result?.uid || await window.electronAPI.invoke('get-last-genshin-uid');
             if (signal.aborted) return;
             const selected = await loadPlayerUIDs(preferredUid);
             if (!signal.aborted) await loadGachaRecords(selected);
         });
-    }
-
-    function initSettingsMenu() {
-      const btn = byId('settings-btn');
-      const menu = byId('settings-menu');
-
-      btn.setAttribute('aria-haspopup', 'menu');
-      menu.setAttribute('role', 'menu');
-      menu.classList.remove('hidden');
-      menu.querySelectorAll('button').forEach(item => item.setAttribute('role', 'menuitem'));
-      const dropdown = mountDropdown(btn, menu, signal);
-      const closeMenu = () => dropdown.close(true);
-      mountGachaCommonItems(root, signal, closeMenu, loadGachaRecords);
-
-      byId('menu-clear-url-cache').addEventListener('click', async () => {
-        closeMenu();
-        try {
-          const result = await window.electronAPI.invoke('clear-genshin-url-cache');
-          // 兼容你常用返回：{success, message}
-          if (result?.success !== undefined) animationMessage(result.success, result.message);
-          else animationMessage(true, '已清除 URL 缓存文件');
-        } catch (err) {
-          animationMessage(false, `清除失败\n${err.message}`);
-        }
-      });
-
-      // 导出数据
-      byId('exportGenshin').addEventListener('click', async () => {
-          closeMenu();
-          await handleExport('Genshin', 'get-genshin-player-uids', 'export-genshin-data');
-      });
-
-      // 导入数据
-      byId('importGenshin').addEventListener('click', async () => {
-            closeMenu();
-            byId('importGenshin').disabled = true;
-            byId('importGenshin').setAttribute('aria-busy', 'true');
-            byId('importGenshin').innerText = '请等待...';
-            try {
-                const result = await window.electronAPI.invoke('import-genshin-data');
-                animationMessage(result.success, result.message);
-            } catch (error) {
-                console.error('导入数据时发生错误:', error);
-                animationMessage(false, '导入失败\n' + error.message);
-            } finally {
-                byId('importGenshin').disabled = false;
-                byId('importGenshin').removeAttribute('aria-busy');
-                byId('importGenshin').innerText = '导入数据';
-            }
-      });
-
-      // 隐藏卡池
-      byId('menu-hide-pools').addEventListener('click', async () => {
-        closeMenu();
-        poolVisibility.open();
-      });
-      // 按时间删除抽卡数据
-      byId('menu-delete-by-time').addEventListener('click', () => {
-        closeMenu();
-        openDeleteByTimeModal(); // 新弹窗
-    });
     }
 
     async function openDeleteByTimeModal() {

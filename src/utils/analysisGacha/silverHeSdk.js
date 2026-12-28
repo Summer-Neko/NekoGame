@@ -23,7 +23,12 @@ const SDK_DC_APPID_GLOBAL = 'silver_pcen_prod';
 const SDK_SERVER_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkd8yy112w3su3dipez5r14KmsZ1U7Yz4lWB6KOwQgbSg5i2/c6c1qwPaVvNngZq5TNw6itYAlIn7U5MrLcT5GQ==';
 const P256_SPKI_PREFIX = Buffer.from('3059301306072a8648ce3d020106082a8648ce3d030107034200', 'hex');
 const GACHA_HOST = 'pd-release-cn-gacha.happyelement.com.cn';
-const GACHA_HOST_GLOBAL = 'pd-release-asia-gacha.silverpalacegame.com';
+const GLOBAL_WORLDS = new Map([
+    ['976', { region: 'asia', label: '亚洲服', timeoffset: 28800 }],
+    ['977', { region: 'hmt', label: '港澳台服', timeoffset: 28800 }],
+    ['978', { region: 'eu', label: '欧洲服', timeoffset: 3600 }],
+    ['979', { region: 'na', label: '美洲服', timeoffset: -18000 }]
+]);
 const GACHA_SECRET = 'x8flJNZFMnUbEoJtueR2cyr0ytNEfs7h';
 const GACHA_LIST_PATH = '/server/index.php/gacha/get_list';
 
@@ -31,17 +36,35 @@ const SILVER_REGIONS = {
     cn: {
         id: 'cn', label: '国服', launcherName: 'SilverPalaceLauncherCN',
         sdkBaseUrl: SDK_BASE_URL, dcAppId: SDK_DC_APPID,
-        gachaHost: GACHA_HOST, region: 'cn', lang: 'c_zh'
+        gachaHost: GACHA_HOST, region: 'cn', timeoffset: 28800, lang: 'c_zh'
     },
     global: {
         id: 'global', label: '国际服', launcherName: 'SilverPalaceLauncherGlobal',
         sdkBaseUrl: SDK_BASE_URL_GLOBAL, dcAppId: SDK_DC_APPID_GLOBAL,
-        gachaHost: GACHA_HOST_GLOBAL, region: 'asia', lang: 'c_zh'
+        lang: 'c_zh'
     }
 };
 
 function getRegionDef(region) {
-    return SILVER_REGIONS[region] || SILVER_REGIONS.cn;
+    if (!Object.hasOwn(SILVER_REGIONS, region)) throw new SilverSessionError('无法识别客户端区服。', 'region');
+    return SILVER_REGIONS[region];
+}
+
+// 客户端决定登录服务，已登录角色的 world_id 决定破幕服务。绝不替换角色的区服 ID。
+function resolveGachaProfile(session, selected = 'auto') {
+    const client = getRegionDef(session.region);
+    const serverId = String(session.serverId || session.world_id || '').trim();
+    if (!serverId) throw new SilverSessionError('无法识别角色区服，请进入游戏后再试。', 'region');
+    let profile = client;
+    if (client.id === 'global') {
+        const world = GLOBAL_WORLDS.get(serverId);
+        if (!world) throw new SilverSessionError('无法识别国际服区服，请先在游戏中登录目标角色。', 'region');
+        profile = { ...client, ...world, gachaHost: 'pd-release-' + world.region + '-gacha.silverpalacegame.com' };
+    }
+    if (selected !== 'auto' && selected !== profile.region && !(selected === 'global' && client.id === 'global')) {
+        throw new SilverSessionError('当前登录的是' + profile.label + '，请在游戏中切换至所选区服后再刷新。', 'region');
+    }
+    return { ...profile, serverId };
 }
 
 class SilverSessionError extends Error {
@@ -163,11 +186,12 @@ function collectPathStrings(value, output) {
     }
 }
 
-async function launcherBindingSeeds() {
-    const appData = process.env.APPDATA;
+const launchers = { cn: 'SilverPalaceLauncherCN', bili: 'SilverPalaceLauncherBilibili', global: 'SilverPalaceLauncherGlobal' };
+
+async function launcherBindingSeeds(appData) {
     if (!appData) return [];
     const seeds = [];
-    for (const launcher of ['SilverPalaceLauncherCN', 'SilverPalaceLauncherGlobal']) {
+    for (const [channel, launcher] of Object.entries(launchers)) {
         const file = path.join(appData, launcher, 'game_install_binding.conf.dat');
         let text;
         try {
@@ -175,14 +199,16 @@ async function launcherBindingSeeds() {
         } catch {
             continue;
         }
+        const paths = [];
         try {
-            collectPathStrings(JSON.parse(text), seeds);
+            collectPathStrings(JSON.parse(text), paths);
         } catch {
             for (const match of text.matchAll(/"([^"]+)"/g)) {
                 const value = match[1].replace(/\\\\/g, '\\');
-                if (/silver\s*palace/i.test(value)) seeds.push(value);
+                if (/silver\s*palace/i.test(value)) paths.push(value);
             }
         }
+        for (const value of paths) seeds.push({ value, channel });
     }
     return seeds;
 }
@@ -232,12 +258,11 @@ async function uninstallRegistrySeeds() {
  * 找到本机所有可用的白银之城游戏根目录。
  * @param {string[]} knownPaths 游戏库中保存的 exe 路径（可为空）。
  */
-async function discoverGameRoots(knownPaths = []) {
+async function discoverSilverClients(knownPaths = [], { appData = process.env.APPDATA, fallback = true } = {}) {
     const seeds = [];
-    if (process.env.SILVER_PALACE_GAME) seeds.push(process.env.SILVER_PALACE_GAME);
+    if (fallback && process.env.SILVER_PALACE_GAME) seeds.push(process.env.SILVER_PALACE_GAME);
     seeds.push(...(Array.isArray(knownPaths) ? knownPaths : [knownPaths]));
-    seeds.push(...await launcherBindingSeeds());
-    for (const launcher of ['SilverPalaceLauncherCN', 'SilverPalaceLauncherGlobal']) {
+    for (const launcher of fallback ? [launchers.cn, launchers.global] : []) {
         seeds.push(
             'D:\\downloads\\' + launcher + '\\Silver Palace\\SilverPalace',
             'C:\\downloads\\' + launcher + '\\Silver Palace\\SilverPalace',
@@ -247,35 +272,47 @@ async function discoverGameRoots(knownPaths = []) {
     }
     const roots = [];
     const seen = new Set();
-    async function add(item) {
+    async function add(item, channel) {
         const root = await normalizeGameRoot(item);
         if (!root) return;
         const key = root.toLowerCase();
         if (seen.has(key)) return;
+        // Both CN distributions have Saved/HeSDK. A launcher binding takes priority over that folder.
+        if (!channel) {
+            if (/bilibili/i.test(root)) channel = 'bili';
+            else if (await isDirectory(path.join(root, 'Saved', 'HeSDKGlobal'))) channel = 'global';
+            else channel = 'cn';
+        }
         seen.add(key);
-        roots.push(root);
+        roots.push({ root, channel });
     }
+    for (const { value, channel } of await launcherBindingSeeds(appData)) await add(value, channel);
     for (const seed of seeds) await add(seed);
-    if (!roots.length) {
+    if (fallback && !roots.length) {
         for (const seed of await uninstallRegistrySeeds()) await add(seed);
     }
     return roots;
 }
 
-async function findDataDir(root) {
-    for (const relative of ['Saved/HeSDK/Data', 'Saved/HeSDKGlobal/Data']) {
-        const dir = path.join(root, relative);
-        try {
-            const [kv, crc] = await Promise.all([
-                fs.stat(path.join(dir, 'HeSDK')),
-                fs.stat(path.join(dir, 'HeSDK.crc'))
-            ]);
-            if (kv.isFile() && crc.isFile()) return dir;
-        } catch {
-            // 尝试下一种目录结构
+async function discoverGameRoots(knownPaths = []) {
+    return (await discoverSilverClients(knownPaths)).filter(item => item.channel !== 'bili').map(item => item.root);
+}
+
+async function sessionCandidates(roots, selected = 'auto') {
+    const candidates = [];
+    for (const root of roots) {
+        for (const [region, folder] of [['cn', 'HeSDK'], ['global', 'HeSDKGlobal']]) {
+            if (selected !== 'auto' && (selected === 'cn') !== (region === 'cn')) continue;
+            const dataDir = path.join(root, 'Saved', folder, 'Data');
+            try {
+                const [kv, crc] = await Promise.all(['HeSDK', 'HeSDK.crc'].map(file => fs.stat(path.join(dataDir, file))));
+                if (kv.isFile() && crc.isFile()) {
+                    candidates.push({ root, dataDir, region, modified: Math.max(kv.mtimeMs, crc.mtimeMs) });
+                }
+            } catch { /* 未安装该客户端 */ }
         }
     }
-    return null;
+    return candidates.sort((a, b) => b.modified - a.modified);
 }
 
 // ---------------------------------------------------------------------------
@@ -468,26 +505,29 @@ function wipeSession(session) {
  * 读取并解密当前国服 / 国际服账号的 HeSDK 登录会话。令牌仅保留在内存中。
  * @param {string|string[]} [roots] 可选游戏根目录；不传时自动发现。
  */
-async function loadSession(roots) {
+async function loadSession(roots, selected = 'auto') {
     const list = Array.isArray(roots) ? roots : roots ? [roots] : await discoverGameRoots();
     if (!list.length) {
         throw new SilverSessionError('未找到《白银之城》客户端（国服或国际服）。请先在游戏库添加 SilverPalaceClient.exe，或启动一次游戏。', 'not_found');
     }
-    let root = null;
-    let dataDir = null;
-    let region = 'cn';
-    for (const candidate of list) {
-        const dir = await findDataDir(candidate);
-        if (dir) {
-            root = candidate;
-            dataDir = dir;
-            region = path.basename(path.dirname(dir)).toLowerCase() === 'hesdkglobal' ? 'global' : 'cn';
-            break;
+    const candidates = await sessionCandidates(list, selected);
+    if (!candidates.length) {
+        throw new SilverSessionError('找不到对应客户端的登录数据，请先启动游戏并登录所选区服。', 'no_data');
+    }
+    let firstError;
+    for (const candidate of candidates) {
+        try {
+            return await readSession(candidate, selected);
+        } catch (error) {
+            // 自动模式避免在最近的账号无法识别时静默切到另一账号。
+            if (selected === 'auto' || !(error instanceof SilverSessionError)) throw error;
+            firstError ??= error;
         }
     }
-    if (!dataDir) {
-        throw new SilverSessionError('找不到游戏登录数据（Saved/HeSDK/Data 或 Saved/HeSDKGlobal/Data）。请先启动《白银之城》并登录账号。', 'no_data');
-    }
+    throw firstError;
+}
+
+async function readSession({ root, dataDir, region }, selected) {
     let kv;
     let crc;
     try {
@@ -503,7 +543,11 @@ async function loadSession(roots) {
     if (!oneKey) {
         throw new SilverSessionError('本地没有 HeSDK 登录会话，请先启动游戏并登录一次。', 'no_login');
     }
+    const savedId = kvString(items['HeSDKUserInfo.HeSDKGameServerId']).trim();
+    if (savedId) resolveGachaProfile({ region, serverId: savedId }, selected);
     const user = await decryptSessionValue(dataDir, oneKey);
+    const serverId = savedId || String(user.world_id || user.ServerId || user.serverId || '').trim();
+    if (!savedId) resolveGachaProfile({ region, serverId }, selected);
     const channelTokenText = String(user.ChannelToken || '');
     const heiTokenText = String(user.HeiToken || '');
     if (!channelTokenText || !heiTokenText) {
@@ -513,7 +557,6 @@ async function loadSession(roots) {
     if (!udid) {
         throw new SilverSessionError('读不到启动器的 DeviceUDID（注册表 ' + getRegionDef(region).launcherName + '）。', 'no_device');
     }
-    const serverId = kvString(items['HeSDKUserInfo.HeSDKGameServerId']) || String(user.ServerId || '');
     const roleId = kvString(items['HeSDKUserInfo.HeSDKGameRoleId']);
     const userId = kvString(items['HeSDKUserInfo.HeSDKGameUserId']) || String(user.SdkUid || '');
     if (!serverId || !roleId || !userId) {
@@ -678,12 +721,12 @@ async function authorize(session) {
 }
 
 function buildRedirectUrl(session, ticket, poolId, timestamp = Math.floor(Date.now() / 1000)) {
-    const profile = getRegionDef(session.region);
+    const profile = resolveGachaProfile(session);
     const params = {
         inapp: '1', lang: profile.lang, packtype: 'release', pool_id: String(poolId),
         region: profile.region, role_id: session.roleId, ticket: secretText(ticket),
-        timeoffset: '28800', timestamp: String(timestamp), udid: session.udid,
-        user_id: session.userId, world_id: session.serverId
+        timeoffset: String(profile.timeoffset), timestamp: String(timestamp), udid: session.udid,
+        user_id: session.userId, world_id: profile.serverId
     };
     const formatted = Object.keys(params).map(name => name + '=' + quoteParam(params[name])).join('&');
     const signature = crypto.createHash('md5').update(formatted + GACHA_SECRET).digest('hex');
@@ -702,6 +745,10 @@ async function getPoolToken(session, ticket, poolId) {
     }
     const contentType = String(response.headers.get('content-type') || '');
     if (contentType.toLowerCase().startsWith('application/json')) {
+        if (/\binvalid_ticket\b/i.test(text)) {
+            throw new SilverApiError('破幕记录的一次性凭证已失效。请重新登录后刷新，或在设置中导入兼容的 JSON 备份。',
+                { code: 'invalid_ticket', fatal: true });
+        }
         throw new SilverApiError('破幕记录服务返回错误，请重新启动游戏登录后再试。', { code: 'auth', fatal: true });
     }
     const match = text.match(/GACHA_ACCESS_TOKEN\s*=\s*"([^"]*)"/);
@@ -769,9 +816,9 @@ async function fetchPool(session, poolId, { report = () => {}, fetchImpl = fetch
     let ticket;
     let token;
     try {
+        const profile = resolveGachaProfile(session);
         ticket = await authorize(session);
         token = await getPoolToken(session, ticket, poolId);
-        const profile = getRegionDef(session.region);
         while (true) {
             const json = await fetchPage(token, page, cursor, { fetchImpl, gachaHost: profile.gachaHost });
             const data = json.data;
@@ -845,16 +892,17 @@ module.exports = {
     SDK_DC_APPID_GLOBAL,
     SDK_SERVER_PUB,
     GACHA_HOST,
-    GACHA_HOST_GLOBAL,
+    resolveGachaProfile,
     GACHA_SECRET,
     SILVER_REGIONS,
     getRegionDef,
     SilverSessionError,
     SilverApiError,
     discoverGameRoots,
+    discoverSilverClients,
     normalizeGameRoot,
     getDeviceUdid,
-    findDataDir,
+    sessionCandidates,
     readVarint,
     parseHeKv,
     kvString,

@@ -4,24 +4,64 @@
             <button class="selected-display dropdown-trigger" type="button" aria-haspopup="menu" data-value="">请选择 UID</button>
             <div class="player-options" role="menu" aria-label="玩家 UID"></div>
         </div>
-        <div id="status-display" class="status-display" role="status">点击「刷新数据」即可同步官方破幕记录；需要本机登录过国服或国际服 PC 客户端，新记录可能延迟约一小时。</div>
+        <div id="status-display" class="status-display" role="status">官服、国际服登录后可直接刷新。B 服需在游戏内打开破幕记录获取；也可以在设置中导入 JSON。新记录可能延迟约一小时。</div>
         <button id="refresh-data" class="refresh-button">刷新数据</button>
         <div class="settings-wrapper">
             <button id="settings-btn" class="settings-button dropdown-trigger" type="button" aria-haspopup="menu">
-                <span class="settings-icon">⚙</span><span class="settings-text">设置</span>
+                <span class="settings-icon" aria-hidden="true">⚙</span><span>设置</span>
             </button>
-            <div class="settings-menu" id="settings-menu" role="menu">
-                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="menu-hide-pools">隐藏卡池</button>
-                <div class="settings-section-title">导入 &amp; 导出</div>
-                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="silver-export">导出当前账号 JSON</button>
-                <button class="settings-item dropdown-choice" type="button" role="menuitem" id="silver-import">导入 JSON</button>
-            </div>
+            <div id="settings-menu" class="settings-menu" role="menu" aria-label="抽卡设置" popover="auto"></div>
         </div>
     </div>
     <div class="record-wrapper">
         <div id="record-display" class="record-display"></div>
     </div>
 </div>
+
+<dialog class="neko-dialog silver-guide" aria-labelledby="silver-guide-title">
+    <header class="silver-consent-header">
+        <div class="silver-consent-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 9a8.5 8.5 0 0 0-14-3L3 9m0-6v6h6m-5 6a8.5 8.5 0 0 0 14 3l3-3m0 6v-6h-6"/>
+            </svg>
+        </div>
+        <div class="silver-consent-heading">
+            <span class="silver-consent-eyebrow">白银之城 · 破幕分析</span>
+            <h2 id="silver-guide-title"></h2>
+        </div>
+        <button type="button" class="silver-consent-close" aria-label="关闭">×</button>
+    </header>
+    <div class="silver-consent-body">
+        <section data-stage="choose">
+            <p>检测到多个客户端，请选择本次要获取记录的渠道。</p>
+            <div class="silver-channels"></div>
+        </section>
+        <section data-stage="missing"><p></p></section>
+        <section data-stage="bili">
+            <ol class="silver-guide-steps">
+                <li><strong>启动游戏并登录 B 服账号。</strong></li>
+                <li>停留在需要获取记录的卡池界面，暂时不要打开「破幕记录」。</li>
+                <li>点击下方「开始获取」，等待提示后，在游戏内打开破幕记录。</li>
+            </ol>
+            <div class="silver-guide-warning">
+                <strong>临时证书与网络代理说明</strong>
+                <p>同步期间需要临时更改 Windows 网络代理和证书信任设置，可能影响其他应用的网络连接。操作需要你的明确授权。</p>
+                <p>同步结束后将尝试自动移除临时证书并恢复原有网络设置。</p>
+            </div>
+            <p class="silver-guide-note">一次可以获取多个卡池；每打开一个卡池的破幕记录，这里会自动更新进度。也可以在设置中导入已有的 JSON 备份。</p>
+        </section>
+        <section data-stage="progress">
+            <p data-role="bili-message" class="silver-guide-progress-message" role="status"></p>
+            <ul class="silver-guide-pools"></ul>
+        </section>
+        <section data-stage="bili-import">
+            <p>当前不会连接游戏；请选择已有的 B 服破幕记录 JSON 文件。</p>
+            <label>角色 UID <input name="uid" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="文件已含 UID 时可留空"></label>
+        </section>
+        <p class="silver-feedback" role="status"></p>
+    </div>
+    <footer class="silver-consent-footer"></footer>
+</dialog>
 
 <!-- 客户端令牌授权 -->
 <div id="silver-consent-modal" class="modal silver-consent-modal" role="dialog" aria-modal="true"
@@ -43,7 +83,7 @@
             <button type="button" id="silver-consent-close" class="silver-consent-close" aria-label="拒绝并关闭">×</button>
         </header>
         <div class="silver-consent-body">
-            <p id="silver-consent-desc">官方可获取的抽卡链接暂不可用，为了读取官方破幕记录，NekoGame会在本次同步中读取并使用本机白银之城国服或国际服 PC 客户端的登录令牌。</p>
+            <p id="silver-consent-desc">同步官服或国际服破幕记录时，NekoGame 会使用本机白银之城 PC 客户端的登录令牌。请先登录目标区服的角色。</p>
             <ul class="silver-consent-points">
                 <li>
                     <span class="silver-consent-point-icon" aria-hidden="true">1</span>
@@ -76,3 +116,4 @@
     </div>
 </div>
 <link rel="stylesheet" href="css/gameTools/gachaWuwa.css">
+<link rel="stylesheet" href="css/gameTools/silverGuide.css">

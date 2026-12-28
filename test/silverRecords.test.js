@@ -312,3 +312,25 @@ test('silver record store is idempotent, never deletes old rows and keeps positi
     assert.deepEqual(partial, { inserted: 0, total: 10, read: 2 });
     assert.equal((await loadRecords(db, '123456789')).length, 10);
 });
+
+test('Silver Palace preserves server local times and timezone metadata across JSON round trips', () => {
+    for (const [zone, local] of [[1, '2026-12-01 01:00:00'], [-5, '2026-11-30 19:00:00']]) {
+        const row = { ...officialTen()[0], date: '2026-12-01T00:00:00Z' };
+        const records = normalizeOfficialRows('2001', [row], zone);
+        assert.equal(records[0].timestamp, local);
+        const payload = buildExportPayload('123', records);
+        assert.equal(payload.silverpalace[0].timezone, zone);
+        const imported = parseSilverImport(payload);
+        assert.equal(imported.records[0].timestamp, local);
+        assert.equal(imported.records[0].timezone, zone);
+        assert.equal(imported.records[0].id, records[0].id);
+    }
+});
+
+test('nested official log_data needs a role and imports without a link or login session', () => {
+    const response = { code: 0, data: { log_data: officialTen() } };
+    assert.throws(() => parseSilverImport(response), /UID/);
+    const imported = parseSilverImport(response, '42');
+    assert.equal(imported.uid, '42');
+    assert.deepEqual(imported.records.map(row => row.id), normalizeOfficialRows('2001', officialTen()).map(row => row.id));
+});

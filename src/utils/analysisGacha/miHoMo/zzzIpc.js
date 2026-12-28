@@ -5,9 +5,9 @@ const { zzzChannelName } = require('./zzzPools');
 const { registerGachaRefresh } = require('../gachaRefreshIpc');
 const db = db2;
 
-registerGachaRefresh('fetchZzzGachaData', 'gachaZzz', report => {
+registerGachaRefresh('fetchZzzGachaData', 'gachaZzz', (report, selected) => {
     report('正在读取调频缓存…');
-    return fetchZzzGachaData(report);
+    return fetchZzzGachaData(report, selected);
 });
 
 ipcMain.handle('get-last-zzz-uid', async () => {

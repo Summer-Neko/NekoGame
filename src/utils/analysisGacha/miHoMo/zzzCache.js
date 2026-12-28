@@ -1,17 +1,23 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
+const { matchesRegion, clientLogs } = require('./regions');
+
 const GAME_EXE = 'ZenlessZoneZero.exe';
 const DATA_DIR = 'ZenlessZoneZero_Data';
 const API_PATH = '/common/gacha_record/api/getGachaLog';
 const API_HOSTS = {
     nap_cn: ['public-operation-common.mihoyo.com', 'public-operation-nap.mihoyo.com'],
-    nap_global: ['public-operation-common.hoyoverse.com', 'public-operation-nap.hoyoverse.com']
+    nap_global: ['public-operation-common.hoyoverse.com', 'public-operation-nap.hoyoverse.com',
+        'public-operation-nap-sg.hoyoverse.com', 'public-operation-common-sg.hoyoverse.com']
 };
 
-async function findGameDirectory(registeredPaths, localLow) {
-    const candidates = [];
-    const log = path.join(localLow, 'miHoYo', '绝区零', 'Player.log');
+function playerLogs(localLow, selected) {
+    return clientLogs(path.join(localLow, 'miHoYo', '绝区零', 'Player.log'),
+        path.join(localLow, 'Cognosphere', 'Zenless Zone Zero', 'Player.log'), selected);
+}
+
+async function readGameDirectory(log) {
     try {
         const handle = await fs.open(log);
         try {
@@ -19,13 +25,18 @@ async function findGameDirectory(registeredPaths, localLow) {
             const { bytesRead } = await handle.read(buffer, 0, buffer.length, 0);
             const match = buffer.toString('utf8', 0, bytesRead)
                 .match(/Discovering subsystems at path (.+?)[\\/]ZenlessZoneZero_Data[\\/]UnitySubsystems/i);
-            if (match) candidates.push(path.normalize(match[1]));
+            if (match) return path.normalize(match[1]);
         } finally {
             await handle.close();
         }
     } catch (error) {
         if (!['ENOENT', 'EACCES', 'EPERM', 'EBUSY'].includes(error.code)) throw error;
     }
+}
+
+async function findGameDirectory(registeredPaths, localLow, selected) {
+    const logs = playerLogs(localLow, selected);
+    const candidates = (await Promise.all(logs.map(readGameDirectory))).filter(Boolean);
     candidates.push(...registeredPaths.map(file => path.dirname(file)));
     for (const directory of new Set(candidates)) {
         if (await fs.stat(path.join(directory, GAME_EXE)).then(stat => stat.isFile(), () => false)) {
@@ -54,7 +65,7 @@ function extractGachaUrls(data) {
     return urls;
 }
 
-function extractPlayerLogGachaUrl(log) {
+function extractPlayerLogGachaUrl(log, selected) {
     let latest;
     for (const [, value] of log.matchAll(/\bweb:\s*\d+\s+url:\s*(https:\/\/[^\s"'<>]+)/g)) {
         try {
@@ -66,6 +77,7 @@ function extractPlayerLogGachaUrl(log) {
             if (!pageHosts.includes(page.host) || page.username || page.password
                 || page.pathname !== '/nap/event/e20230424gacha-v3/index.html'
                 || params.get('auth_appid') !== 'webview_gacha' || !params.get('authkey')) continue;
+            if (!matchesRegion(page, 'nap', selected)) continue;
             latest = new URL('https://' + API_HOSTS[biz][0] + API_PATH + 'V3' + page.search);
         } catch {
             // Ignore incomplete lines in the game log.
@@ -74,15 +86,21 @@ function extractPlayerLogGachaUrl(log) {
     return latest;
 }
 
-async function readPlayerLogGachaUrl(localLow) {
-    const file = path.join(localLow, 'miHoYo', '绝区零', 'Player.log');
+async function readPlayerLogGachaUrl(localLow, selected) {
+    for (const file of playerLogs(localLow, selected)) {
+        const url = await readLogTail(file, selected);
+        if (url) return url;
+    }
+}
+
+async function readLogTail(file, selected) {
     let handle;
     try {
         handle = await fs.open(file);
         const { size } = await handle.stat();
         const buffer = Buffer.alloc(Math.min(size, 1024 * 1024));
         const { bytesRead } = await handle.read(buffer, 0, buffer.length, size - buffer.length);
-        return extractPlayerLogGachaUrl(buffer.toString('utf8', 0, bytesRead));
+        return extractPlayerLogGachaUrl(buffer.toString('utf8', 0, bytesRead), selected);
     } catch (error) {
         if (!['ENOENT', 'EACCES', 'EPERM', 'EBUSY'].includes(error.code)) throw error;
     } finally {

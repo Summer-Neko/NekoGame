@@ -33,75 +33,13 @@ window.gachaStarRailInit = function (root, signal) {
     }
 
     function gachaStarRailInit() {
-        initSettingsMenu();
+        mountGachaSettings(root, signal, 'starRail', { poolVisibility, loadGachaRecords, openDeleteByTimeModal });
         mountGachaRefresh(root, signal, 'fetchStarRailGachaData', async result => {
             const preferredUid = result?.uid || await window.electronAPI.invoke('get-last-starRail-uid');
             if (signal.aborted) return;
             const selected = await loadPlayerUIDs(preferredUid);
             if (!signal.aborted) await loadGachaRecords(selected);
         });
-    }
-
-    function initSettingsMenu() {
-      const btn = byId('settings-btn');
-      const menu = byId('settings-menu');
-
-      btn.setAttribute('aria-haspopup', 'menu');
-      menu.setAttribute('role', 'menu');
-      menu.classList.remove('hidden');
-      menu.querySelectorAll('button').forEach(item => item.setAttribute('role', 'menuitem'));
-      const dropdown = mountDropdown(btn, menu, signal);
-      const closeMenu = () => dropdown.close(true);
-      mountGachaCommonItems(root, signal, closeMenu, loadGachaRecords);
-
-      byId('menu-clear-url-cache').addEventListener('click', async () => {
-        closeMenu();
-        try {
-          const result = await window.electronAPI.invoke('clear-starRail-url-cache');
-          // 兼容你常用返回：{success, message}
-          if (result?.success !== undefined) animationMessage(result.success, result.message);
-          else animationMessage(true, '已清除 URL 缓存文件');
-        } catch (err) {
-          animationMessage(false, `清除失败\n${err.message}`);
-        }
-      });
-
-      // 导出数据
-      byId('exportStarRail').addEventListener('click', async () => {
-          closeMenu();
-          await handleExport('StarRail', 'get-starRail-player-uids', 'export-starRail-data');
-      });
-
-      // 导入数据
-      byId('importStarRail').addEventListener('click', async () => {
-          closeMenu();
-          const refreshButton = byId('importStarRail');
-          refreshButton.disabled = true;
-          refreshButton.setAttribute('aria-busy', 'true');
-          refreshButton.innerText = '请等待...';
-          try {
-              const result = await window.electronAPI.invoke('import-starRail-data');
-              animationMessage(result.success, result.message);
-          } catch (error) {
-              console.error('导入数据时发生错误:', error);
-              animationMessage(false, '导入失败\n' + error.message);
-          } finally {
-              refreshButton.disabled = false;
-              refreshButton.removeAttribute('aria-busy');
-              refreshButton.innerText = '导入数据';
-          }
-      });
-
-      // 隐藏卡池
-      byId('menu-hide-pools').addEventListener('click', async () => {
-        closeMenu();
-        poolVisibility.open();
-      });
-      // 按时间删除抽卡数据
-      byId('menu-delete-by-time').addEventListener('click', () => {
-        closeMenu();
-        openDeleteByTimeModal(); // 新弹窗
-    });
     }
 
     async function openDeleteByTimeModal() {

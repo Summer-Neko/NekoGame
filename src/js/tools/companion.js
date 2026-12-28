@@ -144,9 +144,7 @@ const Companion = (() => {
             const result = await api.invoke('art-open-folder', game).catch(() => null);
             if (!result?.success) animationMessage(false, result?.message || '无法打开美术资源文件夹。');
         };
-        const firstDivider = menu.querySelector('.settings-divider');
-        if (firstDivider) firstDivider.before(button, folderButton);
-        else menu.append(button, folderButton);
+        menu.querySelector('[data-art-settings]').append(button, folderButton);
         label(game, active.get(game));
         menu.addEventListener('beforetoggle', async e => {
             if (e.newState !== 'open' || active.get(game)) return;

@@ -2,7 +2,8 @@ function mountDropdown(trigger, panel, signal) {
     panel.setAttribute('popover', 'auto');
     panel.classList.add('dropdown-panel');
     trigger.setAttribute('aria-expanded', 'false');
-    const items = () => [...panel.querySelectorAll('button:not(:disabled):not([hidden])')];
+    const items = () => [...panel.querySelectorAll('button:not(:disabled)')]
+        .filter(button => !button.closest('[hidden]'));
 
     function position() {
         const rect = trigger.getBoundingClientRect();
@@ -11,7 +12,7 @@ function mountDropdown(trigger, panel, signal) {
         const upward = below < 200 && above > below;
         const width = Math.min(Math.max(rect.width, panel.scrollWidth), window.innerWidth - 24);
         panel.style.minWidth = Math.min(rect.width, window.innerWidth - 24) + 'px';
-        panel.style.maxHeight = Math.max(48, Math.min(320, upward ? above : below)) + 'px';
+        panel.style.maxHeight = Math.max(48, Math.min(panel.classList.contains('settings-menu') ? 510 : 320, upward ? above : below)) + 'px';
         panel.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)) + 'px';
         panel.style.top = upward ? 'auto' : rect.bottom + 6 + 'px';
         panel.style.bottom = upward ? window.innerHeight - rect.top + 6 + 'px' : 'auto';
@@ -23,7 +24,7 @@ function mountDropdown(trigger, panel, signal) {
         position();
         trigger.setAttribute('aria-expanded', 'true');
         const buttons = items();
-        const selected = panel.querySelector('[aria-checked="true"]');
+        const selected = buttons.find(button => button.getAttribute('aria-checked') === 'true');
         (fromEnd ? buttons.at(-1) : selected || buttons[0])?.focus({ preventScroll: true });
     }
 

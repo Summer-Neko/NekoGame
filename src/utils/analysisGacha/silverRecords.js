@@ -5,6 +5,7 @@ const crypto = require('node:crypto');
 const {
     POOL_DEFS, POOL_ORDER, POOL_BY_NAME, LEVEL_RARITY, LEVEL_IS_UP, normalizeLevel, poolIdFor
 } = require('./silverPools');
+const { parseStoredUid } = require('./silverIdentity');
 
 const APP_VERSION = require('../../../package.json').version;
 const pad2 = value => String(value).padStart(2, '0');
@@ -18,8 +19,8 @@ function formatParts(year, month, day, hour, minute, second) {
     return [year, pad2(month), pad2(day)].join('-') + ' ' + [pad2(hour), pad2(minute), pad2(second)].join(':');
 }
 
-/** 归一化为北京时间 `YYYY-MM-DD HH:MM:SS`，无时区的时间按北京时间理解。 */
-function normalizeTimestamp(value) {
+/** 归一化为区服时间，未标时区的时间已是当地时间。 */
+function normalizeTimestamp(value, timezone = 8) {
     const text = String(value ?? '').trim().replace(/\//g, '-');
     if (!text) throw new Error('缺少抽卡时间。');
     const naive = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(?:\.\d+)?$/.exec(text);
@@ -34,9 +35,9 @@ function normalizeTimestamp(value) {
         const offset = zone === 'Z' ? 'Z' : zone.includes(':') ? zone : zone.slice(0, 3) + ':' + zone.slice(3);
         const date = new Date(datePart.replace(/-(\d)(?=-|T)/g, '-0$1') + 'T' + timePart.replace(/^(\d):/, '0$1:') + offset);
         if (Number.isNaN(date.getTime())) throw new Error('无效日期或时间，请使用 YYYY-MM-DD HH:MM:SS。');
-        const beijing = new Date(date.getTime() + 8 * 3600 * 1000);
-        return formatParts(beijing.getUTCFullYear(), beijing.getUTCMonth() + 1, beijing.getUTCDate(),
-            beijing.getUTCHours(), beijing.getUTCMinutes(), beijing.getUTCSeconds());
+        const local = new Date(date.getTime() + timezone * 3600 * 1000);
+        return formatParts(local.getUTCFullYear(), local.getUTCMonth() + 1, local.getUTCDate(),
+            local.getUTCHours(), local.getUTCMinutes(), local.getUTCSeconds());
     }
     throw new Error('无效日期或时间，请使用 YYYY-MM-DD HH:MM:SS。');
 }
@@ -84,7 +85,7 @@ function assignIds(newestFirst) {
  * 校验一个卡池的官方快照（接口返回的新 -> 旧顺序），返回带稳定 id / position 的记录。
  * 顺序、星级或字段异常时整池拒绝，调用方保留旧数据。
  */
-function normalizeOfficialRows(poolId, rows) {
+function normalizeOfficialRows(poolId, rows, timezone = 8) {
     const definition = POOL_DEFS[String(poolId)];
     if (!definition) throw new Error('未知卡池。');
     if (!Array.isArray(rows)) throw new Error('官方记录格式异常。');
@@ -100,7 +101,7 @@ function normalizeOfficialRows(poolId, rows) {
         if (!name) throw new Error('官方记录缺少物品名称，已保留原数据。');
         const type = raw.item_type_name == null && raw.item_type == null && raw.type == null
             ? '' : String(raw.item_type_name ?? raw.item_type ?? raw.type).trim();
-        const timestamp = normalizeTimestamp(raw.date ?? raw.timestamp ?? raw.pulled_at ?? raw.time);
+        const timestamp = normalizeTimestamp(raw.date ?? raw.timestamp ?? raw.pulled_at ?? raw.time, timezone);
         if (previousTime && timestamp > previousTime) throw new Error('官方记录时间顺序异常，已保留原数据。');
         previousTime = timestamp;
         const rarity = LEVEL_RARITY[level];
@@ -121,6 +122,7 @@ function normalizeOfficialRows(poolId, rows) {
             quality_level: rarity,
             level,
             is_up: isUp,
+            timezone,
             position: index,
             seen_order: seen
         });
@@ -128,7 +130,7 @@ function normalizeOfficialRows(poolId, rows) {
     return output;
 }
 
-function parsePoolRows(rawList, fallbackUid) {
+function parsePoolRows(rawList, fallbackUid, timezone) {
     // v2 JSON / 纯记录数组
     const parsed = rawList.map((raw, index) => {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('第 ' + (index + 1) + ' 条记录格式无效。');
@@ -159,7 +161,7 @@ function parsePoolRows(rawList, fallbackUid) {
             level = levelFromRarity(rarity, isUp);
         }
         if (isUp && !definition.hasUp) throw new Error('第 ' + (index + 1) + ' 条记录的卡池不支持 UP 标记。');
-        const timestamp = normalizeTimestamp(raw.pulled_at ?? raw.date ?? raw.time ?? raw.timestamp);
+        const timestamp = normalizeTimestamp(raw.pulled_at ?? raw.date ?? raw.time ?? raw.timestamp, timezone);
         const type = raw.item_type ?? raw.item_type_name ?? raw.type;
         const orderRaw = raw.seen_order ?? raw.seenOrder;
         let order = null;
@@ -176,6 +178,7 @@ function parsePoolRows(rawList, fallbackUid) {
             quality_level: rarity,
             level,
             is_up: isUp,
+            ...(timezone != null ? { timezone } : {}),
             _order: order,
             _index: index
         };
@@ -247,8 +250,13 @@ function parseSilverImport(data, fallbackUid) {
     if (!data || typeof data !== 'object') throw new Error('文件内容不是有效的破幕记录。');
     const uigfSections = data.silverpalace ?? data.silver_palace ?? data.silver ?? data.sp;
     if (Array.isArray(uigfSections)) {
-        const section = (fallbackUid !== undefined && fallbackUid !== null
-            ? uigfSections.find(item => String(item?.uid) === String(fallbackUid)) : null) || uigfSections[0];
+        const sectionKey = item => {
+            const raw = String(item?.uid ?? '').trim();
+            return item?.channel === 'global' && ['asia', 'hmt', 'eu', 'na'].includes(item?.region)
+                ? item.region + ' ' + raw : raw;
+        };
+        const section = uigfSections.find(item => sectionKey(item) === String(fallbackUid))
+            || uigfSections[0];
         if (!section || !Array.isArray(section.list)) throw new Error('未能识别的破幕记录文件格式。');
         const uid = String(section.uid ?? fallbackUid ?? '').trim();
         if (!/^\d{1,24}$/.test(uid)) throw new Error('文件缺少有效的角色 UID。');
@@ -266,7 +274,10 @@ function parseSilverImport(data, fallbackUid) {
                 seen_order: item.seen_order
             };
         });
-        return { uid, records: parsePoolRows(rawList, uid) };
+        const timezone = [8, 1, -5].includes(section.timezone) ? section.timezone : undefined;
+        const storedUid = section.channel === 'global'
+            && ['asia', 'hmt', 'eu', 'na'].includes(section.region) ? section.region + ' ' + uid : uid;
+        return { uid: storedUid, records: parsePoolRows(rawList, uid, timezone) };
     }
     let uidSource = data.account?.role_id ?? data.role_id ?? data.uid ?? data.player_id
         ?? data.data?.role_id ?? data.data?.account?.role_id;
@@ -287,6 +298,74 @@ function parseSilverImport(data, fallbackUid) {
     }
     if (!/^\d{1,24}$/.test(uid)) throw new Error('文件缺少有效的角色 UID。');
     return { uid, records };
+}
+
+// Only parse files selected by the user. Never infer the Bilibili UID from a CN selection.
+function parseBiliImport(data, suppliedUid = '') {
+    const expected = String(suppliedUid || '').trim();
+    if (expected && !/^\d{1,24}$/.test(expected)) throw Error('请检查角色 UID。');
+    let parsed;
+    if (Array.isArray(data?.pages) || Array.isArray(data?.data?.log_data) || Array.isArray(data?.log_data)) {
+        const pages = data.pages ?? [data];
+        if (!Array.isArray(pages) || !pages.length) throw Error('文件中没有记录页。');
+        const uids = new Set();
+        const addUid = value => { if (value != null) uids.add(String(value).trim()); };
+        const rows = [];
+        const cursors = new Set();
+        let previous = '';
+        let pool;
+        function checkPool(value) {
+            if (value == null || value === '') return;
+            const id = poolIdFor(value);
+            if (!POOL_ORDER.includes(id) || (pool && pool !== id)) throw Error('文件中卡池不明确或不一致。');
+            pool = id;
+        }
+        for (const source of [data, ...pages]) {
+            addUid(source?.uid);
+            addUid(source?.role_id);
+            addUid(source?.account?.role_id);
+            addUid(source?.data?.role_id);
+            addUid(source?.data?.account?.role_id);
+            checkPool(source?.pool_id);
+            checkPool(source?.data?.pool_id);
+        }
+        for (const [index, response] of pages.entries()) {
+            const body = response?.data ?? response;
+            if (!Array.isArray(body?.log_data) || (response.code != null && Number(response.code) !== 0)) {
+                throw Error('第 ' + (index + 1) + ' 页不是有效的破幕记录。');
+            }
+            const page = response.page ?? body.page ?? body.current_page;
+            const cursor = response.cursor ?? body.cursor;
+            const next = body.next_cursor;
+            const more = next != null && next !== '' && next !== 0;
+            if ((page != null && Number(page) !== index + 1) ||
+                (pages.length > 1 && page == null && cursor == null) ||
+                (cursor != null && String(cursor) !== previous) ||
+                (index === 0 && Number(body.total_page) > pages.length) ||
+                more !== (index < pages.length - 1) || (more && cursors.has(String(next))) ||
+                (pages.length > 1 && !body.log_data.length)) {
+                throw Error('破幕记录分页缺失、重复或顺序错误，未导入。');
+            }
+            if (more) cursors.add(String(next));
+            previous = String(next);
+            for (const row of body.log_data) {
+                addUid(row?.uid);
+                addUid(row?.role_id);
+                checkPool(row?.pool_id);
+                checkPool(poolIdFor(row?.pool_type_name));
+                if (!pool) throw Error('文件中缺少卡池信息。');
+                rows.push(row);
+            }
+        }
+        if (expected) addUid(expected);
+        if (uids.size !== 1 || !/^\d{1,24}$/.test([...uids][0])) throw Error('文件缺少角色 UID 或 UID 不一致。');
+        parsed = { uid: [...uids][0], records: rows.length ? normalizeOfficialRows(pool, rows) : [] };
+    } else {
+        parsed = parseSilverImport(data, expected || undefined);
+    }
+    const uid = parsed.uid;
+    if (expected && expected !== uid) throw Error('文件中的 UID 与填写的 B 服角色不一致。');
+    return { uid, records:parsed.records };
 }
 
 function numericRecordId(seed) {
@@ -341,6 +420,8 @@ function buildExportPayload(uid, records) {
     }
     combined.sort((a, b) => a.pulled_at.localeCompare(b.pulled_at)
         || b.seen_order - a.seen_order || a.pool_id.localeCompare(b.pool_id));
+    const stored = parseStoredUid(uid);
+    const exportUid = stored?.rawUid ?? String(uid);
     return {
         info: {
             export_timestamp: Math.floor(Date.now() / 1000),
@@ -349,8 +430,9 @@ function buildExportPayload(uid, records) {
             version: 'v4.0'
         },
         silverpalace: [{
-            uid: String(uid),
-            timezone: 8,
+            uid: exportUid,
+            ...(stored?.kind === 'global' ? { channel: 'global', region: stored.region } : {}),
+            timezone: records.find(record => record.timezone != null)?.timezone ?? 8,
             lang: 'zh-cn',
             list: combined.map(item => ({
                 uigf_gacha_type: String(item.pool_id),
@@ -380,6 +462,7 @@ module.exports = {
     assignIds,
     normalizeOfficialRows,
     parseSilverImport,
+    parseBiliImport,
     buildExportPayload,
     numericRecordId,
     POOL_DEFS,

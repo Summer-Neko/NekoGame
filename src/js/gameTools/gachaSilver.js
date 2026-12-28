@@ -2,6 +2,11 @@ window.gachaSilverInit = function (root, signal) {
     const analysis = createGachaAnalysis(root, signal, 'silver');
     const poolVisibility = createPoolVisibility(root,
         root.closest('[data-route="gameTools"]').querySelector('#hidePoolsModal'), 'silver_hidden_pools');
+    const regionLabels = { asia: '亚洲服', hmt: '港澳台服', eu: '欧洲服', na: '美洲服' };
+    function formatUid(value) {
+        const match = /^(asia|hmt|eu|na) (\d{1,24})$/.exec(value);
+        return match ? regionLabels[match[1]] + ' · ' + match[2] : value;
+    }
     let revision = 0;
     async function load(uid) {
         const current = ++revision;
@@ -11,7 +16,8 @@ window.gachaSilverInit = function (root, signal) {
         poolVisibility.apply();
     }
     const menu = createGachaPlayerMenu(root, signal, {
-        uids: 'get-silver-uids', table: 'silver_gacha', onSelect: load
+        uids: 'get-silver-uids', table: 'silver_gacha', onSelect: load,
+        formatUid
     });
     async function reload(result) {
         const selected = await menu.load(result?.uid || root.querySelector('.selected-display').dataset.value);
@@ -122,23 +128,35 @@ window.gachaSilverInit = function (root, signal) {
         return askTokenConsent();
     }
 
-    mountGachaRefresh(root, signal, 'fetchSilverRecords', reload, { beforeRefresh: ensureTokenConsent });
     const trigger = root.querySelector('#settings-btn');
-    const dropdown = mountDropdown(trigger, root.querySelector('#settings-menu'), signal);
-    root.querySelector('#menu-hide-pools').addEventListener('click', () => {
-        dropdown.close(true);
-        poolVisibility.open();
-    }, { signal });
-    const input = root.querySelector('#silver-import');
-    const output = root.querySelector('#silver-export');
-    async function transfer(importing) {
-        dropdown.close(true);
+    const settings = mountGachaSettings(root, signal, 'silver', { poolVisibility, transfer });
+    const guide = createSilverGuide(root, signal, transfer);
+    mountGachaRefresh(root, signal, 'fetchSilverRecords', reload, {
+        async beforeRefresh(selected) {
+            const channel = await guide.choose(selected);
+            if (!channel || signal.aborted) return false;
+            if (channel === 'bili') {
+                const result = await guide.capture();
+                if (result?.success) {
+                    await reload(result);
+                    if (!signal.aborted) animationMessage(!result.partial, result.message);
+                } else if (result?.message && !signal.aborted) {
+                    animationMessage(false, result.message);
+                }
+                return false;
+            }
+            return await ensureTokenConsent() && channel;
+        }
+    });
+    async function transfer(importing, biliUid) {
         const uid = root.querySelector('.selected-display').dataset.value;
+        if (importing && biliUid === undefined && root.dataset.gachaRegion === 'bili') return guide.importJson();
         if (!importing && !uid) return animationMessage(false, '请先选择有破幕记录的账号。');
         trigger.disabled = true;
         try {
             const result = importing
-                ? await window.electronAPI.invoke('import-silver-records', uid)
+                ? await window.electronAPI.invoke('import-silver-records', biliUid ?? uid,
+                    biliUid !== undefined ? 'bili' : undefined)
                 : await window.electronAPI.invoke('export-silver-records', uid);
             if (!result || signal.aborted) return;
             if (importing && result.success) await reload(result);
@@ -149,6 +167,4 @@ window.gachaSilverInit = function (root, signal) {
             trigger.disabled = false;
         }
     }
-    input.addEventListener('click', () => transfer(true), { signal });
-    output.addEventListener('click', () => transfer(false), { signal });
 };

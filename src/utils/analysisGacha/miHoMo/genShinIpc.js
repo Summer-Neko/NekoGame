@@ -5,9 +5,9 @@ require("./getGenshinUrl");
 const {db2} = require("../../../app/database");
 const db = db2;
 
-registerGachaRefresh('fetchGenshinGachaData', 'gachaGenshin', report => {
+registerGachaRefresh('fetchGenshinGachaData', 'gachaGenshin', (report, selected) => {
     report('正在获取抽卡记录...');
-    return fetchGenshinGachaData(report);
+    return fetchGenshinGachaData(report, selected);
 });
 
 ipcMain.handle('get-last-genshin-uid', async () => {

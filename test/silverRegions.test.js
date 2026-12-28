@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {
-    SILVER_REGIONS, GACHA_SECRET, GACHA_HOST, GACHA_HOST_GLOBAL,
+    SILVER_REGIONS, GACHA_SECRET, GACHA_HOST, resolveGachaProfile, sessionCandidates,
     buildRedirectUrl, buildAuthorizeRequest, fetchPage
 } = require('../src/utils/analysisGacha/silverHeSdk');
 
@@ -32,8 +32,7 @@ test('global and CN region profiles use the matching HeSDK and gacha services', 
 
     assert.equal(SILVER_REGIONS.global.sdkBaseUrl, 'https://login.elementagames.com/v3/');
     assert.equal(SILVER_REGIONS.global.dcAppId, 'silver_pcen_prod');
-    assert.equal(SILVER_REGIONS.global.gachaHost, GACHA_HOST_GLOBAL);
-    assert.equal(SILVER_REGIONS.global.region, 'asia');
+    assert.equal(SILVER_REGIONS.global.gachaHost, undefined);
     assert.equal(SILVER_REGIONS.global.launcherName, 'SilverPalaceLauncherGlobal');
 });
 
@@ -84,18 +83,62 @@ test('buildAuthorizeRequest selects region DC appid and encrypts session tokens'
     }
 });
 
-test('fetchPage sends list requests to the selected gacha host', async () => {
-    const seen = [];
-    const fetchImpl = async url => {
-        seen.push(new URL(url));
-        return {
-            status: 200,
-            headers: new Headers({ 'content-type': 'application/json' }),
-            text: async () => JSON.stringify({ code: 0, data: { log_data: [], next_cursor: null } })
-        };
-    };
-    await fetchPage('test-token', 1, '', { fetchImpl, gachaHost: GACHA_HOST_GLOBAL });
-    assert.equal(seen.length, 1);
-    assert.equal(seen[0].origin, 'https://' + GACHA_HOST_GLOBAL);
-    assert.equal(seen[0].pathname, '/server/index.php/gacha/get_list');
+for (const [serverId, region, offset] of [
+    ['976', 'asia', '28800'], ['977', 'hmt', '28800'], ['978', 'eu', '3600'], ['979', 'na', '-18000']
+]) {
+    test('redirect and list use the logged-in world ' + region, async () => {
+        const session = { ...baseSession, region: 'global', serverId };
+        const profile = resolveGachaProfile(session, region);
+        const origin = 'https://pd-release-' + region + '-gacha.silverpalacegame.com';
+        assert.deepEqual(resolveGachaProfile({ region: 'global', world_id: Number(serverId) }), profile);
+        const redirect = buildRedirectUrl(session, 'ticket', '2001', 1700000000);
+        const parsed = new URL(redirect);
+        assert.equal(parsed.origin, origin);
+        assert.equal(parsed.searchParams.get('world_id'), serverId);
+        assert.equal(parsed.searchParams.get('region'), region);
+        assert.equal(parsed.searchParams.get('timeoffset'), offset);
+        const { formatted, sign } = signOf(redirect);
+        assert.equal(sign, crypto.createHash('md5').update(formatted + GACHA_SECRET).digest('hex'));
+        const seen = [];
+        await fetchPage('test-token', 2, 'cursor', {
+            gachaHost: profile.gachaHost,
+            fetchImpl: async url => {
+                seen.push(new URL(url));
+                return { status: 200, text: async () => JSON.stringify({ code: 0 }) };
+            }
+        });
+        assert.equal(seen[0].origin, origin);
+        assert.equal(seen[0].pathname, '/server/index.php/gacha/get_list');
+        assert.equal(seen[0].searchParams.get('cursor'), 'cursor');
+    });
+}
+
+test('unknown and mismatched worlds fail without defaulting to Asia or overwriting role identity', () => {
+    const session = { region: 'global', serverId: '979' };
+    assert.throws(() => resolveGachaProfile(session, 'eu'), /切换/);
+    assert.equal(session.serverId, '979');
+    assert.throws(() => resolveGachaProfile({ region: 'cn', serverId: '123' }, 'na'), /切换/);
+    for (const serverId of [undefined, '', '980', '__proto__']) {
+        assert.throws(() => buildRedirectUrl({ region: 'global', serverId }, 'ticket', '2001'), /无法识别/);
+    }
+});
+
+test('auto prioritizes the most recently updated client, manual selects only matching installations', async t => {
+    const fs = require('node:fs/promises');
+    const path = require('node:path');
+    const root = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'neko-servers-'));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    for (const folder of ['HeSDK', 'HeSDKGlobal']) {
+        const dir = path.join(root, 'Saved', folder, 'Data');
+        await fs.mkdir(dir, { recursive: true });
+        for (const file of ['HeSDK', 'HeSDK.crc']) {
+            const target = path.join(dir, file);
+            await fs.writeFile(target, '');
+            if (folder === 'HeSDK') await fs.utimes(target, 1000, 1000);
+        }
+    }
+    const regions = async mode => (await sessionCandidates([root], mode)).map(item => item.region);
+    assert.deepEqual(await regions('auto'), ['global', 'cn']);
+    assert.deepEqual(await regions('eu'), ['global']);
+    assert.deepEqual(await regions('cn'), ['cn']);
 });

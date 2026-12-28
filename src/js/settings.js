@@ -89,7 +89,6 @@ window.settingsInit = function (root, signal) {
     if (getStarRailUrlButton) {
         getStarRailUrlButton.addEventListener("click", async () => {
             const result = await window.electronAPI.invoke('getStarRailUrl');
-            console.log(result);
             animationMessage(result.success, result.message);
         });
     }
@@ -129,11 +128,7 @@ window.settingsInit = function (root, signal) {
     if (getGenshinWishLinkButton) {
         getGenshinWishLinkButton.addEventListener('click', async () => {
             const result = await window.electronAPI.invoke('getGenshinWishLink');
-            if(result.success){
-                animationMessage(result.success, `原神祈愿链接获取成功, 已复制到剪贴板\n${result.message}`);
-            }else{
-                animationMessage(result.success, `原神祈愿链接获取失败\n${result.message}`);
-            }
+            animationMessage(result.success, result.message);
         });
     }
 

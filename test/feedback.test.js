@@ -54,6 +54,10 @@ test('legacy preferences never overwrite the selected profile and reject unrelat
     assert.equal(prefs.open(old)['art.games'],'["genshin"]');
     prefs.set('art.prompt.genshin','1');
     assert.equal(prefs.open(old)['art.prompt.genshin'],'1');
+    prefs.set('gacha-region-silver', 'eu');
+    prefs.set('gacha-region-starRail', 'na');
+    assert.equal(prefs.open({})['gacha-region-silver'], 'eu');
+    assert.equal(prefs.open({})['gacha-region-starRail'], 'na');
     assert.throws(()=>prefs.set('autoLaunch','true'));
 });
 

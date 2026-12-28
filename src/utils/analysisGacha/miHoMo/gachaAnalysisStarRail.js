@@ -15,15 +15,15 @@ const GACHA_TYPE_MAP = {
 
 
 
-async function fetchStarRailGachaData(report) {
+async function fetchStarRailGachaData(report, selected) {
     // 获取抽卡记录链接
-    const result = getStarRailLink();
+    const result = getStarRailLink(selected);
     if (!result.success) {
         console.error(result.message);
         return {success: result.success, message:result.message};
     }
 
-    const gachaUrl = result.message.split('\n')[1].trim();
+    const gachaUrl = result.url;
     report('已获取抽卡链接，开始同步');
     try {
         return await syncPools(db, 'starRail_gacha', GACHA_TYPE_MAP, gachaUrl, report);

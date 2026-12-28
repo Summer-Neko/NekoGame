@@ -52,6 +52,8 @@ function mountGachaRefresh(root, signal, channel, reloadRecords, { beforeRefresh
 
     function setBusy(busy, label) {
         button.disabled = busy;
+        const regionButton = root.querySelector('#gacha-region');
+        if (regionButton) regionButton.disabled = busy;
         button.textContent = busy ? label : idleText;
         if (busy) button.setAttribute('aria-busy', 'true');
         else button.removeAttribute('aria-busy');
@@ -69,12 +71,14 @@ function mountGachaRefresh(root, signal, channel, reloadRecords, { beforeRefresh
     }
 
     async function update(startRefresh) {
+        let selected = root.dataset?.gachaRegion || 'auto';
         if (startRefresh && beforeRefresh) {
             const wasDisabled = button.disabled;
             button.disabled = true;
             let allowed = false;
             try {
-                allowed = await beforeRefresh();
+                allowed = await beforeRefresh(selected);
+                if (typeof allowed === 'string') selected = allowed;
             } catch (error) {
                 console.error('刷新前确认失败:', error);
                 if (!signal.aborted) animationMessage(false, '操作失败，请重试。');
@@ -89,7 +93,7 @@ function mountGachaRefresh(root, signal, channel, reloadRecords, { beforeRefresh
             let result;
             try {
                 result = startRefresh
-                    ? await window.electronAPI.invoke(channel)
+                    ? await window.electronAPI.invoke(channel, selected)
                     : await window.electronAPI.invoke('wait-for-gacha-refresh', channel);
             } catch (error) {
                 console.error('获取抽卡记录失败:', error);

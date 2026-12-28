@@ -72,7 +72,7 @@
 .share-loader i { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface-border); border-top-color: var(--surface-accent); animation: loading-spin .75s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .share-loader i { animation: none; } }
 .share-sheet canvas { display: block; width: 100%; }
-.share-sheet footer { margin-top: 12px; gap: 6px; }
+.share-sheet footer { margin-top: 12px; gap: 6px; flex-wrap: wrap; }
 .share-sheet output { margin-right: auto; font-size: 12px; }
 .share-sheet button { padding: 7px 11px; }
 

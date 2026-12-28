@@ -138,28 +138,14 @@
 .settings-button { gap: 6px; }
 .settings-icon { font-size: 14px; }
 
-.settings-hint{
-  font-size: 10px;
-  opacity: 0.75;
-  padding: 6px 10px 2px 10px;
-  line-height: 1.2;
-}
-
-
 .settings-menu.dropdown-panel[popover] { width: 245px; padding: 8px; }
 .settings-menu .settings-item:focus-visible { outline: 2px solid var(--accent-muted); outline-offset: -2px; }
-
-.settings-section-title{
-  font-size: .85rem;
-  opacity: .8;
-  margin: 6px 8px 8px;
-}
-
-.settings-divider{
-  height: 1px;
-  background: rgba(255,255,255,0.08);
-  margin: 8px 6px;
-}
+.settings-section + .settings-section { border-top: 1px solid var(--surface-border); margin-top: 5px; padding-top: 5px; }
+.settings-section-title { color: var(--text-secondary); font-size: 11px; font-weight: 600; padding: 3px 9px; }
+.settings-hint { color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin: 5px 9px 9px; }
+.settings-menu #gacha-region span { color: var(--accent-muted); white-space: pre; }
+.settings-menu [aria-checked="true"]::after { content: '✓'; }
+.settings-menu #menu-delete-by-time { color: #ffabab; }
 
 .form-row{
   display:flex;

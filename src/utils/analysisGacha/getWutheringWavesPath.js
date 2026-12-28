@@ -38,52 +38,34 @@ function queryRegistryValue(regPath, keyName) {
     });
 }
 
-// 从数据库查询路径并验证其有效性
-function queryGamePathFromDb() {
-    return new Promise((resolve, reject) => {
-        const query = "SELECT path FROM games WHERE path LIKE '%Wuthering Waves.exe%'";
-        db.get(query, (err, row) => {
-            if (err) {
-                return reject(`数据库查询失败: ${err.message}`);
-            }
-            if (row && row.path) {
-                const extractedPath = row.path.split('Wuthering Waves.exe')[0].trim();
-                const logFilePath = path.join(extractedPath, 'Client', 'Saved', 'Logs', 'Client.log');
-
-                // 验证路径是否存在
-                fs.access(logFilePath, fs.constants.F_OK, (accessErr) => {
-                    if (accessErr) {
-                        return reject(`游戏路径无效，日志文件不存在，请检查（路径: ${logFilePath}）`);
-                    }
-                    resolve(logFilePath);
-                });
-            } else {
-                reject('非国服官方启动器需要手动录入游戏库，请检查确保添加的是Wuthering Waves.exe。');
-            }
+// 同时安装国服和国际服时，按日志更新时间检查游戏库中的各个客户端。
+async function gameLogPaths() {
+    const rows = await new Promise((resolve, reject) => {
+        db.all("SELECT path FROM games WHERE path LIKE '%Wuthering Waves.exe%'", (err, rows) => {
+            if (err) reject(err);
+            else resolve(rows);
         });
     });
+    const files = new Set(rows.map(row =>
+        path.join(row.path.split(/Wuthering Waves\.exe/i)[0].trim(), 'Client', 'Saved', 'Logs', 'Client.log')));
+    const candidates = await Promise.all([...files].map(async file => {
+        const stat = await fs.promises.stat(file).catch(() => null);
+        return stat?.isFile() ? { file, modified: stat.mtimeMs } : null;
+    }));
+    return candidates.filter(Boolean).sort((a, b) => b.modified - a.modified).map(item => item.file);
 }
 
-// 获取游戏路径（优先数据库，其次注册表）
 async function getGamePath() {
-    const errors = []; // 存储错误信息
+    const files = await gameLogPaths().catch(() => []);
+    return files[0] || getRegistryLogPath();
+}
 
-    console.log("尝试从数据库中获取鸣潮路径...");
-    try {
-        // 先尝试从数据库中获取路径
-        return await queryGamePathFromDb();
-    } catch (dbErr) {
-        console.warn("数据库查询鸣潮路径失败，将尝试从注册表中获取路径:", dbErr);
-        errors.push(dbErr);
-    }
-
-    // 若数据库查询失败，则尝试从注册表中获取路径
+async function getRegistryLogPath() {
+    const errors = [];
     for (const basePath of registryPaths) {
         const fullPath = `${basePath}\\KRInstall Wuthering Waves`;
-        console.log(`注册表查询路径: ${fullPath}`);
         try {
             const installPath = await queryRegistryValue(fullPath, 'InstallPath');
-            console.log(`找到路径: ${installPath}`);
             return path.join(installPath, 'Wuthering Waves Game', 'Client', 'Saved', 'Logs', 'Client.log');
         } catch (regErr) {
             console.warn(regErr);
@@ -120,7 +102,7 @@ async function readLogBytes(filePath) {
  * 只从本地日志读取抽卡链接，不打开云游戏窗口。
  * 3.4+ 的 Client.log 使用社区逆向出的 XOR 混淆，helper 会同时兼容旧明文日志。
  */
-async function extractLocalWuwaGachaUrl(logFilePath) {
+async function extractLocalWuwaGachaUrl(logFilePath, selected) {
     const candidates = [logFilePath];
     if (path.basename(logFilePath).toLowerCase() === 'client.log') {
         candidates.push(path.join(path.dirname(logFilePath), 'Client-prev.log'));
@@ -131,7 +113,7 @@ async function extractLocalWuwaGachaUrl(logFilePath) {
     for (const filePath of candidates) {
         try {
             const bytes = await readLogBytes(filePath);
-            const gachaUrl = extractWuwaGachaUrlFromLog(bytes);
+            const gachaUrl = extractWuwaGachaUrlFromLog(bytes, selected);
             if (gachaUrl) return gachaUrl;
             errors.push(path.basename(filePath) + ' 中未找到抽卡链接');
         } catch (error) {
@@ -139,6 +121,17 @@ async function extractLocalWuwaGachaUrl(logFilePath) {
         }
     }
     throw new Error('无法从本地鸣潮日志读取抽卡链接（' + errors.join('；') + '）。请先在游戏内打开一次唤取记录。');
+}
+
+async function findLocalWuwaLink(selected) {
+    const files = await gameLogPaths().catch(() => []);
+    for (const file of files) {
+        const link = await extractLocalWuwaGachaUrl(file, selected).catch(() => null);
+        if (link) return link;
+    }
+    const fallback = await getRegistryLogPath();
+    if (files.includes(fallback)) throw new Error('请在所选区服中打开唤取记录。');
+    return extractLocalWuwaGachaUrl(fallback, selected);
 }
 
 // 读取本地日志失败时保留原来的云鸣潮自动抓取兜底。
@@ -285,4 +278,4 @@ ipcMain.handle('clear-wuwa-url-cache', async () => {
 });
 
 
-module.exports = { getGamePath, extractGachaUrl, extractLocalWuwaGachaUrl, getCloudGachaUrl };
+module.exports = { getGamePath, extractGachaUrl, findLocalWuwaLink, getCloudGachaUrl };

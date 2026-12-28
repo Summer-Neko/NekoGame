@@ -36,3 +36,11 @@ test('keeps fallback for older log obfuscation and returns null when no URL exis
     assert.equal(findWuwaGachaUrl(''), null);
     assert.equal(decodeWuwaClientLog(Buffer.from([0])).length, 1);
 });
+
+test('manual server selection skips newer links from the other client', () => {
+    const mixed = encodeClientLog(CN_URL + '\n' + GLOBAL_URL);
+    assert.equal(extractWuwaGachaUrlFromLog(mixed, 'cn'), CN_URL);
+    assert.equal(extractWuwaGachaUrlFromLog(mixed, 'global'), GLOBAL_URL);
+    assert.equal(findWuwaGachaUrl(CN_URL, 'global'), null);
+    assert.equal(findWuwaGachaUrl(GLOBAL_URL, 'cn'), null);
+});

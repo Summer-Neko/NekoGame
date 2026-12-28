@@ -15,7 +15,7 @@
 - **Gacha Analysis**: One-click analysis for gacha data from Wuthering Waves, Honkai Star Rail, Genshin Impact, and Zenless Zone Zero. Links are automatically copied.
 - **Wish History & Sharing**: Character / weapon artwork and avatars, luck ratings, pull forecasts, and wish trends; records can be grouped by month and exported as history share images.
 - **Artwork Resources**: Download character and weapon / Light Cone / W-Engine / Motive offline asset packs per game, with incremental updates and local caching.
-- **Silver Palace Revelation Records**: Syncs official records from the local CN / Global PC client session and analyzes 5-star / 4-star counts, average pulls per 5-star, limited UP share, pity progress, and Reactor Crystal equivalents. Imports SilverPalaceGachaStats backups and exports UIGF v4-shaped JSON (under a `silverpalace` section; UIGF has not yet assigned an official game code).
+- **Silver Palace Revelation Records**: Syncs records from the local CN, Global and Bilibili PC clients, or imports JSON backups, and analyzes 5-star / 4-star counts, average pulls per 5-star, limited UP share, pity progress, and Reactor Crystal equivalents. Imports SilverPalaceGachaStats backups and exports UIGF v4-shaped JSON (under a `silverpalace` section; UIGF has not yet assigned an official game code).
 - **Gacha Data Import/Export**: Supports UIGF 4.0 export/import for Genshin, Honkai Star Rail, and Zenless Zone Zero. Wuthering Waves data can be exported to Excel.
 - **Game Library Management**: Easily add, edit, and delete games from your library for tracking.
 - **Automatic Game Detection**: When the home screen is empty on first launch, automatically detects installed popular gacha, online, and Steam / Epic single-player games. You can also rescan and choose games from the game library menu at any time.
@@ -54,7 +54,11 @@
    ```
 
 ## Usage Guide
-- **Gacha Analysis**: Open the gacha page in the game within the last 30 minutes, then click refresh.
+- **Sync region** Open Settings → Sync region on a gacha page. Each page remembers its selection and defaults to Auto. The choice applies to the next refresh. All saved accounts and records remain available.
+- **Silver Palace** Sign in on PC and refresh. If multiple clients are installed, pick a channel for this refresh, or set a fixed channel in sync settings. CN and Global use the existing session-based sync. Global supports automatic region detection and manual selection of Asia, HK/MO/TW, Europe or Americas.
+  - **Bilibili** Sign in to the game, choose Bilibili and click Refresh, then follow the guide: click Start, open each desired banner's Revelation Records in the game, and end the sync when done. While active, NekoGame temporarily sets the current user's system proxy and trusts a certificate limited to the gacha host. It restores both when the sync ends, is cancelled, or the app exits. Accelerator/TUN or automatic proxy (PAC) setups may need to be turned off first. Existing JSON backups can still be imported from Settings.
+  - The official CN and Bilibili clients share their numeric UID. Global regional accounts are stored separately in the local database and exported with their `region`.
+- **Other games** Open the in-game history for your server first. Genshin Impact, Miliastra, Star Rail and Zenless Zone Zero can filter by the region in the history link. Choose Global with automatic region detection if the link omits that field. Wuthering Waves supports CN and Global client selection.
 - **Add a Game**: Click "Add Game," fill in the required details (name, icon, poster, and game path—ensure the path points to the game's main executable, not the launcher), and save.
 - **Edit a Game**: Select a game from the library, click "Edit," update its details, and save changes.
 - **Delete a Game**: Use the "Delete" option in the game's details menu to remove it and its related data.

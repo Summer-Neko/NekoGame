@@ -1,15 +1,18 @@
 // All rows come from the selected time range, independent of list virtualization.
-function historySheets(records, months, topRank = 5) {
+function historySheets(records, months, topRank = 5, flat = false) {
     const pages = [];
     let page, previous;
     for (const draw of records) {
-        const key = months.keysByDraw.get(draw);
-        const size = draw.rank === topRank ? 48 : 42;
-        if (!page || page.height + size + (key !== previous ? 64 : 0) > 7400) {
+        const key = flat ? null : months.keysByDraw.get(draw);
+        const size = flat ? 64 : draw.rank === topRank ? 48 : 42;
+        const spacing = flat ? 8 : key !== previous ? 64 : 0;
+        if (!page || page.height + size + spacing > 7400) {
             page = { height: 0, rows: [] };
             pages.push(page);
         }
-        if (key !== previous || !page.rows.length) {
+        if (flat) {
+            if (page.rows.length) page.height += spacing;
+        } else if (key !== previous || !page.rows.length) {
             if (page.rows.length) page.height += 10;
             page.rows.push({ key, y:page.height, size:54 });
             page.height += 54;
@@ -33,22 +36,26 @@ function shareAverage(card) {
 
 function previewHistory(card, months, rows, templates) {
     if (!rows.length) return animationMessage(false, '当前筛选没有可分享的记录');
-    const mode = card.mode === 'top' ? card.levels[0][1] + '记录' : '全部记录';
-    const sheets = historySheets(rows, months, card.levels[0][0]);
+    const mode = templates.mode;
+    const flat = card.mode === 'top';
+    const sheets = historySheets(rows, months, card.levels[0][0], flat);
     const dialog = document.createElement('dialog');
     dialog.className = 'neko-dialog share-sheet';
     dialog.setAttribute('aria-label', '抽卡分析分享预览');
     dialog.innerHTML = `<h2>抽卡分析 · 分享预览</h2><p></p><div class="share-preview"></div>
         <footer><output></output><button>上一张</button><button>下一张</button>
-        <button>关闭</button><button class="primary">保存图片</button></footer>`;
-    const [prev, next, close, save] = dialog.querySelectorAll('button');
+        <button>关闭</button><button title="将当前分享图复制到剪贴板">复制图片</button><button class="primary">保存图片</button></footer>`;
+    const [prev, next, close, copy, save] = dialog.querySelectorAll('button');
     const output = dialog.querySelector('output');
     const preview = dialog.querySelector('.share-preview');
     const title = (Companion.games[card.game] || '千星奇域') + '  /  ' + card.name;
     const accent = getComputedStyle(card.panel).getPropertyValue('--surface-accent').trim() || '#d9bcee';
     dialog.querySelector('p').textContent = mode + ' · 共 ' + rows.length + ' 条，已隐藏 UID' +
-        (sheets.length > 1 ? '，将分为 ' + sheets.length + ' 张 PNG 保存' : '');
-    if (sheets.length > 1) save.textContent = '全部保存';
+        (sheets.length > 1 ? '，共 ' + sheets.length + ' 张图片' : '');
+    if (sheets.length > 1) {
+        copy.textContent = '复制当前图';
+        save.textContent = '全部保存';
+    }
     document.body.append(dialog);
     dialog.showModal();
     // Use the exact same markup and styles as the live list. Keep the export
@@ -62,7 +69,7 @@ function previewHistory(card, months, rows, templates) {
     const font = theme.fontFamily;
     const colors = ['--surface-accent','--text-primary','--text-secondary']
         .map(key => key + ':' + theme.getPropertyValue(key)).join(';');
-    let index = 0, saving = false, revision = 0;
+    let index = 0, busy = false, revision = 0;
     async function inlinePicture(img) {
         img.exporting = true;
         await img.reloadArt();
@@ -92,7 +99,7 @@ function previewHistory(card, months, rows, templates) {
             .pool-history-rows {height:auto;min-height:0;max-height:none;overflow:visible;scrollbar-gutter:auto;padding:0;margin:0;line-height:16px}
             .draw-month {line-height:15px;align-content:center;margin:0}
             .draw-month strong {line-height:18px}
-            .pool-history-row {border:none;box-shadow:inset 0 -1px rgba(233,220,242,.105)}
+            .pool-history-row:not(.draw-banner) {border:none;box-shadow:inset 0 -1px rgba(233,220,242,.105)}
             .pool-history-row > summary {height:100%}
             .draw-stamp {box-sizing:content-box}
         `;
@@ -105,7 +112,7 @@ function previewHistory(card, months, rows, templates) {
         list.style.position = 'relative';
         list.style.height = height + 'px';
         for (const {key, draw, y, size} of sheet.rows) {
-            const row = draw ? templates.makeRow(draw) : templates.monthHeader(key);
+            const row = draw ? templates.makeRow(draw, flat) : templates.monthHeader(key);
             Object.assign(row.style, {position:'absolute', top:y+'px', width:'100%', height:size+'px', margin:'0'});
             row.querySelector('.pool-record-detail')?.remove();
             for (const img of row.querySelectorAll('img')) images.push(inlinePicture(img).catch(() => img.remove())
@@ -153,7 +160,7 @@ function previewHistory(card, months, rows, templates) {
         prev.hidden = next.hidden = sheets.length === 1;
         prev.disabled = n <= 0;
         next.disabled = n >= sheets.length - 1;
-        save.disabled = true;
+        copy.disabled = save.disabled = true;
         output.textContent = '生成预览…';
         const loader = document.createElement('div');
         loader.className = 'share-loader';
@@ -178,25 +185,44 @@ function previewHistory(card, months, rows, templates) {
         preview.replaceChildren(canvas);
         preview.scrollTop = 0;
         output.textContent = (n + 1) + ' / ' + sheets.length;
-        save.disabled = false;
+        copy.disabled = save.disabled = false;
     }
     prev.onclick = () => show(index - 1);
     next.onclick = () => show(index + 1);
     close.onclick = () => dismissDialog(dialog);
-    dialog.addEventListener('cancel', event => { if (!saving) dismissDialog(dialog); event.preventDefault(); });
+    dialog.addEventListener('cancel', event => { if (!busy) dismissDialog(dialog); event.preventDefault(); });
     dialog.dataset.locked = 'custom';
     dialog.onclose = () => { revision++; pictures.clear(); dialog.remove(); };
+    function png(canvas) {
+        return new Promise((resolve, reject) => canvas.toBlob(
+            blob => blob ? resolve(blob) : reject(Error('图片生成失败')), 'image/png'));
+    }
+    function setBusy(value) {
+        busy = copy.disabled = save.disabled = close.disabled = value;
+        prev.disabled = busy || index === 0;
+        next.disabled = busy || index === sheets.length - 1;
+    }
+    copy.onclick = async () => {
+        setBusy(true);
+        output.textContent = '正在复制…';
+        try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': png(preview.firstElementChild) })]);
+            output.textContent = sheets.length > 1 ? (index + 1) + ' / ' + sheets.length + ' · 已复制' : '已复制，可直接粘贴';
+        } catch {
+            output.textContent = '复制失败，请重试';
+        } finally {
+            setBusy(false);
+        }
+    };
     save.onclick = async () => {
-        saving = true;
-        save.disabled = prev.disabled = next.disabled = close.disabled = true;
+        setBusy(true);
         const api = window.electronAPI;
         try {
             if (!await api.invoke('history-save-start', sheets.length)) return;
             for (let i = 0; i < sheets.length; i++) {
                 output.textContent = '保存 ' + (i + 1) + ' / ' + sheets.length;
                 const canvas = i === index ? preview.firstElementChild : await render(i);
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                if (!blob) throw Error('图片生成失败');
+                const blob = await png(canvas);
                 await api.invoke('history-save-page', i, new Uint8Array(await blob.arrayBuffer()));
             }
             dismissDialog(dialog);
@@ -205,9 +231,7 @@ function previewHistory(card, months, rows, templates) {
             dialog.querySelector('p').textContent = '保存未完成，请检查目标位置和可用空间后重试。';
         } finally {
             await api.invoke('history-save-end').catch(() => {});
-            saving = save.disabled = close.disabled = false;
-            prev.disabled = index === 0;
-            next.disabled = index === sheets.length - 1;
+            setBusy(false);
             output.textContent = (index + 1) + ' / ' + sheets.length;
         }
     };

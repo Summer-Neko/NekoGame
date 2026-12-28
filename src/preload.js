@@ -47,7 +47,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
     setAutoLaunch: (enabled) => ipcRenderer.invoke("set-auto-launch", enabled),
     checkErrors: () => ipcRenderer.invoke("check-errors"),
-    on: (channel, listener) => {ipcRenderer.on(channel, listener);},
+    on: (channel, listener) => {
+        ipcRenderer.on(channel, listener);
+        return () => ipcRenderer.removeListener(channel, listener);
+    },
     send: (channel, data) => {ipcRenderer.send(channel, data);},
     onAppearanceUpdated: callback => { ipcRenderer.on('appearance-updated', (_event, appearance) => callback(appearance)); },
     onAppNotification: callback => ipcRenderer.on('app-notification', (_event, data) => callback(data)),

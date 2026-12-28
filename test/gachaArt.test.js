@@ -253,6 +253,26 @@ test('all selected records are exported in order with bounded canvas height', ()
     }
 });
 
+test('top-rarity shares paginate banners without month headers or trailing gaps', () => {
+    const {groupDrawMonths, historySheets} = vm.runInNewContext(source('gachaHistory') + source('shareHistory') +
+        '\n({groupDrawMonths, historySheets})');
+    const rows = Array.from({length: 211}, (_, index) => ({
+        index, day: index < 80 ? '2026-10-01' : '2026-09-01', rank: 4
+    }));
+    const pages = historySheets(rows, groupDrawMonths(rows, 4), 4, true);
+    assert.ok(pages.length > 1);
+    assert.deepEqual(Array.from(pages).flatMap(page => page.rows.map(row => row.draw)), rows);
+    for (const page of pages) {
+        assert.ok(page.height <= 7400);
+        assert.equal(page.rows[0].y, 0);
+        for (const [i, row] of page.rows.entries()) {
+            assert.equal(row.size, 64);
+            assert.equal(row.y, i * 72);
+        }
+        assert.equal(page.height, page.rows.at(-1).y + page.rows.at(-1).size);
+    }
+});
+
 test('share header average uses average UP for UP pools and top-rarity average otherwise', () => {
     const { shareAverage } = vm.runInNewContext(source('shareHistory') + '\n({shareAverage})');
     const plain = value => JSON.parse(JSON.stringify(value));

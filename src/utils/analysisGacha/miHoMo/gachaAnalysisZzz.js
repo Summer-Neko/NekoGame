@@ -4,9 +4,9 @@ const { poolUrl, requestPage } = require('./zzzRequests');
 
 const { insertLogs } = require('./insertLogs');
 
-async function fetchZzzGachaData(report) {
+async function fetchZzzGachaData(report, selected) {
     try {
-        const result = await getZZZUrl();
+        const result = await getZZZUrl(selected);
         if (!result.success) throw new Error(result.message);
 
         const records = new Map();

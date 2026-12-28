@@ -6,9 +6,9 @@ const {db2} = require("../../../app/database");
 const db = db2;
 
 
-registerGachaRefresh('fetchStarRailGachaData', 'gachaStarRail', report => {
+registerGachaRefresh('fetchStarRailGachaData', 'gachaStarRail', (report, selected) => {
     report('正在获取抽卡记录...');
-    return fetchStarRailGachaData(report);
+    return fetchStarRailGachaData(report, selected);
 });
 
 ipcMain.handle('get-last-starRail-uid', async () => {

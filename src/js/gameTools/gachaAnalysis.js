@@ -310,7 +310,6 @@ function showLatestDraws(card) {
 }
 
 function createGachaAnalysis(root, signal, game) {
-    Companion.attach(root, game);
     void Companion.promptDownload(game, signal);
     const nav = root.closest('#tool-container')?.querySelector('.tool-nav');
     const toolbar = root.querySelector('.tool-header');
@@ -483,7 +482,7 @@ function createGachaAnalysis(root, signal, game) {
             const empty = document.createElement('p');
             empty.className = 'analysis-empty';
             empty.textContent = game === 'silver'
-                ? '暂无破幕记录。请先启动白银之城 PC 客户端（国服或国际服）并登录，再点击刷新数据。'
+                ? '暂无破幕记录。请先登录白银之城 PC 客户端（官服、国际服或 B 服），再点击「刷新数据」。'
                 : '暂无抽卡记录。打开游戏内的记录页面后，点击刷新数据。';
             container.append(empty);
         }
@@ -544,6 +543,10 @@ function createGachaAnalysis(root, signal, game) {
 
     function updateSummary(card) {
         const { draws, element, levels, filtered, stats } = card;
+        function setProgress(historyParts, overviewOnly = []) {
+            card.historyProgress = historyParts;
+            element.querySelector('.pool-progress-text').textContent = historyParts.concat(overviewOnly).join(' · ');
+        }
         showLatestDraws(card);
         element.querySelector('.pool-total b').textContent = filtered.length.toLocaleString('zh-CN');
         element.querySelector('.pool-avg-label').textContent = '平均' + levels[0][1];
@@ -564,18 +567,16 @@ function createGachaAnalysis(root, signal, game) {
                 secondaryValue.textContent = String(rangeStats.counts[5]);
             }
             const all = card.silverAll;
-            let text;
-            if (!all || all.pityStatus === 'empty') text = '暂无破幕记录';
-            else if (all.pityStatus === 'invalid') text = '已垫 ' + all.currentPity + ' 抽，已超过 ' + all.hardPity + ' 抽保底，请核对记录';
-            else if (all.pityStatus === 'debut_limit') text = '已记录 ' + all.total + ' 抽，首演 ' + all.hardPity + ' 抽保底已达成';
+            if (!all || all.pityStatus === 'empty') setProgress(['暂无破幕记录']);
+            else if (all.pityStatus === 'invalid') setProgress(['已垫 ' + all.currentPity + ' 抽，已超过 ' + all.hardPity + ' 抽保底，请核对记录']);
+            else if (all.pityStatus === 'debut_limit') setProgress(['已记录 ' + all.total + ' 抽，首演 ' + all.hardPity + ' 抽保底已达成']);
             else {
                 const parts = ['已垫 ' + all.currentPity + ' 抽'];
                 if (all.remaining !== null) parts.push((all.hasUp ? '距 UP 保底 ' : '距保底 ') + all.remaining + ' 抽');
                 if (all.hasUp) parts.push('距上次五星 ' + all.sinceAny + ' 抽');
                 if (all.historyError) parts.push('历史记录异常');
-                text = parts.join(' · ');
+                setProgress(parts);
             }
-            element.querySelector('.pool-progress-text').textContent = text;
             return;
         }
         element.querySelector('.pool-avg--top strong').textContent = gachaFormatAverage(stats.average);
@@ -588,15 +589,16 @@ function createGachaAnalysis(root, signal, game) {
             secondaryLabel.textContent = levels[0][1] + ' 次数';
             secondaryValue.textContent = String(stats.top.length);
         }
-        const waits = levels.slice(0, 2).map(([rank, label]) => {
+        function waitFor([rank, label]) {
             const index = draws.findIndex(draw => draw.rank === rank);
             return index >= 0 ? '距上次' + label + ' ' + index + ' 抽' : label + '尚未出现';
-        });
+        }
+        const waits = [waitFor(levels[0])];
         if (card.featured) {
             const index = draws.findIndex(draw => draw.rank === card.topRank && draw.isStandard === false);
             waits.unshift(index >= 0 ? `距上次 UP ${index} 抽` : '距上次 UP —');
         }
-        element.querySelector('.pool-progress-text').textContent = waits.join(' · ');
+        setProgress(waits, [waitFor(levels[1])]);
     }
 
     function toggle(card, animate = !reducedMotion.matches) {
@@ -668,11 +670,20 @@ function createGachaAnalysis(root, signal, game) {
             </section>
             <section class="pool-history" aria-label="抽卡记录">
                 <div class="pool-history-header">
-                    <h4>抽卡记录</h4>
+                    <div class="pool-history-heading">
+                        <h4>抽卡记录</h4>
+                        <div class="pool-history-progress"></div>
+                    </div>
                     <div class="pool-history-tabs">
                         <button type="button" data-history="top">${levels[0][1]}记录</button>
+                        <button type="button" data-history="sections" title="按月份分组查看${levels[0][1]}记录">分节显示</button>
                         <button type="button" data-history="all">全部记录</button>
-                        <button type="button" class="history-share" title="按当前范围和记录类型生成分享图">分享</button>
+                        <button type="button" class="history-share" aria-label="分享记录" title="分享记录" aria-haspopup="dialog">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+                                <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>
+                            </svg>
+                        </button>
                         <button type="button" class="history-zoom" aria-label="放大记录" title="放大记录" aria-pressed="false">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
                         </button>
@@ -683,6 +694,12 @@ function createGachaAnalysis(root, signal, game) {
             </section>
         `;
 
+        const progress = panel.querySelector('.pool-history-progress');
+        for (const text of card.historyProgress) {
+            const item = document.createElement('span');
+            item.textContent = text;
+            progress.append(item);
+        }
         const insight = panel.querySelector('.pool-insight');
         const tabs = [...panel.querySelectorAll('[data-insight]')];
 
@@ -1078,14 +1095,14 @@ function createGachaAnalysis(root, signal, game) {
     signal.addEventListener('abort', () => activeAnimations.forEach(animation => animation.cancel()), { once: true });
     return { setRecords };
 }
-function createGachaPlayerMenu(root, signal, { uids, lastUid, table, onSelect }) {
+function createGachaPlayerMenu(root, signal, { uids, lastUid, table, onSelect, formatUid = value => value }) {
     const trigger = root.querySelector('.selected-display');
     const panel = root.querySelector('.player-options');
     const dropdown = mountDropdown(trigger, panel, signal);
     let revision = 0;
     function pick(value) {
         trigger.dataset.value = value || '';
-        trigger.textContent = value || '请先刷新数据';
+        trigger.textContent = value ? formatUid(value) : '请先刷新数据';
         trigger.setAttribute('aria-label', '玩家 UID · ' + trigger.textContent);
         panel.querySelectorAll('[data-value]').forEach(button => {
             button.setAttribute('aria-checked', String(button.dataset.value === value));
@@ -1105,7 +1122,7 @@ function createGachaPlayerMenu(root, signal, { uids, lastUid, table, onSelect })
             option.type = 'button';
             option.className = 'dropdown-choice';
             option.dataset.value = uid;
-            option.textContent = uid;
+            option.textContent = formatUid(uid);
             option.setAttribute('role', 'menuitemradio');
             option.onclick = async () => {
                 pick(uid);
@@ -1118,12 +1135,12 @@ function createGachaPlayerMenu(root, signal, { uids, lastUid, table, onSelect })
             };
             const remove = document.createElement('button');
             remove.type = 'button';
-            remove.className = 'delete-btn';
-            remove.textContent = '删除';
-            remove.setAttribute('role', 'menuitem');
-            remove.setAttribute('aria-label', '删除 UID ' + uid + ' 的记录');
-            remove.onclick = async () => {
-                if (!await confirmAction('确定删除 UID ' + uid + ' 的所有记录吗？')) return;
+                remove.className = 'delete-btn';
+                remove.textContent = '删除';
+                remove.setAttribute('role', 'menuitem');
+                remove.setAttribute('aria-label', '删除 UID ' + formatUid(uid) + ' 的记录');
+                remove.onclick = async () => {
+                    if (!await confirmAction('确定删除 UID ' + formatUid(uid) + ' 的所有记录吗？')) return;
                 dropdown.close(true);
                 try {
                     await window.electronAPI.invoke('delete-gacha-records', uid, table);

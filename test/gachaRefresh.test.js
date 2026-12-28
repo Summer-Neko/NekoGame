@@ -104,3 +104,18 @@ test('refresh can be retried after a failed initial read and a rejected sync', a
     assert.equal(reads, 2);
     assert.equal(errors.length, 2);
 });
+
+test('the requested server reaches the sync handler and cannot join a different active refresh', async () => {
+    let resolve;
+    const { invoke } = setup((report, selected) => {
+        assert.equal(selected, 'eu');
+        return new Promise(done => { resolve = done; });
+    });
+    const pending = invoke('refresh-zzz', 'eu');
+    await nextTurn();
+    const conflict = await invoke('refresh-zzz', 'cn');
+    assert.equal(conflict.success, false);
+    assert.equal(invoke('refresh-zzz', 'eu'), pending);
+    resolve({ success: true });
+    await pending;
+});

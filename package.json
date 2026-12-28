@@ -1,6 +1,6 @@
 {
   "name": "nekogame",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "main": "src/main.js",
   "description": "summerneko",
   "author": "",
@@ -15,7 +15,7 @@
   "keywords": [],
   "devDependencies": {
     "electron": "^33.0.2",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^26.18.1"
   },
   "dependencies": {
     "axios": "^1.7.7",
@@ -28,6 +28,7 @@
     "iconv-lite": "^0.6.3",
     "jszip": "^3.10.1",
     "markdown-it": "^15.0.3",
+    "node-forge": "^1.5.0",
     "winreg": "^1.2.5"
   },
   "build": {

@@ -7,31 +7,10 @@
         <div id="status-display" class="status-display">刷新数据前请确保至少半小时内打开过跃迁界面</div>
         <button id="refresh-data" class="refresh-button">刷新数据</button>
         <div class="settings-wrapper">
-          <button id="settings-btn" class="settings-button dropdown-trigger" title="设置">
-            <span class="settings-icon">⚙</span>
-            <span class="settings-text">设置</span>
-          </button>
-
-          <div id="settings-menu" class="settings-menu hidden">
-            <div class="settings-section-title">导入 & 导出</div>
-            <button class="settings-item dropdown-choice" id="exportStarRail">导出数据</button>
-            <button class="settings-item dropdown-choice" id="importStarRail">导入数据</button>
-
-            <div class="settings-divider"></div>
-            <div class="settings-section-title">其他设置</div>
-            <div class="settings-hint">
-              一直无法获取抽卡记录？
-            </div>
-            <button class="settings-item dropdown-choice" id="menu-clear-url-cache">
-              删除 URL 缓存文件
+            <button id="settings-btn" class="settings-button dropdown-trigger" type="button" aria-haspopup="menu">
+                <span class="settings-icon" aria-hidden="true">⚙</span><span>设置</span>
             </button>
-            <button class="settings-item dropdown-choice" id="menu-common-items">打开常驻名单</button>
-            <button class="settings-item dropdown-choice" id="menu-hide-pools">隐藏卡池</button>
-            <div class="settings-hint">
-              部分抽卡记录有误?
-            </div>
-            <button class="settings-item dropdown-choice" id="menu-delete-by-time">按时间删除抽卡记录</button>
-          </div>
+            <div id="settings-menu" class="settings-menu" role="menu" aria-label="抽卡设置" popover="auto"></div>
         </div>
     </div>
     <div class="record-wrapper">

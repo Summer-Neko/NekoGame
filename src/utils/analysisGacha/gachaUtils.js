@@ -16,7 +16,10 @@ const GACHA_TYPE_MAP = {
     11: "武器联动唤取",
 };
 
-const BASE_URL = "https://gmserver-api.aki-game2.com/gacha/record/query";
+const BASE_URL = {
+    cn: 'https://gmserver-api.aki-game2.com/gacha/record/query',
+    global: 'https://gmserver-api.aki-game2.net/gacha/record/query'
+};
 const HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Content-Type": "application/json",
@@ -24,14 +27,14 @@ const HEADERS = {
 
 const { saveWuwaPool } = require('./wuwaStore');
 
-async function fetchAllGachaLogs(params, report) {
+async function fetchAllGachaLogs(params, report, region = 'cn') {
     if (!/^\d+$/.test(params.playerId)) throw Error('唤取链接缺少有效玩家 ID');
     let totalRecords = 0, newRecords = 0;
     const failed = [];
     for (const [id, name] of Object.entries(GACHA_TYPE_MAP)) {
         report('正在查询卡池 ' + name);
         try {
-            const logs = await fetchPool({ ...params, cardPoolType: Number(id) });
+            const logs = await fetchPool({ ...params, cardPoolType: Number(id) }, region);
             const added = saveWuwaPool(db, params.playerId, name, logs);
             totalRecords += logs.length;
             newRecords += added;
@@ -45,10 +48,10 @@ async function fetchAllGachaLogs(params, report) {
     return { totalRecords, newRecords, failed };
 }
 
-async function fetchPool(params) {
+async function fetchPool(params, region) {
     for (let attempt = 0; ; attempt++) {
         try {
-            const { data } = await axios.post(BASE_URL, params, { headers: HEADERS, timeout: 10000 });
+            const { data } = await axios.post(BASE_URL[region], params, { headers: HEADERS, timeout: 10000 });
             if (!Array.isArray(data?.data) || (data.code != null && ![0,200].includes(Number(data.code)))) {
                 throw Error('接口没有返回有效记录');
             }

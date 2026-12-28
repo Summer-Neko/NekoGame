@@ -5,6 +5,7 @@ const { ipcMain, app, net } = require('electron');
 const { renderReleaseNotes, renderReleaseChanges } = require('./releaseNotes');
 
 const githubRepo = 'Summer-Neko/NekoGame';
+const startupRetryDelays = [10_000, 10_000, 10_000, 180_000];
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const previewNotes = [
     '## 本次更新',
@@ -51,6 +52,7 @@ function initializeUpdater({ getWindow, getTray }) {
     let state = { phase: simulated ? 'development' : 'idle', version, simulated, previewChannel };
     let pending;
     let offered;
+    let retryTimer;
 
     function publish(phase, details = {}) {
         const notes = offered && details.target === offered.version
@@ -66,14 +68,15 @@ function initializeUpdater({ getWindow, getTray }) {
         publish('error');
     }
 
-    function run(operation) {
+    function run(operation, onFailure = fail) {
         if (pending) return pending;
-        pending = Promise.resolve().then(operation).catch(fail).finally(() => { pending = null; });
+        pending = Promise.resolve().then(operation).catch(onFailure).finally(() => { pending = null; });
         return pending;
     }
 
-    function check(manual) {
+    function check(manual, retry = 0) {
         if (pending || ['downloading', 'ready', 'installing'].includes(state.phase) || (simulated && !manual)) return;
+        clearTimeout(retryTimer);
         offered = null;
         publish('checking');
         return run(async () => {
@@ -84,8 +87,18 @@ function initializeUpdater({ getWindow, getTray }) {
                 return;
             }
             const result = await autoUpdater.checkForUpdates();
-            if (state.phase === 'checking') publish(result ? 'current' : 'error');
+            if (state.phase === 'checking') {
+                if (!result) throw new Error('未获得更新检查结果');
+                publish('current');
+            }
             if (manual && state.phase === 'skipped' && offered) publish('available', { target: offered.version });
+        }, error => {
+            if (manual || retry >= startupRetryDelays.length || state.phase !== 'checking') return fail(error);
+            // Leave the updater free for a manual check during the backoff.
+            publish('retrying');
+            retryTimer = setTimeout(() => {
+                if (state.phase === 'retrying') check(false, retry + 1);
+            }, startupRetryDelays[retry]);
         });
     }
 

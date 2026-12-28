@@ -5,9 +5,9 @@ require("./getGenshinUrl");
 const {db2} = require("../../../app/database");
 const db = db2;
 
-registerGachaRefresh('fetchMiliastraGachaData', 'gachaMiliastra', report => {
+registerGachaRefresh('fetchMiliastraGachaData', 'gachaMiliastra', (report, selected) => {
     report('正在获取抽卡记录...');
-    return fetchMiliastraGachaData(report);
+    return fetchMiliastraGachaData(report, selected);
 });
 
 ipcMain.handle('get-last-miliastra-uid', async () => {

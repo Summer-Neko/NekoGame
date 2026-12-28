@@ -57,6 +57,7 @@ const AppUpdate = (() => {
             idle: '可以检查应用更新',
             development: '可在开发版模拟更新流程',
             checking: '正在检查更新…',
+            retrying: '稍后将自动重试，也可立即检查',
             current: '已是最新版本',
             available: `发现新版本 ${target}`,
             skipped: `已跳过版本 ${target}`,

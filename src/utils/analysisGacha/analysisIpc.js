@@ -1,8 +1,9 @@
 const { ipcMain, clipboard } = require('electron');
+const { wuwaRegion } = require('./wuwaGachaLog');
 const { registerGachaRefresh } = require('./gachaRefreshIpc');
 const { db2 } = require('../../app/database'); // 引入数据库实例
 const { parseGachaUrl, fetchAllGachaLogs } = require('./gachaUtils'); // 工具方法
-const { getGamePath, extractGachaUrl, extractLocalWuwaGachaUrl, getCloudGachaUrl } = require("./getWutheringWavesPath"); // 获取游戏路径和祈愿链接
+const { getGamePath, extractGachaUrl, findLocalWuwaLink, getCloudGachaUrl } = require("./getWutheringWavesPath"); // 获取游戏路径和祈愿链接
 const db = db2; // 数据库实例
 
 // 导入其他抽卡分析IPC
@@ -84,16 +85,18 @@ ipcMain.handle('get-gacha-records', async (event, uid) => {
 /**
  * 刷新祈愿记录
  */
-registerGachaRefresh('refresh-gacha-records', 'gachaWuwa', async report => {
+registerGachaRefresh('refresh-gacha-records', 'gachaWuwa', async (report, selected) => {
     try {
         report('正在获取抽卡记录...');
 
         let gachaUrl;
         try {
-            const gamePath = await getGamePath();
             report('正在读取本地鸣潮日志并提取抽卡链接...');
-            gachaUrl = await extractLocalWuwaGachaUrl(gamePath);
+            gachaUrl = await findLocalWuwaLink(selected);
         } catch (localError) {
+            if (selected !== 'auto' && selected !== 'cn') {
+                throw new Error('未找到国际服唤取链接，请在游戏库添加对应客户端并打开唤取记录。');
+            }
             const localMessage = localError instanceof Error ? localError.message : String(localError);
             console.warn('[本地日志] 获取抽卡链接失败，尝试云鸣潮兜底:', localMessage);
             report('本地日志读取失败，正在打开云鸣潮获取抽卡链接...');
@@ -106,11 +109,13 @@ registerGachaRefresh('refresh-gacha-records', 'gachaWuwa', async report => {
         }
 
         if (!gachaUrl) throw new Error('未找到祈愿链接');
+        const region = wuwaRegion(gachaUrl);
+        if (selected !== 'auto' && selected !== region) throw new Error('请在所选区服中打开唤取记录。');
         clipboard.writeText(gachaUrl);
         report('获取到抽卡链接，已复制到剪贴板');
 
         const params = parseGachaUrl(gachaUrl);
-        const { totalRecords, newRecords, failed } = await fetchAllGachaLogs(params, report);
+        const { totalRecords, newRecords, failed } = await fetchAllGachaLogs(params, report, region);
 
         report(`本次共查询到 ${totalRecords} 条记录，新增 ${newRecords} 条记录。抽卡链接已复制到剪贴板`);
         if (totalRecords === 0){

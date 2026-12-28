@@ -88,25 +88,30 @@ function createGachaHistory(panel, card) {
         rows.scrollTop = offset;
         labelZoom(false);
     }
-    // Cross-fade the last part of the shrink into the actual compact layout.
-    // Its padding, fonts and visible row count differ from the modal's.
-    function closingSurface() {
-        const copy = history.cloneNode(false);
-        copy.inert = true;
-        copy.setAttribute('aria-hidden', 'true');
+    function visibleRows() {
         const view = rows.getBoundingClientRect();
-        const slice = rows.cloneNode(false);
+        const visible = new Map();
         for (const node of rows.children) {
             if (node.hidden) continue;
             const rect = node.getBoundingClientRect();
             if (rect.bottom <= view.top) continue;
             if (rect.top >= view.bottom) break;
+            visible.set(node, rect);
+        }
+        return visible;
+    }
+    // Only snapshot visible rows, even after scrolling through a long history.
+    function visibleSlice(visible = visibleRows()) {
+        const view = rows.getBoundingClientRect();
+        const slice = rows.cloneNode(false);
+        slice.inert = true;
+        slice.setAttribute('aria-hidden', 'true');
+        for (const [node, rect] of visible) {
             const item = node.cloneNode(true);
             if (!slice.childElementCount) item.style.marginTop = (rect.top - view.top) + 'px';
             slice.append(item);
         }
-        copy.append(history.firstElementChild.cloneNode(true), slice, status.cloneNode(true));
-        return copy;
+        return slice;
     }
     function moveHistory(open) {
         if (dialog.hasAttribute('data-closing') || open === dialog.open) return;
@@ -126,7 +131,10 @@ function createGachaHistory(panel, card) {
         }
         const full = dialog.getBoundingClientRect();
         if (!open && !reduced.matches) {
-            const copy = closingSurface();
+            const copy = history.cloneNode(false);
+            copy.inert = true;
+            copy.setAttribute('aria-hidden', 'true');
+            copy.append(history.firstElementChild.cloneNode(true), visibleSlice(), status.cloneNode(true));
             dialog.replaceChildren(copy);
             restore(offset);
         }
@@ -173,6 +181,14 @@ function createGachaHistory(panel, card) {
         return element;
     }
 
+    function addPortrait(banner, draw) {
+        const art = drawArt.banner(card.game, draw);
+        if (!art) return;
+        const frame = part('span', 'draw-frame', '');
+        frame.append(art);
+        banner.append(frame);
+    }
+
     function monthHeader(month) {
         const { latest, oldest, top, total, featured, firstDrop, secondDrop } = months.get(month);
         const banner = part('div', 'draw-month', '');
@@ -181,32 +197,19 @@ function createGachaHistory(panel, card) {
         const info = ['合计 ' + total + ' 抽', card.levels[0][1] + ' × ' + top];
         banner.append(part('span', '', info.join('   ·   ')));
         if (month) banner.title = oldest.day + ' 至 ' + latest.day + ' 的记录';
-        const art = drawArt.banner(card.game, featured || firstDrop || secondDrop);
-        if (art) {
-            const frame = part('span', 'draw-frame', '');
-            frame.append(art);
-            banner.append(frame);
-        }
+        addPortrait(banner, featured || firstDrop || secondDrop);
         return banner;
     }
 
-    function makeRow(draw) {
-        const row = document.createElement('details');
-        row.className = 'pool-history-row';
-        const header = document.createElement('summary');
+    function makeRow(draw, flat = false) {
         const index = card.levels.findIndex(([level]) => draw.rank === level);
         const label = card.levels[index]?.[1] || '—';
-        const rank = part('span', 'pool-history-rank', label);
-        rank.style.color = NekoCharts.ranks[index] || 'inherit';
         const name = part('strong', 'pool-history-name', draw.record.name || '未知物品');
         name.title = name.textContent;
-        const avatar = drawArt.avatar(card.game, draw);
-        if (avatar) rank.append(avatar);
         const result = part('span', 'pool-history-result', '');
         const top = index === 0;
         const missed = top && outcomeLabel(card, draw) === '歪';
         if (top) {
-            row.classList.add('draw-hit');
             const gap = draw.interval ?? (card.draws.length - draw.index);
             const fraction = Math.min(1, gap / hard);
             const luck = fraction <= .39 ? 'early' : fraction >= .73 ? 'late' : 'normal';
@@ -225,6 +228,19 @@ function createGachaHistory(panel, card) {
         } else if (index === 1 && draw.interval != null) {
             result.append(part('strong', '', draw.interval + ' 抽'));
         }
+        if (flat) {
+            const banner = part('div', 'pool-history-row draw-hit draw-banner', '');
+            banner.append(name, result);
+            addPortrait(banner, draw);
+            return banner;
+        }
+        const row = document.createElement('details');
+        row.className = top ? 'pool-history-row draw-hit' : 'pool-history-row';
+        const header = document.createElement('summary');
+        const rank = part('span', 'pool-history-rank', label);
+        rank.style.color = NekoCharts.ranks[index] || 'inherit';
+        const avatar = drawArt.avatar(card.game, draw);
+        if (avatar) rank.append(avatar);
         header.append(rank, name, result);
         const fields = [draw.record.timestamp || draw.record.time || '—', draw.record.item_type, label];
         if (draw.interval != null && index <= 1) fields.push('距上次同稀有度 ' + draw.interval + ' 抽');
@@ -245,27 +261,28 @@ function createGachaHistory(panel, card) {
         return row;
     }
 
-    const nodes = new Map();
+    const detailRows = new Map();
+    const topRows = new Map();
+    let nodes;
     const banners = new Map();
     function loadNext(count = 32) {
         const batch = records.slice(rendered, rendered + count);
         if (!batch.length) return;
         for (const draw of batch) {
-            const month = months.keysByDraw.get(draw);
-            let banner = banners.get(month);
-            if (!banner) {
-                banner = monthHeader(month);
-                banners.set(month, banner);
+            if (card.mode !== 'top') {
+                const month = months.keysByDraw.get(draw);
+                if (month !== lastMonth) {
+                    if (!banners.has(month)) banners.set(month, monthHeader(month));
+                    place(banners.get(month));
+                    lastMonth = month;
+                }
             }
             let row = nodes.get(draw);
             if (!row) {
-                row = makeRow(draw);
+                row = makeRow(draw, card.mode === 'top');
                 nodes.set(draw, row);
                 row.dataset.drawIndex = draw.index;
             }
-            // Existing top drops stay mounted while the intervening pulls unfold.
-            if (month !== lastMonth) place(banner);
-            lastMonth = month;
             place(row);
         }
         rendered += batch.length;
@@ -281,19 +298,29 @@ function createGachaHistory(panel, card) {
     }
 
     function selectMode(animate = false) {
-        const before = new Map();
-        const keepPosition = rows.scrollTop > 50;
-        if (animate) {
-            const rect = rows.getBoundingClientRect();
-            for (const row of rows.children) {
-                if (row.hidden) continue;
-                const box = row.getBoundingClientRect();
-                if (box.bottom > rect.top && box.top < rect.bottom) before.set(row, box.top);
-            }
+        history.querySelector('.history-outgoing')?.remove();
+        const before = animate ? visibleRows() : new Map();
+        const flat = card.mode === 'top';
+        const switchingLayout = animate && !reduced.matches && flat !== (nodes === topRows);
+        if (switchingLayout) {
+            const slice = visibleSlice(before);
+            slice.classList.add('history-outgoing');
+            slice.style.top = rows.offsetTop + 'px';
+            slice.style.width = rows.offsetWidth + 'px';
+            slice.style.height = rows.clientHeight + 'px';
+            history.append(slice);
+            slice.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out' })
+                .onfinish = () => slice.remove();
         }
-        records = card.mode === 'top' ? card.stats.top : card.filtered;
-        const visible = [...before.keys()].filter(el => el.matches('details'));
-        const anchor = keepPosition && (visible.find(el => el.classList.contains('draw-hit')) || visible[0]);
+        nodes = flat ? topRows : detailRows;
+        records = card.mode === 'all' ? card.filtered : card.stats.top;
+        // Ignore a clipped edge of the preceding row when switching between row heights.
+        const view = rows.getBoundingClientRect();
+        const visible = [...before.keys()].filter(el => {
+            const box = before.get(el);
+            return el.matches('.pool-history-row') && box.top + box.height / 2 >= view.top && box.top + box.height / 2 < view.bottom;
+        });
+        const anchor = rows.scrollTop > 50 && (visible.find(el => el.classList.contains('draw-hit')) || visible[0]);
         const position = anchor ? records.findIndex(draw => draw.index >= Number(anchor.dataset.drawIndex)) : 0;
         const at = position < 0 ? Math.max(0, records.length - 1) : position;
         first = rendered = Math.max(0, at - 10);
@@ -302,21 +329,16 @@ function createGachaHistory(panel, card) {
         rows.scrollTop = 0;
         options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.history === card.mode)));
         moveTab(options.find(option => option.dataset.history === card.mode));
-        status.textContent = records.length ? '' : '这段时间没有抽卡记录';
+        status.textContent = records.length ? '' : '这段时间没有' + (card.mode === 'all' ? '抽卡' : card.levels[0][1]) + '记录';
         loadNext();
         const target = nodes.get(records[at]);
-        if (anchor && target) rows.scrollTop += target.getBoundingClientRect().top - before.get(anchor);
-        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (anchor && target) rows.scrollTop += target.getBoundingClientRect().top - before.get(anchor).top;
+        if (animate && !reduced.matches) {
             let i = 0;
-            const box = rows.getBoundingClientRect();
-            for (const row of rows.children) {
-                if (row.hidden) continue;
-                const y = row.getBoundingClientRect().top;
-                if (y > box.bottom) break;
-                if (y < box.top - 70) continue;
-                const delta = before.has(row) ? before.get(row) - y : -10;
+            for (const [row, rect] of visibleRows()) {
+                const delta = before.has(row) ? before.get(row).top - rect.top : flat ? 12 : -10;
                 row.animate([{ opacity: before.has(row) ? 1 : 0, transform: 'translateY(' + delta + 'px)' },
-                    { opacity: 1, transform: 'translateY(0)' }], { duration: 235, delay: i++ * 9, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+                    { opacity: 1, transform: 'translateY(0)' }], { duration: 260, delay: Math.min(i++ * 10, 80), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
             }
         }
     }
@@ -343,6 +365,9 @@ function createGachaHistory(panel, card) {
         card.mode = option.dataset.history;
         selectMode(true);
     });
-    history.querySelector('.history-share').onclick = () => previewHistory(card, months, records, { monthHeader, makeRow });
+    history.querySelector('.history-share').onclick = () => {
+        const mode = options.find(option => option.dataset.history === card.mode).textContent;
+        previewHistory(card, months, records, { monthHeader, makeRow, mode });
+    };
     selectMode();
 }

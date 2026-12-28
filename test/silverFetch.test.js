@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fetchPage } = require('../src/utils/analysisGacha/silverHeSdk');
+const { fetchPage, getPoolToken } = require('../src/utils/analysisGacha/silverHeSdk');
 
 test('Silver Palace rate-limit retries the same page after backoff', async () => {
     const calls = [];
@@ -35,4 +35,21 @@ test('Silver Palace rate-limit retries the same page after backoff', async () =>
     assert.equal(calls[0].cursor, 'cursor-abc');
     assert.equal(calls[1].cursor, 'cursor-abc');
     assert.equal(calls[1].authorization, 'Bearer test-token');
+});
+
+test('a consumed Silver Palace ticket stops immediately and never exposes the response', async t => {
+    const request = t.mock.method(globalThis, 'fetch', async () => ({
+        headers: new Headers({ 'content-type': 'application/json; charset=utf-8' }),
+        text: async () => JSON.stringify({ desc: 'invalid_ticket', detail: 'private-test-data' })
+    }));
+    const session = { region: 'global', serverId: '977', userId: '1', roleId: '2', udid: 'fake' };
+    await assert.rejects(getPoolToken(session, 'example-ticket', '2001'), error => {
+        assert.equal(error.code, 'invalid_ticket');
+        assert.equal(error.fatal, true);
+        assert.match(error.message, /JSON/);
+        assert.doesNotMatch(error.message, /private-test-data|example-ticket/);
+        return true;
+    });
+    assert.equal(request.mock.callCount(), 1);
+    assert.equal(new URL(request.mock.calls[0].arguments[0]).hostname, 'pd-release-hmt-gacha.silverpalacegame.com');
 });
